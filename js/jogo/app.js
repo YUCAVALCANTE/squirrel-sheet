@@ -161,7 +161,7 @@ function cenaInicio() {
   const hazel = hazelVivo('cena-hazel');
   const [hx, hy] = NOS[Math.max(0, kAtual)];
   const caixa = h('div', { class: 'cena', 'aria-hidden': 'true' }, svg,
-    h('div', { class: 'cena-hazel-pos', style: `--x:${(hx / 500) * 100}%;--y:${((hy - 17) / 360) * 100}%` }, hazel),
+    h('div', { class: 'cena-hazel-pos', style: `--x:${((hx + (hx < 250 ? 42 : -42)) / 500) * 100}%;--y:${((hy + 18) / 360) * 100}%` }, hazel),
     ...Array.from({ length: 5 }, (_, k) => h('i', { class: `folha f${k}` })));
   caixa.addEventListener('pointerenter', () => reagir(hazel, 'feliz'));
   return caixa;

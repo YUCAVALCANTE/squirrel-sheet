@@ -28,6 +28,7 @@ export function telaCertificado(C, raiz) {
     limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar,
       h('p', { class: 'sobre' }, 'Squirrel.sheet'), h('h1', { tabindex: '-1' }, titulo),
       h('p', { class: 'lead' }, L(`Você concluiu ${feitas} de ${total} lições e desafios. O certificado sai quando os ${total} estiverem concluídos.`, `You have completed ${feitas} of ${total} lessons and challenges. The certificate is available once all ${total} are complete.`)),
+      h('div', { class: 'barra-xp', role: 'progressbar', 'aria-label': L('Lições e desafios concluídos', 'Lessons and challenges completed'), 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(feitas) }, h('i', { style: `width:${Math.round((feitas / total) * 100)}%` })),
       h('p', { class: 'small' }, L('Com a conta Code Fauna, ele vem com um código e um QR code que qualquer pessoa pode conferir.', 'With a Code Fauna account, it comes with a code and a QR code anyone can verify.')),
       h('div', { class: 'acoes esq' }, h('a', { class: 'btn primario', href: '#/' }, L('Voltar às lições', 'Back to the lessons')))));
     return;

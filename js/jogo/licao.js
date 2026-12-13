@@ -22,8 +22,15 @@ function formulaEx(f) {
 function exemplo(def) {
   try { return h('div', { class: 'bancada bancada-ver' }, criarBancada({ modo: 'ver', ...def }).el); } catch { return null; }
 }
+// A Hazel fala com o corpo inteiro vivo (respira, pisca, segue o ponteiro e reage a acerto e erro), recortado num círculo
+function rostoVivo(quem) {
+  if (quem !== 'hazel') return retrato(quem);
+  const v = hazelVivo('no-retrato');
+  v.setAttribute('viewBox', '50 26 140 140');
+  return h('span', { class: 'retrato retrato-vivo', 'aria-hidden': 'true' }, v);
+}
 function fala(quem, ...conteudo) {
-  return h('div', { class: `fala fala-${quem}` }, retrato(quem),
+  return h('div', { class: `fala fala-${quem}` }, rostoVivo(quem),
     h('div', { class: 'fala-balao' }, h('p', { class: 'fala-quem' }, nomeQuem(quem)), ...conteudo));
 }
 const textos = o => [].concat(o).filter(Boolean).map(p => rico(p));
