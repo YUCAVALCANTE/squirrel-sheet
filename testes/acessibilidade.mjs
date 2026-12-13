@@ -41,9 +41,12 @@ function achar(tipo) {
 let problemas = 0;
 async function auditar(p, nome) {
   await p.waitForTimeout(350);
+  // espera as animações de entrada (finitas) terminarem: no CI, mais lento, um item ainda deslizando
+  // pode estar por trás do rodapé fixo e o axe mede o contraste contra o fundo errado
+  await p.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity), null, { timeout: 5000 }).catch(() => {});
   await p.addScriptTag({ content: AXE });
   const v = await p.evaluate(async () => (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] } }))
-    .violations.map(x => `${x.impact} ${x.id}: ${x.nodes.slice(0, 3).map(n => n.target.join(' ')).join(', ')}`));
+    .violations.map(x => `${x.impact} ${x.id}: ${x.nodes.slice(0, 3).map(n => n.target.join(' ') + (x.id === 'color-contrast' ? ` [${(n.any[0]?.message || '').slice(0, 160)}]` : '')).join(', ')}`));
   const sobra = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   const pequenos = await p.evaluate(() => [...document.querySelectorAll('button,a,summary,input,select')].filter(e => {
     const r = e.getBoundingClientRect(); const st = getComputedStyle(e);
