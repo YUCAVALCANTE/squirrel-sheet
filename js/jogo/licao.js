@@ -22,8 +22,15 @@ function formulaEx(f) {
 function exemplo(def) {
   try { return h('div', { class: 'bancada bancada-ver' }, criarBancada({ modo: 'ver', ...def }).el); } catch { return null; }
 }
+// A Hazel fala com o corpo inteiro vivo (respira, pisca, segue o ponteiro e reage a acerto e erro), recortado num círculo
+function rostoVivo(quem) {
+  if (quem !== 'hazel') return retrato(quem);
+  const v = hazelVivo('no-retrato');
+  v.setAttribute('viewBox', '50 26 140 140');
+  return h('span', { class: 'retrato retrato-vivo', 'aria-hidden': 'true' }, v);
+}
 function fala(quem, ...conteudo) {
-  return h('div', { class: `fala fala-${quem}` }, retrato(quem),
+  return h('div', { class: `fala fala-${quem}` }, rostoVivo(quem),
     h('div', { class: 'fala-balao' }, h('p', { class: 'fala-quem' }, nomeQuem(quem)), ...conteudo));
 }
 const textos = o => [].concat(o).filter(Boolean).map(p => rico(p));
@@ -311,7 +318,7 @@ export function abrirLicao(def, raiz, opts = {}) {
       h('ul', { class: 'fim-placar' },
         h('li', {}, h('b', {}, `+${ganho}`), h('span', {}, 'XP')),
         h('li', {}, h('b', {}, `${acertosDePrimeira}/${perguntas}`), h('span', {}, L('de primeira', 'first try'))),
-        h('li', {}, h('b', {}, String(E.sequencia())), h('span', {}, L('dias seguidos', 'day streak')))),
+        h('li', {}, h('b', {}, String(E.sequencia())), h('span', {}, E.sequencia() === 1 ? L('dia seguido', 'day streak') : L('dias seguidos', 'day streak')))),
       semErro && primeira ? h('p', { class: 'fim-bonus' }, L(`Sem nenhum erro: +${XP.semErro} XP de bônus.`, `Not a single mistake: +${XP.semErro} bonus XP.`)) : null,
       nDepois > nAntes ? h('p', { class: 'fim-nivel', role: 'status' }, L(`Subiu para o nível ${nDepois}: ${nomeNivel(nDepois)}!`, `Up to level ${nDepois}: ${nomeNivel(nDepois)}!`)) : null,
       def.diario ? h('aside', { class: 'fim-diario' }, h('p', { class: 'termo-rot' }, L('Para o caderno', 'For your notebook')), rico(def.diario)) : null,

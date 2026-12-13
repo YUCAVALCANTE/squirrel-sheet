@@ -50,6 +50,10 @@ A meta, como nos outros jogos da Code Fauna, é **avaliar a aderência à WCAG 2
 
 **Textos PT/EN:** toda a interface e todo o conteúdo existem nos dois idiomas; `testes/conteudo.test.mjs` confere cada planilha nos dois idiomas e o teste de ponta a ponta confere a versão em inglês do mapa.
 
+## Auditoria completa de UI/UX
+
+A auditoria olhando as telas de verdade (sensação de app, hierarquia, estados, toque, fluxos e textos) está em [AUDITORIA-UIUX.md](AUDITORIA-UIUX.md).
+
 ## O que ainda falta
 
 1. **Leitor de tela de verdade:** testar a planilha com NVDA, VoiceOver e TalkBack (navegação na grade e edição na barra fx).
