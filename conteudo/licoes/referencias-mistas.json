@@ -1,0 +1,350 @@
+{
+ "id": "referencias-mistas",
+ "mundo": "02",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Referências mistas",
+  "en": "Mixed references"
+ },
+ "seo": {
+  "slug": "referencia-mista-excel",
+  "titulo": {
+   "pt": "Referência mista no Excel: $A1 e A$1 (aula grátis com exercícios)",
+   "en": "Mixed reference in Excel: $A1 and A$1 (free lesson with exercises)"
+  },
+  "descricao": {
+   "pt": "Entenda quando prender só a linha ou só a coluna ($A1, A$1) para copiar uma fórmula numa tabela inteira de uma vez. Aula grátis numa planilha de verdade.",
+   "en": "Understand when to lock only the row or only the column ($A1, A$1) to copy a formula across a whole table at once. Free lesson in a real spreadsheet."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Quero uma tabela de preços por quantidade de caixas: cada célula é **caixas × preço**. As caixas estão na coluna A e os preços, na linha 2.",
+    "en": "I want a price table by number of boxes: each cell is **boxes × price**. The boxes are in column A and the prices in row 2."
+   },
+   "quem": "hazel",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Caixas",
+      "en": "Boxes"
+     },
+     "B1": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "C1": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "D1": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "A3": 1,
+     "A4": 2,
+     "A5": 5,
+     "A6": 10,
+     "B2": 3,
+     "C2": 2,
+     "D2": 1,
+     "A2": {
+      "pt": "Preço",
+      "en": "Price"
+     }
+    },
+    "modo": "ver",
+    "destaque": [
+     "A3",
+     "B2"
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "Dá para prender só um pedaço. **$A3** prende a coluna A, mas a linha anda. **B$2** prende a linha 2, mas a coluna anda. É a **referência mista**.",
+    "en": "You can lock just one part. **$A3** locks column A, but the row moves. **B$2** locks row 2, but the column moves. That's a **mixed reference**."
+   },
+   "titulo": {
+    "pt": "Prender só metade",
+    "en": "Locking just half"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Referência mista",
+     "en": "Mixed reference"
+    },
+    "def": {
+     "pt": "Endereço com só um $: $A3 prende a coluna, A$3 prende a linha.",
+     "en": "An address with only one $: $A3 locks the column, A$3 locks the row."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Com **=$A3*B$2** em B3, você copia para a tabela inteira: cada célula pega as caixas da sua linha (coluna A) e o preço da sua coluna (linha 2).",
+    "en": "With **=$A3*B$2** in B3, you copy it across the whole table: each cell takes the boxes from its row (column A) and the price from its column (row 2)."
+   },
+   "titulo": {
+    "pt": "Uma fórmula, a tabela toda",
+    "en": "One formula, the whole table"
+   },
+   "formula": "=$A3*B$2"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Em **$A3**, o que fica preso quando a fórmula é copiada?",
+    "en": "In **$A3**, what stays locked when the formula is copied?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A coluna A",
+      "en": "Column A"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "O $ está antes do A: a coluna não muda, a linha anda.",
+      "en": "The $ is before A: the column doesn't change, the row moves."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A linha 3",
+      "en": "Row 3"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Para prender a linha seria A$3.",
+      "en": "To lock the row it would be A$3."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nada",
+      "en": "Nothing"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Tem um $ ali: algo está preso.",
+      "en": "There's a $ there: something is locked."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O $ prende o que vem logo depois.",
+     "en": "The $ locks whatever comes right after it."
+    },
+    {
+     "pt": "Depois do $ vem o A.",
+     "en": "After the $ comes the A."
+    },
+    {
+     "pt": "Exemplo resolvido: $A3 copiada para baixo vira $A4; para a direita continua $A3. A **coluna A** fica.",
+     "en": "Worked example: $A3 copied down becomes $A4; to the right it stays $A3. **Column A** stays."
+    }
+   ],
+   "explicacao": {
+    "pt": "$ antes da letra prende a coluna; $ antes do número prende a linha.",
+    "en": "$ before the letter locks the column; $ before the number locks the row."
+   },
+   "id": "referencias-mistas.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Preencha a tabela inteira: escreva em **B3** uma fórmula com referências mistas e copie até **D6**.",
+    "en": "Fill the whole table: write a formula with mixed references in **B3** and copy it through **D6**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Caixas",
+      "en": "Boxes"
+     },
+     "B1": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "C1": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "D1": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "A3": 1,
+     "A4": 2,
+     "A5": 5,
+     "A6": 10,
+     "B2": 3,
+     "C2": 2,
+     "D2": 1,
+     "A2": {
+      "pt": "Preço",
+      "en": "Price"
+     }
+    },
+    "editaveis": [
+     "B3:D6"
+    ],
+    "solucao": {
+     "B3": "=$A3*B$2"
+    },
+    "preencher": "B3:D6",
+    "variacoes": [
+     {
+      "A5": 7,
+      "C2": 6
+     }
+    ],
+    "exige": {
+     "semNumeros": true
+    },
+    "chips": [
+     "$"
+    ],
+    "erros": [
+     {
+      "formula": "=A3*B2",
+      "fb": {
+       "pt": "Sem $, ao copiar a fórmula perde as caixas (coluna A) e os preços (linha 2). Prenda a coluna em $A3 e a linha em B$2.",
+       "en": "Without $, copying loses the boxes (column A) and the prices (row 2). Lock the column in $A3 and the row in B$2."
+      }
+     },
+     {
+      "formula": "=$A$3*$B$2",
+      "fb": {
+       "pt": "Com tudo preso, todas as células repetem 1 × 3. Deixe andar a linha das caixas e a coluna dos preços.",
+       "en": "With everything locked, every cell repeats 1 × 3. Let the boxes' row and the prices' column move."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "As caixas estão sempre na coluna A; os preços, sempre na linha 2.",
+     "en": "The boxes are always in column A; the prices, always in row 2."
+    },
+    {
+     "pt": "Prenda a coluna das caixas e a linha dos preços.",
+     "en": "Lock the boxes' column and the prices' row."
+    },
+    {
+     "pt": "Exemplo resolvido: B3 = **=$A3*B$2**, copiada até D6.",
+     "en": "Worked example: B3 = **=$A3*B$2**, copied through D6."
+    }
+   ],
+   "explicacao": {
+    "pt": "Doze células com uma fórmula só. Isso é planilha bem feita.",
+    "en": "Twelve cells with a single formula. That's a well-built spreadsheet."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Se B3 tiver **=$A3*B$2** e for copiada para **D5**, que fórmula fica em D5?",
+     "en": "If B3 holds **=$A3*B$2** and is copied to **D5**, what formula ends up in D5?"
+    },
+    "opcoes": [
+     {
+      "pt": "=$A5*D$2",
+      "en": "=$A5*D$2"
+     },
+     {
+      "pt": "=$A3*B$2",
+      "en": "=$A3*B$2"
+     },
+     {
+      "pt": "=$C5*D$4",
+      "en": "=$C5*D$4"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "A coluna A e a linha 2 ficam; o resto anda.",
+     "en": "Column A and row 2 stay; the rest moves."
+    }
+   },
+   "id": "referencias-mistas.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "**=C$1** é copiada para **baixo**, três linhas. O que vira?",
+    "en": "**=C$1** is copied **down** three rows. What does it become?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "=C$1",
+      "en": "=C$1"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A linha está presa, e para baixo só a linha mudaria. Fica igual.",
+      "en": "The row is locked, and going down only the row would change. It stays the same."
+     }
+    },
+    {
+     "texto": {
+      "pt": "=C$4",
+      "en": "=C$4"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O $ antes do 1 impede a linha de andar.",
+      "en": "The $ before the 1 stops the row from moving."
+     }
+    },
+    {
+     "texto": {
+      "pt": "=F$1",
+      "en": "=F$1"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Para baixo, a coluna não muda.",
+      "en": "Going down, the column doesn't change."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Para baixo, o que tentaria mudar?",
+     "en": "Going down, what would try to change?"
+    },
+    {
+     "pt": "Esse pedaço está preso?",
+     "en": "Is that part locked?"
+    },
+    {
+     "pt": "Exemplo resolvido: para baixo só o número mudaria, e ele está preso com $. Resultado: **=C$1**.",
+     "en": "Worked example: going down only the number would change, and it's locked with $. Result: **=C$1**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Pense em duas perguntas: para onde copio? Esse pedaço tem $?",
+    "en": "Ask two questions: where am I copying? Does that part have a $?"
+   },
+   "id": "referencias-mistas.3"
+  }
+ ],
+ "diario": {
+  "pt": "Referência mista: $A1 prende a coluna, A$1 prende a linha. Com =$A3*B$2 uma fórmula preenche uma tabela inteira.",
+  "en": "Mixed reference: $A1 locks the column, A$1 locks the row. With =$A3*B$2 one formula fills a whole table."
+ }
+}

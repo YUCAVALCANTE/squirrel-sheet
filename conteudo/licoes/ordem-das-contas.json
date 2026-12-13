@@ -1,0 +1,286 @@
+{
+ "id": "ordem-das-contas",
+ "mundo": "03",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Ordem das contas",
+  "en": "Order of operations"
+ },
+ "seo": {
+  "slug": "ordem-das-operacoes-excel",
+  "titulo": {
+   "pt": "Ordem das operações no Excel: parênteses primeiro (aula grátis)",
+   "en": "Order of operations in Excel: brackets first (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda por que =2+3*4 dá 14 e não 20, quando usar parênteses numa fórmula e como calcular desconto e média sem errar. Aula grátis com exercícios.",
+   "en": "Understand why =2+3*4 gives 14 and not 20, when to use brackets in a formula and how to work out discounts and averages without mistakes. Free lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "A planilha segue a ordem da matemática: primeiro **potência (^)**, depois **multiplicação e divisão**, por último **soma e subtração**. Em **=2+3*4**, ela faz 3 × 4 = 12 e só depois soma 2: **14**.",
+    "en": "The spreadsheet follows maths order: first **powers (^)**, then **multiplication and division**, lastly **addition and subtraction**. In **=2+3*4**, it does 3 × 4 = 12 and only then adds 2: **14**."
+   },
+   "titulo": {
+    "pt": "Quem vem primeiro",
+    "en": "Who goes first"
+   },
+   "formula": "=2+3*4"
+  },
+  {
+   "texto": {
+    "pt": "Quer outra ordem? Use **parênteses**: o que está dentro é feito primeiro. **=(2+3)*4** dá **20**.",
+    "en": "Want a different order? Use **brackets**: whatever is inside goes first. **=(2+3)*4** gives **20**."
+   },
+   "titulo": {
+    "pt": "Parênteses mandam",
+    "en": "Brackets rule"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Precedência",
+     "en": "Precedence"
+    },
+    "def": {
+     "pt": "A ordem em que a planilha faz as contas: ( ), ^, * e /, + e -.",
+     "en": "The order the spreadsheet does the maths: ( ), ^, * and /, + and -."
+    }
+   },
+   "formula": "=(2+3)*4"
+  },
+  {
+   "texto": {
+    "pt": "Eu calculei a média de dois dias assim: **=B2+C2/2**. Deu um número enorme…",
+    "en": "I worked out the average of two days like this: **=B2+C2/2**. I got a huge number…"
+   },
+   "titulo": {
+    "pt": "A média que deu errado",
+    "en": "The average gone wrong"
+   },
+   "quem": "tamia"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "O que a planilha mostra com **=2+3*4**?",
+    "en": "What does the spreadsheet show for **=2+3*4**?"
+   },
+   "valor": 14,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 20,
+     "fb": {
+      "pt": "20 seria (2 + 3) × 4. Sem parênteses, a multiplicação vem primeiro.",
+      "en": "20 would be (2 + 3) × 4. Without brackets, multiplication goes first."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Multiplicação vem antes da soma.",
+     "en": "Multiplication comes before addition."
+    },
+    {
+     "pt": "Faça 3 × 4 primeiro.",
+     "en": "Do 3 × 4 first."
+    },
+    {
+     "pt": "Exemplo resolvido: 3 × 4 = 12; 2 + 12 = **14**.",
+     "en": "Worked example: 3 × 4 = 12; 2 + 12 = **14**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Sem parênteses, * e / vêm antes de + e -.",
+    "en": "Without brackets, * and / come before + and -."
+   },
+   "formula": "=2+3*4",
+   "id": "ordem-das-contas.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A Tâmia quer a média de B2 e C2. Qual fórmula está certa?",
+    "en": "Tâmia wants the average of B2 and C2. Which formula is right?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "=(B2+C2)/2",
+      "en": "=(B2+C2)/2"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Os parênteses fazem a soma antes da divisão.",
+      "en": "The brackets do the sum before the division."
+     }
+    },
+    {
+     "texto": {
+      "pt": "=B2+C2/2",
+      "en": "=B2+C2/2"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Divide só o C2 por 2 e soma o B2 inteiro.",
+      "en": "It divides only C2 by 2 and adds all of B2."
+     }
+    },
+    {
+     "texto": {
+      "pt": "=B2/2+C2",
+      "en": "=B2/2+C2"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Divide só o B2.",
+      "en": "It divides only B2."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A média soma primeiro e divide depois.",
+     "en": "An average adds first and divides after."
+    },
+    {
+     "pt": "Como forçar a soma a vir antes da divisão?",
+     "en": "How do you force the sum to come before the division?"
+    },
+    {
+     "pt": "Exemplo resolvido: com B2 = 10 e C2 = 20, **=(B2+C2)/2** dá 15; =B2+C2/2 dá 20.",
+     "en": "Worked example: with B2 = 10 and C2 = 20, **=(B2+C2)/2** gives 15; =B2+C2/2 gives 20."
+    }
+   ],
+   "explicacao": {
+    "pt": "Na dúvida, ponha parênteses: eles nunca atrapalham.",
+    "en": "When in doubt, add brackets: they never hurt."
+   },
+   "quem": "tamia",
+   "id": "ordem-das-contas.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Preço com desconto: em **D2**, aplique o desconto de C2 ao preço de B2. Copie até **D5**.",
+    "en": "Discounted price: in **D2**, apply the C2 discount to the B2 price. Copy down to **D5**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 5,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "C1": {
+      "pt": "Desconto",
+      "en": "Discount"
+     },
+     "D1": {
+      "pt": "Com desconto",
+      "en": "Discounted"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": 10,
+     "C2": "10%",
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": 8,
+     "C3": "25%",
+     "A4": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B4": 4,
+     "C4": "50%",
+     "A5": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B5": 20,
+     "C5": "5%"
+    },
+    "editaveis": [
+     "D2:D5"
+    ],
+    "solucao": {
+     "D2": "=B2*(1-C2)"
+    },
+    "preencher": "D2:D5",
+    "variacoes": [
+     {
+      "C3": "40%"
+     }
+    ],
+    "exige": {
+     "semNumeros": true
+    },
+    "numerosOk": [
+     1
+    ],
+    "formatos": {
+     "B": "moeda",
+     "C": "pct",
+     "D": "moeda"
+    },
+    "erros": [
+     {
+      "formula": "=B2*1-C2",
+      "fb": {
+       "pt": "Sem parênteses, a planilha faz B2 × 1 e depois tira C2 (0,10). Ponha o 1-C2 entre parênteses.",
+       "en": "Without brackets, the spreadsheet does B2 × 1 and then subtracts C2 (0.10). Put 1-C2 in brackets."
+      }
+     },
+     {
+      "formula": "=B2-C2",
+      "fb": {
+       "pt": "Você tirou 0,10 real, não 10%. Desconto é preço × (1 − desconto).",
+       "en": "You took off 0.10, not 10%. A discount is price × (1 − discount)."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Com 10% de desconto, você paga 90% do preço.",
+     "en": "With a 10% discount, you pay 90% of the price."
+    },
+    {
+     "pt": "90% = 1 − 10%. Os parênteses garantem a ordem.",
+     "en": "90% = 1 − 10%. The brackets guarantee the order."
+    },
+    {
+     "pt": "Exemplo resolvido: D2 = **=B2*(1-C2)**, copiada até D5.",
+     "en": "Worked example: D2 = **=B2*(1-C2)**, copied down to D5."
+    }
+   ],
+   "explicacao": {
+    "pt": "Preço × (1 − desconto). Os parênteses fizeram toda a diferença.",
+    "en": "Price × (1 − discount). The brackets made all the difference."
+   },
+   "id": "ordem-das-contas.3"
+  }
+ ],
+ "diario": {
+  "pt": "Ordem: ( ), depois ^, depois * e /, depois + e -. Média de dois: =(B2+C2)/2. Desconto: =B2*(1-C2).",
+  "en": "Order: ( ), then ^, then * and /, then + and -. Average of two: =(B2+C2)/2. Discount: =B2*(1-C2)."
+ }
+}

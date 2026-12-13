@@ -1,0 +1,184 @@
+{
+ "id": "desafio-orcamento-do-mes",
+ "mundo": "03",
+ "tipo": "desafio",
+ "minutos": 7,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Desafio: o orçamento do mês",
+  "en": "Challenge: the monthly budget"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Feche o orçamento: em **B7**, o total; em **B8**, a média por categoria; em **B9**, o maior gasto; e em **C2**, a fatia de cada categoria no total, copiada até **C6**.",
+    "en": "Close the budget: in **B7**, the total; in **B8**, the average per category; in **B9**, the biggest expense; and in **C2**, each category's share of the total, copied down to **C6**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 3,
+    "linhas": 9,
+    "celulas": {
+     "A1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "B1": {
+      "pt": "Gasto",
+      "en": "Spend"
+     },
+     "C1": {
+      "pt": "Fatia",
+      "en": "Share"
+     },
+     "A2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "B2": 520,
+     "A3": {
+      "pt": "Embalagens",
+      "en": "Packaging"
+     },
+     "B3": 130,
+     "A4": {
+      "pt": "Transporte",
+      "en": "Transport"
+     },
+     "B4": 260,
+     "A5": {
+      "pt": "Energia",
+      "en": "Power"
+     },
+     "B5": 90,
+     "A6": {
+      "pt": "Aluguel",
+      "en": "Rent"
+     },
+     "B6": 400,
+     "A7": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "A8": {
+      "pt": "Média",
+      "en": "Average"
+     },
+     "A9": {
+      "pt": "Maior gasto",
+      "en": "Biggest"
+     }
+    },
+    "editaveis": [
+     "B7:B9",
+     "C2:C6"
+    ],
+    "solucao": {
+     "B7": "=SOMA(B2:B6)",
+     "B8": "=MÉDIA(B2:B6)",
+     "B9": "=MÁXIMO(B2:B6)",
+     "C2": "=B2/$B$7"
+    },
+    "preencher": "C2:C6",
+    "alvos": [
+     "B7",
+     "B8",
+     "B9",
+     "C2:C6"
+    ],
+    "variacoes": [
+     {
+      "B2": 100,
+      "B6": 900
+     }
+    ],
+    "exige": {
+     "semNumeros": true,
+     "funcao": {
+      "B7": "SUM",
+      "B8": "AVERAGE",
+      "B9": "MAX"
+     }
+    },
+    "formatos": {
+     "B": "moeda",
+     "C": "pct"
+    },
+    "chips": [
+     "SOMA(",
+     "MÉDIA(",
+     "MÁXIMO(",
+     "$",
+     ":"
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Total, média e maior: SOMA, MÉDIA e MÁXIMO no intervalo B2:B6.",
+     "en": "Total, average and biggest: SUM, AVERAGE and MAX on B2:B6."
+    },
+    {
+     "pt": "A fatia divide pelo total, que precisa ficar preso.",
+     "en": "The share divides by the total, which must stay locked."
+    },
+    {
+     "pt": "Exemplo resolvido: B7 = **=SOMA(B2:B6)**, B8 = **=MÉDIA(B2:B6)**, B9 = **=MÁXIMO(B2:B6)**, C2 = **=B2/$B$7** até C6.",
+     "en": "Worked example: B7 = **=SUM(B2:B6)**, B8 = **=AVERAGE(B2:B6)**, B9 = **=MAX(B2:B6)**, C2 = **=B2/$B$7** down to C6."
+    }
+   ],
+   "explicacao": {
+    "pt": "Orçamento fechado, e testado com outros gastos. A Hazel finalmente sabe para onde vai o dinheiro.",
+    "en": "Budget closed, and tested with other expenses. Hazel finally knows where the money goes."
+   },
+   "id": "desafio-orcamento-do-mes.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Uma fórmula da Tâmia: **=10+20/2*3**. Quanto dá?",
+    "en": "One of Tâmia's formulas: **=10+20/2*3**. What does it give?"
+   },
+   "valor": 40,
+   "tol": 0.01,
+   "erros": [
+    {
+     "valor": 45,
+     "fb": {
+      "pt": "45 seria (10 + 20) / 2 × 3. A soma fica para o fim.",
+      "en": "45 would be (10 + 20) / 2 × 3. Addition comes last."
+     }
+    },
+    {
+     "valor": 13.333333,
+     "fb": {
+      "pt": "Você fez 20 / (2 × 3). Com a mesma força, vai da esquerda para a direita.",
+      "en": "You did 20 / (2 × 3). With equal strength, go left to right."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Divisão e multiplicação vêm antes da soma, da esquerda para a direita.",
+     "en": "Division and multiplication come before addition, left to right."
+    },
+    {
+     "pt": "Primeiro 20 / 2, depois × 3.",
+     "en": "First 20 / 2, then × 3."
+    },
+    {
+     "pt": "Exemplo resolvido: 20 / 2 = 10; 10 × 3 = 30; 10 + 30 = **40**.",
+     "en": "Worked example: 20 / 2 = 10; 10 × 3 = 30; 10 + 30 = **40**."
+    }
+   ],
+   "explicacao": {
+    "pt": "* e / têm a mesma força: resolve da esquerda para a direita.",
+    "en": "* and / have equal strength: work left to right."
+   },
+   "quem": "tamia",
+   "formula": "=10+20/2*3",
+   "id": "desafio-orcamento-do-mes.2"
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Como calcular porcentagem no Excel e arredondar (aula grátis) · Squirrel.sheet</title>
+<meta name="description" content="Calcule a porcentagem de cada item no total, entenda o formato % e a função ARRED (ROUND), e a diferença entre arredondar e só mudar a aparência. Grátis.">
+<link rel="canonical" href="https://yucavalcante.com/squirrel-sheet/aulas/porcentagem-no-excel/">
+<meta name="theme-color" content="#2F5D46">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Como calcular porcentagem no Excel e arredondar (aula grátis)">
+<meta property="og:description" content="Calcule a porcentagem de cada item no total, entenda o formato % e a função ARRED (ROUND), e a diferença entre arredondar e só mudar a aparência. Grátis.">
+<meta property="og:url" content="https://yucavalcante.com/squirrel-sheet/aulas/porcentagem-no-excel/">
+<meta property="og:image" content="https://yucavalcante.com/squirrel-sheet/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Como calcular porcentagem no Excel e arredondar (aula grátis)",
+  "description": "Calcule a porcentagem de cada item no total, entenda o formato % e a função ARRED (ROUND), e a diferença entre arredondar e só mudar a aparência. Grátis.",
+  "url": "https://yucavalcante.com/squirrel-sheet/aulas/porcentagem-no-excel/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Porcentagem"
+  ],
+  "image": "https://yucavalcante.com/squirrel-sheet/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de Excel grátis do zero · Squirrel.sheet",
+   "url": "https://yucavalcante.com/squirrel-sheet/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Squirrel.sheet",
+    "item": "https://yucavalcante.com/squirrel-sheet/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Como calcular porcentagem no Excel e arredondar (aula grátis)",
+    "item": "https://yucavalcante.com/squirrel-sheet/aulas/porcentagem-no-excel/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Squirrel<em>.sheet</em></span></a>
+    <a class="b-jogar" href="../../#/licao/porcentagem-e-arred">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Squirrel.sheet</a> › <a href="../../ementa/#ementa">Mundo 03 · <span lang="en">Math</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 03 · Contas</p>
+    <h1>Como calcular porcentagem no Excel e arredondar (aula grátis)</h1>
+    <p class="lead">Calcule a porcentagem de cada item no total, entenda o formato % e a função ARRED (ROUND), e a diferença entre arredondar e só mudar a aparência. Grátis.</p>
+    <p><a class="cta" href="../../#/licao/porcentagem-e-arred">Praticar esta aula jogando: “Porcentagem e ARRED”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>Parte ÷ todo</h3>
+      <p>Porcentagem é uma <strong>parte dividida pelo todo</strong>. Se sementes custaram 450 de um total de 1.000, a fatia é <strong>450/1000 = 0,45</strong>, que com formato de porcentagem aparece como <strong>45%</strong>.</p>
+      <p>Para calcular a fatia de cada categoria e copiar para baixo, o total precisa ficar preso: <strong>=B2/$B$6</strong>. Lembra do cifrão?</p>
+      <p class="formula"><code>=B2/$B$6</code></p>
+      <div class="grade-rol" tabindex="0" role="region" aria-label="Planilha de exemplo"><table class="grade"><thead><tr><th><span class="visualmente-oculto">Linha</span></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody><tr><th scope="row">1</th><td>Categoria</td><td>Gasto</td><td>Fatia</td></tr><tr><th scope="row">2</th><td>Sementes</td><td class="num">450</td><td></td></tr><tr><th scope="row">3</th><td>Embalagens</td><td class="num">150</td><td></td></tr><tr><th scope="row">4</th><td>Transporte</td><td class="num">300</td><td></td></tr><tr><th scope="row">5</th><td>Energia</td><td class="num">100</td><td></td></tr><tr><th scope="row">6</th><td>Total</td><td class="f">=SOMA(B2:B5)</td><td></td></tr></tbody></table></div>
+      <h3>Arredondar de verdade</h3>
+      <p>Formatar com menos casas só muda a <strong>aparência</strong>: o número de verdade continua com todas as casas. Para arredondar de fato, use <strong>ARRED(valor; casas)</strong>: <strong>=ARRED(10/3; 2)</strong> guarda 3,33.</p>
+      <p class="formula"><code>=ARRED(10/3;2)</code></p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Porcentagem</dt><dd><p>Parte ÷ todo. 0,45 e 45% são o mesmo número, com formatos diferentes.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Quanto é <strong>25% de 80</strong>?</p>
+      <p>Exemplo resolvido: 0,25 × 80 = <strong>20</strong>. Na planilha: =25%*80.</p>
+      <p class="conclusao">x% de um valor = valor × x%.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Porcentagem = parte ÷ todo (=B2/$B$6). Formato % só muda a aparência; ARRED(valor;casas) arredonda de verdade.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática numa planilha de verdade: você escreve a fórmula, copia para baixo, prevê o resultado antes de ver e o jogo testa a sua fórmula com outros números, com pistas em três degraus e a Hazel reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/porcentagem-e-arred">Jogar “Porcentagem e ARRED”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: How to calculate percentages in Excel and round (free lesson)</summary>
+      <div>
+        <p>Work out each item&#x27;s percentage of the total, understand the % format and the ROUND function, and the difference between rounding and just changing the look. Free.</p>
+        <p>A percentage is a <strong>part divided by the whole</strong>. If seeds cost 450 out of a total of 1,000, the share is <strong>450/1000 = 0.45</strong>, which with percentage format shows as <strong>45%</strong>.</p>
+        <p>To work out each category&#x27;s share and copy it down, the total must stay locked: <strong>=B2/$B$6</strong>. Remember the dollar sign?</p>
+        <p>Formatting with fewer decimals only changes the <strong>look</strong>: the real number keeps all its decimals. To actually round, use <strong>ROUND(value, digits)</strong>: <strong>=ROUND(10/3, 2)</strong> stores 3.33.</p>
+        <p class="regra">Percentage = part ÷ whole (=B2/$B$6). The % format only changes the look; ROUND(value, digits) really rounds.</p>
+        <p><a href="../../?lang=en#/licao/porcentagem-e-arred">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Squirrel.sheet</h2>
+      <ol>
+        <li><a href="../o-que-e-celula-excel/">Mundo 01 · O que é célula no Excel</a></li>
+        <li><a href="../tipos-de-dados-excel/">Mundo 01 · Tipos de dados no Excel</a></li>
+        <li><a href="../como-fazer-formula-excel/">Mundo 01 · Como fazer fórmula no Excel</a></li>
+        <li><a href="../formula-que-atualiza-sozinha-excel/">Mundo 01 · Fórmula que atualiza sozinha</a></li>
+        <li><a href="../referencia-relativa-excel/">Mundo 02 · Referência relativa no Excel</a></li>
+        <li><a href="../referencia-absoluta-excel-cifrao/">Mundo 02 · Referência absoluta no Excel</a></li>
+        <li><a href="../referencia-mista-excel/">Mundo 02 · Referência mista no Excel</a></li>
+        <li><a href="../intervalo-de-celulas-excel/">Mundo 02 · Intervalo de células no Excel</a></li>
+        <li><a href="../ordem-das-operacoes-excel/">Mundo 03 · Ordem das operações no Excel</a></li>
+        <li><a href="../funcao-soma-e-media-excel/">Mundo 03 · Função SOMA e MÉDIA no Excel</a></li>
+        <li><a href="../maximo-minimo-cont-num-excel/">Mundo 03 · MÁXIMO, MÍNIMO, CONT.NÚM e CONT.VALORES no Excel (grátis)</a></li>
+        <li aria-current="page"><span>Mundo 03 · Como calcular porcentagem no Excel e arredondar (aula grátis)</span></li>
+        <li><a href="../operadores-de-comparacao-excel/">Mundo 04 · Comparações no Excel</a></li>
+        <li><a href="../funcao-se-excel/">Mundo 04 · Função SE no Excel</a></li>
+        <li><a href="../funcao-e-ou-excel/">Mundo 04 · Funções E e OU no Excel com SE</a></li>
+        <li><a href="../erros-excel-div0-nome-ref-seerro/">Mundo 04 · Erros do Excel</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Squirrel.sheet faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

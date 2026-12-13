@@ -1,0 +1,300 @@
+{
+ "id": "aponte-nao-digite",
+ "mundo": "01",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "tamia",
+ "titulo": {
+  "pt": "Aponte, não digite",
+  "en": "Point, don't type"
+ },
+ "seo": {
+  "slug": "formula-que-atualiza-sozinha-excel",
+  "titulo": {
+   "pt": "Fórmula que atualiza sozinha: aponte para células (aula grátis)",
+   "en": "Formulas that update themselves: point to cells (free lesson)"
+  },
+  "descricao": {
+   "pt": "Por que digitar o resultado ou números dentro da fórmula quebra a planilha, e como fazer fórmulas que se atualizam quando os dados mudam. Aula grátis com exercícios.",
+   "en": "Why typing results or numbers inside formulas breaks a spreadsheet, and how to build formulas that update when the data changes. Free lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Eu fiz as contas de cabeça e digitei os totais: 36, 40, 35. Ficou certinho!",
+    "en": "I did the maths in my head and typed the totals: 36, 40, 35. It's spot on!"
+   },
+   "quem": "tamia",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 4,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "C1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "D1": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": 12,
+     "C2": 3,
+     "D2": 36,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": 20,
+     "C3": 2,
+     "D3": 40,
+     "A4": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B4": 35,
+     "C4": 1,
+     "D4": 35
+    },
+    "modo": "ver"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Hoje está certo. Mas chegaram mais nozes e a quantidade virou 15. O total continua **36**, porque é só um número digitado: ninguém refaz a conta.",
+    "en": "It's right today. But more walnuts arrived and the quantity became 15. The total is still **36**, because it's just a typed number: nobody redoes the maths."
+   },
+   "titulo": {
+    "pt": "O número que não acompanha",
+    "en": "The number that doesn't keep up"
+   },
+   "quem": "hazel"
+  },
+  {
+   "texto": {
+    "pt": "Estudos com milhares de planilhas mostram que esse é um dos erros mais comuns: o valor digitado no lugar da fórmula, ou um número digitado **dentro** dela (=12*C2). A regra de ouro: **aponte para a célula onde o dado mora**.",
+    "en": "Studies of thousands of spreadsheets show this is one of the most common errors: a value typed instead of a formula, or a number typed **inside** one (=12*C2). The golden rule: **point to the cell where the data lives**."
+   },
+   "titulo": {
+    "pt": "A regra de ouro",
+    "en": "The golden rule"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Valor fixo (hardcode)",
+     "en": "Hardcoded value"
+    },
+    "def": {
+     "pt": "Número digitado à mão onde deveria haver uma fórmula ou uma referência. Não se atualiza quando os dados mudam.",
+     "en": "A number typed by hand where a formula or reference should be. It doesn't update when the data changes."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual destas opções continua certa quando a quantidade (B2) mudar?",
+    "en": "Which of these stays right when the quantity (B2) changes?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "=B2*C2",
+      "en": "=B2*C2"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Aponta para as duas células: qualquer mudança refaz a conta.",
+      "en": "It points to both cells: any change redoes the maths."
+     }
+    },
+    {
+     "texto": {
+      "pt": "=12*C2",
+      "en": "=12*C2"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O 12 está preso dentro da fórmula: se B2 mudar, a conta não acompanha.",
+      "en": "The 12 is stuck inside the formula: if B2 changes, the maths doesn't follow."
+     }
+    },
+    {
+     "texto": {
+      "pt": "36",
+      "en": "36"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É só um número digitado. Nunca muda.",
+      "en": "It's just a typed number. It never changes."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual opção depende de B2?",
+     "en": "Which option depends on B2?"
+    },
+    {
+     "pt": "Número digitado não sabe que B2 mudou.",
+     "en": "A typed number doesn't know B2 changed."
+    },
+    {
+     "pt": "Exemplo resolvido: só **=B2*C2** lê a quantidade da célula. As outras repetem o número de hoje.",
+     "en": "Worked example: only **=B2*C2** reads the quantity from the cell. The others repeat today's number."
+    }
+   ],
+   "explicacao": {
+    "pt": "Fórmula boa aponta para os dados; não repete os dados.",
+    "en": "A good formula points to the data; it doesn't repeat it."
+   },
+   "id": "aponte-nao-digite.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Em D2 está **=12*C2**, com C2 = 3. A Hazel muda B2 (a quantidade) de 12 para **15**. O que D2 mostra agora?",
+    "en": "D2 holds **=12*C2**, with C2 = 3. Hazel changes B2 (the quantity) from 12 to **15**. What does D2 show now?"
+   },
+   "valor": 36,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 45,
+     "fb": {
+      "pt": "45 seria o certo, mas a fórmula não lê B2: ela tem o 12 escrito dentro.",
+      "en": "45 would be right, but the formula doesn't read B2: it has the 12 written inside."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A fórmula usa B2?",
+     "en": "Does the formula use B2?"
+    },
+    {
+     "pt": "O 12 está escrito dentro da fórmula, não lido da célula.",
+     "en": "The 12 is written inside the formula, not read from the cell."
+    },
+    {
+     "pt": "Exemplo resolvido: =12*C2 = 12 × 3 = **36**, com qualquer valor em B2. Por isso está errado.",
+     "en": "Worked example: =12*C2 = 12 × 3 = **36**, whatever is in B2. That's why it's wrong."
+    }
+   ],
+   "explicacao": {
+    "pt": "O número preso na fórmula não vê a mudança. O certo seria =B2*C2, que daria 45.",
+    "en": "The number stuck in the formula doesn't see the change. The right one is =B2*C2, which would give 45."
+   },
+   "formula": "=12*C2",
+   "id": "aponte-nao-digite.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Conserte a planilha da Tâmia: troque os totais digitados por fórmulas. Escreva a de **D2** e copie para baixo.",
+    "en": "Fix Tâmia's sheet: replace the typed totals with formulas. Write the one in **D2** and copy it down."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 4,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "C1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "D1": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": 12,
+     "C2": 3,
+     "D2": 36,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": 20,
+     "C3": 2,
+     "D3": 40,
+     "A4": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B4": 35,
+     "C4": 1,
+     "D4": 35
+    },
+    "editaveis": [
+     "D2:D4"
+    ],
+    "solucao": {
+     "D2": "=B2*C2"
+    },
+    "preencher": "D2:D4",
+    "variacoes": [
+     {
+      "B2": 15,
+      "C3": 4
+     }
+    ],
+    "exige": {
+     "semNumeros": true
+    },
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Em D2: quantidade vezes preço, apontando as células.",
+     "en": "In D2: quantity times price, pointing to the cells."
+    },
+    {
+     "pt": "Depois use o botão de copiar para baixo: a fórmula se ajusta a cada linha.",
+     "en": "Then use the copy-down button: the formula adjusts to each row."
+    },
+    {
+     "pt": "Exemplo resolvido: D2 = **=B2*C2**, e copiar até D4 cria =B3*C3 e =B4*C4.",
+     "en": "Worked example: D2 = **=B2*C2**, and copying down to D4 creates =B3*C3 and =B4*C4."
+    }
+   ],
+   "explicacao": {
+    "pt": "A planilha agora se defende sozinha: eu testei mudando os dados, e os totais acompanharam.",
+    "en": "The spreadsheet now defends itself: I tested it by changing the data, and the totals kept up."
+   },
+   "quem": "hazel",
+   "id": "aponte-nao-digite.3"
+  }
+ ],
+ "diario": {
+  "pt": "Aponte, não digite: a fórmula lê os dados das células. Número digitado (no lugar ou dentro da fórmula) não acompanha as mudanças.",
+  "en": "Point, don't type: a formula reads data from cells. A typed number (instead of or inside a formula) doesn't keep up with changes."
+ }
+}

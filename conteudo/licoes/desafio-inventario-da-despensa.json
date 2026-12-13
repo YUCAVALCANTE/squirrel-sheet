@@ -1,0 +1,203 @@
+{
+ "id": "desafio-inventario-da-despensa",
+ "mundo": "01",
+ "tipo": "desafio",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Desafio: o inventário da despensa",
+  "en": "Challenge: the pantry inventory"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte o inventário: em **D2**, o valor de cada item (quantidade × preço), copiado até **D6**. Em **D7**, o valor total do armazém, somando D2 a D6 com +.",
+    "en": "Build the inventory: in **D2**, each item's value (quantity × price), copied down to **D6**. In **D7**, the warehouse's total value, adding D2 to D6 with +."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 7,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "C1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "D1": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": 12,
+     "C2": 3,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": 20,
+     "C3": 2,
+     "A4": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B4": 35,
+     "C4": 1,
+     "A5": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B5": 8,
+     "C5": 5,
+     "A6": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B6": 10,
+     "C6": 4,
+     "A7": {
+      "pt": "Armazém",
+      "en": "Warehouse"
+     }
+    },
+    "editaveis": [
+     "D2:D7"
+    ],
+    "solucao": {
+     "D2": "=B2*C2",
+     "D7": "=D2+D3+D4+D5+D6"
+    },
+    "preencher": "D2:D6",
+    "variacoes": [
+     {
+      "B2": 50,
+      "C6": 9
+     }
+    ],
+    "exige": {
+     "semNumeros": true
+    },
+    "formatos": {
+     "C": "moeda",
+     "D": "moeda"
+    },
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Valor do item: quantidade vezes preço.",
+     "en": "Item value: quantity times price."
+    },
+    {
+     "pt": "O total soma as cinco células de D2 a D6.",
+     "en": "The total adds the five cells from D2 to D6."
+    },
+    {
+     "pt": "Exemplo resolvido: D2 = **=B2*C2**, copiada até D6; D7 = **=D2+D3+D4+D5+D6**.",
+     "en": "Worked example: D2 = **=B2*C2**, copied down to D6; D7 = **=D2+D3+D4+D5+D6**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Cada número da coluna D vem de uma fórmula. Mude qualquer quantidade e o total acompanha. No Mundo 03 você aprende a função SOMA, que encurta o D7.",
+    "en": "Every number in column D comes from a formula. Change any quantity and the total keeps up. In World 03 you learn the SUM function, which shortens D7."
+   },
+   "id": "desafio-inventario-da-despensa.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A Tâmia fez a lista de compras e uma célula da coluna D ficou com número digitado. Use **Mostrar fórmulas** para achar e selecione essa célula.",
+    "en": "Tâmia made the shopping list and one cell in column D has a typed number. Use **Show formulas** to find it and select that cell."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 5,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "C1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "D1": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": 4,
+     "C2": 3,
+     "D2": "=B2*C2",
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": 6,
+     "C3": 2,
+     "D3": 12,
+     "A4": {
+      "pt": "Girassol",
+      "en": "Sunflower"
+     },
+     "B4": 9,
+     "C4": 1,
+     "D4": "=B4*C4",
+     "A5": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B5": 2,
+     "C5": 5,
+     "D5": "=B5*C5"
+    },
+    "modo": "apontar",
+    "resposta": "D3",
+    "inicio": "D2",
+    "fbCerto": {
+     "pt": "D3 tem 12 digitado: hoje bate (6 × 2), mas não acompanha mudanças.",
+     "en": "D3 has 12 typed in: it matches today (6 × 2), but won't keep up with changes."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Todos os valores parecem certos. A diferença está no que tem dentro.",
+     "en": "All the values look right. The difference is what's inside."
+    },
+    {
+     "pt": "O botão Mostrar fórmulas troca resultados por fórmulas.",
+     "en": "The Show formulas button swaps results for formulas."
+    },
+    {
+     "pt": "Exemplo resolvido: com as fórmulas à mostra, D2, D4 e D5 começam com =; **D3** mostra só 12.",
+     "en": "Worked example: with formulas showing, D2, D4 and D5 start with =; **D3** shows just 12."
+    }
+   ],
+   "explicacao": {
+    "pt": "Resultado certo hoje não prova nada. Olhe a fórmula.",
+    "en": "A right result today proves nothing. Look at the formula."
+   },
+   "quem": "tamia",
+   "id": "desafio-inventario-da-despensa.2"
+  }
+ ]
+}

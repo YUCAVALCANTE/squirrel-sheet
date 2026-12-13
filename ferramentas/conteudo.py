@@ -1,0 +1,215 @@
+"""Conteúdo da ementa do Squirrel.sheet, em português e inglês.
+
+Fonte: GDD conceitual do Squirrel.sheet, v1.0 (dezembro de 2026), no hub da Code Fauna (docs/gdd/squirrel-sheet.md).
+Os 14 mundos seguem a ordem do GDD. O detalhamento das aulas de cada mundo e a escolha dos mundos 01 a 04 para
+a primeira versão estão justificados na decisão do hub "Squirrel.sheet sai da fila de GDD e entra no ar".
+Mudanças de currículo começam no GDD, não aqui.
+"""
+
+# Cada mundo: (número, nome, competência, missão de domínio, [aulas])
+ATOS = [
+    {
+        "no": ("Ato I", "Act I"), "nome": "Discover", "sub": ("Descobrir · células, referências, contas e lógica", "Discover · cells, references, maths and logic"),
+        "meta": ("Ler e montar uma planilha do zero: onde fica cada dado, como uma fórmula aponta para ele e por que ela continua certa quando os números mudam.",
+                 "Read and build a spreadsheet from scratch: where each piece of data lives, how a formula points to it and why it stays right when the numbers change."),
+        "mundos": [
+            ("01", "Cells", ("Linhas, colunas e endereços; tipos de dado (número, texto, data, lógico); a primeira fórmula; fórmula em vez de valor digitado.",
+                             "Rows, columns and addresses; data types (number, text, date, logical); the first formula; formulas instead of typed values."),
+             ("Refazer o inventário da despensa da Hazel com fórmulas que se atualizam sozinhas quando a quantidade muda.",
+              "Rebuild Hazel's pantry inventory with formulas that update themselves when a quantity changes."),
+             [("A grade: linhas, colunas e o endereço A1", "The grid: rows, columns and the A1 address"),
+              ("Número, texto, data e lógico", "Number, text, date and logical"),
+              ("A primeira fórmula: o sinal de igual", "The first formula: the equals sign"),
+              ("Aponte, não digite: fórmula em vez de número", "Point, don't type: formulas instead of numbers")]),
+            ("02", "References", ("Referências relativas ao copiar; o cifrão e as referências absolutas; referências mistas; intervalos.",
+                                  "Relative references when copying; the dollar sign and absolute references; mixed references; ranges."),
+             ("Montar a tabela de preços do armazém com um reajuste numa célula só e copiar a fórmula para todos os produtos sem quebrar nada.",
+              "Build the warehouse price table with a single adjustment cell and copy the formula to every product without breaking anything.")
+             , [("Copiar fórmulas: a referência anda junto", "Copying formulas: the reference moves along"),
+                ("O cifrão: prender uma célula com $", "The dollar sign: locking a cell with $"),
+                ("Referências mistas: prender só a linha ou só a coluna", "Mixed references: locking only the row or only the column"),
+                ("Intervalos: de A1 até A5", "Ranges: from A1 to A5")]),
+            ("03", "Math", ("Operadores e a ordem das contas; SOMA e MÉDIA; MÍNIMO, MÁXIMO e contagens; ARRED e porcentagem.",
+                            "Operators and the order of operations; SUM and AVERAGE; MIN, MAX and counts; ROUND and percentages."),
+             ("Fechar o orçamento do mês do armazém: total, média, maior gasto e a fatia de cada categoria em porcentagem.",
+              "Close the warehouse's monthly budget: total, average, biggest expense and each category's share as a percentage."),
+             [("Ordem das contas: parênteses primeiro", "Order of operations: brackets first"),
+              ("SOMA e MÉDIA", "SUM and AVERAGE"),
+              ("MÍNIMO, MÁXIMO e quantos itens", "MIN, MAX and how many items"),
+              ("Porcentagem e ARRED", "Percentages and ROUND")]),
+            ("04", "Logic", ("Comparações e VERDADEIRO/FALSO; a função SE; E, OU e NÃO; erros comuns (#DIV/0!, #NOME?, #REF!, #VALOR!) e SEERRO.",
+                             "Comparisons and TRUE/FALSE; the IF function; AND, OR and NOT; common errors (#DIV/0!, #NAME?, #REF!, #VALUE!) and IFERROR."),
+             ("Criar o alerta de estoque: a planilha avisa sozinha o que repor, o que está acabando e onde há um erro de digitação.",
+              "Create the stock alert: the spreadsheet tells you by itself what to restock, what is running out and where there's a typing error."),
+             [("Comparar: VERDADEIRO ou FALSO", "Comparing: TRUE or FALSE"),
+              ("A função SE: a planilha decide", "The IF function: the spreadsheet decides"),
+              ("E e OU: mais de uma condição", "AND and OR: more than one condition"),
+              ("Erros de fórmula e SEERRO", "Formula errors and IFERROR")]),
+        ],
+        "checkpoint": ("A Tâmia refez o controle de estoque e jura que está tudo certo. Você muda as quantidades, observa o que deixa de bater, encontra o número digitado dentro da fórmula e o cifrão que faltou, e explica o que corrigiu.",
+                       "Tâmia redid the stock sheet and swears it's all fine. You change the quantities, watch what stops adding up, find the number typed inside a formula and the missing dollar sign, and explain what you fixed."),
+        "mitos": [
+            ("Número digitado dentro da fórmula não é atalho: é um erro esperando os dados mudarem.", "A number typed inside a formula isn't a shortcut: it's an error waiting for the data to change."),
+            ("Copiar uma fórmula não copia o texto dela: copia a posição relativa das células.", "Copying a formula doesn't copy its text: it copies the relative position of the cells."),
+            ("Um resultado que parece certo hoje pode estar errado: teste com outros números.", "A result that looks right today may be wrong: test it with other numbers."),
+            ("#DIV/0! não é defeito da planilha: é a fórmula avisando de um problema nos dados.", "#DIV/0! isn't the spreadsheet's fault: it's the formula warning you about a data problem."),
+        ],
+    },
+    {
+        "no": ("Ato II", "Act II"), "nome": "Build", "sub": ("Construir · textos, critérios, busca e matrizes", "Build · text, criteria, lookup and arrays"),
+        "meta": ("Construir planilhas que respondem perguntas de negócio: quanto vendeu cada categoria, qual o preço de um código, o que mudou entre duas listas.",
+                 "Build spreadsheets that answer business questions: how much each category sold, what a code's price is, what changed between two lists."),
+        "mundos": [
+            ("05", "Text", ("Juntar e separar textos; ESQUERDA, DIREITA, EXT.TEXTO; datas como números; diferença entre datas e dias úteis.",
+                            "Joining and splitting text; LEFT, RIGHT, MID; dates as numbers; differences between dates and working days."),
+             ("Padronizar os códigos dos fornecedores e calcular quantos dias cada pedido levou para chegar.", "Standardise supplier codes and work out how many days each order took to arrive."),
+             [("Juntar textos com &", "Joining text with &"), ("Recortar textos: ESQUERDA, DIREITA, EXT.TEXTO", "Cutting text: LEFT, RIGHT, MID"),
+              ("Datas são números", "Dates are numbers"), ("Prazos e dias úteis", "Deadlines and working days")]),
+            ("06", "Criteria", ("SOMASE e CONT.SE; SOMASES e CONT.SES com vários critérios; critérios com comparação e curingas.",
+                                "SUMIF and COUNTIF; SUMIFS and COUNTIFS with several criteria; criteria with comparisons and wildcards."),
+             ("Calcular a receita por categoria e por mês sem filtrar à mão.", "Work out revenue by category and month without filtering by hand."),
+             [("CONT.SE: contar com condição", "COUNTIF: counting with a condition"), ("SOMASE: somar com condição", "SUMIF: summing with a condition"),
+              ("SOMASES e CONT.SES: vários critérios", "SUMIFS and COUNTIFS: several criteria"), ("Critérios com > e curingas", "Criteria with > and wildcards")]),
+            ("07", "Lookup", ("PROCX e PROCV; correspondência exata; o que fazer quando não encontra; ÍNDICE e CORRESP.",
+                              "XLOOKUP and VLOOKUP; exact match; what to do when nothing is found; INDEX and MATCH."),
+             ("Conciliar vendas e cadastro de produtos, encontrar chaves ausentes e trazer o preço certo de cada código (a missão demonstrativa do GDD).",
+              "Reconcile sales with the product register, find missing keys and fetch the right price for each code (the GDD's demonstration mission)."),
+             [("PROCX: buscar pelo código", "XLOOKUP: looking up by code"), ("PROCV e por que ele quebra", "VLOOKUP and why it breaks"),
+              ("Quando não encontra: #N/D", "When nothing is found: #N/A"), ("ÍNDICE e CORRESP", "INDEX and MATCH")]),
+            ("08", "Arrays", ("Matrizes dinâmicas; FILTRO, CLASSIFICAR e ÚNICO; o transbordamento e o erro #DESPEJAR!.",
+                              "Dynamic arrays; FILTER, SORT and UNIQUE; spilling and the #SPILL! error."),
+             ("Gerar a lista de produtos sem repetição, ordenada, e filtrar só os que precisam de reposição.", "Produce the product list without repeats, sorted, and filter only those that need restocking."),
+             [("Uma fórmula, vários resultados", "One formula, many results"), ("ÚNICO e CLASSIFICAR", "UNIQUE and SORT"),
+              ("FILTRO com condição", "FILTER with a condition"), ("#DESPEJAR! e como resolver", "#SPILL! and how to fix it")]),
+        ],
+        "checkpoint": ("O fechamento do trimestre: juntar duas listas de vendas, buscar o preço de cada código, somar por categoria e mês e explicar por que a soma não pode contar a mesma venda duas vezes.",
+                       "The quarter close: merge two sales lists, look up each code's price, sum by category and month and explain why the total must not count the same sale twice."),
+        "mitos": [
+            ("PROCV com correspondência aproximada pode trazer o preço errado sem avisar.", "VLOOKUP with approximate match can return the wrong price without warning."),
+            ("Data não é texto: é um número com formato.", "A date isn't text: it's a number with a format."),
+            ("Filtrar à mão e somar é frágil; SOMASES refaz sozinho.", "Filtering by hand and summing is fragile; SUMIFS redoes it by itself."),
+        ],
+    },
+    {
+        "no": ("Ato III", "Act III"), "nome": "Investigate", "sub": ("Investigar · limpeza, tabelas dinâmicas e gráficos", "Investigate · cleaning, pivot tables and charts"),
+        "meta": ("Desconfiar dos dados antes de confiar nos resultados: limpar, resumir e mostrar com honestidade.",
+                 "Distrust the data before trusting the results: clean, summarise and show it honestly."),
+        "mundos": [
+            ("09", "Clean", ("Espaços sobrando, duplicatas, texto que parece número; validação de dados; listas suspensas.",
+                             "Extra spaces, duplicates, text that looks like a number; data validation; drop-down lists."),
+             ("Limpar a planilha de vendas que veio do sistema antigo e impedir novos erros de digitação.", "Clean the sales sheet that came from the old system and prevent new typing errors."),
+             [("ARRUMAR e espaços invisíveis", "TRIM and invisible spaces"), ("Duplicatas: achar e remover", "Duplicates: finding and removing"),
+              ("Texto que parece número", "Text that looks like a number"), ("Validação e listas suspensas", "Validation and drop-down lists")]),
+            ("10", "Pivot", ("Tabelas dinâmicas: linhas, colunas, valores e filtros; agrupar por data; atualizar quando os dados mudam.",
+                             "Pivot tables: rows, columns, values and filters; grouping by date; refreshing when the data changes."),
+             ("Resumir um ano de vendas por categoria e mês em poucos cliques.", "Summarise a year of sales by category and month in a few clicks."),
+             [("O que é uma tabela dinâmica", "What a pivot table is"), ("Linhas, colunas e valores", "Rows, columns and values"),
+              ("Agrupar por mês e filtrar", "Grouping by month and filtering"), ("Atualizar sem refazer", "Refreshing without redoing")]),
+            ("11", "Charts", ("Escolher o gráfico pela pergunta; colunas, linhas e dispersão; eixos honestos; painel simples; texto alternativo.",
+                              "Choosing the chart by the question; columns, lines and scatter; honest axes; a simple dashboard; alt text."),
+             ("Montar o painel do armazém com três gráficos que respondem três perguntas, com descrição em texto para quem não vê o gráfico.",
+              "Build the warehouse dashboard with three charts answering three questions, with a text description for anyone who can't see the chart."),
+             [("Que pergunta o gráfico responde?", "What question does the chart answer?"), ("Colunas, linhas e dispersão", "Columns, lines and scatter"),
+              ("Eixo que começa no zero", "An axis that starts at zero"), ("Painel simples e texto alternativo", "A simple dashboard and alt text")]),
+        ],
+        "checkpoint": ("A investigação da falha: um painel mostra que as vendas caíram, mas a queda é um erro de dados. Você encontra a causa, corrige a origem e refaz o resumo.",
+                       "The failure investigation: a dashboard shows sales dropped, but the drop is a data error. You find the cause, fix it at the source and redo the summary."),
+        "mitos": [
+            ("Gráfico bonito não é gráfico honesto.", "A pretty chart isn't an honest chart."),
+            ("Tabela dinâmica não se atualiza sozinha em toda ferramenta.", "A pivot table doesn't refresh by itself in every tool."),
+        ],
+    },
+    {
+        "no": ("Ato IV", "Act IV"), "nome": "Deliver", "sub": ("Entregar · transformação, auditoria e automação", "Deliver · transformation, auditing and automation"),
+        "meta": ("Entregar sozinho uma planilha que outra pessoa consegue usar, conferir e manter.",
+                 "Deliver, on your own, a spreadsheet someone else can use, check and maintain."),
+        "mundos": [
+            ("12", "Query", ("Transformações repetíveis tipo Power Query: importar CSV, separar colunas, mesclar e acrescentar tabelas, registrar os passos.",
+                             "Repeatable Power Query-style transformations: importing CSV, splitting columns, merging and appending tables, recording the steps."),
+             ("Transformar o arquivo mensal do fornecedor sempre do mesmo jeito, sem refazer à mão.", "Transform the supplier's monthly file the same way every time, without redoing it by hand."),
+             [("Importar CSV sem estragar os dados", "Importing CSV without breaking the data"), ("Separar e tipar colunas", "Splitting and typing columns"),
+              ("Mesclar e acrescentar tabelas", "Merging and appending tables"), ("Passos que se repetem sozinhos", "Steps that repeat themselves")]),
+            ("13", "Audit", ("Rastrear precedentes e dependentes; avaliar fórmulas passo a passo; testes de sanidade; documentar premissas.",
+                             "Tracing precedents and dependents; evaluating formulas step by step; sanity checks; documenting assumptions."),
+             ("Auditar a planilha de orçamento de outra pessoa, achar três erros e deixar um registro do que foi conferido.", "Audit someone else's budget sheet, find three errors and leave a record of what was checked."),
+             [("De onde vem esse número?", "Where does this number come from?"), ("Avaliar a fórmula passo a passo", "Evaluating the formula step by step"),
+              ("Testes de sanidade", "Sanity checks"), ("Premissas documentadas", "Documented assumptions")]),
+            ("14", "Automation", ("Macros e scripts com revisão; IA para sugerir fórmulas, sempre conferindo; quando não automatizar.",
+                                  "Macros and scripts with review; AI to suggest formulas, always checked; when not to automate."),
+             ("Automatizar o relatório semanal e revisar uma fórmula sugerida por IA antes de confiar nela.", "Automate the weekly report and review an AI-suggested formula before trusting it."),
+             [("Gravar e ler uma macro", "Recording and reading a macro"), ("Scripts simples com revisão", "Simple scripts with review"),
+              ("IA sugere, você confere", "AI suggests, you check"), ("Quando não automatizar", "When not to automate")]),
+        ],
+        "checkpoint": ("O projeto final do GDD: uma planilha de orçamento e acompanhamento de vendas, com fórmulas auditáveis, resumo e visualização, e a explicação de pelo menos uma limitação da solução.",
+                       "The GDD's final project: a budget and sales-tracking spreadsheet, with auditable formulas, a summary and a chart, plus an explanation of at least one limitation of the solution."),
+        "mitos": [
+            ("Fórmula sugerida por IA precisa ser testada como qualquer outra.", "A formula suggested by AI must be tested like any other."),
+            ("Automatizar um processo errado só erra mais rápido.", "Automating a wrong process just gets it wrong faster."),
+        ],
+    },
+]
+
+CICLO = [
+    (("Observar", "Observe"), ("Receber o problema do armazém e olhar os dados.", "Get the warehouse problem and look at the data."),
+     ("A Hazel aponta a pergunta central.", "Hazel points out the central question.")),
+    (("Prever", "Predict"), ("Dizer o que a fórmula vai mostrar, e com quanta certeza.", "Say what the formula will show, and how sure you are."),
+     ("A previsão fica guardada para comparar.", "The prediction is saved for comparison.")),
+    (("Experimentar", "Experiment"), ("Escrever a fórmula numa planilha de verdade e copiar para baixo.", "Write the formula in a real spreadsheet and copy it down."),
+     ("O resultado aparece na hora.", "The result appears instantly.")),
+    (("Interpretar", "Interpret"), ("Conferir com outros dados: a fórmula continua certa?", "Check with other data: does the formula still hold?"),
+     ("O jogo muda os números e compara.", "The game changes the numbers and compares.")),
+    (("Transferir", "Transfer"), ("Resolver um caso novo com menos apoio.", "Solve a new case with less support."),
+     ("Desafio no fim de cada mundo.", "A challenge at the end of each world.")),
+]
+
+MISSOES = [
+    ("A", "01", ("A despensa que não fecha", "The pantry that doesn't add up"),
+     ("A Tâmia digitou o total de cada item à mão: 12 × 3 = 36. Quando a quantidade de nozes mudou para 15, o total continuou 36. Com =B2*C2, a planilha refaz a conta sozinha.",
+      "Tâmia typed each item's total by hand: 12 × 3 = 36. When the walnut quantity changed to 15, the total stayed at 36. With =B2*C2, the spreadsheet redoes the maths by itself."),
+     ("A fórmula aponta para onde o dado mora; nunca repete o número.", "The formula points to where the data lives; it never repeats the number.")),
+    ("B", "02", ("O reajuste de 10%", "The 10% price rise"),
+     ("O reajuste está na célula B1. A fórmula =C3*(1+B1) funciona na primeira linha, mas, copiada para baixo, vira =C4*(1+B2), e B2 está vazia. Com =C3*(1+$B$1), todas as linhas usam o mesmo reajuste.",
+      "The rise is in cell B1. The formula =C3*(1+B1) works on the first row, but copied down it becomes =C4*(1+B2), and B2 is empty. With =C3*(1+$B$1), every row uses the same rise."),
+     ("Prenda com $ o que não pode andar quando a fórmula é copiada.", "Lock with $ whatever must not move when the formula is copied.")),
+    ("C", "04", ("O alerta de reposição", "The restock alert"),
+     ("=SE(B2<C2;\"Repor\";\"OK\") compara o estoque com o mínimo e escreve a decisão. Copiada para a coluna toda, a planilha mostra sozinha o que comprar.",
+      "=IF(B2<C2,\"Restock\",\"OK\") compares stock with the minimum and writes the decision. Copied down the whole column, the spreadsheet shows what to buy by itself."),
+     ("Teste com um item exatamente no mínimo: ele precisa de reposição ou não?", "Test with an item exactly at the minimum: does it need restocking or not?")),
+    ("D", "07", ("A conciliação de vendas", "The sales reconciliation"),
+     ("A missão demonstrativa do GDD: conciliar vendas e cadastro de produtos, detectar códigos ausentes e calcular a receita por categoria sem somar duplicidades.",
+      "The GDD's demonstration mission: reconcile sales with the product register, detect missing codes and work out revenue by category without counting duplicates."),
+     ("Explicar pelo menos uma limitação da solução.", "Explain at least one limitation of the solution.")),
+]
+
+PERSONAGENS = [
+    ("hazel", "Hazel", ("Esquilo dona do armazém e guia", "Squirrel, owner of the warehouse and guide"),
+     ("Guarda tudo, anota tudo e perdeu o controle do estoque. Mostra o problema, pergunta antes de explicar e nunca resolve por você.",
+      "Stores everything, writes everything down and lost control of the stock. She shows the problem, asks before explaining and never solves it for you.")),
+    ("tamia", "Tâmia", ("Tâmia aprendiz do armazém", "Chipmunk apprentice at the warehouse"),
+     ("Rápida e cheia de boa vontade, digita números dentro das fórmulas e esquece o cifrão. Achar o erro dela é metade da aula.",
+      "Quick and eager, she types numbers inside formulas and forgets the dollar sign. Finding her mistake is half the lesson.")),
+]
+
+RUBRICA = [
+    (20, ("Reconhecer", "Recognise"), ("Identifica o conceito certo e distingue exemplos de contraexemplos.", "Identifies the right concept and tells examples from counter-examples.")),
+    (30, ("Aplicar", "Apply"), ("Resolve um problema guiado e verifica o resultado.", "Solves a guided problem and checks the result.")),
+    (30, ("Transferir", "Transfer"), ("Resolve uma situação inédita com critérios explícitos.", "Solves a new situation with explicit criteria.")),
+    (20, ("Avaliar", "Evaluate"), ("Justifica escolhas, limitações, evidências e alternativas.", "Justifies choices, limitations, evidence and alternatives.")),
+]
+
+FRONTEIRAS = [
+    ("finch-stat", "Finch.stat", ("Estatística de verdade: médias, variação e inferência. O Squirrel.sheet ensina a ferramenta; o Finch.stat, o raciocínio.",
+                                  "Real statistics: averages, variation and inference. Squirrel.sheet teaches the tool; Finch.stat, the reasoning.")),
+    ("mole-sql", "Mole.sql", ("Quando a planilha fica grande demais, os dados vão para um banco. SOMASES vira GROUP BY e PROCX vira JOIN.",
+                              "When the spreadsheet gets too big, the data moves to a database. SUMIFS becomes GROUP BY and XLOOKUP becomes JOIN.")),
+    ("nautilus-math", "Nautilus.math", ("Porcentagem, proporção e funções, a matemática que aparece em toda planilha.",
+                                        "Percentages, proportion and functions, the maths that shows up in every spreadsheet.")),
+]
+
+REFERENCIAS = [
+    ("https://support.microsoft.com/excel", "Microsoft · Excel help & learning"),
+    ("https://support.google.com/docs/", "Google · Docs Editors Help (Sheets)"),
+    ("https://learn.microsoft.com/power-query/", "Microsoft Learn · Power Query"),
+    ("https://arxiv.org/abs/0802.3457", "R. Panko · Spreadsheet Errors: What We Know. What We Think We Can Do"),
+    ("https://arxiv.org/abs/0803.0169", "Investigation of the incidence and effect of spreadsheet errors caused by hard coding of input data"),
+]

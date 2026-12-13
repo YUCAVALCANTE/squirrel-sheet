@@ -1,0 +1,388 @@
+{
+ "id": "a-grade-e-o-endereco",
+ "mundo": "01",
+ "tipo": "licao",
+ "minutos": 2,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "A grade e o endereço",
+  "en": "The grid and the address"
+ },
+ "seo": {
+  "slug": "o-que-e-celula-excel",
+  "titulo": {
+   "pt": "O que é célula no Excel: linhas, colunas e endereço (aula grátis)",
+   "en": "What is a cell in Excel: rows, columns and address (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda a grade da planilha: colunas com letras, linhas com números e o endereço de cada célula (A1, B3), praticando numa planilha de verdade, do zero e de graça.",
+   "en": "Understand the spreadsheet grid: lettered columns, numbered rows and each cell's address (A1, B3), practising in a real spreadsheet, from zero and for free."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Oi! Eu sou a Hazel, e este é o meu armazém. Guardo nozes, avelãs, bolotas… e perdi a conta de tudo. Uma **planilha** vai me ajudar. Vem comigo?",
+    "en": "Hi! I'm Hazel, and this is my warehouse. I store walnuts, hazelnuts, acorns… and I've lost count of everything. A **spreadsheet** will help me. Coming along?"
+   },
+   "quem": "hazel"
+  },
+  {
+   "texto": {
+    "pt": "A planilha é uma grade. As **colunas** têm letras (A, B, C) e as **linhas** têm números (1, 2, 3). Onde uma coluna cruza uma linha fica uma **célula**.",
+    "en": "A spreadsheet is a grid. **Columns** have letters (A, B, C) and **rows** have numbers (1, 2, 3). Where a column crosses a row there's a **cell**."
+   },
+   "titulo": {
+    "pt": "Colunas, linhas, células",
+    "en": "Columns, rows, cells"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Célula",
+     "en": "Cell"
+    },
+    "def": {
+     "pt": "O quadradinho onde uma coluna cruza uma linha. Guarda um dado ou uma fórmula.",
+     "en": "The little box where a column meets a row. It holds a piece of data or a formula."
+    }
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 3,
+    "linhas": 5,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "C1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": 12,
+     "C2": 3,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": 20,
+     "C3": 2,
+     "A4": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B4": 35,
+     "C4": 1,
+     "A5": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B5": 8,
+     "C5": 5
+    },
+    "modo": "ver",
+    "legenda": {
+     "pt": "O estoque da Hazel",
+     "en": "Hazel's stock"
+    },
+    "destaque": [
+     "B3"
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "Cada célula tem um **endereço**: primeiro a letra da coluna, depois o número da linha. A célula destacada acima é a **B3**: coluna B, linha 3. Ela guarda 20 avelãs.",
+    "en": "Every cell has an **address**: first the column letter, then the row number. The highlighted cell above is **B3**: column B, row 3. It holds 20 hazelnuts."
+   },
+   "titulo": {
+    "pt": "Letra, depois número",
+    "en": "Letter, then number"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Endereço",
+     "en": "Address"
+    },
+    "def": {
+     "pt": "Nome da célula: letra da coluna + número da linha, como B3.",
+     "en": "A cell's name: column letter + row number, like B3."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Coluna **D**, linha **7**. Qual é o endereço dessa célula?",
+    "en": "Column **D**, row **7**. What is this cell's address?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "D7",
+      "en": "D7"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: letra da coluna, depois o número da linha.",
+      "en": "Right: column letter, then row number."
+     }
+    },
+    {
+     "texto": {
+      "pt": "7D",
+      "en": "7D"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Quase: na planilha a letra vem primeiro.",
+      "en": "Close: in a spreadsheet the letter comes first."
+     }
+    },
+    {
+     "texto": {
+      "pt": "D-7",
+      "en": "D-7"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não tem traço: o endereço é só letra e número juntos.",
+      "en": "There's no dash: the address is just the letter and number together."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O endereço tem duas partes: coluna e linha.",
+     "en": "The address has two parts: column and row."
+    },
+    {
+     "pt": "Qual vem primeiro, a letra ou o número?",
+     "en": "Which comes first, the letter or the number?"
+    },
+    {
+     "pt": "Exemplo resolvido: coluna B, linha 3 → B3. Então coluna D, linha 7 → **D7**.",
+     "en": "Worked example: column B, row 3 → B3. So column D, row 7 → **D7**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Endereço = letra da coluna + número da linha.",
+    "en": "Address = column letter + row number."
+   },
+   "id": "a-grade-e-o-endereco.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Quantas nozes a Hazel tem? Selecione a célula com esse número e confirme.",
+    "en": "How many walnuts does Hazel have? Select the cell with that number and confirm."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 3,
+    "linhas": 5,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "C1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": 12,
+     "C2": 3,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": 20,
+     "C3": 2,
+     "A4": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B4": 35,
+     "C4": 1,
+     "A5": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B5": 8,
+     "C5": 5
+    },
+    "modo": "apontar",
+    "resposta": "B2",
+    "inicio": "A1",
+    "legenda": {
+     "pt": "O estoque da Hazel",
+     "en": "Hazel's stock"
+    },
+    "fbApontar": {
+     "A2": {
+      "pt": "Essa é a A2, com o nome do item. A quantidade fica na coluna ao lado.",
+      "en": "That's A2, with the item's name. The quantity is in the next column."
+     },
+     "C2": {
+      "pt": "Essa é a C2: o preço das nozes. A quantidade está na coluna B (Qtd).",
+      "en": "That's C2: the walnuts' price. The quantity is in column B (Qty)."
+     }
+    },
+    "fbCerto": {
+     "pt": "B2: 12 nozes. Coluna B (Qtd), linha 2 (Nozes).",
+     "en": "B2: 12 walnuts. Column B (Qty), row 2 (Walnuts)."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro ache a linha das nozes.",
+     "en": "First find the walnuts' row."
+    },
+    {
+     "pt": "Agora siga até a coluna da quantidade (Qtd).",
+     "en": "Now follow along to the quantity column (Qty)."
+    },
+    {
+     "pt": "Exemplo resolvido: nozes estão na linha 2 e a quantidade na coluna B. A célula é **B2**.",
+     "en": "Worked example: walnuts are on row 2 and the quantity is in column B. The cell is **B2**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Para achar um dado, cruze a linha do item com a coluna da informação.",
+    "en": "To find a piece of data, cross the item's row with the information's column."
+   },
+   "id": "a-grade-e-o-endereco.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que está na célula **C4**?",
+    "en": "What is in cell **C4**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "1, o preço das bolotas",
+      "en": "1, the price of acorns"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Coluna C (Preço), linha 4 (Bolotas).",
+      "en": "Column C (Price), row 4 (Acorns)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "35, a quantidade de bolotas",
+      "en": "35, the number of acorns"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "35 está na B4: coluna da quantidade.",
+      "en": "35 is in B4: the quantity column."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Avelãs estão na A3.",
+      "en": "Hazelnuts are in A3."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "C é a terceira coluna.",
+     "en": "C is the third column."
+    },
+    {
+     "pt": "4 é a quarta linha, contando o cabeçalho.",
+     "en": "4 is the fourth row, counting the header."
+    },
+    {
+     "pt": "Exemplo resolvido: coluna C é Preço; linha 4 é Bolotas. Em C4 está **1**.",
+     "en": "Worked example: column C is Price; row 4 is Acorns. C4 holds **1**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Pronto: você já lê qualquer endereço da planilha.",
+    "en": "Done: you can now read any address in the spreadsheet."
+   },
+   "ver": {
+    "tipo": "planilha",
+    "cols": 3,
+    "linhas": 5,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "C1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": 12,
+     "C2": 3,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": 20,
+     "C3": 2,
+     "A4": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B4": 35,
+     "C4": 1,
+     "A5": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B5": 8,
+     "C5": 5
+    },
+    "modo": "ver",
+    "legenda": {
+     "pt": "O estoque da Hazel",
+     "en": "Hazel's stock"
+    }
+   },
+   "id": "a-grade-e-o-endereco.3"
+  }
+ ],
+ "diario": {
+  "pt": "Célula = cruzamento de coluna (letra) e linha (número). Endereço: letra + número, como B3.",
+  "en": "Cell = where a column (letter) meets a row (number). Address: letter + number, like B3."
+ }
+}

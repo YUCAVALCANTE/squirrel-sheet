@@ -1,0 +1,245 @@
+{
+ "id": "desafio-alerta-de-estoque",
+ "mundo": "04",
+ "tipo": "desafio",
+ "minutos": 8,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Desafio: o alerta de estoque",
+  "en": "Challenge: the stock alert"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "O alerta do armazém. Em **E2**: **Repor** se o estoque estiver abaixo do mínimo, senão **OK** (copie até E7). Em **F2**: quantos dias o estoque dura (estoque ÷ uso por dia), mostrando **0** quando o uso for zero (copie até F7).",
+    "en": "The warehouse alert. In **E2**: **Restock** if the stock is below the minimum, otherwise **OK** (copy down to E7). In **F2**: how many days the stock lasts (stock ÷ use per day), showing **0** when the use is zero (copy down to F7)."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 6,
+    "linhas": 7,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Estoque",
+      "en": "Stock"
+     },
+     "C1": {
+      "pt": "Mínimo",
+      "en": "Minimum"
+     },
+     "D1": {
+      "pt": "Uso/dia",
+      "en": "Use/day"
+     },
+     "E1": {
+      "pt": "Situação",
+      "en": "Status"
+     },
+     "F1": {
+      "pt": "Dias",
+      "en": "Days"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": 12,
+     "C2": 20,
+     "D2": 3,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": 30,
+     "C3": 25,
+     "D3": 5,
+     "A4": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B4": 8,
+     "C4": 15,
+     "D4": 0,
+     "A5": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B5": 15,
+     "C5": 15,
+     "D5": 2,
+     "A6": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B6": 40,
+     "C6": 10,
+     "D6": 4,
+     "A7": {
+      "pt": "Girassol",
+      "en": "Sunflower"
+     },
+     "B7": 5,
+     "C7": 10,
+     "D7": 1
+    },
+    "editaveis": [
+     "E2:E7",
+     "F2:F7"
+    ],
+    "solucao": {
+     "E2": {
+      "pt": "=SE(B2<C2;\"Repor\";\"OK\")",
+      "en": "=SE(B2<C2;\"Restock\";\"OK\")"
+     },
+     "F2": "=SEERRO(B2/D2;0)"
+    },
+    "preencher": [
+     "E2:E7",
+     "F2:F7"
+    ],
+    "variacoes": [
+     {
+      "B3": 1,
+      "D4": 2
+     }
+    ],
+    "exige": {
+     "funcao": {
+      "F2": "IFERROR",
+      "F3": "IFERROR",
+      "F4": "IFERROR",
+      "F5": "IFERROR",
+      "F6": "IFERROR",
+      "F7": "IFERROR"
+     }
+    },
+    "numerosOk": [
+     0
+    ],
+    "chips": [
+     "SE(",
+     "SEERRO(",
+     "\"",
+     "<",
+     "/"
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "A situação é um SE comparando estoque e mínimo.",
+     "en": "The status is an IF comparing stock and minimum."
+    },
+    {
+     "pt": "Os dias são uma divisão protegida por SEERRO, porque as bolotas têm uso zero.",
+     "en": "The days are a division protected by IFERROR, because the acorns have zero use."
+    },
+    {
+     "pt": "Exemplo resolvido: E2 = **=SE(B2<C2;\"Repor\";\"OK\")** até E7; F2 = **=SEERRO(B2/D2;0)** até F7.",
+     "en": "Worked example: E2 = **=IF(B2<C2,\"Restock\",\"OK\")** down to E7; F2 = **=IFERROR(B2/D2,0)** down to F7."
+    }
+   ],
+   "explicacao": {
+    "pt": "O armazém agora avisa sozinho o que comprar e quanto tempo cada item dura. A Hazel está orgulhosa!",
+    "en": "The warehouse now tells you by itself what to buy and how long each item lasts. Hazel is proud!"
+   },
+   "id": "desafio-alerta-de-estoque.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A Tâmia diz que o pedido P3 deveria ter frete grátis, mas a planilha diz Pago. Selecione a célula com a fórmula errada.",
+    "en": "Tâmia says order P3 should get free shipping, but the spreadsheet says Paid. Select the cell with the wrong formula."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 5,
+    "celulas": {
+     "A1": {
+      "pt": "Pedido",
+      "en": "Order"
+     },
+     "B1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "C1": {
+      "pt": "Cliente",
+      "en": "Customer"
+     },
+     "D1": {
+      "pt": "Frete",
+      "en": "Shipping"
+     },
+     "A2": "P1",
+     "B2": 120,
+     "C2": {
+      "pt": "Novo",
+      "en": "New"
+     },
+     "A3": "P2",
+     "B3": 60,
+     "C3": "VIP",
+     "A4": "P3",
+     "B4": 70,
+     "C4": "VIP",
+     "A5": "P4",
+     "B5": 40,
+     "C5": {
+      "pt": "Novo",
+      "en": "New"
+     },
+     "D2": {
+      "pt": "=SE(OU(B2>=100;C2=\"VIP\");\"Grátis\";\"Pago\")",
+      "en": "=SE(OU(B2>=100;C2=\"VIP\");\"Free\";\"Paid\")"
+     },
+     "D3": {
+      "pt": "=SE(OU(B3>=100;C3=\"VIP\");\"Grátis\";\"Pago\")",
+      "en": "=SE(OU(B3>=100;C3=\"VIP\");\"Free\";\"Paid\")"
+     },
+     "D4": {
+      "pt": "=SE(E(B4>=100;C4=\"VIP\");\"Grátis\";\"Pago\")",
+      "en": "=SE(E(B4>=100;C4=\"VIP\");\"Free\";\"Paid\")"
+     },
+     "D5": {
+      "pt": "=SE(OU(B5>=100;C5=\"VIP\");\"Grátis\";\"Pago\")",
+      "en": "=SE(OU(B5>=100;C5=\"VIP\");\"Free\";\"Paid\")"
+     }
+    },
+    "modo": "apontar",
+    "resposta": "D4",
+    "inicio": "D2",
+    "fbCerto": {
+     "pt": "D4 usa E em vez de OU: exige VIP **e** 100 ou mais. A regra é um ou outro.",
+     "en": "D4 uses AND instead of OR: it requires VIP **and** 100 or more. The rule is one or the other."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "O pedido P3 está em qual linha?",
+     "en": "Which row is order P3 on?"
+    },
+    {
+     "pt": "Compare a fórmula dele com as vizinhas (Mostrar fórmulas ajuda).",
+     "en": "Compare its formula with its neighbours (Show formulas helps)."
+    },
+    {
+     "pt": "Exemplo resolvido: P3 está na linha 4; **D4** tem E(…) onde as outras têm OU(…).",
+     "en": "Worked example: P3 is on row 4; **D4** has AND(…) where the others have OR(…)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Uma fórmula diferente das vizinhas é o primeiro lugar para procurar um erro.",
+    "en": "A formula that differs from its neighbours is the first place to look for an error."
+   },
+   "quem": "tamia",
+   "id": "desafio-alerta-de-estoque.2"
+  }
+ ]
+}

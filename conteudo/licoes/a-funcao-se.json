@@ -1,0 +1,291 @@
+{
+ "id": "a-funcao-se",
+ "mundo": "04",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "A função SE",
+  "en": "The IF function"
+ },
+ "seo": {
+  "slug": "funcao-se-excel",
+  "titulo": {
+   "pt": "Função SE no Excel: como usar, com exemplos (aula grátis)",
+   "en": "IF function in Excel: how to use it, with examples (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a função SE (IF) do zero: teste, valor se verdadeiro e valor se falso, com texto entre aspas e exemplos de estoque. Exercícios grátis numa planilha.",
+   "en": "Learn the IF function from zero: the test, the value if true and the value if false, with text in quotes and stock examples. Free exercises in a spreadsheet."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "VERDADEIRO e FALSO são úteis, mas eu prefiro ler “Repor” ou “OK”. A função **SE** faz a planilha decidir: **=SE(teste; se verdadeiro; se falso)**.",
+    "en": "TRUE and FALSE are useful, but I'd rather read “Restock” or “OK”. The **IF** function makes the spreadsheet decide: **=IF(test, if true, if false)**."
+   },
+   "titulo": {
+    "pt": "A planilha decide",
+    "en": "The spreadsheet decides"
+   },
+   "quem": "hazel",
+   "termo": {
+    "termo": {
+     "pt": "SE",
+     "en": "IF"
+    },
+    "def": {
+     "pt": "Função que testa uma condição e devolve um valor se for verdadeira e outro se for falsa.",
+     "en": "A function that tests a condition and returns one value if it's true and another if it's false."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "**=SE(B2<C2;\"Repor\";\"OK\")**: se o estoque for menor que o mínimo, escreve Repor; senão, OK. Texto vai **entre aspas**; número, não.",
+    "en": "**=IF(B2<C2,\"Restock\",\"OK\")**: if the stock is below the minimum, write Restock; otherwise, OK. Text goes **in quotes**; numbers don't."
+   },
+   "titulo": {
+    "pt": "Três partes",
+    "en": "Three parts"
+   },
+   "formula": "=SE(B2<C2;\"Repor\";\"OK\")"
+  },
+  {
+   "texto": {
+    "pt": "Eu esqueci as aspas e apareceu **#NOME?**. A planilha achou que Repor era o nome de uma função!",
+    "en": "I forgot the quotes and got **#NAME?**. The spreadsheet thought Restock was a function name!"
+   },
+   "titulo": {
+    "pt": "As aspas",
+    "en": "The quotes"
+   },
+   "quem": "tamia"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **D2**, escreva **Repor** se o estoque (B2) estiver abaixo do mínimo (C2) e **OK** se não estiver. Copie até **D6**.",
+    "en": "In **D2**, write **Restock** if the stock (B2) is below the minimum (C2) and **OK** if it isn't. Copy down to **D6**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Estoque",
+      "en": "Stock"
+     },
+     "C1": {
+      "pt": "Mínimo",
+      "en": "Minimum"
+     },
+     "D1": {
+      "pt": "Repor?",
+      "en": "Restock?"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": 12,
+     "C2": 20,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": 30,
+     "C3": 25,
+     "A4": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B4": 8,
+     "C4": 15,
+     "A5": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B5": 15,
+     "C5": 15,
+     "A6": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B6": 40,
+     "C6": 10
+    },
+    "editaveis": [
+     "D2:D6"
+    ],
+    "solucao": {
+     "D2": {
+      "pt": "=SE(B2<C2;\"Repor\";\"OK\")",
+      "en": "=SE(B2<C2;\"Restock\";\"OK\")"
+     }
+    },
+    "preencher": "D2:D6",
+    "variacoes": [
+     {
+      "B6": 2
+     }
+    ],
+    "chips": [
+     "SE(",
+     "\"",
+     "<"
+    ],
+    "erros": [
+     {
+      "formula": {
+       "pt": "=SE(B2<C2;\"OK\";\"Repor\")",
+       "en": "=SE(B2<C2;\"OK\";\"Restock\")"
+      },
+      "fb": {
+       "pt": "Trocou a ordem: a segunda parte é o que aparece quando o teste é VERDADEIRO (abaixo do mínimo → Repor).",
+       "en": "You swapped the order: the second part is what appears when the test is TRUE (below the minimum → Restock)."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Teste: B2<C2.",
+     "en": "Test: B2<C2."
+    },
+    {
+     "pt": "Se verdadeiro: \"Repor\". Se falso: \"OK\". Com aspas.",
+     "en": "If true: \"Restock\". If false: \"OK\". In quotes."
+    },
+    {
+     "pt": "Exemplo resolvido: D2 = **=SE(B2<C2;\"Repor\";\"OK\")**, copiada até D6.",
+     "en": "Worked example: D2 = **=IF(B2<C2,\"Restock\",\"OK\")**, copied down to D6."
+    }
+   ],
+   "explicacao": {
+    "pt": "Eu zerei as castanhas para testar, e a planilha avisou: Repor. Agora ela pensa sozinha.",
+    "en": "I set the chestnuts to almost zero to test, and the spreadsheet warned me: Restock. Now it thinks for itself."
+   },
+   "id": "a-funcao-se.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "B2 tem **150**. Quanto mostra **=SE(B2>100;B2*10%;0)**?",
+    "en": "B2 holds **150**. What does **=IF(B2>100,B2*10%,0)** show?"
+   },
+   "valor": 15,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 0,
+     "fb": {
+      "pt": "0 seria o resultado se o teste fosse FALSO. 150 > 100 é VERDADEIRO.",
+      "en": "0 would be the result if the test were FALSE. 150 > 100 is TRUE."
+     }
+    },
+    {
+     "valor": 1500,
+     "fb": {
+      "pt": "10% é 0,1, não 10.",
+      "en": "10% is 0.1, not 10."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "150 é maior que 100?",
+     "en": "Is 150 greater than 100?"
+    },
+    {
+     "pt": "Se sim, a planilha calcula a segunda parte.",
+     "en": "If so, the spreadsheet works out the second part."
+    },
+    {
+     "pt": "Exemplo resolvido: 150 > 100 é VERDADEIRO → 150 × 10% = **15**.",
+     "en": "Worked example: 150 > 100 is TRUE → 150 × 10% = **15**."
+    }
+   ],
+   "explicacao": {
+    "pt": "As partes do SE podem ser contas, não só textos.",
+    "en": "The parts of IF can be calculations, not just text."
+   },
+   "formula": "=SE(B2>100;B2*10%;0)",
+   "id": "a-funcao-se.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual destas fórmulas dá **o mesmo resultado** que =SE(B2<C2;\"Repor\";\"OK\")?",
+    "en": "Which of these gives **the same result** as =IF(B2<C2,\"Restock\",\"OK\")?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "=SE(B2>=C2;\"OK\";\"Repor\")",
+      "en": "=IF(B2>=C2,\"OK\",\"Restock\")"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "O teste ao contrário (>=) com as respostas trocadas: mesma decisão, inclusive no empate.",
+      "en": "The opposite test (>=) with the answers swapped: same decision, including the tie."
+     }
+    },
+    {
+     "texto": {
+      "pt": "=SE(B2>C2;\"OK\";\"Repor\")",
+      "en": "=IF(B2>C2,\"OK\",\"Restock\")"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "No empate (15 e 15), essa daria Repor, e a original dá OK.",
+      "en": "On a tie (15 and 15), this one gives Restock, while the original gives OK."
+     }
+    },
+    {
+     "texto": {
+      "pt": "=SE(B2<C2;\"OK\";\"Repor\")",
+      "en": "=IF(B2<C2,\"OK\",\"Restock\")"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Mesmo teste com as respostas trocadas: o contrário.",
+      "en": "Same test with the answers swapped: the opposite."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O contrário de “menor que” é “maior ou igual”.",
+     "en": "The opposite of “less than” is “greater than or equal”."
+    },
+    {
+     "pt": "Teste o empate: B2 = C2 = 15.",
+     "en": "Test the tie: B2 = C2 = 15."
+    },
+    {
+     "pt": "Exemplo resolvido: com 15 e 15, a original dá OK; **=SE(B2>=C2;\"OK\";\"Repor\")** também dá OK.",
+     "en": "Worked example: with 15 and 15, the original gives OK; **=IF(B2>=C2,\"OK\",\"Restock\")** also gives OK."
+    }
+   ],
+   "explicacao": {
+    "pt": "Teste sempre o empate: é onde > e >= se separam.",
+    "en": "Always test the tie: that's where > and >= part ways."
+   },
+   "id": "a-funcao-se.3"
+  }
+ ],
+ "diario": {
+  "pt": "=SE(teste; se verdadeiro; se falso). Texto entre aspas; sem aspas dá #NOME?. Teste o empate.",
+  "en": "=IF(test, if true, if false). Text in quotes; without them you get #NAME?. Test the tie."
+ }
+}

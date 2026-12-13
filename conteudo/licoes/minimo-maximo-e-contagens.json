@@ -1,0 +1,333 @@
+{
+ "id": "minimo-maximo-e-contagens",
+ "mundo": "03",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "MÍNIMO, MÁXIMO e contagens",
+  "en": "MIN, MAX and counts"
+ },
+ "seo": {
+  "slug": "maximo-minimo-cont-num-excel",
+  "titulo": {
+   "pt": "MÁXIMO, MÍNIMO, CONT.NÚM e CONT.VALORES no Excel (grátis)",
+   "en": "MAX, MIN, COUNT and COUNTA in Excel (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a achar o maior e o menor valor e a contar células com número ou com qualquer conteúdo (MÁXIMO, MÍNIMO, CONT.NÚM, CONT.VALORES). Exercícios grátis.",
+   "en": "Learn to find the largest and smallest values and to count cells with numbers or any content (MAX, MIN, COUNT, COUNTA). Free exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "**MÁXIMO** acha o maior valor de um intervalo e **MÍNIMO**, o menor. Em inglês, MAX e MIN. Ótimo para achar o saco mais pesado sem olhar um por um.",
+    "en": "**MAX** finds the largest value in a range and **MIN**, the smallest. Great for finding the heaviest bag without checking one by one."
+   },
+   "titulo": {
+    "pt": "O maior e o menor",
+    "en": "The largest and the smallest"
+   },
+   "formula": "=MÁXIMO(B2:B7)"
+  },
+  {
+   "texto": {
+    "pt": "Para contar: **CONT.NÚM** conta só as células com **número**; **CONT.VALORES** conta as que têm **qualquer coisa**. Em inglês, COUNT e COUNTA.",
+    "en": "To count: **COUNT** counts only cells with a **number**; **COUNTA** counts those with **anything** in them."
+   },
+   "titulo": {
+    "pt": "Contar não é somar",
+    "en": "Counting isn't adding"
+   },
+   "termo": {
+    "termo": {
+     "pt": "CONT.NÚM e CONT.VALORES",
+     "en": "COUNT and COUNTA"
+    },
+    "def": {
+     "pt": "Contam células: só com número, ou com qualquer conteúdo. Vazias ficam de fora das duas.",
+     "en": "They count cells: only those with numbers, or with any content. Empty cells are left out of both."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Se um saco tem “sem dado”, ele entra no CONT.VALORES mas não no CONT.NÚM. A diferença entre os dois mostra quantos registros estão faltando.",
+    "en": "If a bag says “no data”, it counts in COUNTA but not in COUNT. The difference between the two shows how many records are missing."
+   },
+   "quem": "hazel",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 2,
+    "linhas": 7,
+    "celulas": {
+     "A1": {
+      "pt": "Saco",
+      "en": "Bag"
+     },
+     "B1": {
+      "pt": "Peso (kg)",
+      "en": "Weight (kg)"
+     },
+     "D1": {
+      "pt": "Resumo",
+      "en": "Summary"
+     },
+     "A2": "A",
+     "B2": 12,
+     "A3": "B",
+     "B3": 8,
+     "A4": "C",
+     "B4": {
+      "pt": "sem dado",
+      "en": "no data"
+     },
+     "A5": "D",
+     "B5": 15,
+     "A6": "E",
+     "B6": 6,
+     "A7": "F",
+     "B7": 21,
+     "D2": {
+      "pt": "Mais pesado",
+      "en": "Heaviest"
+     },
+     "D3": {
+      "pt": "Mais leve",
+      "en": "Lightest"
+     },
+     "D4": {
+      "pt": "Pesados",
+      "en": "Weighed"
+     },
+     "D5": {
+      "pt": "Sacos",
+      "en": "Bags"
+     }
+    },
+    "modo": "ver",
+    "destaque": [
+     "B4"
+    ]
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Complete o resumo dos sacos: em **E2**, o mais pesado; em **E3**, o mais leve; em **E4**, quantos têm peso registrado (número); em **E5**, quantos sacos há (qualquer conteúdo na coluna B).",
+    "en": "Complete the bag summary: in **E2**, the heaviest; in **E3**, the lightest; in **E4**, how many have a recorded weight (number); in **E5**, how many bags there are (any content in column B)."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 5,
+    "linhas": 7,
+    "celulas": {
+     "A1": {
+      "pt": "Saco",
+      "en": "Bag"
+     },
+     "B1": {
+      "pt": "Peso (kg)",
+      "en": "Weight (kg)"
+     },
+     "D1": {
+      "pt": "Resumo",
+      "en": "Summary"
+     },
+     "A2": "A",
+     "B2": 12,
+     "A3": "B",
+     "B3": 8,
+     "A4": "C",
+     "B4": {
+      "pt": "sem dado",
+      "en": "no data"
+     },
+     "A5": "D",
+     "B5": 15,
+     "A6": "E",
+     "B6": 6,
+     "A7": "F",
+     "B7": 21,
+     "D2": {
+      "pt": "Mais pesado",
+      "en": "Heaviest"
+     },
+     "D3": {
+      "pt": "Mais leve",
+      "en": "Lightest"
+     },
+     "D4": {
+      "pt": "Pesados",
+      "en": "Weighed"
+     },
+     "D5": {
+      "pt": "Sacos",
+      "en": "Bags"
+     }
+    },
+    "editaveis": [
+     "E2:E5"
+    ],
+    "solucao": {
+     "E2": "=MÁXIMO(B2:B7)",
+     "E3": "=MÍNIMO(B2:B7)",
+     "E4": "=CONT.NÚM(B2:B7)",
+     "E5": "=CONT.VALORES(B2:B7)"
+    },
+    "variacoes": [
+     {
+      "B4": 30
+     }
+    ],
+    "exige": {
+     "funcao": {
+      "E2": "MAX",
+      "E3": "MIN",
+      "E4": "COUNT",
+      "E5": "COUNTA"
+     }
+    },
+    "chips": [
+     "MÁXIMO(",
+     "MÍNIMO(",
+     "CONT.NÚM(",
+     "CONT.VALORES(",
+     ":"
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "As quatro funções usam o mesmo intervalo: B2:B7.",
+     "en": "All four functions use the same range: B2:B7."
+    },
+    {
+     "pt": "“sem dado” é texto: conta em uma das contagens, não na outra.",
+     "en": "“no data” is text: it counts in one of the counts, not the other."
+    },
+    {
+     "pt": "Exemplo resolvido: **=MÁXIMO(B2:B7)** (21), **=MÍNIMO(B2:B7)** (6), **=CONT.NÚM(B2:B7)** (5), **=CONT.VALORES(B2:B7)** (6).",
+     "en": "Worked example: **=MAX(B2:B7)** (21), **=MIN(B2:B7)** (6), **=COUNT(B2:B7)** (5), **=COUNTA(B2:B7)** (6)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Mudei o saco C para 30 kg e o resumo acompanhou: o mais pesado virou 30 e os pesados viraram 6.",
+    "en": "I changed bag C to 30 kg and the summary kept up: the heaviest became 30 and the weighed count became 6."
+   },
+   "id": "minimo-maximo-e-contagens.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Num intervalo com **8, “sem dado”, 5, vazio, 3**, quanto dá **CONT.NÚM**?",
+    "en": "In a range with **8, “no data”, 5, empty, 3**, what does **COUNT** give?"
+   },
+   "valor": 3,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 4,
+     "fb": {
+      "pt": "4 seria o CONT.VALORES, que conta o texto. CONT.NÚM só conta números.",
+      "en": "4 would be COUNTA, which counts text. COUNT only counts numbers."
+     }
+    },
+    {
+     "valor": 5,
+     "fb": {
+      "pt": "As vazias não contam em nenhuma das duas.",
+      "en": "Empty cells count in neither."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "CONT.NÚM só conta números.",
+     "en": "COUNT only counts numbers."
+    },
+    {
+     "pt": "Texto e vazio ficam de fora.",
+     "en": "Text and empty cells are left out."
+    },
+    {
+     "pt": "Exemplo resolvido: 8, 5 e 3 são números → **3**.",
+     "en": "Worked example: 8, 5 and 3 are numbers → **3**."
+    }
+   ],
+   "explicacao": {
+    "pt": "CONT.NÚM = 3 e CONT.VALORES = 4 (o texto conta, o vazio não).",
+    "en": "COUNT = 3 and COUNTA = 4 (the text counts, the empty cell doesn't)."
+   },
+   "id": "minimo-maximo-e-contagens.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A Hazel quer saber **quantos** produtos estão na lista (nomes na coluna A). Qual função?",
+    "en": "Hazel wants to know **how many** products are on the list (names in column A). Which function?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "CONT.VALORES(A2:A20)",
+      "en": "COUNTA(A2:A20)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Nomes são texto: CONT.VALORES conta qualquer conteúdo.",
+      "en": "Names are text: COUNTA counts any content."
+     }
+    },
+    {
+     "texto": {
+      "pt": "CONT.NÚM(A2:A20)",
+      "en": "COUNT(A2:A20)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Daria zero: não há número na coluna de nomes.",
+      "en": "It would give zero: there are no numbers in the name column."
+     }
+    },
+    {
+     "texto": {
+      "pt": "SOMA(A2:A20)",
+      "en": "SUM(A2:A20)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Somar nomes não faz sentido: dá zero.",
+      "en": "Adding names makes no sense: it gives zero."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que tem na coluna A: número ou texto?",
+     "en": "What's in column A: numbers or text?"
+    },
+    {
+     "pt": "Qual contagem aceita texto?",
+     "en": "Which count accepts text?"
+    },
+    {
+     "pt": "Exemplo resolvido: nomes são texto, então **CONT.VALORES**.",
+     "en": "Worked example: names are text, so **COUNTA**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Contar números: CONT.NÚM. Contar qualquer coisa: CONT.VALORES.",
+    "en": "Count numbers: COUNT. Count anything: COUNTA."
+   },
+   "id": "minimo-maximo-e-contagens.3"
+  }
+ ],
+ "diario": {
+  "pt": "MÁXIMO e MÍNIMO: maior e menor. CONT.NÚM conta números; CONT.VALORES conta qualquer conteúdo. A diferença mostra registros faltando.",
+  "en": "MAX and MIN: largest and smallest. COUNT counts numbers; COUNTA counts any content. The difference shows missing records."
+ }
+}

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Ordem das operações no Excel: parênteses primeiro (aula grátis) · Squirrel.sheet</title>
+<meta name="description" content="Entenda por que =2+3*4 dá 14 e não 20, quando usar parênteses numa fórmula e como calcular desconto e média sem errar. Aula grátis com exercícios.">
+<link rel="canonical" href="https://yucavalcante.com/squirrel-sheet/aulas/ordem-das-operacoes-excel/">
+<meta name="theme-color" content="#2F5D46">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ordem das operações no Excel: parênteses primeiro (aula grátis)">
+<meta property="og:description" content="Entenda por que =2+3*4 dá 14 e não 20, quando usar parênteses numa fórmula e como calcular desconto e média sem errar. Aula grátis com exercícios.">
+<meta property="og:url" content="https://yucavalcante.com/squirrel-sheet/aulas/ordem-das-operacoes-excel/">
+<meta property="og:image" content="https://yucavalcante.com/squirrel-sheet/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Ordem das operações no Excel: parênteses primeiro (aula grátis)",
+  "description": "Entenda por que =2+3*4 dá 14 e não 20, quando usar parênteses numa fórmula e como calcular desconto e média sem errar. Aula grátis com exercícios.",
+  "url": "https://yucavalcante.com/squirrel-sheet/aulas/ordem-das-operacoes-excel/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Precedência"
+  ],
+  "image": "https://yucavalcante.com/squirrel-sheet/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de Excel grátis do zero · Squirrel.sheet",
+   "url": "https://yucavalcante.com/squirrel-sheet/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Squirrel.sheet",
+    "item": "https://yucavalcante.com/squirrel-sheet/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Ordem das operações no Excel",
+    "item": "https://yucavalcante.com/squirrel-sheet/aulas/ordem-das-operacoes-excel/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Squirrel<em>.sheet</em></span></a>
+    <a class="b-jogar" href="../../#/licao/ordem-das-contas">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Squirrel.sheet</a> › <a href="../../ementa/#ementa">Mundo 03 · <span lang="en">Math</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 03 · Contas</p>
+    <h1>Ordem das operações no Excel: parênteses primeiro (aula grátis)</h1>
+    <p class="lead">Entenda por que =2+3*4 dá 14 e não 20, quando usar parênteses numa fórmula e como calcular desconto e média sem errar. Aula grátis com exercícios.</p>
+    <p><a class="cta" href="../../#/licao/ordem-das-contas">Praticar esta aula jogando: “Ordem das contas”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>Quem vem primeiro</h3>
+      <p>A planilha segue a ordem da matemática: primeiro <strong>potência (^)</strong>, depois <strong>multiplicação e divisão</strong>, por último <strong>soma e subtração</strong>. Em <strong>=2+3*4</strong>, ela faz 3 × 4 = 12 e só depois soma 2: <strong>14</strong>.</p>
+      <p class="formula"><code>=2+3*4</code></p>
+      <h3>Parênteses mandam</h3>
+      <p>Quer outra ordem? Use <strong>parênteses</strong>: o que está dentro é feito primeiro. <strong>=(2+3)*4</strong> dá <strong>20</strong>.</p>
+      <p class="formula"><code>=(2+3)*4</code></p>
+      <h3>A média que deu errado</h3>
+      <p>Eu calculei a média de dois dias assim: <strong>=B2+C2/2</strong>. Deu um número enorme…</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Precedência</dt><dd><p>A ordem em que a planilha faz as contas: ( ), ^, * e /, + e -.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O que a planilha mostra com <strong>=2+3*4</strong>?</p>
+      <p>Exemplo resolvido: 3 × 4 = 12; 2 + 12 = <strong>14</strong>.</p>
+      <p class="conclusao">Sem parênteses, * e / vêm antes de + e -.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Ordem: ( ), depois ^, depois * e /, depois + e -. Média de dois: =(B2+C2)/2. Desconto: =B2*(1-C2).</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática numa planilha de verdade: você escreve a fórmula, copia para baixo, prevê o resultado antes de ver e o jogo testa a sua fórmula com outros números, com pistas em três degraus e a Hazel reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/ordem-das-contas">Jogar “Ordem das contas”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Order of operations in Excel: brackets first (free lesson)</summary>
+      <div>
+        <p>Understand why =2+3*4 gives 14 and not 20, when to use brackets in a formula and how to work out discounts and averages without mistakes. Free lesson with exercises.</p>
+        <p>The spreadsheet follows maths order: first <strong>powers (^)</strong>, then <strong>multiplication and division</strong>, lastly <strong>addition and subtraction</strong>. In <strong>=2+3*4</strong>, it does 3 × 4 = 12 and only then adds 2: <strong>14</strong>.</p>
+        <p>Want a different order? Use <strong>brackets</strong>: whatever is inside goes first. <strong>=(2+3)*4</strong> gives <strong>20</strong>.</p>
+        <p>I worked out the average of two days like this: <strong>=B2+C2/2</strong>. I got a huge number…</p>
+        <p class="regra">Order: ( ), then ^, then * and /, then + and -. Average of two: =(B2+C2)/2. Discount: =B2*(1-C2).</p>
+        <p><a href="../../?lang=en#/licao/ordem-das-contas">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Squirrel.sheet</h2>
+      <ol>
+        <li><a href="../o-que-e-celula-excel/">Mundo 01 · O que é célula no Excel</a></li>
+        <li><a href="../tipos-de-dados-excel/">Mundo 01 · Tipos de dados no Excel</a></li>
+        <li><a href="../como-fazer-formula-excel/">Mundo 01 · Como fazer fórmula no Excel</a></li>
+        <li><a href="../formula-que-atualiza-sozinha-excel/">Mundo 01 · Fórmula que atualiza sozinha</a></li>
+        <li><a href="../referencia-relativa-excel/">Mundo 02 · Referência relativa no Excel</a></li>
+        <li><a href="../referencia-absoluta-excel-cifrao/">Mundo 02 · Referência absoluta no Excel</a></li>
+        <li><a href="../referencia-mista-excel/">Mundo 02 · Referência mista no Excel</a></li>
+        <li><a href="../intervalo-de-celulas-excel/">Mundo 02 · Intervalo de células no Excel</a></li>
+        <li aria-current="page"><span>Mundo 03 · Ordem das operações no Excel</span></li>
+        <li><a href="../funcao-soma-e-media-excel/">Mundo 03 · Função SOMA e MÉDIA no Excel</a></li>
+        <li><a href="../maximo-minimo-cont-num-excel/">Mundo 03 · MÁXIMO, MÍNIMO, CONT.NÚM e CONT.VALORES no Excel (grátis)</a></li>
+        <li><a href="../porcentagem-no-excel/">Mundo 03 · Como calcular porcentagem no Excel e arredondar (aula grátis)</a></li>
+        <li><a href="../operadores-de-comparacao-excel/">Mundo 04 · Comparações no Excel</a></li>
+        <li><a href="../funcao-se-excel/">Mundo 04 · Função SE no Excel</a></li>
+        <li><a href="../funcao-e-ou-excel/">Mundo 04 · Funções E e OU no Excel com SE</a></li>
+        <li><a href="../erros-excel-div0-nome-ref-seerro/">Mundo 04 · Erros do Excel</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Squirrel.sheet faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,363 @@
+{
+ "id": "numero-texto-data-e-logico",
+ "mundo": "01",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Número, texto, data e lógico",
+  "en": "Number, text, date and logical"
+ },
+ "seo": {
+  "slug": "tipos-de-dados-excel",
+  "titulo": {
+   "pt": "Tipos de dados no Excel: número, texto, data e lógico (aula grátis)",
+   "en": "Excel data types: number, text, date and logical (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a diferença entre número, texto, data e valor lógico numa planilha, por que \"12 kg\" não soma e como o alinhamento denuncia o tipo, com exercícios grátis.",
+   "en": "Learn the difference between numbers, text, dates and logical values in a spreadsheet, why \"12 kg\" won't add up and how alignment gives the type away, with free exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Cada célula guarda um **tipo** de dado. **Número** dá para fazer conta e fica à direita. **Texto** é nome, código ou frase e fica à esquerda.",
+    "en": "Every cell holds a **type** of data. A **number** can be used in maths and sits on the right. **Text** is a name, code or phrase and sits on the left."
+   },
+   "titulo": {
+    "pt": "Número e texto",
+    "en": "Number and text"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Tipo de dado",
+     "en": "Data type"
+    },
+    "def": {
+     "pt": "O que a célula guarda: número, texto, data ou lógico. Só número entra em conta.",
+     "en": "What a cell holds: number, text, date or logical. Only numbers go into maths."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Cuidado com a unidade junto: **12 kg** vira texto, e a planilha não consegue somar. Ponha só **12** e escreva “kg” no cabeçalho.",
+    "en": "Careful with units attached: **12 kg** becomes text, and the spreadsheet can't add it up. Type just **12** and put “kg” in the header."
+   },
+   "titulo": {
+    "pt": "O número disfarçado",
+    "en": "The disguised number"
+   },
+   "quem": "tamia",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 2,
+    "linhas": 3,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Peso (kg)",
+      "en": "Weight (kg)"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": 12,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": {
+      "pt": "12 kg",
+      "en": "12 kg"
+     }
+    },
+    "modo": "ver",
+    "destaque": [
+     "B3"
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "**Data** é um número por baixo (dias contados a partir de 1900), por isso dá para subtrair datas. E o tipo **lógico** só tem dois valores: VERDADEIRO ou FALSO.",
+    "en": "A **date** is a number underneath (days counted from 1900), which is why you can subtract dates. And the **logical** type has only two values: TRUE or FALSE."
+   },
+   "titulo": {
+    "pt": "Data e lógico",
+    "en": "Date and logical"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Valor lógico",
+     "en": "Logical value"
+    },
+    "def": {
+     "pt": "VERDADEIRO ou FALSO. Aparece quando a planilha compara coisas.",
+     "en": "TRUE or FALSE. It shows up when the spreadsheet compares things."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Ajude a Hazel a etiquetar cada conteúdo com o seu tipo.",
+    "en": "Help Hazel label each entry with its type."
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "num",
+      "texto": {
+       "pt": "Número",
+       "en": "Number"
+      }
+     },
+     {
+      "id": "txt",
+      "texto": {
+       "pt": "Texto",
+       "en": "Text"
+      }
+     },
+     {
+      "id": "data",
+      "texto": {
+       "pt": "Data",
+       "en": "Date"
+      }
+     },
+     {
+      "id": "log",
+      "texto": {
+       "pt": "Lógico",
+       "en": "Logical"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "**250**",
+       "en": "**250**"
+      },
+      "certa": "num",
+      "fb": {
+       "pt": "Só algarismos: é número.",
+       "en": "Only digits: it's a number."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**Avelãs**",
+       "en": "**Hazelnuts**"
+      },
+      "certa": "txt",
+      "fb": {
+       "pt": "Nome de produto é texto.",
+       "en": "A product name is text."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**15/03/2026**",
+       "en": "**03/15/2026**"
+      },
+      "certa": "data",
+      "fb": {
+       "pt": "Dia, mês e ano: a planilha guarda como data.",
+       "en": "Month, day and year: the spreadsheet stores it as a date."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**VERDADEIRO**",
+       "en": "**TRUE**"
+      },
+      "certa": "log",
+      "fb": {
+       "pt": "VERDADEIRO e FALSO são os valores lógicos.",
+       "en": "TRUE and FALSE are the logical values."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**12 kg**",
+       "en": "**12 kg**"
+      },
+      "certa": "txt",
+      "fb": {
+       "pt": "Com a unidade junto, vira texto: não entra em conta.",
+       "en": "With the unit attached, it becomes text: it won't go into maths."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**4,5**",
+       "en": "**4.5**"
+      },
+      "certa": "num",
+      "fb": {
+       "pt": "Número com casas decimais continua sendo número.",
+       "en": "A number with decimals is still a number."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Pergunte: dá para fazer conta com isso?",
+     "en": "Ask: can you do maths with it?"
+    },
+    {
+     "pt": "Letras misturadas com números costumam virar texto.",
+     "en": "Letters mixed with numbers usually become text."
+    },
+    {
+     "pt": "Exemplo resolvido: 250 e 4,5 são números; Avelãs e 12 kg são texto; a data é data; VERDADEIRO é lógico.",
+     "en": "Worked example: 250 and 4.5 are numbers; Hazelnuts and 12 kg are text; the date is a date; TRUE is logical."
+    }
+   ],
+   "explicacao": {
+    "pt": "Saber o tipo evita a surpresa de uma soma que ignora células.",
+    "en": "Knowing the type avoids the surprise of a sum that skips cells."
+   },
+   "id": "numero-texto-data-e-logico.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A Tâmia digitou **12 kg** numa célula e a soma da coluna ignorou esse valor. Por quê?",
+    "en": "Tâmia typed **12 kg** in a cell and the column total ignored it. Why?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Porque “12 kg” é texto, e texto não entra na soma",
+      "en": "Because “12 kg” is text, and text isn't added up"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a unidade transformou o número em texto.",
+      "en": "Right: the unit turned the number into text."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque a planilha só soma números pares",
+      "en": "Because the spreadsheet only adds even numbers"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não existe essa regra: 12 é número, “12 kg” não.",
+      "en": "There's no such rule: 12 is a number, “12 kg” isn't."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque faltou negrito",
+      "en": "Because it wasn't bold"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Formatação não muda o tipo do dado.",
+      "en": "Formatting doesn't change the data type."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que a unidade “kg” faz com o conteúdo?",
+     "en": "What does the unit “kg” do to the content?"
+    },
+    {
+     "pt": "Texto fica alinhado à esquerda e não entra em conta.",
+     "en": "Text is aligned left and doesn't go into maths."
+    },
+    {
+     "pt": "Exemplo resolvido: “12 kg” tem letras, então é texto. A solução é digitar só 12 e pôr a unidade no cabeçalho.",
+     "en": "Worked example: “12 kg” has letters, so it's text. The fix is typing just 12 and putting the unit in the header."
+    }
+   ],
+   "explicacao": {
+    "pt": "Unidade vai no cabeçalho da coluna, não dentro da célula.",
+    "en": "The unit goes in the column header, not inside the cell."
+   },
+   "quem": "tamia",
+   "id": "numero-texto-data-e-logico.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Sem mudar nada na formatação, de que lado da célula um **número** aparece?",
+    "en": "Without changing any formatting, which side of the cell does a **number** appear on?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "À direita",
+      "en": "On the right"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Números ficam à direita, texto à esquerda: um jeito rápido de achar número disfarçado de texto.",
+      "en": "Numbers sit on the right, text on the left: a quick way to spot a number disguised as text."
+     }
+    },
+    {
+     "texto": {
+      "pt": "À esquerda",
+      "en": "On the left"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "À esquerda fica o texto.",
+      "en": "Text sits on the left."
+     }
+    },
+    {
+     "texto": {
+      "pt": "No meio",
+      "en": "In the middle"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Centralizar é uma formatação; o padrão do número é à direita.",
+      "en": "Centring is formatting; a number's default is on the right."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Olhe a coluna Qtd das planilhas anteriores.",
+     "en": "Look at the Qty column in the earlier spreadsheets."
+    },
+    {
+     "pt": "Texto e número ficam em lados opostos.",
+     "en": "Text and numbers sit on opposite sides."
+    },
+    {
+     "pt": "Exemplo resolvido: 12 aparece encostado à direita; “Nozes”, à esquerda.",
+     "en": "Worked example: 12 hugs the right; “Walnuts”, the left."
+    }
+   ],
+   "explicacao": {
+    "pt": "Número à esquerda é um alerta: pode ser texto disfarçado.",
+    "en": "A number on the left is a warning: it may be text in disguise."
+   },
+   "id": "numero-texto-data-e-logico.3"
+  }
+ ],
+ "diario": {
+  "pt": "Número (à direita, entra em conta), texto (à esquerda), data (é número por baixo) e lógico (VERDADEIRO/FALSO). Unidade vai no cabeçalho.",
+  "en": "Number (right, used in maths), text (left), date (a number underneath) and logical (TRUE/FALSE). Units go in the header."
+ }
+}

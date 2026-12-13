@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Referência mista no Excel: $A1 e A$1 (aula grátis com exercícios) · Squirrel.sheet</title>
+<meta name="description" content="Entenda quando prender só a linha ou só a coluna ($A1, A$1) para copiar uma fórmula numa tabela inteira de uma vez. Aula grátis numa planilha de verdade.">
+<link rel="canonical" href="https://yucavalcante.com/squirrel-sheet/aulas/referencia-mista-excel/">
+<meta name="theme-color" content="#2F5D46">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Referência mista no Excel: $A1 e A$1 (aula grátis com exercícios)">
+<meta property="og:description" content="Entenda quando prender só a linha ou só a coluna ($A1, A$1) para copiar uma fórmula numa tabela inteira de uma vez. Aula grátis numa planilha de verdade.">
+<meta property="og:url" content="https://yucavalcante.com/squirrel-sheet/aulas/referencia-mista-excel/">
+<meta property="og:image" content="https://yucavalcante.com/squirrel-sheet/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Referência mista no Excel: $A1 e A$1 (aula grátis com exercícios)",
+  "description": "Entenda quando prender só a linha ou só a coluna ($A1, A$1) para copiar uma fórmula numa tabela inteira de uma vez. Aula grátis numa planilha de verdade.",
+  "url": "https://yucavalcante.com/squirrel-sheet/aulas/referencia-mista-excel/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Referência mista"
+  ],
+  "image": "https://yucavalcante.com/squirrel-sheet/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de Excel grátis do zero · Squirrel.sheet",
+   "url": "https://yucavalcante.com/squirrel-sheet/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Squirrel.sheet",
+    "item": "https://yucavalcante.com/squirrel-sheet/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Referência mista no Excel",
+    "item": "https://yucavalcante.com/squirrel-sheet/aulas/referencia-mista-excel/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Squirrel<em>.sheet</em></span></a>
+    <a class="b-jogar" href="../../#/licao/referencias-mistas">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Squirrel.sheet</a> › <a href="../../ementa/#ementa">Mundo 02 · <span lang="en">References</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 02 · Referências</p>
+    <h1>Referência mista no Excel: $A1 e A$1 (aula grátis com exercícios)</h1>
+    <p class="lead">Entenda quando prender só a linha ou só a coluna ($A1, A$1) para copiar uma fórmula numa tabela inteira de uma vez. Aula grátis numa planilha de verdade.</p>
+    <p><a class="cta" href="../../#/licao/referencias-mistas">Praticar esta aula jogando: “Referências mistas”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Quero uma tabela de preços por quantidade de caixas: cada célula é <strong>caixas × preço</strong>. As caixas estão na coluna A e os preços, na linha 2.</p>
+      <div class="grade-rol" tabindex="0" role="region" aria-label="Planilha de exemplo"><table class="grade"><thead><tr><th><span class="visualmente-oculto">Linha</span></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row">1</th><td>Caixas</td><td>Nozes</td><td>Avelãs</td><td>Bolotas</td></tr><tr><th scope="row">2</th><td>Preço</td><td class="num">3</td><td class="num">2</td><td class="num">1</td></tr><tr><th scope="row">3</th><td class="num">1</td><td></td><td></td><td></td></tr><tr><th scope="row">4</th><td class="num">2</td><td></td><td></td><td></td></tr><tr><th scope="row">5</th><td class="num">5</td><td></td><td></td><td></td></tr><tr><th scope="row">6</th><td class="num">10</td><td></td><td></td><td></td></tr></tbody></table></div>
+      <h3>Prender só metade</h3>
+      <p>Dá para prender só um pedaço. <strong>$A3</strong> prende a coluna A, mas a linha anda. <strong>B$2</strong> prende a linha 2, mas a coluna anda. É a <strong>referência mista</strong>.</p>
+      <h3>Uma fórmula, a tabela toda</h3>
+      <p>Com <strong>=$A3*B$2</strong> em B3, você copia para a tabela inteira: cada célula pega as caixas da sua linha (coluna A) e o preço da sua coluna (linha 2).</p>
+      <p class="formula"><code>=$A3*B$2</code></p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Referência mista</dt><dd><p>Endereço com só um $: $A3 prende a coluna, A$3 prende a linha.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Em <strong>$A3</strong>, o que fica preso quando a fórmula é copiada?</p>
+      <p>Exemplo resolvido: $A3 copiada para baixo vira $A4; para a direita continua $A3. A <strong>coluna A</strong> fica.</p>
+      <p class="conclusao">$ antes da letra prende a coluna; $ antes do número prende a linha.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Referência mista: $A1 prende a coluna, A$1 prende a linha. Com =$A3*B$2 uma fórmula preenche uma tabela inteira.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática numa planilha de verdade: você escreve a fórmula, copia para baixo, prevê o resultado antes de ver e o jogo testa a sua fórmula com outros números, com pistas em três degraus e a Hazel reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/referencias-mistas">Jogar “Referências mistas”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Mixed reference in Excel: $A1 and A$1 (free lesson with exercises)</summary>
+      <div>
+        <p>Understand when to lock only the row or only the column ($A1, A$1) to copy a formula across a whole table at once. Free lesson in a real spreadsheet.</p>
+        <p>I want a price table by number of boxes: each cell is <strong>boxes × price</strong>. The boxes are in column A and the prices in row 2.</p>
+        <p>You can lock just one part. <strong>$A3</strong> locks column A, but the row moves. <strong>B$2</strong> locks row 2, but the column moves. That&#x27;s a <strong>mixed reference</strong>.</p>
+        <p>With <strong>=$A3*B$2</strong> in B3, you copy it across the whole table: each cell takes the boxes from its row (column A) and the price from its column (row 2).</p>
+        <p class="regra">Mixed reference: $A1 locks the column, A$1 locks the row. With =$A3*B$2 one formula fills a whole table.</p>
+        <p><a href="../../?lang=en#/licao/referencias-mistas">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Squirrel.sheet</h2>
+      <ol>
+        <li><a href="../o-que-e-celula-excel/">Mundo 01 · O que é célula no Excel</a></li>
+        <li><a href="../tipos-de-dados-excel/">Mundo 01 · Tipos de dados no Excel</a></li>
+        <li><a href="../como-fazer-formula-excel/">Mundo 01 · Como fazer fórmula no Excel</a></li>
+        <li><a href="../formula-que-atualiza-sozinha-excel/">Mundo 01 · Fórmula que atualiza sozinha</a></li>
+        <li><a href="../referencia-relativa-excel/">Mundo 02 · Referência relativa no Excel</a></li>
+        <li><a href="../referencia-absoluta-excel-cifrao/">Mundo 02 · Referência absoluta no Excel</a></li>
+        <li aria-current="page"><span>Mundo 02 · Referência mista no Excel</span></li>
+        <li><a href="../intervalo-de-celulas-excel/">Mundo 02 · Intervalo de células no Excel</a></li>
+        <li><a href="../ordem-das-operacoes-excel/">Mundo 03 · Ordem das operações no Excel</a></li>
+        <li><a href="../funcao-soma-e-media-excel/">Mundo 03 · Função SOMA e MÉDIA no Excel</a></li>
+        <li><a href="../maximo-minimo-cont-num-excel/">Mundo 03 · MÁXIMO, MÍNIMO, CONT.NÚM e CONT.VALORES no Excel (grátis)</a></li>
+        <li><a href="../porcentagem-no-excel/">Mundo 03 · Como calcular porcentagem no Excel e arredondar (aula grátis)</a></li>
+        <li><a href="../operadores-de-comparacao-excel/">Mundo 04 · Comparações no Excel</a></li>
+        <li><a href="../funcao-se-excel/">Mundo 04 · Função SE no Excel</a></li>
+        <li><a href="../funcao-e-ou-excel/">Mundo 04 · Funções E e OU no Excel com SE</a></li>
+        <li><a href="../erros-excel-div0-nome-ref-seerro/">Mundo 04 · Erros do Excel</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Squirrel.sheet faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

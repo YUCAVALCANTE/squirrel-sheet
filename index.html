@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Curso de Excel grátis do zero · Squirrel.sheet</title>
+<meta name="description" content="Curso de Excel e planilhas grátis, do zero e jogando: fórmulas, referências com $, SOMA, MÉDIA, SE e erros, numa planilha de verdade. Funciona para Excel e Google Planilhas.">
+<meta name="theme-color" content="#2F5D46">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/squirrel-sheet/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/squirrel-sheet/">
+<link rel="alternate" hreflang="en" href="https://yucavalcante.com/squirrel-sheet/?lang=en">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Squirrel.sheet · curso de Excel grátis, jogando">
+<meta property="og:description" content="Excel e planilhas do zero, jogando numa planilha de verdade: fórmulas, cifrão, SOMA, MÉDIA, SE e erros. Grátis, open source e bilíngue.">
+<meta property="og:url" content="https://yucavalcante.com/squirrel-sheet/">
+<meta property="og:image" content="https://yucavalcante.com/squirrel-sheet/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A esquilo Hazel segurando uma prancheta de planilha sobre papel quadriculado verde, com o nome Squirrel.sheet.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fontes/fraunces-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/jogo.css?v=1">
+<link rel="modulepreload" href="js/jogo/app.js">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Course",
+ "name": "Curso de Excel grátis do zero · Squirrel.sheet",
+ "description": "Aprenda Excel e planilhas do zero jogando numa planilha de verdade: células, fórmulas, referências relativas e absolutas, SOMA, MÉDIA, SE, E/OU e erros, até PROCX, tabelas dinâmicas e gráficos. 14 mundos, funciona para Excel e Google Planilhas.",
+ "url": "https://yucavalcante.com/squirrel-sheet/",
+ "inLanguage": [
+  "pt-BR",
+  "en"
+ ],
+ "isAccessibleForFree": true,
+ "educationalLevel": "Iniciante",
+ "teaches": [
+  "Excel",
+  "Planilhas",
+  "Fórmulas de Excel",
+  "Referência absoluta e relativa",
+  "Função SOMA",
+  "Função MÉDIA",
+  "Função SE",
+  "Funções E e OU",
+  "Erros de fórmula",
+  "SOMASES",
+  "PROCX",
+  "Tabela dinâmica",
+  "Gráficos"
+ ],
+ "image": "https://yucavalcante.com/squirrel-sheet/img/og.png",
+ "provider": {
+  "@type": "Organization",
+  "name": "Code Fauna",
+  "url": "https://yucavalcante.com/code-fauna/"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Yury Cavalcante",
+  "url": "https://yucavalcante.com/"
+ },
+ "offers": {
+  "@type": "Offer",
+  "price": 0,
+  "priceCurrency": "BRL",
+  "category": "Free"
+ },
+ "hasCourseInstance": {
+  "@type": "CourseInstance",
+  "courseMode": "Online",
+  "courseWorkload": "PT40H"
+ },
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "syllabusSections": [
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 01: Cells",
+   "description": "Linhas, colunas e endereços; tipos de dado (número, texto, data, lógico); a primeira fórmula; fórmula em vez de valor digitado."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 02: References",
+   "description": "Referências relativas ao copiar; o cifrão e as referências absolutas; referências mistas; intervalos."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 03: Math",
+   "description": "Operadores e a ordem das contas; SOMA e MÉDIA; MÍNIMO, MÁXIMO e contagens; ARRED e porcentagem."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 04: Logic",
+   "description": "Comparações e VERDADEIRO/FALSO; a função SE; E, OU e NÃO; erros comuns (#DIV/0!, #NOME?, #REF!, #VALOR!) e SEERRO."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 05: Text",
+   "description": "Juntar e separar textos; ESQUERDA, DIREITA, EXT.TEXTO; datas como números; diferença entre datas e dias úteis."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 06: Criteria",
+   "description": "SOMASE e CONT.SE; SOMASES e CONT.SES com vários critérios; critérios com comparação e curingas."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 07: Lookup",
+   "description": "PROCX e PROCV; correspondência exata; o que fazer quando não encontra; ÍNDICE e CORRESP."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 08: Arrays",
+   "description": "Matrizes dinâmicas; FILTRO, CLASSIFICAR e ÚNICO; o transbordamento e o erro #DESPEJAR!."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 09: Clean",
+   "description": "Espaços sobrando, duplicatas, texto que parece número; validação de dados; listas suspensas."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 10: Pivot",
+   "description": "Tabelas dinâmicas: linhas, colunas, valores e filtros; agrupar por data; atualizar quando os dados mudam."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 11: Charts",
+   "description": "Escolher o gráfico pela pergunta; colunas, linhas e dispersão; eixos honestos; painel simples; texto alternativo."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 12: Query",
+   "description": "Transformações repetíveis tipo Power Query: importar CSV, separar colunas, mesclar e acrescentar tabelas, registrar os passos."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 13: Audit",
+   "description": "Rastrear precedentes e dependentes; avaliar fórmulas passo a passo; testes de sanidade; documentar premissas."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 14: Automation",
+   "description": "Macros e scripts com revisão; IA para sugerir fórmulas, sempre conferindo; quando não automatizar."
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#app">Pular para o conteúdo / Skip to content</a>
+<svg class="simbolos" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+    <symbol id="hazel" viewBox="0 0 240 240"><g class="hazel">
+  <ellipse class="sombra-chao" cx="122" cy="226" rx="74" ry="7" fill="#1F2A24" opacity=".12"/>
+  <g class="cauda">
+    <path d="M146 216C196 220 232 182 226 128C221 82 190 46 152 52C124 57 120 92 146 100C166 106 180 120 178 142C176 168 160 186 136 194Z" fill="#C8693A"/>
+    <path d="M196 70C214 88 224 112 222 140C219 176 196 204 160 212C188 196 204 172 206 142C208 112 200 88 196 70Z" fill="#9E4B26" opacity=".45"/>
+    <path d="M156 62C176 58 196 72 206 94M150 80C168 76 186 88 194 106M172 120C182 138 182 160 170 178" stroke="#E3925E" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75"/>
+  </g>
+  <g class="corpo-hazel">
+    <path d="M86 216C74 182 80 142 120 132C160 142 166 182 154 216Z" fill="#C8693A"/>
+    <ellipse cx="120" cy="184" rx="24" ry="30" fill="#F8E7CB"/>
+    <ellipse cx="100" cy="217" rx="16" ry="7.5" fill="#9E4B26"/><ellipse cx="141" cy="217" rx="16" ry="7.5" fill="#9E4B26"/>
+    <g class="braco">
+      <g transform="rotate(-7 120 168)">
+        <rect x="96" y="148" width="48" height="40" rx="4" fill="#FFFDF6" stroke="#2F5D46" stroke-width="2.5"/>
+        <path d="M96 161h48M96 174h48M112 148v40M128 148v40" stroke="#A8CFAE" stroke-width="1.6"/>
+        <rect x="113.5" y="162.5" width="13" height="10" fill="#3E7D5A" opacity=".85"/>
+        <rect x="111" y="143" width="18" height="8" rx="2.5" fill="#2F5D46"/>
+      </g>
+      <ellipse cx="94" cy="170" rx="9" ry="11" fill="#9E4B26"/><ellipse cx="147" cy="164" rx="9" ry="11" fill="#9E4B26"/>
+    </g>
+  </g>
+  <g class="cabeca">
+    <g class="orelha o1"><path d="M84 82L88 40L114 70Z" fill="#C8693A"/><path d="M90 74L92 52L106 70Z" fill="#E7A08C"/><path d="M88 42L84 30M88 42L93 31" stroke="#9E4B26" stroke-width="3.5" stroke-linecap="round"/></g>
+    <g class="orelha o2"><path d="M156 82L152 40L126 70Z" fill="#C8693A"/><path d="M150 74L148 52L134 70Z" fill="#E7A08C"/><path d="M152 42L156 30M152 42L147 31" stroke="#9E4B26" stroke-width="3.5" stroke-linecap="round"/></g>
+    <path d="M78 104C78 76 96 60 120 60S162 76 162 104C162 128 144 142 120 142S78 128 78 104Z" fill="#C8693A"/>
+    <path d="M150 70C160 80 164 92 162 106C160 124 150 136 134 140C148 128 154 112 152 96C151 86 151 78 150 70Z" fill="#9E4B26" opacity=".35"/>
+    <path d="M94 72C102 66 110 63 118 63" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none" opacity=".4"/>
+    <ellipse cx="120" cy="120" rx="30" ry="20" fill="#F8E7CB"/>
+    <g class="olhos">
+      <ellipse cx="104" cy="100" rx="10.5" ry="11.5" fill="#fff"/><ellipse cx="136" cy="100" rx="10.5" ry="11.5" fill="#fff"/>
+      <g class="pupilas"><circle cx="105" cy="102" r="7" fill="#1F2A24"/><circle cx="137" cy="102" r="7" fill="#1F2A24"/>
+      <circle cx="107.5" cy="98.5" r="2.4" fill="#fff"/><circle cx="139.5" cy="98.5" r="2.4" fill="#fff"/></g>
+      <g class="palpebras" fill="#C8693A"><rect x="92" y="87" width="25" height="0" class="palp"/><rect x="124" y="87" width="25" height="0" class="palp"/></g>
+    </g>
+    <path d="M93 86Q104 81 113 87M127 87Q136 81 147 86" stroke="#9E4B26" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M115 113Q120 109 125 113Q122 118 120 118Q118 118 115 113Z" fill="#1F2A24"/>
+    <path d="M120 118V123M120 123Q114 128 109 124M120 123Q126 128 131 124" stroke="#1F2A24" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <rect x="117" y="124" width="6" height="5" rx="1.2" fill="#fff" stroke="#1F2A24" stroke-width="1"/>
+    <ellipse cx="94" cy="118" rx="6" ry="3.6" fill="#E7A08C" opacity=".7"/><ellipse cx="146" cy="118" rx="6" ry="3.6" fill="#E7A08C" opacity=".7"/>
+    <path d="M86 118l-12-3M86 122l-12 2M154 118l12-3M154 122l12 2" stroke="#9E4B26" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+  </g>
+</g></symbol>
+    <symbol id="retrato-hazel" viewBox="0 0 120 120"><circle cx="60" cy="60" r="57" fill="#F3E9D2" stroke="#2F5D46" stroke-width="2.5"/><clipPath id="corte-retrato-hazel"><circle cx="60" cy="60" r="55.5"/></clipPath><g clip-path="url(#corte-retrato-hazel)"><svg x="2" y="4" width="116" height="116" viewBox="50 26 140 140"><use href="#hazel" x="0" y="0" width="240" height="240"/></svg></g></symbol>
+    <symbol id="retrato-tamia" viewBox="0 0 120 120"><circle cx="60" cy="60" r="57" fill="#EDF3E6" stroke="#3E7D5A" stroke-width="2.5"/><clipPath id="corte-retrato-tamia"><circle cx="60" cy="60" r="55.5"/></clipPath><g clip-path="url(#corte-retrato-tamia)"><svg x="6" y="10" width="108" height="108" viewBox="0 0 120 120"><g class="tamia">
+  <path d="M30 120C28 96 40 84 60 82C80 84 92 96 90 120Z" fill="#B07A48"/>
+  <ellipse cx="60" cy="106" rx="14" ry="14" fill="#F8E7CB"/>
+  <path d="M34 40L38 18L52 34Z" fill="#B07A48"/><path d="M38 34L40 24L48 33Z" fill="#E7A08C"/>
+  <path d="M86 40L82 18L68 34Z" fill="#B07A48"/><path d="M82 34L80 24L72 33Z" fill="#E7A08C"/>
+  <path d="M74 20L96 4" stroke="#3E7D5A" stroke-width="5" stroke-linecap="round"/><path d="M96 4L99 2" stroke="#F4C77A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M26 58C26 36 42 26 60 26S94 36 94 58C94 76 80 88 60 88S26 76 26 58Z" fill="#B07A48"/>
+  <path d="M60 27V48M50 29C48 38 49 46 52 52M70 29C72 38 71 46 68 52" stroke="#5A3A22" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+  <path d="M30 60C32 50 40 46 46 50M90 60C88 50 80 46 74 50" stroke="#F8E7CB" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <ellipse cx="38" cy="72" rx="11" ry="9" fill="#F8E7CB"/><ellipse cx="82" cy="72" rx="11" ry="9" fill="#F8E7CB"/>
+  <ellipse cx="49" cy="58" rx="6.5" ry="7.5" fill="#fff"/><ellipse cx="71" cy="58" rx="6.5" ry="7.5" fill="#fff"/>
+  <circle cx="50" cy="60" r="4.4" fill="#1F2A24"/><circle cx="72" cy="60" r="4.4" fill="#1F2A24"/>
+  <circle cx="51.6" cy="57.8" r="1.5" fill="#fff"/><circle cx="73.6" cy="57.8" r="1.5" fill="#fff"/>
+  <path d="M57 68Q60 66 63 68Q61.5 71 60 71Q58.5 71 57 68Z" fill="#1F2A24"/>
+  <path d="M60 71V74M60 74Q56 77 53 75M60 74Q64 77 67 75" stroke="#1F2A24" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+</g></svg></g></symbol>
+    <symbol id="g01" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="24" height="24" rx="2"/><path d="M12 4v24M20 4v24M4 12h24M4 20h24"/><rect x="12" y="12" width="8" height="8" fill="currentColor" stroke="none" opacity=".55"/></g></symbol><symbol id="g02" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="10" height="10" rx="1.5"/><rect x="18" y="18" width="10" height="10" rx="1.5"/><path d="M14 9h6a3 3 0 0 1 3 3v6"/><path d="M20 15l3 3 3-3"/></g></symbol><symbol id="g03" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6H8l9 10-9 10h16"/></g></symbol><symbol id="g04" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16" r="2.4"/><path d="M8.4 16H14l6-8h6M14 16l6 8h6"/><path d="M23 5l3 3-3 3M23 21l3 3-3 3"/></g></symbol><symbol id="g05" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 26L11 6l7 20M7 19h8"/><path d="M24 6v20M21 6h6M21 26h6"/></g></symbol><symbol id="g06" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h24l-9 11v8l-6 3V17z"/></g></symbol><symbol id="g07" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12M4 13h8M4 19h6"/><circle cx="20" cy="19" r="6"/><path d="M24.5 23.5L29 28"/></g></symbol><symbol id="g08" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="9" height="9" rx="1.5"/><path d="M13 8.5h15M8.5 13v15"/><rect x="17" y="17" width="11" height="11" rx="1.5" opacity=".55"/></g></symbol><symbol id="g09" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3l-7 13"/><path d="M8 15l9 4-3 9H4l1-8z"/><path d="M25 12v5M22.5 14.5h5"/></g></symbol><symbol id="g10" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="10" height="10" rx="1.5"/><path d="M19 7h6v6M25 7l-7 7"/><path d="M4 19v7h7"/><rect x="17" y="17" width="11" height="11" rx="1.5" opacity=".55"/></g></symbol><symbol id="g11" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28h24"/><rect x="6" y="17" width="5" height="11"/><rect x="14" y="10" width="5" height="18"/><rect x="22" y="5" width="5" height="23"/></g></symbol><symbol id="g12" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="8" height="10" rx="1.5"/><rect x="21" y="11" width="8" height="10" rx="1.5"/><path d="M11 16h10M17 12l4 4-4 4"/></g></symbol><symbol id="g13" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="9"/><path d="M10 14l3 3 5-6"/><path d="M21 21l7 7"/></g></symbol><symbol id="g14" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3L7 18h8l-2 11 12-16h-8z"/></g></symbol>
+    <symbol id="icone-app" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="14" fill="#2F5D46"/>
+<path d="M0 16H64M0 32H64M0 48H64M16 0V64M32 0V64M48 0V64" stroke="#3E7D5A" stroke-width="1.4"/>
+<rect x="44" y="44" width="16" height="16" fill="none" stroke="#F4C77A" stroke-width="2.4" rx="1"/>
+<path d="M17 26L19 9L29 21Z" fill="#C8693A"/><path d="M47 26L45 9L35 21Z" fill="#C8693A"/>
+<path d="M20 22L21 14L26 20Z" fill="#E7A08C"/><path d="M44 22L43 14L38 20Z" fill="#E7A08C"/>
+<path d="M14 34C14 23 22 17 32 17S50 23 50 34C50 44 42 50 32 50S14 44 14 34Z" fill="#C8693A"/>
+<ellipse cx="32" cy="41" rx="11" ry="7.5" fill="#F8E7CB"/>
+<ellipse cx="25.5" cy="32" rx="4.4" ry="4.8" fill="#fff"/><ellipse cx="38.5" cy="32" rx="4.4" ry="4.8" fill="#fff"/>
+<circle cx="26" cy="33" r="2.8" fill="#1F2A24"/><circle cx="39" cy="33" r="2.8" fill="#1F2A24"/>
+<path d="M30 38.5Q32 37 34 38.5Q33 40.5 32 40.5Q31 40.5 30 38.5Z" fill="#1F2A24"/>
+</symbol>
+</defs></svg>
+<template id="tpl-hazel"><svg viewBox="0 0 240 240"><g class="hazel" id="v">
+  <ellipse class="sombra-chao" cx="122" cy="226" rx="74" ry="7" fill="#1F2A24" opacity=".12"/>
+  <g class="cauda">
+    <path d="M146 216C196 220 232 182 226 128C221 82 190 46 152 52C124 57 120 92 146 100C166 106 180 120 178 142C176 168 160 186 136 194Z" fill="#C8693A"/>
+    <path d="M196 70C214 88 224 112 222 140C219 176 196 204 160 212C188 196 204 172 206 142C208 112 200 88 196 70Z" fill="#9E4B26" opacity=".45"/>
+    <path d="M156 62C176 58 196 72 206 94M150 80C168 76 186 88 194 106M172 120C182 138 182 160 170 178" stroke="#E3925E" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75"/>
+  </g>
+  <g class="corpo-hazel">
+    <path d="M86 216C74 182 80 142 120 132C160 142 166 182 154 216Z" fill="#C8693A"/>
+    <ellipse cx="120" cy="184" rx="24" ry="30" fill="#F8E7CB"/>
+    <ellipse cx="100" cy="217" rx="16" ry="7.5" fill="#9E4B26"/><ellipse cx="141" cy="217" rx="16" ry="7.5" fill="#9E4B26"/>
+    <g class="braco">
+      <g transform="rotate(-7 120 168)">
+        <rect x="96" y="148" width="48" height="40" rx="4" fill="#FFFDF6" stroke="#2F5D46" stroke-width="2.5"/>
+        <path d="M96 161h48M96 174h48M112 148v40M128 148v40" stroke="#A8CFAE" stroke-width="1.6"/>
+        <rect x="113.5" y="162.5" width="13" height="10" fill="#3E7D5A" opacity=".85"/>
+        <rect x="111" y="143" width="18" height="8" rx="2.5" fill="#2F5D46"/>
+      </g>
+      <ellipse cx="94" cy="170" rx="9" ry="11" fill="#9E4B26"/><ellipse cx="147" cy="164" rx="9" ry="11" fill="#9E4B26"/>
+    </g>
+  </g>
+  <g class="cabeca">
+    <g class="orelha o1"><path d="M84 82L88 40L114 70Z" fill="#C8693A"/><path d="M90 74L92 52L106 70Z" fill="#E7A08C"/><path d="M88 42L84 30M88 42L93 31" stroke="#9E4B26" stroke-width="3.5" stroke-linecap="round"/></g>
+    <g class="orelha o2"><path d="M156 82L152 40L126 70Z" fill="#C8693A"/><path d="M150 74L148 52L134 70Z" fill="#E7A08C"/><path d="M152 42L156 30M152 42L147 31" stroke="#9E4B26" stroke-width="3.5" stroke-linecap="round"/></g>
+    <path d="M78 104C78 76 96 60 120 60S162 76 162 104C162 128 144 142 120 142S78 128 78 104Z" fill="#C8693A"/>
+    <path d="M150 70C160 80 164 92 162 106C160 124 150 136 134 140C148 128 154 112 152 96C151 86 151 78 150 70Z" fill="#9E4B26" opacity=".35"/>
+    <path d="M94 72C102 66 110 63 118 63" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none" opacity=".4"/>
+    <ellipse cx="120" cy="120" rx="30" ry="20" fill="#F8E7CB"/>
+    <g class="olhos">
+      <ellipse cx="104" cy="100" rx="10.5" ry="11.5" fill="#fff"/><ellipse cx="136" cy="100" rx="10.5" ry="11.5" fill="#fff"/>
+      <g class="pupilas"><circle cx="105" cy="102" r="7" fill="#1F2A24"/><circle cx="137" cy="102" r="7" fill="#1F2A24"/>
+      <circle cx="107.5" cy="98.5" r="2.4" fill="#fff"/><circle cx="139.5" cy="98.5" r="2.4" fill="#fff"/></g>
+      <g class="palpebras" fill="#C8693A"><rect x="92" y="87" width="25" height="0" class="palp"/><rect x="124" y="87" width="25" height="0" class="palp"/></g>
+    </g>
+    <path d="M93 86Q104 81 113 87M127 87Q136 81 147 86" stroke="#9E4B26" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M115 113Q120 109 125 113Q122 118 120 118Q118 118 115 113Z" fill="#1F2A24"/>
+    <path d="M120 118V123M120 123Q114 128 109 124M120 123Q126 128 131 124" stroke="#1F2A24" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <rect x="117" y="124" width="6" height="5" rx="1.2" fill="#fff" stroke="#1F2A24" stroke-width="1"/>
+    <ellipse cx="94" cy="118" rx="6" ry="3.6" fill="#E7A08C" opacity=".7"/><ellipse cx="146" cy="118" rx="6" ry="3.6" fill="#E7A08C" opacity=".7"/>
+    <path d="M86 118l-12-3M86 122l-12 2M154 118l12-3M154 122l12 2" stroke="#9E4B26" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+  </g>
+</g></svg></template>
+<header id="topo" class="topo"></header>
+<main id="app" tabindex="-1">
+  <div class="envelope carregando">
+    <h1>Squirrel.sheet: curso de Excel grátis do zero, jogando</h1>
+    <p>Aprenda Excel e planilhas do zero no armazém da esquilo Hazel, numa planilha de verdade: células e endereços, a primeira fórmula, copiar para baixo, o cifrão ($B$1), SOMA, MÉDIA, MÍNIMO, MÁXIMO, porcentagem, SE, E, OU e os erros #DIV/0!, #NOME? e #REF!. Gratuito, open source, em português e inglês, e serve para o Excel e para o Google Planilhas. Abrindo o armazém…</p>
+    <h2>Para quem é</h2>
+    <p>Para quem nunca abriu uma planilha ou só usa para fazer listas. A primeira lição leva dois minutos e não pede nenhum conhecimento antes.</p>
+    <h2>Os 14 mundos</h2>
+    <ol>
+      <li><strong>Mundo 01 · Células</strong>: Linhas, colunas e endereços; tipos de dado (número, texto, data, lógico); a primeira fórmula; fórmula em vez de valor digitado.</li>
+      <li><strong>Mundo 02 · Referências</strong>: Referências relativas ao copiar; o cifrão e as referências absolutas; referências mistas; intervalos.</li>
+      <li><strong>Mundo 03 · Contas</strong>: Operadores e a ordem das contas; SOMA e MÉDIA; MÍNIMO, MÁXIMO e contagens; ARRED e porcentagem.</li>
+      <li><strong>Mundo 04 · Lógica</strong>: Comparações e VERDADEIRO/FALSO; a função SE; E, OU e NÃO; erros comuns (#DIV/0!, #NOME?, #REF!, #VALOR!) e SEERRO.</li>
+      <li>Mundo 05 · Text (em breve): Juntar e separar textos; ESQUERDA, DIREITA, EXT.TEXTO; datas como números; diferença entre datas e dias úteis.</li>
+      <li>Mundo 06 · Criteria (em breve): SOMASE e CONT.SE; SOMASES e CONT.SES com vários critérios; critérios com comparação e curingas.</li>
+      <li>Mundo 07 · Lookup (em breve): PROCX e PROCV; correspondência exata; o que fazer quando não encontra; ÍNDICE e CORRESP.</li>
+      <li>Mundo 08 · Arrays (em breve): Matrizes dinâmicas; FILTRO, CLASSIFICAR e ÚNICO; o transbordamento e o erro #DESPEJAR!.</li>
+      <li>Mundo 09 · Clean (em breve): Espaços sobrando, duplicatas, texto que parece número; validação de dados; listas suspensas.</li>
+      <li>Mundo 10 · Pivot (em breve): Tabelas dinâmicas: linhas, colunas, valores e filtros; agrupar por data; atualizar quando os dados mudam.</li>
+      <li>Mundo 11 · Charts (em breve): Escolher o gráfico pela pergunta; colunas, linhas e dispersão; eixos honestos; painel simples; texto alternativo.</li>
+      <li>Mundo 12 · Query (em breve): Transformações repetíveis tipo Power Query: importar CSV, separar colunas, mesclar e acrescentar tabelas, registrar os passos.</li>
+      <li>Mundo 13 · Audit (em breve): Rastrear precedentes e dependentes; avaliar fórmulas passo a passo; testes de sanidade; documentar premissas.</li>
+      <li>Mundo 14 · Automation (em breve): Macros e scripts com revisão; IA para sugerir fórmulas, sempre conferindo; quando não automatizar.</li>
+    </ol>
+    <h2>Aulas abertas</h2>
+    <ul>
+      <li><a href="aulas/o-que-e-celula-excel/">O que é célula no Excel</a></li>
+      <li><a href="aulas/tipos-de-dados-excel/">Tipos de dados no Excel</a></li>
+      <li><a href="aulas/como-fazer-formula-excel/">Como fazer fórmula no Excel</a></li>
+      <li><a href="aulas/formula-que-atualiza-sozinha-excel/">Fórmula que atualiza sozinha</a></li>
+      <li><a href="aulas/referencia-relativa-excel/">Referência relativa no Excel</a></li>
+      <li><a href="aulas/referencia-absoluta-excel-cifrao/">Referência absoluta no Excel</a></li>
+      <li><a href="aulas/referencia-mista-excel/">Referência mista no Excel</a></li>
+      <li><a href="aulas/intervalo-de-celulas-excel/">Intervalo de células no Excel</a></li>
+      <li><a href="aulas/ordem-das-operacoes-excel/">Ordem das operações no Excel</a></li>
+      <li><a href="aulas/funcao-soma-e-media-excel/">Função SOMA e MÉDIA no Excel</a></li>
+      <li><a href="aulas/maximo-minimo-cont-num-excel/">MÁXIMO, MÍNIMO, CONT.NÚM e CONT.VALORES no Excel (grátis)</a></li>
+      <li><a href="aulas/porcentagem-no-excel/">Como calcular porcentagem no Excel e arredondar (aula grátis)</a></li>
+      <li><a href="aulas/operadores-de-comparacao-excel/">Comparações no Excel</a></li>
+      <li><a href="aulas/funcao-se-excel/">Função SE no Excel</a></li>
+      <li><a href="aulas/funcao-e-ou-excel/">Funções E e OU no Excel com SE</a></li>
+      <li><a href="aulas/erros-excel-div0-nome-ref-seerro/">Erros do Excel</a></li>
+    </ul>
+    <p><a href="ementa/">Ver a ementa completa / See the full syllabus</a></p>
+    <noscript><p>O jogo precisa de JavaScript ligado. / The game needs JavaScript enabled.</p></noscript>
+  </div>
+</main>
+<div id="anuncio" class="visualmente-oculto" aria-live="polite"></div>
+<script type="module" src="js/jogo/app.js"></script>
+</body>
+</html>

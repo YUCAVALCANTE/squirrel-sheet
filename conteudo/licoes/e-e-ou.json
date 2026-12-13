@@ -1,0 +1,309 @@
+{
+ "id": "e-e-ou",
+ "mundo": "04",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "E e OU: mais de uma condição",
+  "en": "AND and OR: more than one condition"
+ },
+ "seo": {
+  "slug": "funcao-e-ou-excel",
+  "titulo": {
+   "pt": "Funções E e OU no Excel com SE: várias condições (grátis)",
+   "en": "AND and OR functions in Excel with IF: several conditions (free)"
+  },
+  "descricao": {
+   "pt": "Combine condições com E (AND) e OU (OR) dentro da função SE: quando todas precisam valer e quando basta uma. Aula grátis com exercícios numa planilha.",
+   "en": "Combine conditions with AND and OR inside the IF function: when they all must hold and when one is enough. Free lesson with exercises in a spreadsheet."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "**E** só é VERDADEIRO se **todas** as condições forem verdadeiras. **=E(B2>0;B2<C2)**: tem estoque **e** está abaixo do mínimo.",
+    "en": "**AND** is TRUE only if **all** conditions are true. **=AND(B2>0,B2<C2)**: there's stock **and** it's below the minimum."
+   },
+   "titulo": {
+    "pt": "E: todas",
+    "en": "AND: all of them"
+   },
+   "termo": {
+    "termo": {
+     "pt": "E / OU",
+     "en": "AND / OR"
+    },
+    "def": {
+     "pt": "E: verdadeiro se todas as condições valem. OU: verdadeiro se pelo menos uma vale.",
+     "en": "AND: true if every condition holds. OR: true if at least one holds."
+    }
+   },
+   "formula": "=E(B2>0;B2<C2)"
+  },
+  {
+   "texto": {
+    "pt": "**OU** é VERDADEIRO se **pelo menos uma** condição for verdadeira. Frete grátis se o pedido for de 100 ou mais **ou** se o cliente for VIP: **=OU(B2>=100;C2=\"VIP\")**.",
+    "en": "**OR** is TRUE if **at least one** condition is true. Free shipping if the order is 100 or more **or** the customer is VIP: **=OR(B2>=100,C2=\"VIP\")**."
+   },
+   "titulo": {
+    "pt": "OU: pelo menos uma",
+    "en": "OR: at least one"
+   },
+   "formula": "=OU(B2>=100;C2=\"VIP\")"
+  },
+  {
+   "texto": {
+    "pt": "Dentro do SE, E e OU viram o teste: **=SE(OU(B2>=100;C2=\"VIP\");\"Grátis\";\"Pago\")**. Leia de dentro para fora.",
+    "en": "Inside IF, AND and OR become the test: **=IF(OR(B2>=100,C2=\"VIP\"),\"Free\",\"Paid\")**. Read it from the inside out."
+   },
+   "titulo": {
+    "pt": "Dentro do SE",
+    "en": "Inside IF"
+   },
+   "quem": "hazel"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Pedido de **60**, cliente **VIP**. **=OU(B2>=100;C2=\"VIP\")** dá o quê?",
+    "en": "Order of **60**, **VIP** customer. What does **=OR(B2>=100,C2=\"VIP\")** give?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "VERDADEIRO",
+      "en": "TRUE"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "60 >= 100 é falso, mas ser VIP é verdadeiro. No OU, basta uma.",
+      "en": "60 >= 100 is false, but being VIP is true. With OR, one is enough."
+     }
+    },
+    {
+     "texto": {
+      "pt": "FALSO",
+      "en": "FALSE"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Seria FALSO com E. No OU, uma condição verdadeira basta.",
+      "en": "It would be FALSE with AND. With OR, one true condition is enough."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Avalie cada condição separadamente.",
+     "en": "Evaluate each condition separately."
+    },
+    {
+     "pt": "Quantas precisam ser verdadeiras no OU?",
+     "en": "How many must be true for OR?"
+    },
+    {
+     "pt": "Exemplo resolvido: FALSO (60 < 100) OU VERDADEIRO (VIP) → **VERDADEIRO**.",
+     "en": "Worked example: FALSE (60 < 100) OR TRUE (VIP) → **TRUE**."
+    }
+   ],
+   "explicacao": {
+    "pt": "OU: uma basta. E: todas precisam.",
+    "en": "OR: one is enough. AND: all are needed."
+   },
+   "id": "e-e-ou.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **D2**: **Grátis** se o valor for **100 ou mais** OU o cliente for **VIP**; senão, **Pago**. Copie até **D6**.",
+    "en": "In **D2**: **Free** if the amount is **100 or more** OR the customer is **VIP**; otherwise, **Paid**. Copy down to **D6**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Pedido",
+      "en": "Order"
+     },
+     "B1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "C1": {
+      "pt": "Cliente",
+      "en": "Customer"
+     },
+     "D1": {
+      "pt": "Frete",
+      "en": "Shipping"
+     },
+     "A2": "P1",
+     "B2": 120,
+     "C2": {
+      "pt": "Novo",
+      "en": "New"
+     },
+     "A3": "P2",
+     "B3": 60,
+     "C3": "VIP",
+     "A4": "P3",
+     "B4": 45,
+     "C4": {
+      "pt": "Novo",
+      "en": "New"
+     },
+     "A5": "P4",
+     "B5": 100,
+     "C5": {
+      "pt": "Antigo",
+      "en": "Regular"
+     },
+     "A6": "P5",
+     "B6": 99,
+     "C6": "VIP"
+    },
+    "editaveis": [
+     "D2:D6"
+    ],
+    "solucao": {
+     "D2": {
+      "pt": "=SE(OU(B2>=100;C2=\"VIP\");\"Grátis\";\"Pago\")",
+      "en": "=SE(OU(B2>=100;C2=\"VIP\");\"Free\";\"Paid\")"
+     }
+    },
+    "preencher": "D2:D6",
+    "variacoes": [
+     {
+      "B4": 300,
+      "C3": {
+       "pt": "Novo",
+       "en": "New"
+      }
+     }
+    ],
+    "numerosOk": [
+     100
+    ],
+    "chips": [
+     "SE(",
+     "OU(",
+     "E(",
+     "\"",
+     ">="
+    ],
+    "erros": [
+     {
+      "formula": {
+       "pt": "=SE(E(B2>=100;C2=\"VIP\");\"Grátis\";\"Pago\")",
+       "en": "=SE(E(B2>=100;C2=\"VIP\");\"Free\";\"Paid\")"
+      },
+      "fb": {
+       "pt": "Com E, o cliente precisaria ser VIP **e** gastar 100. A regra é **ou**.",
+       "en": "With AND, the customer would have to be VIP **and** spend 100. The rule is **or**."
+      }
+     },
+     {
+      "formula": {
+       "pt": "=SE(OU(B2>100;C2=\"VIP\");\"Grátis\";\"Pago\")",
+       "en": "=SE(OU(B2>100;C2=\"VIP\");\"Free\";\"Paid\")"
+      },
+      "fb": {
+       "pt": "O pedido de exatamente 100 também ganha frete grátis: use >=.",
+       "en": "An order of exactly 100 also gets free shipping: use >=."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "O teste é um OU com duas condições.",
+     "en": "The test is an OR with two conditions."
+    },
+    {
+     "pt": "VIP é texto: compare com C2=\"VIP\".",
+     "en": "VIP is text: compare with C2=\"VIP\"."
+    },
+    {
+     "pt": "Exemplo resolvido: **=SE(OU(B2>=100;C2=\"VIP\");\"Grátis\";\"Pago\")**.",
+     "en": "Worked example: **=IF(OR(B2>=100,C2=\"VIP\"),\"Free\",\"Paid\")**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Três funções numa fórmula só, e você leu de dentro para fora.",
+    "en": "Three functions in one formula, and you read it from the inside out."
+   },
+   "id": "e-e-ou.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Quando **=E(B2>0;B2<C2)** dá VERDADEIRO?",
+    "en": "When does **=AND(B2>0,B2<C2)** give TRUE?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Quando há estoque e ele está abaixo do mínimo",
+      "en": "When there's stock and it's below the minimum"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "As duas precisam valer: maior que zero e menor que o mínimo.",
+      "en": "Both must hold: more than zero and less than the minimum."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Quando o estoque é zero",
+      "en": "When the stock is zero"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Zero falha no B2>0, então o E dá FALSO.",
+      "en": "Zero fails B2>0, so AND gives FALSE."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Quando o estoque está acima do mínimo",
+      "en": "When the stock is above the minimum"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Acima do mínimo falha no B2<C2.",
+      "en": "Above the minimum fails B2<C2."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Leia cada condição em voz alta.",
+     "en": "Read each condition out loud."
+    },
+    {
+     "pt": "No E, as duas precisam ser verdadeiras.",
+     "en": "With AND, both must be true."
+    },
+    {
+     "pt": "Exemplo resolvido: B2 = 5 e C2 = 10 → 5 > 0 e 5 < 10 → **VERDADEIRO**: está acabando, mas ainda tem.",
+     "en": "Worked example: B2 = 5 and C2 = 10 → 5 > 0 and 5 < 10 → **TRUE**: it's running out, but there's still some."
+    }
+   ],
+   "explicacao": {
+    "pt": "E estreita (todas), OU alarga (qualquer uma).",
+    "en": "AND narrows (all), OR widens (any)."
+   },
+   "id": "e-e-ou.3"
+  }
+ ],
+ "diario": {
+  "pt": "E(cond1; cond2): todas verdadeiras. OU(cond1; cond2): pelo menos uma. Dentro do SE, viram o teste.",
+  "en": "AND(cond1, cond2): all true. OR(cond1, cond2): at least one. Inside IF, they become the test."
+ }
+}

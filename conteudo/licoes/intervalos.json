@@ -1,0 +1,289 @@
+{
+ "id": "intervalos",
+ "mundo": "02",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Intervalos",
+  "en": "Ranges"
+ },
+ "seo": {
+  "slug": "intervalo-de-celulas-excel",
+  "titulo": {
+   "pt": "Intervalo de células no Excel: o que é A1:A5 (aula grátis)",
+   "en": "Cell ranges in Excel: what A1:A5 means (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a ler e escrever intervalos de células (B2:B6, A1:C3), contar quantas células eles têm e usá-los numa soma. Aula grátis com exercícios práticos.",
+   "en": "Learn to read and write cell ranges (B2:B6, A1:C3), count how many cells they hold and use them in a sum. Free lesson with hands-on exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Para falar de várias células de uma vez, use um **intervalo**: a primeira célula, **dois-pontos**, a última. **B2:B6** são as cinco células de B2 até B6.",
+    "en": "To talk about several cells at once, use a **range**: the first cell, a **colon**, the last. **B2:B6** is the five cells from B2 to B6."
+   },
+   "titulo": {
+    "pt": "Do primeiro ao último",
+    "en": "From first to last"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Intervalo",
+     "en": "Range"
+    },
+    "def": {
+     "pt": "Um bloco de células, escrito como canto:canto (B2:B6, A1:C3).",
+     "en": "A block of cells, written as corner:corner (B2:B6, A1:C3)."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "O intervalo pode ser um retângulo: **A1:C3** vai do canto de cima à esquerda (A1) ao de baixo à direita (C3): 3 colunas × 3 linhas = 9 células.",
+    "en": "A range can be a rectangle: **A1:C3** goes from the top-left corner (A1) to the bottom-right (C3): 3 columns × 3 rows = 9 cells."
+   },
+   "titulo": {
+    "pt": "Retângulos",
+    "en": "Rectangles"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Intervalos brilham com funções. **=SOMA(B2:B6)** soma o intervalo inteiro, sem escrever B2+B3+B4+B5+B6. No Mundo 03 você vai fundo nas funções.",
+    "en": "Ranges shine with functions. **=SUM(B2:B6)** adds the whole range, without writing B2+B3+B4+B5+B6. In World 03 you'll dig into functions."
+   },
+   "titulo": {
+    "pt": "Um gostinho de SOMA",
+    "en": "A taste of SUM"
+   },
+   "quem": "hazel",
+   "formula": "=SOMA(B2:B6)"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quantas células tem o intervalo **B2:C5**?",
+    "en": "How many cells are in the range **B2:C5**?"
+   },
+   "valor": 8,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 2,
+     "fb": {
+      "pt": "Esse é o número de colunas. Faltou multiplicar pelas 4 linhas.",
+      "en": "That's the number of columns. Multiply by the 4 rows."
+     }
+    },
+    {
+     "valor": 4,
+     "fb": {
+      "pt": "Esse é o número de linhas. São 2 colunas: multiplique.",
+      "en": "That's the number of rows. There are 2 columns: multiply."
+     }
+    },
+    {
+     "valor": 6,
+     "fb": {
+      "pt": "Da linha 2 à 5 são 4 linhas (2, 3, 4 e 5), não 3.",
+      "en": "Rows 2 to 5 are 4 rows (2, 3, 4 and 5), not 3."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Conte as colunas (de B a C) e as linhas (de 2 a 5).",
+     "en": "Count the columns (B to C) and the rows (2 to 5)."
+    },
+    {
+     "pt": "Colunas × linhas.",
+     "en": "Columns × rows."
+    },
+    {
+     "pt": "Exemplo resolvido: 2 colunas (B, C) × 4 linhas (2, 3, 4, 5) = **8** células.",
+     "en": "Worked example: 2 columns (B, C) × 4 rows (2, 3, 4, 5) = **8** cells."
+    }
+   ],
+   "explicacao": {
+    "pt": "Um intervalo é um retângulo: colunas × linhas.",
+    "en": "A range is a rectangle: columns × rows."
+   },
+   "id": "intervalos.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual célula **não** está no intervalo **B2:D4**?",
+    "en": "Which cell is **not** in the range **B2:D4**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "E3",
+      "en": "E3"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A coluna E passa da D, o limite do intervalo.",
+      "en": "Column E goes past D, the edge of the range."
+     }
+    },
+    {
+     "texto": {
+      "pt": "C3",
+      "en": "C3"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "C está entre B e D; 3 está entre 2 e 4. Está dentro.",
+      "en": "C is between B and D; 3 is between 2 and 4. It's inside."
+     }
+    },
+    {
+     "texto": {
+      "pt": "D4",
+      "en": "D4"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "D4 é o canto de baixo à direita: está dentro.",
+      "en": "D4 is the bottom-right corner: it's inside."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A letra tem que estar entre B e D.",
+     "en": "The letter must be between B and D."
+    },
+    {
+     "pt": "O número tem que estar entre 2 e 4.",
+     "en": "The number must be between 2 and 4."
+    },
+    {
+     "pt": "Exemplo resolvido: E3 tem a linha certa, mas a coluna E fica fora de B a D. **E3** está fora.",
+     "en": "Worked example: E3 has the right row, but column E falls outside B to D. **E3** is outside."
+    }
+   ],
+   "explicacao": {
+    "pt": "Dentro do intervalo = coluna entre as letras e linha entre os números.",
+    "en": "Inside the range = column between the letters and row between the numbers."
+   },
+   "id": "intervalos.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **B7**, some o estoque de B2 a B6 usando **SOMA** com um intervalo.",
+    "en": "In **B7**, add up the stock from B2 to B6 using **SUM** with a range."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 2,
+    "linhas": 7,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": 12,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": 20,
+     "A4": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B4": 35,
+     "A5": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B5": 8,
+     "A6": {
+      "pt": "Girassol",
+      "en": "Sunflower"
+     },
+     "B6": 40,
+     "A7": {
+      "pt": "Total",
+      "en": "Total"
+     }
+    },
+    "editaveis": [
+     "B7"
+    ],
+    "solucao": {
+     "B7": "=SOMA(B2:B6)"
+    },
+    "variacoes": [
+     {
+      "B3": 1
+     }
+    ],
+    "exige": {
+     "funcao": "SUM"
+    },
+    "chips": [
+     "SOMA(",
+     ":"
+    ],
+    "erros": [
+     {
+      "formula": "=SOMA(B2;B6)",
+      "fb": {
+       "pt": "Com ponto e vírgula você somou só B2 e B6. Para o bloco inteiro, use dois-pontos: B2:B6.",
+       "en": "With a semicolon you added only B2 and B6. For the whole block, use a colon: B2:B6."
+      }
+     },
+     {
+      "formula": "=SOMA(B2,B6)",
+      "fb": {
+       "pt": "Com vírgula você somou só B2 e B6. Para o bloco inteiro, use dois-pontos: B2:B6.",
+       "en": "With a comma you added only B2 and B6. For the whole block, use a colon: B2:B6."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "SOMA recebe o intervalo entre parênteses.",
+     "en": "SUM takes the range in brackets."
+    },
+    {
+     "pt": "O intervalo vai da primeira à última célula, com dois-pontos.",
+     "en": "The range goes from the first to the last cell, with a colon."
+    },
+    {
+     "pt": "Exemplo resolvido: B7 = **=SOMA(B2:B6)**, que dá 115.",
+     "en": "Worked example: B7 = **=SUM(B2:B6)**, which gives 115."
+    }
+   ],
+   "explicacao": {
+    "pt": "Dois-pontos = “até”. Ponto e vírgula = “e”.",
+    "en": "Colon = “through”. Semicolon (or comma) = “and”."
+   },
+   "id": "intervalos.3"
+  }
+ ],
+ "diario": {
+  "pt": "Intervalo: primeira:última (B2:B6). Retângulo de colunas × linhas. Dois-pontos é “até”; ponto e vírgula separa argumentos.",
+  "en": "Range: first:last (B2:B6). A rectangle of columns × rows. The colon means “through”; the semicolon (or comma) separates arguments."
+ }
+}
