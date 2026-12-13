@@ -37,7 +37,8 @@ async function rodada(b, tam, lang, reduzir) {
   await p.goto(`${BASE}?lang=${lang}`);
   await p.waitForSelector('.cartao-jornada');
   await print('1-capa');
-  await p.locator('.lista-mundos').scrollIntoViewIfNeeded();
+  // mapa: a aba Resumo da pasta de trabalho, com os 14 mundos
+  await p.locator('.aba').first().click();
   await print('2-mapa');
 
   await p.goto(`${BASE}?lang=${lang}#/licao/${LICAO}`);

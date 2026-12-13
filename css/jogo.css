@@ -106,7 +106,7 @@ hr { border: 0; border-top: 1px solid var(--linha); margin: 1rem 0; }
 .cena-hazel-pos { position: absolute; left: var(--x); top: var(--y); width: min(124px, 30%); transform: translate(-50%, -96%); transition: left .8s, top .8s; }
 .hazel-vivo { width: 100%; height: auto; display: block; overflow: visible; }
 
-.cartao-jornada { background: var(--branco); border-radius: 24px; padding: 1.6rem; box-shadow: var(--sombra); display: flex; flex-direction: column; gap: .4rem; border: 1px solid var(--linha); }
+.inicio .cartao-jornada { background: var(--branco); border-radius: 24px; padding: 1.6rem; box-shadow: var(--sombra); display: flex; flex-direction: column; gap: .4rem; border: 1px solid var(--linha); }
 .cartao-jornada h2 { font-size: 1.6rem; margin-bottom: .6rem; }
 .nivel-linha { margin-top: 1rem; }
 .nivel-linha p { margin: 0 0 .3rem; }
@@ -630,3 +630,176 @@ html.alto-contraste .btn.alt, html.alto-contraste .opcao, html.alto-contraste .a
   .topo, .pagina-cert > :not(.certificado), .foco-rodape { display: none !important; }
   .certificado { border-color: #000; }
 }
+
+/* =====================================================================
+   Pasta de trabalho: o jogo inteiro como uma janela do Excel
+   barra de título (topo) → guias da faixa de opções → grupos da faixa → caixa de nome e fx (fala da Hazel)
+   → planilha do mundo com a Hazel como imagem flutuante → abas dos mundos → barra de status
+   ===================================================================== */
+.nome-arquivo { font: 600 .88rem var(--mono); color: rgba(251,243,228,.78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.nome-arquivo span { color: var(--rosa); }
+.guias { background: #1D3A29; border-top: 1px solid rgba(251,243,228,.08); }
+.guias-lista { list-style: none; margin-block: 0; padding: 0; display: flex; gap: .15rem; overflow-x: auto; scrollbar-width: none; }
+.guias-lista::-webkit-scrollbar { display: none; }
+.guia { display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; padding: .35rem .8rem; color: rgba(251,243,228,.86); text-decoration: none; font: 700 .88rem var(--titulo);
+  border-bottom: 3px solid transparent; white-space: nowrap; }
+.guia .ic { width: 17px; height: 17px; }
+.guia:hover { color: #fff; background: rgba(251,243,228,.07); }
+.guia[aria-current="page"] { color: #fff; border-bottom-color: var(--rosa); background: rgba(251,243,228,.06); }
+.guia .contagem { background: var(--rosa); color: var(--abismo); border-radius: 999px; min-width: 1.3rem; padding: 0 .35rem; font-size: .75rem; text-align: center; }
+.guia:focus-visible { outline-color: var(--rosa); outline-offset: -3px; }
+
+.pasta { margin-top: 1.1rem; margin-bottom: 1.5rem; background: var(--branco); border: 1px solid #C9BFA6; border-radius: 12px; box-shadow: var(--sombra); overflow: hidden; }
+/* grupos da faixa de opções */
+.faixa-opcoes { display: flex; align-items: stretch; background: #FBF8F0; border-bottom: 1px solid #DCD2BB; overflow-x: auto; scrollbar-width: thin; }
+.fo-grupo { display: flex; flex-direction: column; padding: .7rem 1rem .25rem; border-right: 1px solid #E2D9C4; min-width: 0; flex: none; }
+.fo-corpo { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: .3rem; }
+.fo-rot { margin: .35rem 0 0; text-align: center; font: 600 .74rem var(--texto); color: var(--tinta-2); letter-spacing: .02em; }
+.fo-grupo.cartao-jornada { width: 340px; }
+.cartao-jornada .kicker { margin: 0; }
+.cartao-jornada h2 { font-size: 1.15rem; margin: 0 0 .2rem; }
+.cartao-jornada .btn { align-self: flex-start; }
+.fo-progresso { width: 230px; }
+.fo-nivel { margin: 0; font-size: .95rem; }
+.fo-progresso .small { margin: 0; font-size: .82rem; }
+.fo-revisao .fo-corpo { flex-direction: row; gap: .35rem; align-items: stretch; }
+.fo-botao { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; width: 108px; min-height: 76px; padding: .45rem .3rem; border-radius: 8px; border: 1px solid transparent;
+  text-decoration: none; color: var(--tinta); text-align: center; font: 700 .84rem/1.2 var(--titulo); }
+.fo-botao .ic { width: 28px; height: 28px; color: var(--rosa-tx); }
+.fo-botao small { display: block; font: 400 .74rem var(--texto); color: var(--tinta-2); margin-top: .15rem; }
+.fo-botao:hover { background: #F0E9D8; border-color: #DCD2BB; }
+.fo-meta { width: 200px; border-right: 0; }
+.fo-meta-campo label { display: block; font: 700 .84rem var(--titulo); margin-bottom: .25rem; }
+.fo-meta-campo select { width: 100%; min-height: 40px; border-radius: 6px; border: 1px solid #BDB29A; background: #fff; font: inherit; font-size: .9rem; padding: 0 .4rem; color: var(--tinta); }
+.fo-meta-campo .small { margin: .25rem 0 0; font-size: .78rem; }
+.pasta .faixa-cert { display: block; margin: 0; border-radius: 0; }
+
+/* caixa de nome + fx: a fala da Hazel aparece aqui, como uma fórmula */
+.barra-formula { display: flex; align-items: stretch; border-bottom: 1px solid #DCD2BB; background: #fff; min-height: 46px; }
+.bf-nome { display: flex; align-items: center; justify-content: center; width: 112px; flex: none; border-right: 1px solid #DCD2BB; font: 600 .9rem var(--mono); color: var(--tinta); background: #FBF8F0; }
+.bf-fx { display: flex; align-items: center; padding: 0 .75rem; font: italic 700 1rem Georgia, serif; color: var(--tinta-2); border-right: 1px solid #E6DECB; }
+.bf-fala { margin: 0; padding: .55rem .9rem; display: flex; align-items: baseline; gap: .55rem; min-width: 0; font-size: 1rem; line-height: 1.45; }
+.bf-hazel { display: none; }
+.bf-quem { flex: none; font: 700 .72rem var(--titulo); letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--turq-tx); border-radius: 4px; padding: .1rem .4rem; }
+.bf-txt::after { content: ''; display: inline-block; width: 2px; height: 1.05em; background: var(--rosa-tx); margin-left: 2px; vertical-align: -2px; animation: piscar 1s steps(1) infinite; }
+@keyframes piscar { 50% { opacity: 0; } }
+
+/* a planilha do mundo */
+.area-folha { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 230px; background:
+  linear-gradient(#EAE3D2 1px, transparent 1px) 0 0 / 100% 34px, #fff; min-height: 340px; }
+.painel-folha { padding: 0 0 1rem; min-width: 0; }
+.painel-folha.entra { animation: trocar-aba .28s ease-out both; }
+@keyframes trocar-aba { from { transform: translateX(14px); } to { transform: none; } }
+.painel-folha:focus-visible { outline-offset: -3px; }
+.folha-abertura, .aviso-protegida { margin: 0; padding: .6rem 1rem .6rem 3.1rem; font-size: .95rem; color: var(--tinta-2); background: #fff; border-bottom: 1px solid #EAE3D2; }
+.aviso-protegida { color: var(--ambar-tx); background: var(--ambar-claro); }
+.tabfolha { border-collapse: collapse; width: 100%; font-size: .97rem; background: #fff; }
+.tabfolha td, .tabfolha th { border: 1px solid #E3DBC8; padding: .5rem .7rem; text-align: left; height: 2.6rem; vertical-align: middle; }
+.tabfolha .letras td { background: #F1EDE2; color: #59625B; font: 600 .78rem var(--mono); text-align: center; height: 1.6rem; padding: .1rem; }
+.tabfolha .letras .canto { background: #E7E1D2; }
+.tabfolha .num-lin { width: 2.6rem; background: #F1EDE2; color: #59625B; font: 600 .78rem var(--mono); text-align: center; padding: .1rem; }
+.tabfolha thead tr:not(.letras) th { background: #F7F4EC; font: 700 .86rem var(--titulo); color: var(--tinta); }
+.tabfolha tbody th { font-weight: 400; }
+.tabfolha .num { text-align: right; font-family: var(--mono); font-size: .9rem; }
+.cel-link { color: var(--tinta); text-decoration: none; font: 700 1rem var(--texto); background: none; border: 0; padding: .2rem 0; cursor: pointer; text-align: left; min-height: 32px; display: inline-flex; align-items: center; }
+.cel-link:hover { color: var(--rosa-tx); text-decoration: underline; }
+.cel-trancada { color: #69716B; }
+.tag-desafio { color: var(--ambar-tx); }
+.tabfolha tbody tr:hover td:not(.num-lin), .tabfolha tbody tr:hover th { background: #F6FAF6; }
+/* célula ativa: borda verde grossa e a alça de preenchimento no canto, como a seleção do Excel */
+.celula-ativa { position: relative; box-shadow: inset 0 0 0 2px #217346; background: #F1F8F3 !important; }
+.celula-ativa::after { content: ''; position: absolute; right: -4px; bottom: -4px; width: 7px; height: 7px; background: #217346; border: 1px solid #fff; z-index: 1; }
+.celula-ativa .cel-link { color: #1A5C38; }
+/* formatação condicional da coluna Situação */
+.fc { display: inline-block; padding: .15rem .55rem; border-radius: 4px; font: 700 .84rem var(--texto); white-space: nowrap; }
+.fc-feita { background: #C6EFCE; color: #0B5D2A; }
+.fc-proxima { background: #FFEB9C; color: #6B4A00; }
+.fc-livre { background: #E2EFDA; color: #2F5222; }
+.fc-trancada { background: #EDEBE6; color: #5D635E; }
+.estrela { color: #A26B00; font-size: 1.1rem; }
+.lin-total th, .lin-total td { background: #FBF8F0; font-weight: 700; border-top: 2px solid #9FB8A6; }
+/* barras de dados no resumo */
+.barra-dados { display: block; position: relative; height: 1.7rem; border-radius: 3px; background: #F3F0E8; overflow: hidden; min-width: 8rem; }
+.barra-dados::before { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--p); background: linear-gradient(90deg, #63BE7B, #A9DDB5); }
+.barra-dados span { position: relative; display: block; padding: .15rem .5rem; font: 700 .84rem var(--texto); color: #173B24; }
+.lin-trancada .cel-link { color: #5F665F; font-weight: 400; }
+.protegida td { color: #5F665F; }
+/* Hazel como imagem flutuante, com as alças de seleção do Excel */
+.imagem-flutuante { position: relative; align-self: start; margin: 2.4rem 1.2rem 1rem 0; border: 1px solid #217346; background: rgba(255,255,255,.6); aspect-ratio: 1; }
+.imagem-flutuante .hazel-vivo { display: block; width: 100%; height: auto; }
+.alca { position: absolute; width: 9px; height: 9px; background: #fff; border: 1px solid #217346; border-radius: 50%; }
+.alca.nw { left: -5px; top: -5px; } .alca.n { left: calc(50% - 5px); top: -5px; } .alca.ne { right: -5px; top: -5px; } .alca.e { right: -5px; top: calc(50% - 5px); }
+.alca.se { right: -5px; bottom: -5px; } .alca.s { left: calc(50% - 5px); bottom: -5px; } .alca.sw { left: -5px; bottom: -5px; } .alca.w { left: -5px; top: calc(50% - 5px); }
+
+/* abas dos mundos */
+.abas { display: flex; align-items: stretch; gap: .2rem; background: #EFEAE0; border-top: 1px solid #CFC5AE; padding: 0 .4rem; }
+.abas-rolar { flex: none; width: 32px; min-height: 40px; border: 0; background: none; color: var(--tinta-2); cursor: pointer; font-size: .8rem; border-radius: 4px; }
+.abas-rolar:hover { background: #E2DCCD; }
+.abas-lista { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1; }
+.abas-lista::-webkit-scrollbar { display: none; }
+.aba { flex: none; display: inline-flex; align-items: center; gap: .35rem; min-height: 40px; padding: .3rem .85rem; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #3E4740;
+  font: 600 .88rem var(--texto); cursor: pointer; white-space: nowrap; position: relative; }
+.aba:hover { background: #E4DED0; }
+.aba-n { font: 600 .74rem var(--mono); color: #5D665F; }
+.aba[aria-selected="true"] { background: #fff; color: #17532F; font-weight: 700; border-bottom-color: #217346; box-shadow: 0 -1px 0 #CFC5AE, 1px 0 0 #CFC5AE, -1px 0 0 #CFC5AE; }
+.aba-completa .aba-rot::after { content: ' ✓'; color: #1F7A4D; }
+.aba-protegida { color: #5D635E; }
+.aba:focus-visible { outline-offset: -3px; }
+.barra-status { display: flex; align-items: center; gap: 1.2rem; padding: .2rem .9rem; background: #217346; color: #fff; font-size: .82rem; min-height: 32px; }
+.st-pronto { display: inline-flex; align-items: center; gap: .4rem; }
+.st-pronto i { width: 8px; height: 8px; border-radius: 50%; background: #A9F0C0; }
+.st-calc { margin-left: auto; display: flex; gap: 1.1rem; }
+.st-zoom { display: inline-flex; gap: 2px; }
+.st-zoom button { min-height: 26px; min-width: 44px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; font: 600 .78rem var(--mono); border-radius: 3px; cursor: pointer; }
+.st-zoom button[aria-pressed="true"] { background: #fff; color: #17532F; }
+.st-zoom button:focus-visible { outline-color: #fff; }
+html.sem-movimento .painel-folha.entra, html.sem-movimento .bf-txt::after { animation: none; }
+
+@media (max-width: 900px) {
+  .area-folha { grid-template-columns: minmax(0, 1fr); }
+  .imagem-flutuante { display: none; }
+  .bf-hazel { display: block; flex: none; width: 46px; height: 46px; align-self: center; margin-left: .5rem; border-radius: 50%; overflow: hidden; background: #F3E9D2; box-shadow: inset 0 0 0 2px #2F5D46; }
+  .bf-hazel .hazel-vivo { width: 100%; height: 100%; display: block; }
+}
+@media (max-width: 640px) {
+  .nome-arquivo { display: none; }
+  .guia { padding: .35rem .6rem; font-size: .84rem; }
+  .pasta { margin: .6rem .5rem 1rem; width: auto; border-radius: 10px; }
+  .fo-grupo { padding: .55rem .75rem .2rem; }
+  .fo-grupo.cartao-jornada { width: min(300px, 78vw); }
+  .cartao-jornada .btn { align-self: stretch; }
+  .fo-progresso { width: 200px; }
+  .bf-nome { width: 74px; font-size: .8rem; }
+  .bf-fx { padding: 0 .45rem; }
+  .bf-fala { padding: .45rem .6rem; font-size: .93rem; flex-wrap: wrap; row-gap: .1rem; }
+  .tabfolha td, .tabfolha th { padding: .4rem .5rem; height: 2.5rem; }
+  .tabfolha .col-extra { display: none; }
+  .tabfolha .num-lin { width: 2rem; }
+  .folha-abertura, .aviso-protegida { padding-left: 2.4rem; font-size: .9rem; }
+  .so-largo { display: none; }
+  .bf-quem { display: none; }
+  .bf-nome { width: 64px; }
+  .area-folha { min-height: 0; }
+  .abas { position: sticky; bottom: 0; z-index: 5; }
+  .abas-rolar { display: none; }
+  .barra-status { gap: .6rem; }
+  .st-calc span:last-child { display: none; }
+}
+
+/* lição dentro da mesma janela: barra de título verde-escura, barra de progresso verde do Excel
+   e a fala da Hazel como uma barra de fórmulas (fx), com a Hazel viva no lugar da caixa de nome */
+.foco-topo { background: rgba(24,45,33,.97); color: var(--rosa-claro); border-bottom: 0; }
+.foco-topo .voltar-cf { color: var(--rosa-claro); }
+.foco-x { border-color: rgba(251,243,228,.3); color: var(--rosa-claro); }
+.foco-x:hover { background: rgba(251,243,228,.12); }
+.foco-titulo { color: #fff; }
+.foco-jogo { color: var(--rosa); }
+.foco-cont { color: rgba(251,243,228,.85); font-family: var(--mono); font-weight: 600; }
+.foco-topo .foco-barra { background: #2D4A38; }
+.foco-topo .foco-barra i { background: linear-gradient(90deg, #63BE7B, #217346); }
+.foco .fala-balao { border-radius: 4px; border-color: #CFC5AE; padding: .65rem 1rem .75rem 3.2rem; box-shadow: 0 1px 0 rgba(24,45,33,.05); }
+.foco .fala-balao::before { content: 'fx'; left: 0; top: 0; bottom: 0; width: 2.4rem; height: auto; transform: none; display: flex; align-items: center; justify-content: center;
+  border: 0; border-right: 1px solid #E6DECB; background: #FBF8F0; font: italic 700 1rem Georgia, serif; color: var(--tinta-2); }
+.foco .fala-quem { display: inline-block; color: #fff; background: var(--turq-tx); border-radius: 4px; padding: .05rem .4rem; font-size: .7rem; }
+.foco .fala-tamia .fala-quem { background: var(--rosa-tx); }
+.foco .fala .retrato { border-radius: 6px; }
