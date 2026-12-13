@@ -77,6 +77,7 @@ function montarTopo() {
   limpar(topo).append(h('div', { class: 'envelope topo-linha' },
     h('a', { class: 'voltar-cf', href: '/code-fauna/', 'aria-label': L('Voltar para a Code Fauna', 'Back to Code Fauna') }, h('span', { 'aria-hidden': 'true' }, '<'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
     h('a', { class: 'marca', href: '#/', 'aria-label': 'Squirrel.sheet' }, s('svg', { viewBox: '0 0 64 64', class: 'marca-icone', 'aria-hidden': 'true' }, s('use', { href: '#icone-app' })), h('span', { class: 'marca-txt', 'aria-hidden': 'true' }, 'Squirrel', h('b', {}, '.sheet'))),
+    h('span', { class: 'nome-arquivo', 'aria-hidden': 'true' }, L('Armazém da Hazel', 'Hazel\'s storehouse'), h('span', {}, '.xlsx')),
     h('div', { class: 'controles' },
       h('span', { class: 'pilula xp-pil', title: 'XP' }, h('b', {}, String(st.xp || 0)), ' XP'),
       h('span', { class: 'pilula seq-pil', title: L('Dias seguidos', 'Day streak') }, s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', class: 'ic' }, s('path', { d: 'M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-4 2-5 0 2 1 3 2 3 0-4-1-6 1-9z', fill: 'currentColor' })),
@@ -86,7 +87,19 @@ function montarTopo() {
         s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', class: 'ic' }, s('path', { d: 'M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4L10.7 6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.3 2.5h4l.3-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4z', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linejoin': 'round' }))),
       botaoConta(),
       h('div', { class: 'idioma', role: 'group', 'aria-label': 'Idioma / Language' },
-        ['pt', 'en'].map(l => h('button', { type: 'button', 'aria-pressed': String(getLang() === l), onclick: () => trocarIdioma(l) }, l.toUpperCase()))))));
+        ['pt', 'en'].map(l => h('button', { type: 'button', 'aria-pressed': String(getLang() === l), onclick: () => trocarIdioma(l) }, l.toUpperCase()))))),
+    faixaGuias());
+}
+
+// Guias da faixa de opções: a navegação do jogo como as guias do Excel (Página Inicial, Revisão, Caderno...)
+function faixaGuias() {
+  const tela = ((location.hash || '').match(/^#\/([\w-]+)/) || [])[1] || '';
+  const devidas = C ? itensDevidos(C).length : 0;
+  const guias = [['', 'inicio', L('Página Inicial', 'Home')], ['revisao', 'revisao', L('Revisão', 'Review')], ['caderno', 'caderno', L('Caderno', 'Notebook')],
+    ['colecao', 'colecao', L('Coleção', 'Collection')], ['diagnostico', 'diagnostico', L('Diagnóstico', 'Placement')], ['certificado', 'certificado', L('Certificado', 'Certificate')]];
+  return h('nav', { class: 'guias', 'aria-label': L('Guias do jogo', 'Game tabs') }, h('ul', { class: 'envelope guias-lista' }, guias.map(([rota, ic, rot]) =>
+    h('li', {}, h('a', { class: 'guia', href: `#/${rota}`, 'aria-current': tela === rota ? 'page' : null }, icone(ic), h('span', {}, rot),
+      rota === 'revisao' && devidas ? h('span', { class: 'contagem' }, String(Math.min(devidas, 5)), h('span', { class: 'visualmente-oculto' }, L(' para hoje', ' due today'))) : null)))));
 }
 
 function abrirAjustes() {
@@ -114,130 +127,236 @@ function abrirAjustes() {
   dlg.showModal();
 }
 
-// ---------- cena do início: o armazém como uma planilha gigante com os 14 mundos ----------
-// Cada mundo é uma célula numa prateleira; o caminho acende conforme os mundos são concluídos e a Hazel pula até o mundo atual.
-// Quatro prateleiras, uma por ato (Descobrir, Construir, Investigar, Entregar), lidas em zigue-zague como uma trilha.
-const NOS = (() => {
-  const filas = [[4, 92], [4, 168], [3, 244], [3, 320]];
-  const out = [];
-  filas.forEach(([n, y], f) => {
-    const xs = Array.from({ length: n }, (_, k) => 96 + k * (n === 4 ? 112 : 150));
-    (f % 2 ? xs.reverse() : xs).forEach(x => out.push([x, y]));
-  });
-  return out;
-})();
-function cenaInicio() {
-  const atual = proxima();
-  const mAtual = atual ? mundoDe(atual) : C.mundos.filter(m => m.jogavel).pop();
-  const kAtual = C.mundos.indexOf(mAtual);
-  const svg = s('svg', { viewBox: '0 0 500 360', class: 'cena-mapa', 'aria-hidden': 'true' });
-  // papel quadriculado com cabeçalho de colunas e números de linha, como numa planilha
-  for (let x = 30; x < 500; x += 47) svg.append(s('path', { class: 'grade-fundo', d: `M${x} 0V360` }));
-  for (let y = 24; y < 360; y += 24) svg.append(s('path', { class: 'grade-fundo', d: `M0 ${y}H500` }));
-  svg.append(s('rect', { class: 'cabecalho', x: 0, y: 0, width: 500, height: 24 }), s('rect', { class: 'cabecalho', x: 0, y: 0, width: 30, height: 360 }));
-  'ABCDEFGHIJ'.split('').forEach((c, k) => svg.append(s('text', { class: 'cab-txt', x: 30 + k * 47 + 20, y: 16 }, c)));
-  for (let k = 1; k <= 14; k++) svg.append(s('text', { class: 'cab-txt', x: 10, y: 24 * k + 16 }, String(k)));
-  // prateleiras de madeira sob cada fila
-  [92, 168, 244, 320].forEach(y => svg.append(s('rect', { class: 'prateleira-sombra', x: 44, y: y + 20, width: 444, height: 7, rx: 3 }), s('rect', { class: 'prateleira', x: 44, y: y + 17, width: 444, height: 6, rx: 3 })));
-  // caminho entre os mundos
-  for (let k = 0; k < NOS.length - 1; k++) {
-    const [x1, y1] = NOS[k], [x2, y2] = NOS[k + 1];
-    const m = C.mundos[k];
-    const feito = m.jogavel && [...m.licoes, m.desafio].every(feita);
-    const d = y1 === y2 ? `M${x1} ${y1}H${x2}` : `M${x1} ${y1}C${x1 + (x1 > 250 ? 46 : -46)} ${y1} ${x2 + (x2 > 250 ? 46 : -46)} ${y2} ${x2} ${y2}`;
-    svg.append(s('path', { d, class: `caminho ${feito ? 'aceso' : ''}` }));
-  }
-  C.mundos.forEach((m, k) => {
-    const [x, y] = NOS[k];
-    const ids = m.jogavel ? [...m.licoes, m.desafio] : [];
-    const n = ids.filter(feita).length;
-    const completo = m.jogavel && n === ids.length;
-    const g = s('g', { class: `no-mundo ${completo ? 'completo' : ''} ${k === kAtual ? 'atual' : ''} ${m.jogavel ? '' : 'travado'}`, transform: `translate(${x} ${y})` });
-    g.append(s('rect', { class: 'base', x: -17, y: -17, width: 34, height: 34, rx: 5 }), s('use', { href: `#g${m.numero}`, x: -10, y: -11, width: 20, height: 20 }),
-      s('text', { class: 'num', x: 0, y: 13.5, 'text-anchor': 'middle' }, m.numero));
-    if (m.jogavel && !completo && n) g.append(s('rect', { class: 'anel', x: -21, y: -21, width: 42, height: 42, rx: 8, pathLength: 100, 'stroke-dasharray': `${(n / ids.length) * 100} 100` }));
-    svg.append(g);
-  });
-  const hazel = hazelVivo('cena-hazel');
-  const [hx, hy] = NOS[Math.max(0, kAtual)];
-  const caixa = h('div', { class: 'cena', 'aria-hidden': 'true' }, svg,
-    h('div', { class: 'cena-hazel-pos', style: `--x:${((hx + (hx < 250 ? 42 : -42)) / 500) * 100}%;--y:${((hy + 18) / 360) * 100}%` }, hazel),
-    ...Array.from({ length: 5 }, (_, k) => h('i', { class: `folha f${k}` })));
-  caixa.addEventListener('pointerenter', () => reagir(hazel, 'feliz'));
-  return caixa;
+// ---------- início: o jogo inteiro é uma pasta de trabalho do Excel ----------
+// Faixa de opções com os grupos (Jornada, Progresso, Revisão, Meta), caixa de nome e barra de fórmulas com a fala da Hazel,
+// uma aba por mundo no rodapé (a primeira é o Resumo) e a barra de status com contagem e soma, como no Excel.
+// Os mundos que ainda não chegaram são abas protegidas: dá para abrir e ver o que vão ensinar.
+const COLS = ['A', 'B', 'C', 'D', 'E'];
+let abaAtual = null;
+
+const minutosDe = id => C.licoes[id].minutos || 0;
+const statusDe = (id, prox) => feita(id) ? 'feita' : id === prox ? 'proxima' : liberada(id) ? 'livre' : 'trancada';
+const ROT_STATUS = { feita: ['✓ Concluída', '✓ Done'], proxima: ['▶ Próxima', '▶ Up next'], livre: ['Liberada', 'Unlocked'], trancada: ['Trancada', 'Locked'] };
+
+// Barra de fórmulas: caixa de nome + fx + a fala da Hazel. O texto "digita" sozinho (fica parado com menos movimento).
+function barraFormula() {
+  const nome = h('output', { class: 'bf-nome', 'aria-label': L('Caixa de nome', 'Name box') }, 'A1');
+  const vivo = h('span', { class: 'bf-txt', 'aria-hidden': 'true' });
+  const leitor = h('span', { class: 'visualmente-oculto' });
+  const mini = h('span', { class: 'bf-hazel', 'aria-hidden': 'true' }, hazelVivo('no-retrato'));
+  mini.firstChild.setAttribute('viewBox', '50 26 140 140');
+  const bloco = h('div', { class: 'barra-formula' }, nome,
+    h('span', { class: 'bf-fx', 'aria-hidden': 'true' }, 'fx'), mini,
+    h('p', { class: 'bf-fala' }, h('span', { class: 'bf-quem' }, 'Hazel'), vivo, leitor));
+  bloco.hazel = mini.firstChild;
+  let timer = null;
+  bloco.mostrar = (endereco, texto) => {
+    nome.textContent = endereco;
+    leitor.textContent = texto;
+    clearInterval(timer);
+    if (document.documentElement.classList.contains('sem-movimento')) { vivo.textContent = texto; return; }
+    let i = 0; vivo.textContent = '';
+    timer = setInterval(() => { i += 2; vivo.textContent = texto.slice(0, i); if (i >= texto.length) clearInterval(timer); }, 18);
+  };
+  return bloco;
 }
 
-// ---------- tela inicial + mapa ----------
-function telaInicio() {
+function grupo(rotulo, classe, ...conteudo) {
+  return h('section', { class: `fo-grupo ${classe}`, 'aria-label': rotulo }, h('div', { class: 'fo-corpo' }, ...conteudo), h('p', { class: 'fo-rot', 'aria-hidden': 'true' }, rotulo));
+}
+
+function faixaOpcoes(prox) {
   const st = E.estado();
-  const prox = proxima();
   const def = prox ? C.licoes[prox] : null;
   const m = prox ? mundoDe(prox) : null;
   const nv = nivelPorXP(st.xp || 0);
   const feitas = totalFeitas();
   const comecou = feitas > 0 || Object.values(st.licoes).some(l => l.passo > 0);
   const devidas = itensDevidos(C).length;
-  const conq = calcularConquistas(C, st);
-
-  const cartao = h('section', { class: 'cartao-jornada', 'aria-labelledby': 'jr-t' },
+  const jornada = grupo(L('Jornada', 'Journey'), 'cartao-jornada',
     def ? h('p', { class: 'kicker' }, `${rotuloMundo(m)} · ${def.tipo === 'desafio' ? L('Desafio', 'Challenge') : L(`uns ${def.minutos} min`, `about ${def.minutos} min`)}`) : h('p', { class: 'kicker' }, L('Mundos 01 a 04 concluídos', 'Worlds 01 to 04 complete')),
     h('h2', { id: 'jr-t' }, def ? tx(def.titulo) : L('Você chegou ao fim do que já está no ar!', 'You reached the end of what is live!')),
-    def ? h('a', { class: 'btn primario grande', href: `#/licao/${prox}` }, comecou ? L('Continuar a jornada', 'Continue the journey') : L('Começar a jornada', 'Start the journey'))
-      : h('a', { class: 'btn primario grande', href: '#/certificado' }, L('Ver o certificado', 'See the certificate')),
-    h('div', { class: 'nivel-linha' },
-      h('p', {}, h('b', {}, L(`Nível ${nv.nivel}`, `Level ${nv.nivel}`)), ' · ', nomeNivel(nv.nivel)),
-      h('div', { class: 'barra-xp', role: 'progressbar', 'aria-label': L('XP até o próximo nível', 'XP to next level'), 'aria-valuemin': '0', 'aria-valuemax': String(nv.faixa), 'aria-valuenow': String(nv.dentro) }, h('i', { style: `width:${Math.round((nv.dentro / nv.faixa) * 100)}%` })),
-      h('p', { class: 'small' }, L(`${nv.dentro}/${nv.faixa} XP · ${feitas}/${C.ordem.length} lições e desafios`, `${nv.dentro}/${nv.faixa} XP · ${feitas}/${C.ordem.length} lessons and challenges`))),
-    h('ul', { class: 'atalhos' },
-      h('li', {}, h('a', { class: 'atalho', href: '#/diagnostico' }, L('Já sei um pouco: diagnóstico', 'I know a bit: placement test'))),
-      h('li', {}, h('a', { class: 'atalho', href: '#/caderno' }, L('Caderno de conceitos', 'Concept notebook'))),
-      h('li', {}, h('a', { class: 'atalho', href: '#/revisao' }, L('Revisão', 'Review'), devidas ? h('span', { class: 'contagem' }, String(Math.min(devidas, 5)), h('span', { class: 'visualmente-oculto' }, L(' para hoje', ' due today'))) : null)),
-      h('li', {}, h('a', { class: 'atalho', href: '#/colecao' }, L(`Coleção · ${conq.filter(c => c.ganha).length}/${conq.length}`, `Collection · ${conq.filter(c => c.ganha).length}/${conq.length}`)))));
+    def ? h('a', { class: 'btn primario', href: `#/licao/${prox}` }, comecou ? L('Continuar a jornada', 'Continue the journey') : L('Começar a jornada', 'Start the journey'))
+      : h('a', { class: 'btn primario', href: '#/certificado' }, L('Ver o certificado', 'See the certificate')));
+  const progresso = grupo(L('Progresso', 'Progress'), 'fo-progresso',
+    h('p', { class: 'fo-nivel' }, h('b', {}, L(`Nível ${nv.nivel}`, `Level ${nv.nivel}`)), ' · ', nomeNivel(nv.nivel)),
+    h('div', { class: 'barra-xp', role: 'progressbar', 'aria-label': L('XP até o próximo nível', 'XP to next level'), 'aria-valuemin': '0', 'aria-valuemax': String(nv.faixa), 'aria-valuenow': String(nv.dentro) }, h('i', { style: `width:${Math.round((nv.dentro / nv.faixa) * 100)}%` })),
+    h('p', { class: 'small' }, L(`${nv.dentro}/${nv.faixa} XP · ${feitas}/${C.ordem.length} lições`, `${nv.dentro}/${nv.faixa} XP · ${feitas}/${C.ordem.length} lessons`)));
+  const revisao = grupo(L('Revisão', 'Review'), 'fo-revisao',
+    h('a', { class: 'fo-botao', href: '#/revisao' }, icone('revisao'), h('span', {}, L('Revisão do dia', 'Daily review'), h('small', {}, devidas ? L(`${Math.min(devidas, 5)} para hoje`, `${Math.min(devidas, 5)} due today`) : L('nada vence hoje', 'nothing due today')))),
+    h('a', { class: 'fo-botao', href: '#/diagnostico' }, icone('diagnostico'), h('span', {}, L('Já sei um pouco', 'I know a bit'), h('small', {}, L('pular mundos', 'skip worlds')))));
+  const meta = grupo(L('Meta', 'Goal'), 'fo-meta', seletorMeta());
+  return h('div', { class: 'faixa-opcoes' }, jornada, progresso, revisao, meta);
+}
+
+function seletorMeta() {
+  const st = E.estado();
+  const atual = st.meta?.porSemana || 0;
+  const feitos = E.diasNaSemana();
+  const nota = h('p', { class: 'small', id: 'meta-nota' });
+  const escrever = m => { nota.textContent = m ? L(`${Math.min(feitos, m)} de ${m} dias nesta semana`, `${Math.min(feitos, m)} of ${m} days this week`) : L('Opcional: ninguém cobra.', 'Optional: nobody is counting.'); };
+  const sel = h('select', { id: 'meta-semana', 'aria-describedby': 'meta-nota' },
+    [0, 1, 2, 3, 5].map(n => h('option', { value: n, selected: n === atual }, n ? L(`${n} ${n === 1 ? 'dia' : 'dias'} por semana`, `${n} ${n === 1 ? 'day' : 'days'} a week`) : L('Sem meta', 'No goal'))));
+  sel.addEventListener('change', () => { const m = Number(sel.value); E.definirMeta(m); escrever(m); anunciar(nota.textContent); });
+  escrever(atual);
+  return h('div', { class: 'fo-meta-campo' }, h('label', { for: 'meta-semana' }, L('Meta semanal', 'Weekly goal')), sel, nota);
+}
+
+const ICONES = {
+  revisao: 'M4 12a8 8 0 0 1 13.7-5.6L20 4v6h-6l2.3-2.3A6 6 0 1 0 18 12h2a8 8 0 0 1-16 0z',
+  diagnostico: 'M5 4h14v2H5zM5 9h9v2H5zM5 14h14v2H5zM5 19h6v2H5zM17 8l2 2 3-4',
+  inicio: 'M3 11l9-7 9 7v9h-6v-6H9v6H3z', caderno: 'M5 3h11l3 3v15H5zM8 8h8M8 12h8M8 16h5',
+  colecao: 'M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z', certificado: 'M4 4h16v12H4zM8 20l4-3 4 3M8 9h8M8 12h5',
+};
+const icone = k => s('svg', { viewBox: '0 0 24 24', class: 'ic', 'aria-hidden': 'true' }, s('path', { d: ICONES[k], fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+
+// Uma linha da planilha do mundo: A Lição · B Tipo · C Minutos · D Situação (formatação condicional) · E Sem erro
+function linhaLicao(id, n, prox, bf, endereco) {
+  const def = C.licoes[id];
+  const est = statusDe(id, prox);
+  const lic = E.estado().licoes[id] || {};
+  const desafio = def.tipo === 'desafio';
+  const titulo = est === 'trancada'
+    ? h('span', { class: 'cel-trancada' }, h('span', { 'aria-hidden': 'true' }, '🔒 '), tx(def.titulo), h('span', { class: 'visualmente-oculto' }, L(' (conclua a anterior para abrir)', ' (complete the previous one to unlock)')))
+    : h('a', { href: `#/licao/${id}`, class: 'cel-link' }, desafio ? h('span', { class: 'tag-desafio' }, '★ ') : null, tx(def.titulo));
+  const falar = () => bf.mostrar(endereco, est === 'trancada' ? L(`"${tx(def.titulo)}" abre quando você concluir a anterior.`, `"${tx(def.titulo)}" opens once you finish the previous one.`) : tx(def.diario));
+  titulo.addEventListener?.('focus', falar);
+  const tr = h('tr', { class: `lin-${est} ${desafio ? 'lin-desafio' : ''}`, 'data-licao': id },
+    h('td', { class: 'num-lin', 'aria-hidden': 'true' }, String(n)),
+    h('th', { scope: 'row', class: `cel-a ${est === 'proxima' ? 'celula-ativa' : ''}` }, titulo),
+    h('td', { class: 'cel-b col-extra' }, desafio ? L('Desafio', 'Challenge') : L('Lição', 'Lesson')),
+    h('td', { class: 'cel-c col-extra num' }, String(def.minutos)),
+    h('td', { class: 'cel-d' }, h('span', { class: `fc fc-${est}` }, L(...ROT_STATUS[est]), est === 'feita' && lic.diagnostico ? h('span', { class: 'visualmente-oculto' }, L(' pelo diagnóstico', ' via placement test')) : null)),
+    h('td', { class: 'cel-e col-extra' }, lic.concluida && lic.semErro ? h('span', { class: 'estrela', title: L('Sem nenhum erro', 'Not a single mistake') }, '★', h('span', { class: 'visualmente-oculto' }, L(' sem erro', ' no mistakes'))) : ''));
+  tr.addEventListener('pointerenter', falar);
+  return tr;
+}
+
+function cabecalhoColunas(n) {
+  return h('tr', { class: 'letras', 'aria-hidden': 'true' }, h('td', { class: 'canto' }), ...COLS.slice(0, n).map((c, i) => h('td', { class: i > 0 && i !== 3 ? 'col-extra' : '' }, c)));
+}
+
+function folhaMundo(m, prox, bf) {
+  const ids = [...m.licoes, m.desafio];
+  const n = ids.filter(feita).length;
+  const minutos = ids.reduce((a, id) => a + minutosDe(id), 0);
+  const tabela = h('table', { class: 'tabfolha' },
+    h('caption', { class: 'visualmente-oculto' }, L(`${rotuloMundo(m)}: lições e situação`, `${rotuloMundo(m)}: lessons and status`)),
+    h('thead', {}, cabecalhoColunas(5),
+      h('tr', {}, h('td', { class: 'num-lin', 'aria-hidden': 'true' }, '1'),
+        h('th', { scope: 'col' }, L('Lição', 'Lesson')), h('th', { scope: 'col', class: 'col-extra' }, L('Tipo', 'Type')),
+        h('th', { scope: 'col', class: 'col-extra' }, 'Min'), h('th', { scope: 'col' }, L('Situação', 'Status')), h('th', { scope: 'col', class: 'col-extra' }, L('Sem erro', 'No mistakes')))),
+    h('tbody', {}, ids.map((id, k) => linhaLicao(id, k + 2, prox, bf, `A${k + 2}`))),
+    h('tfoot', {}, h('tr', { class: 'lin-total' },
+      h('td', { class: 'num-lin', 'aria-hidden': 'true' }, String(ids.length + 2)),
+      h('th', { scope: 'row' }, L('Total', 'Total')),
+      h('td', { class: 'col-extra' }),
+      h('td', { class: 'col-extra num', title: `=${L('SOMA', 'SUM')}(C2:C${ids.length + 1})` }, String(minutos)),
+      h('td', { title: `=${L('CONT.SE', 'COUNTIF')}(D2:D${ids.length + 1}${L(';', ',')}"✓")` }, L(`${n} de ${ids.length}`, `${n} of ${ids.length}`)),
+      h('td', { class: 'col-extra' }))));
+  return { corpo: h('div', { class: 'folha-mundo' }, h('p', { class: 'folha-abertura so-largo' }, tx(m.abertura)), tabela), contagem: n, total: ids.length, soma: minutos };
+}
+
+function folhaProtegida(m) {
+  const tabela = h('table', { class: 'tabfolha protegida' },
+    h('caption', { class: 'visualmente-oculto' }, L(`${t('mundo', { n: m.numero })} · ${m.nome}: aulas previstas`, `${t('mundo', { n: m.numero })} · ${m.nome}: planned lessons`)),
+    h('thead', {}, cabecalhoColunas(1), h('tr', {}, h('td', { class: 'num-lin', 'aria-hidden': 'true' }, '1'), h('th', { scope: 'col' }, L('Aulas previstas', 'Planned lessons')))),
+    h('tbody', {}, (m.aulas || []).map((a, k) => h('tr', {}, h('td', { class: 'num-lin', 'aria-hidden': 'true' }, String(k + 2)), h('td', {}, tx(a))))));
+  return { corpo: h('div', { class: 'folha-mundo' },
+    h('p', { class: 'aviso-protegida' }, h('span', { 'aria-hidden': 'true' }, '🔒 '), h('b', {}, L('Planilha protegida.', 'Protected sheet.')), ' ', L('Este mundo chega aos poucos. Dá para ver o que ele vai ensinar:', 'This world arrives gradually. You can see what it will teach:')),
+    h('p', { class: 'folha-abertura' }, tx(m.competencia)), tabela), contagem: 0, total: (m.aulas || []).length, soma: 0 };
+}
+
+function folhaResumo(prox, irPara) {
+  const linhas = C.mundos.map((m, k) => {
+    const ids = m.jogavel ? [...m.licoes, m.desafio] : [];
+    const n = ids.filter(feita).length;
+    const pct = ids.length ? Math.round((n / ids.length) * 100) : 0;
+    const btn = h('button', { type: 'button', class: 'cel-link', onclick: () => irPara(k + 1, true) }, `${m.numero} · `, h('span', { lang: m.jogavel ? null : 'en' }, m.jogavel ? tx(m.titulo) : m.nome));
+    return h('tr', { class: m.jogavel ? '' : 'lin-trancada' },
+      h('td', { class: 'num-lin', 'aria-hidden': 'true' }, String(k + 2)),
+      h('th', { scope: 'row', class: `cel-a ${prox && ids.includes(prox) ? 'celula-ativa' : ''}` }, btn),
+      h('td', { class: 'cel-b' }, m.jogavel
+        ? h('span', { class: 'barra-dados', style: `--p:${pct}%` }, h('span', {}, L(`${n} de ${ids.length}`, `${n} of ${ids.length}`)))
+        : h('span', { class: 'fc fc-trancada' }, t('emBreve'))));
+  });
+  return { corpo: h('div', { class: 'folha-mundo' },
+    h('p', { class: 'folha-abertura' }, L('Os 14 mundos do armazém. Os quatro primeiros já estão no ar; os outros são abas protegidas que abrem aos poucos.', 'The storehouse\'s 14 worlds. The first four are live; the others are protected sheets that open gradually.')),
+    h('table', { class: 'tabfolha resumo' },
+      h('caption', { class: 'visualmente-oculto' }, L('Resumo dos 14 mundos', 'Summary of the 14 worlds')),
+      h('thead', {}, h('tr', { class: 'letras', 'aria-hidden': 'true' }, h('td', { class: 'canto' }), h('td', {}, 'A'), h('td', {}, 'B')),
+        h('tr', {}, h('td', { class: 'num-lin', 'aria-hidden': 'true' }, '1'), h('th', { scope: 'col' }, L('Mundo', 'World')), h('th', { scope: 'col' }, L('Progresso', 'Progress')))),
+      h('tbody', {}, linhas))), contagem: totalFeitas(), total: C.ordem.length, soma: 0 };
+}
+
+function telaInicio() {
+  const prox = proxima();
+  const bf = barraFormula();
+  const hazel = hazelVivo('hazel-folha');
+  const figura = h('div', { class: 'imagem-flutuante', 'aria-hidden': 'true' }, hazel, ...['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].map(c => h('i', { class: `alca ${c}` })));
+  const painel = h('div', { class: 'painel-folha', role: 'tabpanel', id: 'painel-folha' });
+  const contagemEl = h('span'), somaEl = h('span');
+  const abas = [{ rot: L('Resumo', 'Summary'), resumo: true }, ...C.mundos.map(m => ({ m, rot: m.jogavel ? tx(m.titulo) : m.nome }))];
+  const botoes = abas.map((a, k) => h('button', {
+    type: 'button', role: 'tab', id: `aba-${k}`, class: `aba ${a.m && !a.m.jogavel ? 'aba-protegida' : ''} ${a.m && a.m.jogavel && [...a.m.licoes, a.m.desafio].every(feita) ? 'aba-completa' : ''}`,
+    'aria-controls': 'painel-folha', 'aria-selected': 'false', tabindex: '-1', 'data-mundo': a.m ? a.m.numero : '',
+    style: a.m && a.m.jogavel ? `--cor-mundo:${a.m.cor}` : null,
+  }, a.m ? h('span', { class: 'aba-n' }, a.m.numero) : null, a.m && !a.m.jogavel ? h('span', { 'aria-hidden': 'true' }, '🔒') : null, h('span', { class: 'aba-rot', lang: a.m && !a.m.jogavel ? 'en' : null }, a.rot),
+    a.m && !a.m.jogavel ? h('span', { class: 'visualmente-oculto' }, L(', em breve', ', coming soon')) : null));
+  const irPara = (k, focar = false) => {
+    abaAtual = k;
+    botoes.forEach((b, i) => { b.setAttribute('aria-selected', String(i === k)); b.tabIndex = i === k ? 0 : -1; });
+    const a = abas[k];
+    const f = a.resumo ? folhaResumo(prox, irPara) : a.m.jogavel ? folhaMundo(a.m, prox, bf) : folhaProtegida(a.m);
+    painel.setAttribute('aria-labelledby', `aba-${k}`);
+    painel.tabIndex = a.m && !a.m.jogavel ? 0 : -1;
+    limpar(painel).append(f.corpo);
+    painel.classList.remove('entra'); void painel.offsetWidth; painel.classList.add('entra');
+    contagemEl.textContent = L(`Concluídas: ${f.contagem} de ${f.total}`, `Done: ${f.contagem} of ${f.total}`);
+    somaEl.textContent = f.soma ? L(`Soma: ${f.soma} min`, `Sum: ${f.soma} min`) : '';
+    const ativa = painel.querySelector('.celula-ativa');
+    if (a.resumo) bf.mostrar('Resumo!A1', L('Este é o mapa do armazém. Cada aba lá embaixo é um mundo: clique num nome para abrir a planilha dele.', 'This is the storehouse map. Each tab down below is a world: click a name to open its sheet.'));
+    else if (!a.m.jogavel) { bf.mostrar(`${a.m.numero}!A1`, L('Essa aba ainda está protegida. Ela abre quando o mundo chegar.', 'This sheet is still protected. It opens when the world arrives.')); reagir(hazel, 'pensa'); reagir(bf.hazel, 'pensa'); }
+    else if (ativa) { const tr = ativa.closest('tr'); bf.mostrar(`${a.m.numero}!A${[...tr.parentNode.children].indexOf(tr) + 2}`, L(`Próxima parada: ${tx(C.licoes[tr.dataset.licao].titulo)}. ${tx(C.licoes[tr.dataset.licao].diario)}`, `Next stop: ${tx(C.licoes[tr.dataset.licao].titulo)}. ${tx(C.licoes[tr.dataset.licao].diario)}`)); reagir(hazel, 'feliz'); reagir(bf.hazel, 'feliz'); }
+    else bf.mostrar(`${a.m.numero}!A1`, [...a.m.licoes, a.m.desafio].every(feita) ? L('Aba completa! Todas as lições deste mundo estão feitas.', 'Sheet complete! Every lesson in this world is done.') : tx(a.m.abertura));
+    if (focar) botoes[k].focus();
+    botoes[k].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
+  botoes.forEach((b, k) => {
+    b.addEventListener('click', () => { som('clique'); irPara(k); });
+    b.addEventListener('keydown', e => {
+      const n = botoes.length;
+      const alvo = { ArrowRight: (k + 1) % n, ArrowLeft: (k - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+      if (alvo != null) { e.preventDefault(); irPara(alvo, true); }
+    });
+  });
+  const rolarAbas = d => lista.scrollBy({ left: d * 200, behavior: 'smooth' });
+  const lista = h('div', { class: 'abas-lista', role: 'tablist', 'aria-label': L('Mundos (abas da pasta de trabalho)', 'Worlds (workbook sheets)') }, ...botoes);
+  const status = h('div', { class: 'barra-status' },
+    h('span', { class: 'st-pronto' }, h('i', { 'aria-hidden': 'true' }), L('Pronto', 'Ready')),
+    h('span', { class: 'st-calc', 'aria-live': 'polite' }, contagemEl, somaEl),
+    h('span', { class: 'st-zoom', role: 'group', 'aria-label': L('Zoom do texto', 'Text zoom') },
+      ...[[false, '100%'], [true, '120%']].map(([maior, rot]) => h('button', { type: 'button', 'aria-pressed': String(!!E.estado().ajustes.textoMaior === maior), onclick: () => { E.ajustar('textoMaior', maior); aplicarAjustes(); rota(); } }, rot))));
 
   limpar(raiz).append(
     h('h1', { class: 'visualmente-oculto', tabindex: '-1' }, L('Squirrel.sheet: curso de Excel grátis', 'Squirrel.sheet: free Excel course')),
-    h('section', { class: 'inicio envelope' }, cenaInicio(), cartao),
-    cursoCompleto(C) ? h('div', { class: 'envelope' }, h('a', { class: 'faixa-cert', href: '#/certificado' }, L('Você concluiu os quatro mundos! Ver e emitir o certificado', 'You completed all four worlds! View and issue the certificate'))) : null,
-    h('div', { class: 'envelope' }, cartaoRevisao(C)),
-    secaoMundos(),
+    h('section', { class: 'pasta envelope', 'aria-label': L('Pasta de trabalho do armazém', 'Storehouse workbook') },
+      faixaOpcoes(prox),
+      cursoCompleto(C) ? h('a', { class: 'faixa-cert', href: '#/certificado' }, L('Você concluiu os quatro mundos! Ver e emitir o certificado', 'You completed all four worlds! View and issue the certificate')) : null,
+      bf,
+      h('div', { class: 'area-folha' }, painel, figura),
+      h('div', { class: 'abas' },
+        h('button', { type: 'button', class: 'abas-rolar', 'aria-label': L('Abas anteriores', 'Previous sheets'), onclick: () => rolarAbas(-1) }, '◀'),
+        h('button', { type: 'button', class: 'abas-rolar', 'aria-label': L('Próximas abas', 'Next sheets'), onclick: () => rolarAbas(1) }, '▶'),
+        lista),
+      status),
     rodape());
+  const inicial = abaAtual ?? (prox ? C.mundos.indexOf(mundoDe(prox)) + 1 : 0);
+  irPara(inicial);
+  figura.addEventListener('pointerenter', () => reagir(hazel, 'feliz'));
 }
 
-function secaoMundos() {
-  const prox = proxima();
-  return h('section', { class: 'mundos envelope', 'aria-labelledby': 'mundos-t' },
-    h('h2', { id: 'mundos-t' }, L('Os 14 mundos do armazém', 'The storehouse\'s 14 worlds')),
-    h('p', { class: 'mundos-lead' }, L('Os quatro primeiros já estão no ar. Os outros chegam aos poucos: dá para ver o que cada um vai ensinar.', 'The first four are live. The others arrive gradually: you can see what each one will teach.')),
-    h('ol', { class: 'lista-mundos' }, C.mundos.map(m => {
-      if (!m.jogavel) {
-        return h('li', { class: 'mundo travado' }, h('details', {},
-          h('summary', {}, glifo(m), h('span', { class: 'mundo-nome' }, h('span', { class: 'mundo-n' }, t('mundo', { n: m.numero })), h('b', { lang: 'en' }, m.nome)), h('span', { class: 'selo-breve' }, t('emBreve'))),
-          h('div', { class: 'mundo-corpo' }, h('p', {}, tx(m.competencia)),
-            h('ul', { class: 'aulas-futuras' }, (m.aulas || []).map(a => h('li', {}, tx(a)))))));
-      }
-      const ids = [...m.licoes, m.desafio];
-      const n = ids.filter(feita).length;
-      const aberto = ids.includes(prox);
-      return h('li', { class: `mundo ${n === ids.length ? 'completo' : ''}`, style: `--cor-mundo:${m.cor}` }, h('details', { open: aberto || null },
-        h('summary', {}, glifo(m), h('span', { class: 'mundo-nome' }, h('span', { class: 'mundo-n' }, t('mundo', { n: m.numero })), h('b', {}, tx(m.titulo))),
-          h('span', { class: 'mundo-prog' }, `${n}/${ids.length}`)),
-        h('div', { class: 'mundo-corpo' }, h('p', { class: 'mundo-abertura' }, tx(m.abertura)),
-          h('ol', { class: 'trilha' }, ids.map(id => itemLicao(id, id === prox))))));
-    })));
-}
 const glifo = m => s('svg', { class: 'mundo-glifo', viewBox: '0 0 32 32', 'aria-hidden': 'true' }, s('use', { href: `#g${m.numero}` }));
-
-function itemLicao(id, atual) {
-  const def = C.licoes[id];
-  const ok = feita(id), livre = liberada(id);
-  const desafio = def.tipo === 'desafio';
-  const estado = ok ? L('Concluída', 'Completed') : atual ? L('Próxima', 'Up next') : livre ? L('Liberada', 'Unlocked') : L('Conclua a anterior para abrir', 'Complete the previous one to unlock');
-  const icone = h('span', { class: 'trilha-ic', 'aria-hidden': 'true' }, ok ? '✓' : livre ? (desafio ? '★' : '▶') : '🔒');
-  const corpo = [icone, h('span', { class: 'trilha-txt' }, desafio ? h('span', { class: 'trilha-tag' }, L('Desafio', 'Challenge')) : null, h('b', {}, tx(def.titulo)),
-    h('span', { class: 'trilha-estado' }, estado, ok && E.estado().licoes[id]?.diagnostico ? L(' · pelo diagnóstico', ' · via placement test') : '', !ok && livre ? ` · ${L(`${def.minutos} min`, `${def.minutos} min`)}` : ''))];
-  return h('li', { class: `trilha-item ${ok ? 'feita' : ''} ${atual ? 'atual' : ''} ${livre ? '' : 'trancada'} ${desafio ? 'desafio' : ''}` },
-    livre ? h('a', { href: `#/licao/${id}` }, ...corpo) : h('span', { class: 'trilha-trancada', 'aria-disabled': 'true' }, ...corpo));
-}
 
 function rodape() {
   return h('footer', { class: 'rodape-jogo envelope' },
@@ -335,6 +454,7 @@ function telaDiagnostico(alvo) {
 function rota() {
   encerrarTela?.(); encerrarTela = null;
   document.body.classList.remove('em-foco');
+  montarTopo();
   const [, tela, id] = (location.hash || '').match(/^#\/([\w-]+)(?:\/([\w-]+))?/) || [];
   document.title = t('titulo');
   const voltar = () => { location.hash = '#/'; };

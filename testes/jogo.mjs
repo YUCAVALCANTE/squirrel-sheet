@@ -167,9 +167,15 @@ await p.goto(`${BASE}?lang=pt`);
 await p.waitForSelector('.cartao-jornada');
 ok(await p.locator('.voltar-cf').count() === 1, 'falta o botão "< Code Fauna" no topo');
 ok(/Começar a jornada/.test(await p.locator('.cartao-jornada .btn').textContent()), 'cartão sem "Começar a jornada"');
-ok(await p.locator('.lista-mundos > li').count() === 14, 'o mapa não mostra os 14 mundos');
-ok(await p.locator('.cena .no-mundo').count() === 14, 'a cena do armazém não mostra os 14 mundos');
-ok(await p.locator('.trilha-trancada').count() >= 4, 'as lições seguintes deveriam estar travadas');
+ok(await p.locator('.abas-lista [role="tab"][data-mundo]:not([data-mundo=""])').count() === 14, 'a pasta de trabalho não tem uma aba para cada um dos 14 mundos');
+ok(await p.locator('.barra-formula .bf-nome').textContent() === '01!A2', 'a caixa de nome não aponta para a primeira lição');
+ok(await p.locator('.celula-ativa').count() === 1, 'a próxima lição não está como célula ativa');
+await p.locator('[role="tab"]').first().focus(); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight');
+ok(await p.locator('[role="tab"][aria-selected="true"]').getAttribute('data-mundo') === '02', 'as setas não trocam de aba');
+await p.keyboard.press('End');
+ok(await p.locator('.aviso-protegida').count() === 1, 'a última aba deveria ser uma planilha protegida');
+await p.reload(); await p.waitForSelector('.cartao-jornada');
+ok(await p.locator('.cel-trancada').count() >= 4, 'as lições seguintes deveriam estar travadas');
 await p.goto(`${BASE}?lang=pt#/licao/${IDS[1]}`); await esperar(300);
 ok(!(await p.locator('.foco').count()), 'abriu uma lição travada pelo endereço');
 
@@ -215,7 +221,7 @@ const st2 = await p2.evaluate(() => JSON.parse(localStorage.getItem('squirrel-sh
 ok(MUNDOS[0].licoes.every(id => st2.licoes[id]?.concluida), 'o diagnóstico não liberou o Mundo 01');
 // inglês
 await p.goto(`${BASE}?lang=en#/`); await p.waitForSelector('.cartao-jornada');
-ok(/World 01/.test(await p.locator('.lista-mundos').textContent()), 'a versão em inglês não traduziu o mapa');
+ok(/Worlds? 01/.test(await p.locator('.cartao-jornada').textContent()) && /Summary/.test(await p.locator('.abas-lista').textContent()), 'a versão em inglês não traduziu a pasta de trabalho');
 
 ok(envios.length === 0, 'métricas foram enviadas em localhost');
 ok(erros.length === 0, 'erros no console:\n    ' + erros.join('\n    '));
