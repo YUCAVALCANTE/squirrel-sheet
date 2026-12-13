@@ -32,7 +32,7 @@ code, pre { font-family: var(--mono); font-size: .92em; }
 :focus-visible { outline: 3px solid var(--turq-tx); outline-offset: 2px; border-radius: 6px; }
 [tabindex="-1"]:focus { outline: none; } /* títulos que recebem o foco ao trocar de tela não são controles */
 .envelope { width: min(1120px, 100% - 2rem); margin-inline: auto; }
-.visualmente-oculto { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.visualmente-oculto { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .pular { position: absolute; left: .5rem; top: -4rem; z-index: 50; background: var(--ameixa); color: #fff; padding: .6rem 1rem; border-radius: 8px; }
 .pular:focus { top: .5rem; }
 .simbolos { position: absolute; width: 0; height: 0; }
@@ -219,7 +219,7 @@ dialog.conceito .cartao-ideia { border-top: 1px solid var(--linha); padding-top:
 
 /* ---------- lição em tela focada ---------- */
 body.em-foco #topo { display: none; }
-.foco { min-height: 100vh; display: flex; flex-direction: column; }
+.foco { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 .foco-topo { position: sticky; top: 0; z-index: 10; background: rgba(251,246,242,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--linha); }
 .foco-topo-linha { display: flex; align-items: center; gap: .8rem; min-height: 58px; }
 .foco-x { border-color: var(--linha); color: var(--tinta); font-size: 1.1rem; }
@@ -603,6 +603,12 @@ html.alto-contraste .btn.alt, html.alto-contraste .opcao, html.alto-contraste .a
   .termos dd { margin-bottom: .5rem; }
   .cert-validacao { flex-direction: column; text-align: center; }
   .foco-cont { display: none; }
+  .fim-placar { flex-wrap: nowrap; gap: .45rem; }
+  .fim-placar li { min-width: 0; flex: 1 1 0; padding: .6rem .4rem; }
+  .fim-placar b { font-size: 1.4rem; }
+  .fim-placar span { font-size: .9rem; }
+  .fim-cena { height: 170px; }
+  .fim-cena .hazel-vivo { width: 140px; }
   /* classificar vira controle segmentado: as quatro etiquetas cabem numa linha */
   .cl-item { padding: .45rem .55rem .55rem; margin-bottom: .45rem; }
   .cl-opcoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.2rem, 1fr)); gap: .3rem; }

@@ -50,31 +50,9 @@ A meta, como nos outros jogos da Code Fauna, é **avaliar a aderência à WCAG 2
 
 **Textos PT/EN:** toda a interface e todo o conteúdo existem nos dois idiomas; `testes/conteudo.test.mjs` confere cada planilha nos dois idiomas e o teste de ponta a ponta confere a versão em inglês do mapa.
 
-## Auditoria completa de UI/UX (13/12/2026)
+## Auditoria completa de UI/UX
 
-Além do WCAG, cada tela foi aberta e olhada num celular emulado (iPhone 13, 390 × 664) e num computador (1366 × 800), com a pergunta: isso parece um aplicativo, como o Coral.py e o Silk.web? Telas vistas: abertura da primeira visita, início com mapa, lição (cartão, alternativa certa e errada, número, bancadas de planilha e de classificar), fim de lição, revisão, caderno, coleção, diagnóstico, certificado (incompleto e completo) e ementa.
-
-| O que se olhou | Situação |
-|---|---|
-| Ação principal à vista sem rolar | "Começar/Continuar a jornada" aparece na primeira tela do celular; na lição, o botão principal fica fixo embaixo. |
-| Lição em tela cheia, quase sem rolagem | Cartões e alternativas cabem na tela; nas bancadas, a célula da tarefa fica acima do rodapé fixo. |
-| Toque | Alvos de pelo menos 44 px nos botões principais e 24 px nos menores; nada depende de passar o mouse. |
-| Retorno visual e sonoro | Rodapé verde ou vermelho com ícone, título e explicação; som de acerto e erro (desligável); a Hazel comemora ou se preocupa. |
-| Mascote que reage | A Hazel do início acompanha o ponteiro com os olhos e fica ao lado do mundo atual; nas lições, o retrato dela é a Hazel animada, que reage a cada resposta. |
-| Transições | Cartões entram com movimento curto; folhas caem na cena e no fim da lição; tudo para com "reduzir movimento". |
-| Hierarquia e consistência | Uma ideia por tela, mesmo topo em todas as telas, mesma cor para a ação principal, botões secundários com contorno. |
-| Estados | Botão desligado diz o que falta ("Cumpra a meta da bancada"); estados vazios com texto e caminho de volta; carregamento e erro com mensagem. |
-
-### Corrigido nesta auditoria
-
-| Problema | Correção |
-|---|---|
-| No celular, a célula da tarefa da planilha ficava escondida atrás do rodapé fixo. | Balão, bancada, grade, botões de símbolos (agora numa linha com rolagem lateral) e rodapé ficaram mais compactos no celular. |
-| A Hazel não reagia nas lições: o retrato era uma imagem parada. | O retrato da Hazel nas lições virou a Hazel animada, que comemora o acerto e se preocupa com o erro. |
-| Na cena do início, a cabeça da Hazel saía cortada pelo topo do quadro. | A Hazel agora fica em pé na prateleira, ao lado do mundo atual, e o tamanho acompanha o quadro. |
-| A bancada de classificar ocupava duas telas no celular (quatro etiquetas em duas linhas por item). | No celular, as etiquetas viram um controle segmentado de uma linha, com foco visível no teclado. |
-| "Ver pista" continuava na tela depois da resposta final, porque o estilo do botão vencia o atributo `hidden`. | Regra global `[hidden] { display: none !important; }`. |
-| O certificado incompleto só tinha texto. | Barra de progresso com as lições e desafios concluídos. |
+A auditoria olhando as telas de verdade (sensação de app, hierarquia, estados, toque, fluxos e textos) está em [AUDITORIA-UIUX.md](AUDITORIA-UIUX.md).
 
 ## O que ainda falta
 
