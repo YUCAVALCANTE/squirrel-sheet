@@ -308,7 +308,7 @@ body.em-foco #topo { display: none; }
 .fim-cena .hazel-vivo { width: 170px; margin: 18px auto 0; }
 .fim-licao h2 { font-size: 1.8rem; }
 .fim-placar { list-style: none; padding: 0; display: flex; justify-content: center; gap: .8rem; flex-wrap: wrap; margin: 1rem 0; }
-.fim-placar li { min-width: 120px; padding: .8rem 1rem; border: 2px solid var(--linha); border-radius: 14px; background: var(--branco); display: flex; flex-direction: column; animation: aparecer .5s both; }
+.fim-placar li { min-width: 120px; padding: .8rem 1rem; border: 2px solid var(--linha); border-radius: 14px; background: var(--branco); display: flex; flex-direction: column; animation: surgir .5s both; }
 .fim-placar li:nth-child(2) { animation-delay: .1s; } .fim-placar li:nth-child(3) { animation-delay: .2s; }
 .fim-placar b { font: 700 1.6rem var(--titulo); color: var(--rosa-tx); }
 .fim-bonus { color: var(--ok); font-weight: 700; }
@@ -492,6 +492,7 @@ body.em-foco #topo { display: none; }
 @keyframes pulsar { 0%, 100% { opacity: .55; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.12); } }
 @keyframes entrar { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes aparecer { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes surgir { from { transform: translateY(10px) scale(.92); } to { transform: none; } } /* sem opacidade: o texto fica legível desde o primeiro quadro */
 @keyframes surgir { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
 @keyframes tremer { 0%, 100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 @keyframes pular { 0%, 100% { transform: none; } 40% { transform: translateY(-10px); } }
