@@ -52,14 +52,19 @@ grant execute on function public.apagar_minha_conta() to authenticated;
 --    (code-fauna-tudo.sql). O Squirrel.sheet guarda as lições como objeto { id: { concluida: true, ... } }
 --    em dados.licoes; o curso fecha com as 16 lições e os 4 desafios dos mundos 01 a 04. Ao acrescentar lições, suba o mínimo.
 ------------------------------------------------------------------------------------------
--- O check de certificado_cursos.tabela (code-fauna-tudo.sql) só aceita tabelas conhecidas; recria com progresso_sheet
--- mantendo todas as que já existem (progresso_alg do Octopus.alg, progresso_sys do Bison.sys etc.), para que rodar
--- um esquema não desfaça o de outro jogo.
-alter table public.certificado_cursos drop constraint if exists certificado_cursos_tabela_check;
-alter table public.certificado_cursos add constraint certificado_cursos_tabela_check
-  check (tabela in ('progresso', 'progresso_web', 'progresso_sepia', 'progresso_rs', 'progresso_sql', 'progresso_flow',
-                    'progresso_sec', 'progresso_net', 'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat',
-                    'progresso_alg', 'progresso_sys', 'progresso_sheet'));
+-- O check de certificado_cursos.tabela (code-fauna-tudo.sql) só aceita tabelas conhecidas; recria com progresso_sheet.
+-- Lista conhecida + tabelas já cadastradas: rodar este esquema depois do de outro jogo novo nunca derruba a linha dele.
+do $$
+declare lista text;
+begin
+  select string_agg(quote_literal(t), ', ' order by t) into lista from (
+    select unnest(array['progresso', 'progresso_web', 'progresso_sepia', 'progresso_rs', 'progresso_sql', 'progresso_flow',
+                        'progresso_sec', 'progresso_net', 'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat',
+                        'progresso_alg', 'progresso_sys', 'progresso_money', 'progresso_fin', 'progresso_sheet']) as t
+    union select tabela from public.certificado_cursos) x;
+  alter table public.certificado_cursos drop constraint if exists certificado_cursos_tabela_check;
+  execute format('alter table public.certificado_cursos add constraint certificado_cursos_tabela_check check (tabela in (%s))', lista);
+end $$;
 insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, chave, campo_ok, minimo)
 values ('sheet', 'SQS', 'Squirrel.sheet · Planilhas (Excel e Google Planilhas)', 'Squirrel.sheet · Spreadsheets (Excel and Google Sheets)', 'progresso_sheet', 'licoes', 'concluida', 20)
 on conflict (jogo) do update set curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
@@ -69,7 +74,13 @@ on conflict (jogo) do update set curso_pt = excluded.curso_pt, curso_en = exclud
 -- 4. Métricas anônimas: a tabela eventos (code-fauna-tudo.sql) passa a aceitar jogo = 'sheet', mantendo os jogos que já existem.
 --    Nunca se grava o que a pessoa digita, só eventos (lição aberta, passo concluído, erro de tipo X).
 ------------------------------------------------------------------------------------------
-alter table public.eventos drop constraint if exists eventos_jogo;
-alter table public.eventos drop constraint if exists eventos_jogo_check;
-alter table public.eventos add constraint eventos_jogo
-  check (jogo in ('py', 'web', 'lab', 'rs', 'sql', 'flow', 'sec', 'net', 'sh', 'math', 'ux', 'stat', 'alg', 'sys', 'sheet'));
+do $$
+declare lista text;
+begin
+  select string_agg(quote_literal(j), ', ' order by j) into lista from (
+    select unnest(array['py', 'web', 'lab', 'rs', 'sql', 'flow', 'sec', 'net', 'sh', 'math', 'ux', 'stat', 'alg', 'sys', 'money', 'fin', 'sheet']) as j
+    union select distinct jogo from public.eventos) x;
+  alter table public.eventos drop constraint if exists eventos_jogo;
+  alter table public.eventos drop constraint if exists eventos_jogo_check;
+  execute format('alter table public.eventos add constraint eventos_jogo check (jogo in (%s))', lista);
+end $$;
