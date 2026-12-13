@@ -1,0 +1,354 @@
+{
+ "id": "porcentagem-e-arred",
+ "mundo": "03",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Porcentagem e ARRED",
+  "en": "Percentages and ROUND"
+ },
+ "seo": {
+  "slug": "porcentagem-no-excel",
+  "titulo": {
+   "pt": "Como calcular porcentagem no Excel e arredondar (aula grátis)",
+   "en": "How to calculate percentages in Excel and round (free lesson)"
+  },
+  "descricao": {
+   "pt": "Calcule a porcentagem de cada item no total, entenda o formato % e a função ARRED (ROUND), e a diferença entre arredondar e só mudar a aparência. Grátis.",
+   "en": "Work out each item's percentage of the total, understand the % format and the ROUND function, and the difference between rounding and just changing the look. Free."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Porcentagem é uma **parte dividida pelo todo**. Se sementes custaram 450 de um total de 1.000, a fatia é **450/1000 = 0,45**, que com formato de porcentagem aparece como **45%**.",
+    "en": "A percentage is a **part divided by the whole**. If seeds cost 450 out of a total of 1,000, the share is **450/1000 = 0.45**, which with percentage format shows as **45%**."
+   },
+   "titulo": {
+    "pt": "Parte ÷ todo",
+    "en": "Part ÷ whole"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Porcentagem",
+     "en": "Percentage"
+    },
+    "def": {
+     "pt": "Parte ÷ todo. 0,45 e 45% são o mesmo número, com formatos diferentes.",
+     "en": "Part ÷ whole. 0.45 and 45% are the same number, with different formats."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Para calcular a fatia de cada categoria e copiar para baixo, o total precisa ficar preso: **=B2/$B$6**. Lembra do cifrão?",
+    "en": "To work out each category's share and copy it down, the total must stay locked: **=B2/$B$6**. Remember the dollar sign?"
+   },
+   "quem": "hazel",
+   "formula": "=B2/$B$6",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 3,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "B1": {
+      "pt": "Gasto",
+      "en": "Spend"
+     },
+     "C1": {
+      "pt": "Fatia",
+      "en": "Share"
+     },
+     "A2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "B2": 450,
+     "A3": {
+      "pt": "Embalagens",
+      "en": "Packaging"
+     },
+     "B3": 150,
+     "A4": {
+      "pt": "Transporte",
+      "en": "Transport"
+     },
+     "B4": 300,
+     "A5": {
+      "pt": "Energia",
+      "en": "Power"
+     },
+     "B5": 100,
+     "A6": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "B6": "=SOMA(B2:B5)"
+    },
+    "modo": "ver",
+    "destaque": [
+     "B6"
+    ],
+    "formatos": {
+     "C": "pct"
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Formatar com menos casas só muda a **aparência**: o número de verdade continua com todas as casas. Para arredondar de fato, use **ARRED(valor; casas)**: **=ARRED(10/3; 2)** guarda 3,33.",
+    "en": "Formatting with fewer decimals only changes the **look**: the real number keeps all its decimals. To actually round, use **ROUND(value, digits)**: **=ROUND(10/3, 2)** stores 3.33."
+   },
+   "titulo": {
+    "pt": "Arredondar de verdade",
+    "en": "Really rounding"
+   },
+   "formula": "=ARRED(10/3;2)"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quanto é **25% de 80**?",
+    "en": "What is **25% of 80**?"
+   },
+   "valor": 20,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 2000,
+     "fb": {
+      "pt": "Multiplicou por 25, não por 25%. 25% é 0,25.",
+      "en": "You multiplied by 25, not 25%. 25% is 0.25."
+     }
+    },
+    {
+     "valor": 3.2,
+     "fb": {
+      "pt": "Dividiu 80 por 25. 25% de 80 é 80 × 0,25.",
+      "en": "You divided 80 by 25. 25% of 80 is 80 × 0.25."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "25% = 0,25.",
+     "en": "25% = 0.25."
+    },
+    {
+     "pt": "“De” vira multiplicação.",
+     "en": "“Of” means multiply."
+    },
+    {
+     "pt": "Exemplo resolvido: 0,25 × 80 = **20**. Na planilha: =25%*80.",
+     "en": "Worked example: 0.25 × 80 = **20**. In the spreadsheet: =25%*80."
+    }
+   ],
+   "explicacao": {
+    "pt": "x% de um valor = valor × x%.",
+    "en": "x% of a value = value × x%."
+   },
+   "id": "porcentagem-e-arred.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A fatia de cada gasto no orçamento: em **C2**, divida o gasto pelo total (B6, preso com $) e copie até **C5**.",
+    "en": "Each expense's share of the budget: in **C2**, divide the spend by the total (B6, locked with $) and copy down to **C5**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 3,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "B1": {
+      "pt": "Gasto",
+      "en": "Spend"
+     },
+     "C1": {
+      "pt": "Fatia",
+      "en": "Share"
+     },
+     "A2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "B2": 450,
+     "A3": {
+      "pt": "Embalagens",
+      "en": "Packaging"
+     },
+     "B3": 150,
+     "A4": {
+      "pt": "Transporte",
+      "en": "Transport"
+     },
+     "B4": 300,
+     "A5": {
+      "pt": "Energia",
+      "en": "Power"
+     },
+     "B5": 100,
+     "A6": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "B6": "=SOMA(B2:B5)"
+    },
+    "editaveis": [
+     "C2:C5"
+    ],
+    "solucao": {
+     "C2": "=B2/$B$6"
+    },
+    "preencher": "C2:C5",
+    "variacoes": [
+     {
+      "B3": 650
+     }
+    ],
+    "exige": {
+     "semNumeros": true
+    },
+    "chips": [
+     "$"
+    ],
+    "formatos": {
+     "C": "pct"
+    },
+    "erros": [
+     {
+      "celula": "C3",
+      "valor": {
+       "erro": "div0"
+      },
+      "fb": {
+       "pt": "#DIV/0! nas copiadas: o B6 andou para B7, que está vazia. Prenda o total com $B$6.",
+       "en": "#DIV/0! in the copies: B6 moved to B7, which is empty. Lock the total with $B$6."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Fatia = parte ÷ total.",
+     "en": "Share = part ÷ total."
+    },
+    {
+     "pt": "O total está sempre em B6: prenda com $.",
+     "en": "The total is always in B6: lock it with $."
+    },
+    {
+     "pt": "Exemplo resolvido: C2 = **=B2/$B$6**, copiada até C5 (45%, 15%, 30% e 10%).",
+     "en": "Worked example: C2 = **=B2/$B$6**, copied down to C5 (45%, 15%, 30% and 10%)."
+    }
+   ],
+   "explicacao": {
+    "pt": "As fatias somam 100%. Se um gasto mudar, todas se recalculam.",
+    "en": "The shares add up to 100%. If one expense changes, they all recalculate."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Sem o $, o que aparece em C3 depois de copiar =B2/B6?",
+     "en": "Without the $, what shows in C3 after copying =B2/B6?"
+    },
+    "opcoes": [
+     {
+      "pt": "15%",
+      "en": "15%"
+     },
+     {
+      "pt": "#DIV/0!",
+      "en": "#DIV/0!"
+     },
+     {
+      "pt": "45%",
+      "en": "45%"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Vira =B3/B7, e B7 está vazia: divisão por zero.",
+     "en": "It becomes =B3/B7, and B7 is empty: division by zero."
+    }
+   },
+   "id": "porcentagem-e-arred.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A célula mostra **3,33** porque foi formatada com 2 casas, mas guarda 10/3. Multiplicando por 3, o que dá?",
+    "en": "The cell shows **3.33** because it's formatted to 2 decimals, but it holds 10/3. Multiplying by 3, what do you get?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "10",
+      "en": "10"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "O valor real continua sendo 3,3333…; formatação não arredonda.",
+      "en": "The real value is still 3.3333…; formatting doesn't round."
+     }
+    },
+    {
+     "texto": {
+      "pt": "9,99",
+      "en": "9.99"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Seria 9,99 só se o número tivesse sido arredondado com ARRED.",
+      "en": "It would be 9.99 only if the number had been rounded with ROUND."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Erro",
+      "en": "Error"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não há erro: é só uma conta.",
+      "en": "There's no error: it's just a calculation."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O formato muda o que você vê ou o que está guardado?",
+     "en": "Does the format change what you see or what's stored?"
+    },
+    {
+     "pt": "A célula ainda guarda 3,3333…",
+     "en": "The cell still holds 3.3333…"
+    },
+    {
+     "pt": "Exemplo resolvido: 3,3333… × 3 = **10**. Com =ARRED(10/3;2), daria 9,99.",
+     "en": "Worked example: 3.3333… × 3 = **10**. With =ROUND(10/3, 2), it would be 9.99."
+    }
+   ],
+   "explicacao": {
+    "pt": "Formato muda a aparência; ARRED muda o valor.",
+    "en": "Format changes the look; ROUND changes the value."
+   },
+   "id": "porcentagem-e-arred.3"
+  }
+ ],
+ "diario": {
+  "pt": "Porcentagem = parte ÷ todo (=B2/$B$6). Formato % só muda a aparência; ARRED(valor;casas) arredonda de verdade.",
+  "en": "Percentage = part ÷ whole (=B2/$B$6). The % format only changes the look; ROUND(value, digits) really rounds."
+ }
+}

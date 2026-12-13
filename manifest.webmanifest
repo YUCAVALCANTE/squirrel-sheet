@@ -1,0 +1,38 @@
+{
+  "name": "Squirrel.sheet · Code Fauna",
+  "short_name": "Squirrel.sheet",
+  "description": "Curso de Excel grátis do zero, jogando: células, fórmulas, o $ das referências, SOMA, MÉDIA, SE e os erros da planilha. Vale para Excel e Google Sheets. Gratuito, open source e bilíngue.",
+  "lang": "pt-BR",
+  "start_url": "/squirrel-sheet/",
+  "scope": "/squirrel-sheet/",
+  "display": "standalone",
+  "background_color": "#F6F0E1",
+  "theme_color": "#23412F",
+  "categories": [
+    "education",
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "img/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "img/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icone-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

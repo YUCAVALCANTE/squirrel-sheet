@@ -1,0 +1,285 @@
+{
+ "id": "soma-e-media",
+ "mundo": "03",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "SOMA e MÉDIA",
+  "en": "SUM and AVERAGE"
+ },
+ "seo": {
+  "slug": "funcao-soma-e-media-excel",
+  "titulo": {
+   "pt": "Função SOMA e MÉDIA no Excel: aula grátis com exercícios",
+   "en": "SUM and AVERAGE in Excel: free lesson with exercises"
+  },
+  "descricao": {
+   "pt": "Aprenda as funções SOMA e MÉDIA (SUM e AVERAGE): como escrever, como usar intervalos e por que a média ignora células vazias. Exercícios grátis numa planilha.",
+   "en": "Learn the SUM and AVERAGE functions: how to write them, how to use ranges and why the average ignores empty cells. Free exercises in a spreadsheet."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Uma **função** é uma conta pronta, com nome. Você escreve o nome e, entre parênteses, os **argumentos**: **=SOMA(B2:B7)** soma tudo de B2 a B7.",
+    "en": "A **function** is a ready-made calculation with a name. You write the name and, in brackets, the **arguments**: **=SUM(B2:B7)** adds everything from B2 to B7."
+   },
+   "titulo": {
+    "pt": "Contas prontas",
+    "en": "Ready-made maths"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Função",
+     "en": "Function"
+    },
+    "def": {
+     "pt": "Conta pronta com nome, como SOMA. Recebe argumentos entre parênteses.",
+     "en": "A ready-made calculation with a name, like SUM. It takes arguments in brackets."
+    }
+   },
+   "formula": "=SOMA(B2:B7)"
+  },
+  {
+   "texto": {
+    "pt": "**MÉDIA** soma e divide pela quantidade de números. **=MÉDIA(B2:B7)** dá o valor típico de um dia de vendas.",
+    "en": "**AVERAGE** adds up and divides by how many numbers there are. **=AVERAGE(B2:B7)** gives a typical day of sales."
+   },
+   "titulo": {
+    "pt": "A média",
+    "en": "The average"
+   },
+   "formula": "=MÉDIA(B2:B7)"
+  },
+  {
+   "texto": {
+    "pt": "Detalhe que pega muita gente: a MÉDIA **ignora células vazias**. Célula vazia não é zero para ela. Se um dia ficou sem registro, ele não conta na divisão.",
+    "en": "A detail that catches many people: AVERAGE **ignores empty cells**. An empty cell isn't zero to it. If a day has no record, it doesn't count in the division."
+   },
+   "titulo": {
+    "pt": "Vazio não é zero",
+    "en": "Empty isn't zero"
+   },
+   "quem": "hazel"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A semana do armazém: em **B8**, o total de vendas (SOMA). Em **B9**, a média por dia (MÉDIA). Use os dias de B2 a B7.",
+    "en": "The warehouse's week: in **B8**, total sales (SUM). In **B9**, the average per day (AVERAGE). Use the days from B2 to B7."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 2,
+    "linhas": 9,
+    "celulas": {
+     "A1": {
+      "pt": "Dia",
+      "en": "Day"
+     },
+     "B1": {
+      "pt": "Vendas",
+      "en": "Sales"
+     },
+     "A2": {
+      "pt": "Seg",
+      "en": "Mon"
+     },
+     "B2": 120,
+     "A3": {
+      "pt": "Ter",
+      "en": "Tue"
+     },
+     "B3": 95,
+     "A4": {
+      "pt": "Qua",
+      "en": "Wed"
+     },
+     "B4": 140,
+     "A5": {
+      "pt": "Qui",
+      "en": "Thu"
+     },
+     "B5": 80,
+     "A6": {
+      "pt": "Sex",
+      "en": "Fri"
+     },
+     "B6": 165,
+     "A7": {
+      "pt": "Sáb",
+      "en": "Sat"
+     },
+     "B7": 200,
+     "A8": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "A9": {
+      "pt": "Média",
+      "en": "Average"
+     }
+    },
+    "editaveis": [
+     "B8",
+     "B9"
+    ],
+    "solucao": {
+     "B8": "=SOMA(B2:B7)",
+     "B9": "=MÉDIA(B2:B7)"
+    },
+    "variacoes": [
+     {
+      "B4": 10
+     }
+    ],
+    "exige": {
+     "funcao": {
+      "B8": "SUM",
+      "B9": "AVERAGE"
+     }
+    },
+    "chips": [
+     "SOMA(",
+     "MÉDIA(",
+     ":"
+    ],
+    "erros": [
+     {
+      "celula": "B9",
+      "formula": "=MÉDIA(B2:B8)",
+      "fb": {
+       "pt": "O intervalo pegou o B8, que é o total: a média ficou inflada. Use só os dias, B2:B7.",
+       "en": "The range included B8, the total: the average got inflated. Use only the days, B2:B7."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Nome da função, parêntese, intervalo, parêntese.",
+     "en": "Function name, bracket, range, bracket."
+    },
+    {
+     "pt": "Cuidado para a média não incluir a linha do total.",
+     "en": "Make sure the average doesn't include the total row."
+    },
+    {
+     "pt": "Exemplo resolvido: B8 = **=SOMA(B2:B7)** (800); B9 = **=MÉDIA(B2:B7)** (133,33…).",
+     "en": "Worked example: B8 = **=SUM(B2:B7)** (800); B9 = **=AVERAGE(B2:B7)** (133.33…)."
+    }
+   ],
+   "explicacao": {
+    "pt": "SOMA e MÉDIA são as funções mais usadas do mundo. Agora são suas.",
+    "en": "SUM and AVERAGE are the most used functions in the world. Now they're yours."
+   },
+   "id": "soma-e-media.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "B2 = 10, **B3 vazia**, B4 = 20, B5 = 30. Quanto dá **=MÉDIA(B2:B5)**?",
+    "en": "B2 = 10, **B3 empty**, B4 = 20, B5 = 30. What does **=AVERAGE(B2:B5)** give?"
+   },
+   "valor": 20,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 15,
+     "fb": {
+      "pt": "15 trataria a vazia como zero (60 ÷ 4). A MÉDIA ignora vazias: divide por 3.",
+      "en": "15 treats the empty cell as zero (60 ÷ 4). AVERAGE ignores empty cells: divide by 3."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quantos números existem de verdade no intervalo?",
+     "en": "How many actual numbers are in the range?"
+    },
+    {
+     "pt": "A célula vazia não entra na divisão.",
+     "en": "The empty cell doesn't count in the division."
+    },
+    {
+     "pt": "Exemplo resolvido: (10 + 20 + 30) ÷ 3 = 60 ÷ 3 = **20**.",
+     "en": "Worked example: (10 + 20 + 30) ÷ 3 = 60 ÷ 3 = **20**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Vazia não conta; se fosse 0 digitado, contaria (e a média seria 15).",
+    "en": "Empty doesn't count; if it were a typed 0, it would (and the average would be 15)."
+   },
+   "id": "soma-e-media.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual a diferença entre **=SOMA(B2:B6)** e **=SOMA(B2;B6)**?",
+    "en": "What's the difference between **=SUM(B2:B6)** and **=SUM(B2;B6)**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A primeira soma B2 até B6; a segunda soma só B2 e B6",
+      "en": "The first adds B2 through B6; the second adds only B2 and B6"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Dois-pontos é “até”; ponto e vírgula (no Excel em inglês, vírgula) separa argumentos.",
+      "en": "A colon means “through”; a semicolon (or comma) separates arguments."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nenhuma, as duas somam tudo",
+      "en": "None, both add everything"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O separador muda tudo: a segunda pula B3, B4 e B5.",
+      "en": "The separator changes everything: the second skips B3, B4 and B5."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A segunda dá erro",
+      "en": "The second gives an error"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não dá erro: soma só as duas células citadas.",
+      "en": "It's not an error: it adds just the two cells named."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que significa o dois-pontos?",
+     "en": "What does the colon mean?"
+    },
+    {
+     "pt": "E o ponto e vírgula?",
+     "en": "And the semicolon?"
+    },
+    {
+     "pt": "Exemplo resolvido: B2:B6 = cinco células; B2;B6 = duas células.",
+     "en": "Worked example: B2:B6 = five cells; B2;B6 = two cells."
+    }
+   ],
+   "explicacao": {
+    "pt": "Dois-pontos: até. Ponto e vírgula: e.",
+    "en": "Colon: through. Semicolon: and."
+   },
+   "id": "soma-e-media.3"
+  }
+ ],
+ "diario": {
+  "pt": "Função = nome + (argumentos). SOMA(B2:B7) soma; MÉDIA(B2:B7) soma e divide pela quantidade de números (vazias não contam).",
+  "en": "Function = name + (arguments). SUM(B2:B7) adds; AVERAGE(B2:B7) adds and divides by how many numbers (empty cells don't count)."
+ }
+}

@@ -1,0 +1,328 @@
+{
+ "id": "comparar-verdadeiro-ou-falso",
+ "mundo": "04",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Comparar: VERDADEIRO ou FALSO",
+  "en": "Comparing: TRUE or FALSE"
+ },
+ "seo": {
+  "slug": "operadores-de-comparacao-excel",
+  "titulo": {
+   "pt": "Comparações no Excel: maior, menor, igual e diferente (grátis)",
+   "en": "Comparisons in Excel: greater, less, equal and not equal (free)"
+  },
+  "descricao": {
+   "pt": "Aprenda os operadores de comparação (=, <>, >, <, >=, <=) e os valores VERDADEIRO e FALSO, base de toda decisão numa planilha. Aula grátis com exercícios.",
+   "en": "Learn the comparison operators (=, <>, >, <, >=, <=) and the TRUE and FALSE values, the basis of every decision in a spreadsheet. Free lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Uma comparação responde sim ou não. **=B2<C2** pergunta “o estoque é menor que o mínimo?” e mostra **VERDADEIRO** ou **FALSO**.",
+    "en": "A comparison answers yes or no. **=B2<C2** asks “is the stock less than the minimum?” and shows **TRUE** or **FALSE**."
+   },
+   "titulo": {
+    "pt": "Sim ou não",
+    "en": "Yes or no"
+   },
+   "formula": "=B2<C2"
+  },
+  {
+   "texto": {
+    "pt": "Os sinais: **=** igual, **<>** diferente, **>** maior, **<** menor, **>=** maior ou igual, **<=** menor ou igual. Atenção ao igual: 15 < 15 é FALSO, mas 15 <= 15 é VERDADEIRO.",
+    "en": "The signs: **=** equal, **<>** not equal, **>** greater, **<** less, **>=** greater or equal, **<=** less or equal. Watch the equals: 15 < 15 is FALSE, but 15 <= 15 is TRUE."
+   },
+   "titulo": {
+    "pt": "Seis sinais",
+    "en": "Six signs"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Operador de comparação",
+     "en": "Comparison operator"
+    },
+    "def": {
+     "pt": "Sinal que compara dois valores (=, <>, >, <, >=, <=) e dá VERDADEIRO ou FALSO.",
+     "en": "A sign that compares two values (=, <>, >, <, >=, <=) and gives TRUE or FALSE."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Texto também se compara: **=A2=\"Nozes\"** é VERDADEIRO se A2 tiver exatamente esse nome (maiúsculas e minúsculas não importam). Texto vai sempre entre aspas.",
+    "en": "Text can be compared too: **=A2=\"Walnuts\"** is TRUE if A2 holds exactly that name (upper and lower case don't matter). Text always goes in quotes."
+   },
+   "titulo": {
+    "pt": "Comparar textos",
+    "en": "Comparing text"
+   },
+   "quem": "hazel"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "B2 tem **15** e C2 tem **15**. O que mostra **=B2<C2**?",
+    "en": "B2 holds **15** and C2 holds **15**. What does **=B2<C2** show?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "FALSO",
+      "en": "FALSE"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "15 não é menor que 15: são iguais.",
+      "en": "15 isn't less than 15: they're equal."
+     }
+    },
+    {
+     "texto": {
+      "pt": "VERDADEIRO",
+      "en": "TRUE"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Seria VERDADEIRO com <=. Com < tem que ser estritamente menor.",
+      "en": "It would be TRUE with <=. With < it must be strictly less."
+     }
+    },
+    {
+     "texto": {
+      "pt": "15",
+      "en": "15"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Comparação não devolve número: devolve VERDADEIRO ou FALSO.",
+      "en": "A comparison doesn't return a number: it returns TRUE or FALSE."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "15 é menor que 15?",
+     "en": "Is 15 less than 15?"
+    },
+    {
+     "pt": "< não aceita igual.",
+     "en": "< doesn't accept equal."
+    },
+    {
+     "pt": "Exemplo resolvido: 15 < 15 → **FALSO**; 15 <= 15 → VERDADEIRO.",
+     "en": "Worked example: 15 < 15 → **FALSE**; 15 <= 15 → TRUE."
+    }
+   ],
+   "explicacao": {
+    "pt": "Pense no caso do empate: ele muda tudo em < e <=.",
+    "en": "Think about the tie: it changes everything for < and <=."
+   },
+   "id": "comparar-verdadeiro-ou-falso.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **D2**, pergunte se o estoque (B2) está **abaixo** do mínimo (C2). Copie até **D6**.",
+    "en": "In **D2**, ask whether the stock (B2) is **below** the minimum (C2). Copy down to **D6**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Estoque",
+      "en": "Stock"
+     },
+     "C1": {
+      "pt": "Mínimo",
+      "en": "Minimum"
+     },
+     "D1": {
+      "pt": "Repor?",
+      "en": "Restock?"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": 12,
+     "C2": 20,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": 30,
+     "C3": 25,
+     "A4": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B4": 8,
+     "C4": 15,
+     "A5": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B5": 15,
+     "C5": 15,
+     "A6": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B6": 40,
+     "C6": 10
+    },
+    "editaveis": [
+     "D2:D6"
+    ],
+    "solucao": {
+     "D2": "=B2<C2"
+    },
+    "preencher": "D2:D6",
+    "variacoes": [
+     {
+      "B3": 5
+     }
+    ],
+    "chips": [
+     "<",
+     ">",
+     "="
+    ],
+    "erros": [
+     {
+      "formula": "=B2<=C2",
+      "fb": {
+       "pt": "Com <=, os pinhões (15 e mínimo 15) dariam VERDADEIRO. Abaixo do mínimo é só <.",
+       "en": "With <=, the pine nuts (15 with a minimum of 15) would be TRUE. Below the minimum is just <."
+      }
+     },
+     {
+      "formula": "=B2>C2",
+      "fb": {
+       "pt": "Assim você perguntou se está acima do mínimo. Abaixo é <.",
+       "en": "That asks whether it's above the minimum. Below is <."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Abaixo = menor que.",
+     "en": "Below = less than."
+    },
+    {
+     "pt": "Compare o estoque com o mínimo da mesma linha.",
+     "en": "Compare the stock with the minimum on the same row."
+    },
+    {
+     "pt": "Exemplo resolvido: D2 = **=B2<C2**, copiada até D6.",
+     "en": "Worked example: D2 = **=B2<C2**, copied down to D6."
+    }
+   ],
+   "explicacao": {
+    "pt": "A coluna D já responde quem precisa de reposição. Na próxima lição ela vai escrever isso em palavras.",
+    "en": "Column D already answers who needs restocking. In the next lesson it will say it in words."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Para os pinhões (estoque 15, mínimo 15), o que vai aparecer?",
+     "en": "For the pine nuts (stock 15, minimum 15), what will show?"
+    },
+    "opcoes": [
+     {
+      "pt": "VERDADEIRO",
+      "en": "TRUE"
+     },
+     {
+      "pt": "FALSO",
+      "en": "FALSE"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "15 não é menor que 15.",
+     "en": "15 isn't less than 15."
+    }
+   },
+   "id": "comparar-verdadeiro-ou-falso.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que significa **<>**?",
+    "en": "What does **<>** mean?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Diferente",
+      "en": "Not equal"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "<> é “diferente de”: VERDADEIRO quando os valores não são iguais.",
+      "en": "<> means “not equal to”: TRUE when the values differ."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Maior ou menor, tanto faz",
+      "en": "Greater or less, either way"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Na prática dá no mesmo para números, mas o nome é “diferente”, e vale também para textos.",
+      "en": "In practice it's the same for numbers, but its name is “not equal”, and it also works for text."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Igual",
+      "en": "Equal"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Igual é só =.",
+      "en": "Equal is just =."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "É o contrário de um dos sinais.",
+     "en": "It's the opposite of one of the signs."
+    },
+    {
+     "pt": "=\"OK\" pergunta se é OK; <>\"OK\" pergunta…",
+     "en": "=\"OK\" asks if it is OK; <>\"OK\" asks…"
+    },
+    {
+     "pt": "Exemplo resolvido: =A2<>\"OK\" é VERDADEIRO para tudo que não seja OK: **diferente**.",
+     "en": "Worked example: =A2<>\"OK\" is TRUE for anything that isn't OK: **not equal**."
+    }
+   ],
+   "explicacao": {
+    "pt": "<> é o “diferente de” da planilha (≠).",
+    "en": "<> is the spreadsheet's “not equal to” (≠)."
+   },
+   "id": "comparar-verdadeiro-ou-falso.3"
+  }
+ ],
+ "diario": {
+  "pt": "Comparações (=, <>, >, <, >=, <=) dão VERDADEIRO ou FALSO. Cuidado com o empate: < não inclui o igual.",
+  "en": "Comparisons (=, <>, >, <, >=, <=) give TRUE or FALSE. Watch the tie: < doesn't include equal."
+ }
+}

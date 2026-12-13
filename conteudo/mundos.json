@@ -1,0 +1,431 @@
+{
+ "versao": 1,
+ "mundos": [
+  {
+   "numero": "01",
+   "nome": "Cells",
+   "competencia": {
+    "pt": "Linhas, colunas e endereços; tipos de dado (número, texto, data, lógico); a primeira fórmula; fórmula em vez de valor digitado.",
+    "en": "Rows, columns and addresses; data types (number, text, date, logical); the first formula; formulas instead of typed values."
+   },
+   "missao": {
+    "pt": "Refazer o inventário da despensa da Hazel com fórmulas que se atualizam sozinhas quando a quantidade muda.",
+    "en": "Rebuild Hazel's pantry inventory with formulas that update themselves when a quantity changes."
+   },
+   "jogavel": true,
+   "titulo": {
+    "pt": "Células",
+    "en": "Cells"
+   },
+   "abertura": {
+    "pt": "O caderno de estoque da Hazel virou uma bagunça de rabiscos. Antes de qualquer conta, você aprende a ler a grade, os tipos de dado e a escrever a primeira fórmula, do jeito que se atualiza sozinha.",
+    "en": "Hazel's stock notebook turned into a mess of scribbles. Before any maths, you learn to read the grid, the data types and to write your first formula, the kind that updates itself."
+   },
+   "cor": "#3E7D5A",
+   "licoes": [
+    "a-grade-e-o-endereco",
+    "numero-texto-data-e-logico",
+    "a-primeira-formula",
+    "aponte-nao-digite"
+   ],
+   "desafio": "desafio-inventario-da-despensa"
+  },
+  {
+   "numero": "02",
+   "nome": "References",
+   "competencia": {
+    "pt": "Referências relativas ao copiar; o cifrão e as referências absolutas; referências mistas; intervalos.",
+    "en": "Relative references when copying; the dollar sign and absolute references; mixed references; ranges."
+   },
+   "missao": {
+    "pt": "Montar a tabela de preços do armazém com um reajuste numa célula só e copiar a fórmula para todos os produtos sem quebrar nada.",
+    "en": "Build the warehouse price table with a single adjustment cell and copy the formula to every product without breaking anything."
+   },
+   "jogavel": true,
+   "titulo": {
+    "pt": "Referências",
+    "en": "References"
+   },
+   "abertura": {
+    "pt": "Copiar uma fórmula para cem produtos leva um segundo, ou quebra tudo. Aqui você descobre o que anda e o que fica quando a fórmula é copiada, e o poder do cifrão.",
+    "en": "Copying a formula to a hundred products takes a second, or breaks everything. Here you discover what moves and what stays when a formula is copied, and the power of the dollar sign."
+   },
+   "cor": "#C98B2B",
+   "licoes": [
+    "copiar-formulas",
+    "o-cifrao",
+    "referencias-mistas",
+    "intervalos"
+   ],
+   "desafio": "desafio-tabela-de-precos"
+  },
+  {
+   "numero": "03",
+   "nome": "Math",
+   "competencia": {
+    "pt": "Operadores e a ordem das contas; SOMA e MÉDIA; MÍNIMO, MÁXIMO e contagens; ARRED e porcentagem.",
+    "en": "Operators and the order of operations; SUM and AVERAGE; MIN, MAX and counts; ROUND and percentages."
+   },
+   "missao": {
+    "pt": "Fechar o orçamento do mês do armazém: total, média, maior gasto e a fatia de cada categoria em porcentagem.",
+    "en": "Close the warehouse's monthly budget: total, average, biggest expense and each category's share as a percentage."
+   },
+   "jogavel": true,
+   "titulo": {
+    "pt": "Contas",
+    "en": "Maths"
+   },
+   "abertura": {
+    "pt": "Fim do mês, e a Hazel precisa saber quanto gastou, a média, o maior gasto e a fatia de cada coisa. Ordem das contas, SOMA, MÉDIA e porcentagem.",
+    "en": "End of the month, and Hazel needs to know how much she spent, the average, the biggest expense and each item's share. Order of operations, SUM, AVERAGE and percentages."
+   },
+   "cor": "#3F6E8C",
+   "licoes": [
+    "ordem-das-contas",
+    "soma-e-media",
+    "minimo-maximo-e-contagens",
+    "porcentagem-e-arred"
+   ],
+   "desafio": "desafio-orcamento-do-mes"
+  },
+  {
+   "numero": "04",
+   "nome": "Logic",
+   "competencia": {
+    "pt": "Comparações e VERDADEIRO/FALSO; a função SE; E, OU e NÃO; erros comuns (#DIV/0!, #NOME?, #REF!, #VALOR!) e SEERRO.",
+    "en": "Comparisons and TRUE/FALSE; the IF function; AND, OR and NOT; common errors (#DIV/0!, #NAME?, #REF!, #VALUE!) and IFERROR."
+   },
+   "missao": {
+    "pt": "Criar o alerta de estoque: a planilha avisa sozinha o que repor, o que está acabando e onde há um erro de digitação.",
+    "en": "Create the stock alert: the spreadsheet tells you by itself what to restock, what is running out and where there's a typing error."
+   },
+   "jogavel": true,
+   "titulo": {
+    "pt": "Lógica",
+    "en": "Logic"
+   },
+   "abertura": {
+    "pt": "Uma planilha que pensa: compara, decide e avisa o que repor. E quando aparece um erro, você sabe ler a pista que ele deixa.",
+    "en": "A spreadsheet that thinks: it compares, decides and tells you what to restock. And when an error appears, you know how to read the clue it leaves."
+   },
+   "cor": "#A0523D",
+   "licoes": [
+    "comparar-verdadeiro-ou-falso",
+    "a-funcao-se",
+    "e-e-ou",
+    "erros-e-seerro"
+   ],
+   "desafio": "desafio-alerta-de-estoque"
+  },
+  {
+   "numero": "05",
+   "nome": "Text",
+   "competencia": {
+    "pt": "Juntar e separar textos; ESQUERDA, DIREITA, EXT.TEXTO; datas como números; diferença entre datas e dias úteis.",
+    "en": "Joining and splitting text; LEFT, RIGHT, MID; dates as numbers; differences between dates and working days."
+   },
+   "missao": {
+    "pt": "Padronizar os códigos dos fornecedores e calcular quantos dias cada pedido levou para chegar.",
+    "en": "Standardise supplier codes and work out how many days each order took to arrive."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "Juntar textos com &",
+     "en": "Joining text with &"
+    },
+    {
+     "pt": "Recortar textos: ESQUERDA, DIREITA, EXT.TEXTO",
+     "en": "Cutting text: LEFT, RIGHT, MID"
+    },
+    {
+     "pt": "Datas são números",
+     "en": "Dates are numbers"
+    },
+    {
+     "pt": "Prazos e dias úteis",
+     "en": "Deadlines and working days"
+    }
+   ]
+  },
+  {
+   "numero": "06",
+   "nome": "Criteria",
+   "competencia": {
+    "pt": "SOMASE e CONT.SE; SOMASES e CONT.SES com vários critérios; critérios com comparação e curingas.",
+    "en": "SUMIF and COUNTIF; SUMIFS and COUNTIFS with several criteria; criteria with comparisons and wildcards."
+   },
+   "missao": {
+    "pt": "Calcular a receita por categoria e por mês sem filtrar à mão.",
+    "en": "Work out revenue by category and month without filtering by hand."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "CONT.SE: contar com condição",
+     "en": "COUNTIF: counting with a condition"
+    },
+    {
+     "pt": "SOMASE: somar com condição",
+     "en": "SUMIF: summing with a condition"
+    },
+    {
+     "pt": "SOMASES e CONT.SES: vários critérios",
+     "en": "SUMIFS and COUNTIFS: several criteria"
+    },
+    {
+     "pt": "Critérios com > e curingas",
+     "en": "Criteria with > and wildcards"
+    }
+   ]
+  },
+  {
+   "numero": "07",
+   "nome": "Lookup",
+   "competencia": {
+    "pt": "PROCX e PROCV; correspondência exata; o que fazer quando não encontra; ÍNDICE e CORRESP.",
+    "en": "XLOOKUP and VLOOKUP; exact match; what to do when nothing is found; INDEX and MATCH."
+   },
+   "missao": {
+    "pt": "Conciliar vendas e cadastro de produtos, encontrar chaves ausentes e trazer o preço certo de cada código (a missão demonstrativa do GDD).",
+    "en": "Reconcile sales with the product register, find missing keys and fetch the right price for each code (the GDD's demonstration mission)."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "PROCX: buscar pelo código",
+     "en": "XLOOKUP: looking up by code"
+    },
+    {
+     "pt": "PROCV e por que ele quebra",
+     "en": "VLOOKUP and why it breaks"
+    },
+    {
+     "pt": "Quando não encontra: #N/D",
+     "en": "When nothing is found: #N/A"
+    },
+    {
+     "pt": "ÍNDICE e CORRESP",
+     "en": "INDEX and MATCH"
+    }
+   ]
+  },
+  {
+   "numero": "08",
+   "nome": "Arrays",
+   "competencia": {
+    "pt": "Matrizes dinâmicas; FILTRO, CLASSIFICAR e ÚNICO; o transbordamento e o erro #DESPEJAR!.",
+    "en": "Dynamic arrays; FILTER, SORT and UNIQUE; spilling and the #SPILL! error."
+   },
+   "missao": {
+    "pt": "Gerar a lista de produtos sem repetição, ordenada, e filtrar só os que precisam de reposição.",
+    "en": "Produce the product list without repeats, sorted, and filter only those that need restocking."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "Uma fórmula, vários resultados",
+     "en": "One formula, many results"
+    },
+    {
+     "pt": "ÚNICO e CLASSIFICAR",
+     "en": "UNIQUE and SORT"
+    },
+    {
+     "pt": "FILTRO com condição",
+     "en": "FILTER with a condition"
+    },
+    {
+     "pt": "#DESPEJAR! e como resolver",
+     "en": "#SPILL! and how to fix it"
+    }
+   ]
+  },
+  {
+   "numero": "09",
+   "nome": "Clean",
+   "competencia": {
+    "pt": "Espaços sobrando, duplicatas, texto que parece número; validação de dados; listas suspensas.",
+    "en": "Extra spaces, duplicates, text that looks like a number; data validation; drop-down lists."
+   },
+   "missao": {
+    "pt": "Limpar a planilha de vendas que veio do sistema antigo e impedir novos erros de digitação.",
+    "en": "Clean the sales sheet that came from the old system and prevent new typing errors."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "ARRUMAR e espaços invisíveis",
+     "en": "TRIM and invisible spaces"
+    },
+    {
+     "pt": "Duplicatas: achar e remover",
+     "en": "Duplicates: finding and removing"
+    },
+    {
+     "pt": "Texto que parece número",
+     "en": "Text that looks like a number"
+    },
+    {
+     "pt": "Validação e listas suspensas",
+     "en": "Validation and drop-down lists"
+    }
+   ]
+  },
+  {
+   "numero": "10",
+   "nome": "Pivot",
+   "competencia": {
+    "pt": "Tabelas dinâmicas: linhas, colunas, valores e filtros; agrupar por data; atualizar quando os dados mudam.",
+    "en": "Pivot tables: rows, columns, values and filters; grouping by date; refreshing when the data changes."
+   },
+   "missao": {
+    "pt": "Resumir um ano de vendas por categoria e mês em poucos cliques.",
+    "en": "Summarise a year of sales by category and month in a few clicks."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "O que é uma tabela dinâmica",
+     "en": "What a pivot table is"
+    },
+    {
+     "pt": "Linhas, colunas e valores",
+     "en": "Rows, columns and values"
+    },
+    {
+     "pt": "Agrupar por mês e filtrar",
+     "en": "Grouping by month and filtering"
+    },
+    {
+     "pt": "Atualizar sem refazer",
+     "en": "Refreshing without redoing"
+    }
+   ]
+  },
+  {
+   "numero": "11",
+   "nome": "Charts",
+   "competencia": {
+    "pt": "Escolher o gráfico pela pergunta; colunas, linhas e dispersão; eixos honestos; painel simples; texto alternativo.",
+    "en": "Choosing the chart by the question; columns, lines and scatter; honest axes; a simple dashboard; alt text."
+   },
+   "missao": {
+    "pt": "Montar o painel do armazém com três gráficos que respondem três perguntas, com descrição em texto para quem não vê o gráfico.",
+    "en": "Build the warehouse dashboard with three charts answering three questions, with a text description for anyone who can't see the chart."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "Que pergunta o gráfico responde?",
+     "en": "What question does the chart answer?"
+    },
+    {
+     "pt": "Colunas, linhas e dispersão",
+     "en": "Columns, lines and scatter"
+    },
+    {
+     "pt": "Eixo que começa no zero",
+     "en": "An axis that starts at zero"
+    },
+    {
+     "pt": "Painel simples e texto alternativo",
+     "en": "A simple dashboard and alt text"
+    }
+   ]
+  },
+  {
+   "numero": "12",
+   "nome": "Query",
+   "competencia": {
+    "pt": "Transformações repetíveis tipo Power Query: importar CSV, separar colunas, mesclar e acrescentar tabelas, registrar os passos.",
+    "en": "Repeatable Power Query-style transformations: importing CSV, splitting columns, merging and appending tables, recording the steps."
+   },
+   "missao": {
+    "pt": "Transformar o arquivo mensal do fornecedor sempre do mesmo jeito, sem refazer à mão.",
+    "en": "Transform the supplier's monthly file the same way every time, without redoing it by hand."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "Importar CSV sem estragar os dados",
+     "en": "Importing CSV without breaking the data"
+    },
+    {
+     "pt": "Separar e tipar colunas",
+     "en": "Splitting and typing columns"
+    },
+    {
+     "pt": "Mesclar e acrescentar tabelas",
+     "en": "Merging and appending tables"
+    },
+    {
+     "pt": "Passos que se repetem sozinhos",
+     "en": "Steps that repeat themselves"
+    }
+   ]
+  },
+  {
+   "numero": "13",
+   "nome": "Audit",
+   "competencia": {
+    "pt": "Rastrear precedentes e dependentes; avaliar fórmulas passo a passo; testes de sanidade; documentar premissas.",
+    "en": "Tracing precedents and dependents; evaluating formulas step by step; sanity checks; documenting assumptions."
+   },
+   "missao": {
+    "pt": "Auditar a planilha de orçamento de outra pessoa, achar três erros e deixar um registro do que foi conferido.",
+    "en": "Audit someone else's budget sheet, find three errors and leave a record of what was checked."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "De onde vem esse número?",
+     "en": "Where does this number come from?"
+    },
+    {
+     "pt": "Avaliar a fórmula passo a passo",
+     "en": "Evaluating the formula step by step"
+    },
+    {
+     "pt": "Testes de sanidade",
+     "en": "Sanity checks"
+    },
+    {
+     "pt": "Premissas documentadas",
+     "en": "Documented assumptions"
+    }
+   ]
+  },
+  {
+   "numero": "14",
+   "nome": "Automation",
+   "competencia": {
+    "pt": "Macros e scripts com revisão; IA para sugerir fórmulas, sempre conferindo; quando não automatizar.",
+    "en": "Macros and scripts with review; AI to suggest formulas, always checked; when not to automate."
+   },
+   "missao": {
+    "pt": "Automatizar o relatório semanal e revisar uma fórmula sugerida por IA antes de confiar nela.",
+    "en": "Automate the weekly report and review an AI-suggested formula before trusting it."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "Gravar e ler uma macro",
+     "en": "Recording and reading a macro"
+    },
+    {
+     "pt": "Scripts simples com revisão",
+     "en": "Simple scripts with review"
+    },
+    {
+     "pt": "IA sugere, você confere",
+     "en": "AI suggests, you check"
+    },
+    {
+     "pt": "Quando não automatizar",
+     "en": "When not to automate"
+    }
+   ]
+  }
+ ]
+}

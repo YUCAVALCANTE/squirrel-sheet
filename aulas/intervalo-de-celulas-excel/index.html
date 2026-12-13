@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Intervalo de células no Excel: o que é A1:A5 (aula grátis) · Squirrel.sheet</title>
+<meta name="description" content="Aprenda a ler e escrever intervalos de células (B2:B6, A1:C3), contar quantas células eles têm e usá-los numa soma. Aula grátis com exercícios práticos.">
+<link rel="canonical" href="https://yucavalcante.com/squirrel-sheet/aulas/intervalo-de-celulas-excel/">
+<meta name="theme-color" content="#2F5D46">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Intervalo de células no Excel: o que é A1:A5 (aula grátis)">
+<meta property="og:description" content="Aprenda a ler e escrever intervalos de células (B2:B6, A1:C3), contar quantas células eles têm e usá-los numa soma. Aula grátis com exercícios práticos.">
+<meta property="og:url" content="https://yucavalcante.com/squirrel-sheet/aulas/intervalo-de-celulas-excel/">
+<meta property="og:image" content="https://yucavalcante.com/squirrel-sheet/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Intervalo de células no Excel: o que é A1:A5 (aula grátis)",
+  "description": "Aprenda a ler e escrever intervalos de células (B2:B6, A1:C3), contar quantas células eles têm e usá-los numa soma. Aula grátis com exercícios práticos.",
+  "url": "https://yucavalcante.com/squirrel-sheet/aulas/intervalo-de-celulas-excel/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Intervalo"
+  ],
+  "image": "https://yucavalcante.com/squirrel-sheet/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de Excel grátis do zero · Squirrel.sheet",
+   "url": "https://yucavalcante.com/squirrel-sheet/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Squirrel.sheet",
+    "item": "https://yucavalcante.com/squirrel-sheet/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Intervalo de células no Excel",
+    "item": "https://yucavalcante.com/squirrel-sheet/aulas/intervalo-de-celulas-excel/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Squirrel<em>.sheet</em></span></a>
+    <a class="b-jogar" href="../../#/licao/intervalos">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Squirrel.sheet</a> › <a href="../../ementa/#ementa">Mundo 02 · <span lang="en">References</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 02 · Referências</p>
+    <h1>Intervalo de células no Excel: o que é A1:A5 (aula grátis)</h1>
+    <p class="lead">Aprenda a ler e escrever intervalos de células (B2:B6, A1:C3), contar quantas células eles têm e usá-los numa soma. Aula grátis com exercícios práticos.</p>
+    <p><a class="cta" href="../../#/licao/intervalos">Praticar esta aula jogando: “Intervalos”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>Do primeiro ao último</h3>
+      <p>Para falar de várias células de uma vez, use um <strong>intervalo</strong>: a primeira célula, <strong>dois-pontos</strong>, a última. <strong>B2:B6</strong> são as cinco células de B2 até B6.</p>
+      <h3>Retângulos</h3>
+      <p>O intervalo pode ser um retângulo: <strong>A1:C3</strong> vai do canto de cima à esquerda (A1) ao de baixo à direita (C3): 3 colunas × 3 linhas = 9 células.</p>
+      <h3>Um gostinho de SOMA</h3>
+      <p>Intervalos brilham com funções. <strong>=SOMA(B2:B6)</strong> soma o intervalo inteiro, sem escrever B2+B3+B4+B5+B6. No Mundo 03 você vai fundo nas funções.</p>
+      <p class="formula"><code>=SOMA(B2:B6)</code></p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Intervalo</dt><dd><p>Um bloco de células, escrito como canto:canto (B2:B6, A1:C3).</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Quantas células tem o intervalo <strong>B2:C5</strong>?</p>
+      <p>Exemplo resolvido: 2 colunas (B, C) × 4 linhas (2, 3, 4, 5) = <strong>8</strong> células.</p>
+      <p class="conclusao">Um intervalo é um retângulo: colunas × linhas.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Intervalo: primeira:última (B2:B6). Retângulo de colunas × linhas. Dois-pontos é “até”; ponto e vírgula separa argumentos.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática numa planilha de verdade: você escreve a fórmula, copia para baixo, prevê o resultado antes de ver e o jogo testa a sua fórmula com outros números, com pistas em três degraus e a Hazel reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/intervalos">Jogar “Intervalos”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Cell ranges in Excel: what A1:A5 means (free lesson)</summary>
+      <div>
+        <p>Learn to read and write cell ranges (B2:B6, A1:C3), count how many cells they hold and use them in a sum. Free lesson with hands-on exercises.</p>
+        <p>To talk about several cells at once, use a <strong>range</strong>: the first cell, a <strong>colon</strong>, the last. <strong>B2:B6</strong> is the five cells from B2 to B6.</p>
+        <p>A range can be a rectangle: <strong>A1:C3</strong> goes from the top-left corner (A1) to the bottom-right (C3): 3 columns × 3 rows = 9 cells.</p>
+        <p>Ranges shine with functions. <strong>=SUM(B2:B6)</strong> adds the whole range, without writing B2+B3+B4+B5+B6. In World 03 you&#x27;ll dig into functions.</p>
+        <p class="regra">Range: first:last (B2:B6). A rectangle of columns × rows. The colon means “through”; the semicolon (or comma) separates arguments.</p>
+        <p><a href="../../?lang=en#/licao/intervalos">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Squirrel.sheet</h2>
+      <ol>
+        <li><a href="../o-que-e-celula-excel/">Mundo 01 · O que é célula no Excel</a></li>
+        <li><a href="../tipos-de-dados-excel/">Mundo 01 · Tipos de dados no Excel</a></li>
+        <li><a href="../como-fazer-formula-excel/">Mundo 01 · Como fazer fórmula no Excel</a></li>
+        <li><a href="../formula-que-atualiza-sozinha-excel/">Mundo 01 · Fórmula que atualiza sozinha</a></li>
+        <li><a href="../referencia-relativa-excel/">Mundo 02 · Referência relativa no Excel</a></li>
+        <li><a href="../referencia-absoluta-excel-cifrao/">Mundo 02 · Referência absoluta no Excel</a></li>
+        <li><a href="../referencia-mista-excel/">Mundo 02 · Referência mista no Excel</a></li>
+        <li aria-current="page"><span>Mundo 02 · Intervalo de células no Excel</span></li>
+        <li><a href="../ordem-das-operacoes-excel/">Mundo 03 · Ordem das operações no Excel</a></li>
+        <li><a href="../funcao-soma-e-media-excel/">Mundo 03 · Função SOMA e MÉDIA no Excel</a></li>
+        <li><a href="../maximo-minimo-cont-num-excel/">Mundo 03 · MÁXIMO, MÍNIMO, CONT.NÚM e CONT.VALORES no Excel (grátis)</a></li>
+        <li><a href="../porcentagem-no-excel/">Mundo 03 · Como calcular porcentagem no Excel e arredondar (aula grátis)</a></li>
+        <li><a href="../operadores-de-comparacao-excel/">Mundo 04 · Comparações no Excel</a></li>
+        <li><a href="../funcao-se-excel/">Mundo 04 · Função SE no Excel</a></li>
+        <li><a href="../funcao-e-ou-excel/">Mundo 04 · Funções E e OU no Excel com SE</a></li>
+        <li><a href="../erros-excel-div0-nome-ref-seerro/">Mundo 04 · Erros do Excel</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Squirrel.sheet faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

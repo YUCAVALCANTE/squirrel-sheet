@@ -1,0 +1,390 @@
+{
+ "id": "o-cifrao",
+ "mundo": "02",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "O cifrão: prender uma célula",
+  "en": "The dollar sign: locking a cell"
+ },
+ "seo": {
+  "slug": "referencia-absoluta-excel-cifrao",
+  "titulo": {
+   "pt": "Referência absoluta no Excel: para que serve o $ (aula grátis)",
+   "en": "Absolute reference in Excel: what the $ is for (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a usar o cifrão ($A$1) para prender uma célula quando copia a fórmula, como num reajuste ou numa taxa. Exercícios grátis numa planilha de verdade.",
+   "en": "Learn to use the dollar sign ($A$1) to lock a cell when copying a formula, such as a price rise or a rate. Free exercises in a real spreadsheet."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Vou reajustar os preços em 10%. Guardei o reajuste numa célula só, a **B1**, para mudar num lugar e tudo acompanhar. O novo preço das nozes é **=B4*(1+B1)**.",
+    "en": "I'm raising prices by 10%. I kept the rise in a single cell, **B1**, so I change it in one place and everything follows. The walnuts' new price is **=B4*(1+B1)**."
+   },
+   "quem": "hazel",
+   "formula": "=B4*(1+B1)"
+  },
+  {
+   "texto": {
+    "pt": "Copiei para baixo e… as avelãs não subiram! A fórmula de C5 virou **=B5*(1+B2)**: o B1 andou junto e foi parar em B2, que está vazia. Clique nas células para ver.",
+    "en": "I copied it down and… the hazelnuts didn't go up! The C5 formula became **=B5*(1+B2)**: B1 moved along and ended up at B2, which is empty. Click the cells to see."
+   },
+   "titulo": {
+    "pt": "O reajuste que fugiu",
+    "en": "The rise that ran away"
+   },
+   "quem": "tamia",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 3,
+    "linhas": 8,
+    "celulas": {
+     "A1": {
+      "pt": "Reajuste",
+      "en": "Price rise"
+     },
+     "B1": "10%",
+     "A3": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B3": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "C3": {
+      "pt": "Novo preço",
+      "en": "New price"
+     },
+     "A4": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B4": 3,
+     "A5": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B5": 2,
+     "A6": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B6": 1,
+     "A7": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B7": 5,
+     "A8": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B8": 4,
+     "C4": "=B4*(1+B1)",
+     "C5": "=B5*(1+B2)",
+     "C6": "=B6*(1+B3)"
+    },
+    "modo": "ver",
+    "destaque": [
+     "C5",
+     "C6"
+    ],
+    "formatos": {
+     "B1": "pct",
+     "B": "moeda",
+     "C": "moeda"
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "O **cifrão ($)** prende a referência. **$B$1** não anda quando a fórmula é copiada: $ antes do B prende a coluna, $ antes do 1 prende a linha. A fórmula certa é **=B4*(1+$B$1)**. No Excel, a tecla **F4** põe os cifrões para você.",
+    "en": "The **dollar sign ($)** locks the reference. **$B$1** doesn't move when the formula is copied: $ before B locks the column, $ before 1 locks the row. The right formula is **=B4*(1+$B$1)**. In Excel, the **F4** key adds the dollar signs for you."
+   },
+   "titulo": {
+    "pt": "$B$1 não sai do lugar",
+    "en": "$B$1 stays put"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Referência absoluta",
+     "en": "Absolute reference"
+    },
+    "def": {
+     "pt": "Endereço com $ na coluna e na linha, como $B$1. Não muda quando a fórmula é copiada.",
+     "en": "An address with $ on the column and row, like $B$1. It doesn't change when the formula is copied."
+    }
+   },
+   "formula": "=B4*(1+$B$1)"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Por que o preço das avelãs não mudou depois de copiar **=B4*(1+B1)**?",
+    "en": "Why didn't the hazelnuts' price change after copying **=B4*(1+B1)**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Porque o B1 andou para B2, que está vazia, e 1 + vazio = 1",
+      "en": "Because B1 moved to B2, which is empty, and 1 + empty = 1"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o reajuste ficou para trás e a fórmula multiplicou por 1.",
+      "en": "Right: the rise was left behind and the formula multiplied by 1."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque o reajuste só vale para a primeira linha",
+      "en": "Because the rise only applies to the first row"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O reajuste vale para todas; a fórmula é que deixou de apontar para ele.",
+      "en": "The rise applies to all; it's the formula that stopped pointing to it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque faltou apertar Enter",
+      "en": "Because Enter wasn't pressed"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A fórmula foi gravada, só que apontando para a célula errada.",
+      "en": "The formula was saved, just pointing to the wrong cell."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Olhe a fórmula de C5: para onde ela aponta no lugar de B1?",
+     "en": "Look at the C5 formula: where does it point instead of B1?"
+    },
+    {
+     "pt": "Célula vazia vale zero na conta.",
+     "en": "An empty cell counts as zero in maths."
+    },
+    {
+     "pt": "Exemplo resolvido: em C5 ficou =B5*(1+B2). B2 está vazia, então é B5 × 1: o preço não muda.",
+     "en": "Worked example: C5 ended up with =B5*(1+B2). B2 is empty, so it's B5 × 1: the price doesn't change."
+    }
+   ],
+   "explicacao": {
+    "pt": "Referência relativa a uma célula única de configuração quebra ao copiar.",
+    "en": "A relative reference to a single settings cell breaks when copied."
+   },
+   "id": "o-cifrao.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Faça o reajuste do jeito certo: em **C4**, o novo preço usando o reajuste de **B1** preso com $, e copie até **C8**.",
+    "en": "Do the price rise the right way: in **C4**, the new price using the rise in **B1** locked with $, then copy down to **C8**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 3,
+    "linhas": 8,
+    "celulas": {
+     "A1": {
+      "pt": "Reajuste",
+      "en": "Price rise"
+     },
+     "B1": "10%",
+     "A3": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B3": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "C3": {
+      "pt": "Novo preço",
+      "en": "New price"
+     },
+     "A4": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B4": 3,
+     "A5": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B5": 2,
+     "A6": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B6": 1,
+     "A7": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B7": 5,
+     "A8": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B8": 4
+    },
+    "editaveis": [
+     "C4:C8"
+    ],
+    "solucao": {
+     "C4": "=B4*(1+$B$1)"
+    },
+    "preencher": "C4:C8",
+    "variacoes": [
+     {
+      "B1": "25%"
+     }
+    ],
+    "exige": {
+     "semNumeros": true
+    },
+    "numerosOk": [
+     1
+    ],
+    "chips": [
+     "$"
+    ],
+    "formatos": {
+     "B1": "pct",
+     "B": "moeda",
+     "C": "moeda"
+    },
+    "erros": [
+     {
+      "formula": "=B4*1,1",
+      "fb": {
+       "pt": "Dá certo hoje, mas o 1,1 está digitado: se o reajuste mudar em B1, os preços não acompanham. Use 1+$B$1.",
+       "en": "It works today, but the 1.1 is typed in: if the rise in B1 changes, the prices won't follow. Use 1+$B$1."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Novo preço = preço × (1 + reajuste).",
+     "en": "New price = price × (1 + rise)."
+    },
+    {
+     "pt": "O reajuste está sempre em B1: prenda com $B$1.",
+     "en": "The rise is always in B1: lock it with $B$1."
+    },
+    {
+     "pt": "Exemplo resolvido: C4 = **=B4*(1+$B$1)**, copiada até C8. O B4 anda (cada produto), o $B$1 fica.",
+     "en": "Worked example: C4 = **=B4*(1+$B$1)**, copied down to C8. B4 moves (each product), $B$1 stays."
+    }
+   ],
+   "explicacao": {
+    "pt": "Mude o reajuste em B1 e todos os preços mudam juntos. Eu testei com 25%.",
+    "en": "Change the rise in B1 and every price changes together. I tested it with 25%."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Se copiar **=B4*(1+$B$1)** para C6, que fórmula aparece?",
+     "en": "If you copy **=B4*(1+$B$1)** to C6, what formula appears?"
+    },
+    "opcoes": [
+     {
+      "pt": "=B6*(1+$B$3)",
+      "en": "=B6*(1+$B$3)"
+     },
+     {
+      "pt": "=B6*(1+$B$1)",
+      "en": "=B6*(1+$B$1)"
+     },
+     {
+      "pt": "=B4*(1+$B$1)",
+      "en": "=B4*(1+$B$1)"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "B4 anda para B6; $B$1 fica onde está.",
+     "en": "B4 moves to B6; $B$1 stays where it is."
+    }
+   },
+   "id": "o-cifrao.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Em **$B$1**, o que o cifrão antes do **1** prende?",
+    "en": "In **$B$1**, what does the dollar sign before the **1** lock?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A linha 1",
+      "en": "Row 1"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "O $ prende o que vem logo depois dele: aqui, o número da linha.",
+      "en": "The $ locks whatever comes right after it: here, the row number."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A coluna B",
+      "en": "Column B"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A coluna é presa pelo $ antes do B.",
+      "en": "The column is locked by the $ before B."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O valor da célula",
+      "en": "The cell's value"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O $ prende o endereço, não o valor: se B1 mudar, a fórmula usa o novo valor.",
+      "en": "The $ locks the address, not the value: if B1 changes, the formula uses the new value."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O $ protege o pedaço do endereço que vem logo depois dele.",
+     "en": "The $ protects the part of the address right after it."
+    },
+    {
+     "pt": "$B prende a coluna; $1, a linha.",
+     "en": "$B locks the column; $1, the row."
+    },
+    {
+     "pt": "Exemplo resolvido: em $B$1, o primeiro $ prende o B e o segundo prende o **1** (a linha).",
+     "en": "Worked example: in $B$1, the first $ locks B and the second locks **1** (the row)."
+    }
+   ],
+   "explicacao": {
+    "pt": "O $ prende o endereço, nunca o valor.",
+    "en": "The $ locks the address, never the value."
+   },
+   "id": "o-cifrao.3"
+  }
+ ],
+ "diario": {
+  "pt": "$ prende a referência ao copiar: $B$1 fica fixo. Use para células de configuração (taxa, reajuste). No Excel, F4 alterna os $.",
+  "en": "$ locks the reference when copying: $B$1 stays fixed. Use it for settings cells (rate, price rise). In Excel, F4 toggles the $."
+ }
+}

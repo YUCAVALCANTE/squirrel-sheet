@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Tipos de dados no Excel: número, texto, data e lógico (aula grátis) · Squirrel.sheet</title>
+<meta name="description" content="Aprenda a diferença entre número, texto, data e valor lógico numa planilha, por que &quot;12 kg&quot; não soma e como o alinhamento denuncia o tipo, com exercícios grátis.">
+<link rel="canonical" href="https://yucavalcante.com/squirrel-sheet/aulas/tipos-de-dados-excel/">
+<meta name="theme-color" content="#2F5D46">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tipos de dados no Excel: número, texto, data e lógico (aula grátis)">
+<meta property="og:description" content="Aprenda a diferença entre número, texto, data e valor lógico numa planilha, por que &quot;12 kg&quot; não soma e como o alinhamento denuncia o tipo, com exercícios grátis.">
+<meta property="og:url" content="https://yucavalcante.com/squirrel-sheet/aulas/tipos-de-dados-excel/">
+<meta property="og:image" content="https://yucavalcante.com/squirrel-sheet/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Tipos de dados no Excel: número, texto, data e lógico (aula grátis)",
+  "description": "Aprenda a diferença entre número, texto, data e valor lógico numa planilha, por que \"12 kg\" não soma e como o alinhamento denuncia o tipo, com exercícios grátis.",
+  "url": "https://yucavalcante.com/squirrel-sheet/aulas/tipos-de-dados-excel/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Tipo de dado",
+   "Valor lógico"
+  ],
+  "image": "https://yucavalcante.com/squirrel-sheet/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de Excel grátis do zero · Squirrel.sheet",
+   "url": "https://yucavalcante.com/squirrel-sheet/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Squirrel.sheet",
+    "item": "https://yucavalcante.com/squirrel-sheet/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Tipos de dados no Excel",
+    "item": "https://yucavalcante.com/squirrel-sheet/aulas/tipos-de-dados-excel/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Squirrel<em>.sheet</em></span></a>
+    <a class="b-jogar" href="../../#/licao/numero-texto-data-e-logico">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Squirrel.sheet</a> › <a href="../../ementa/#ementa">Mundo 01 · <span lang="en">Cells</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 01 · Células</p>
+    <h1>Tipos de dados no Excel: número, texto, data e lógico (aula grátis)</h1>
+    <p class="lead">Aprenda a diferença entre número, texto, data e valor lógico numa planilha, por que &quot;12 kg&quot; não soma e como o alinhamento denuncia o tipo, com exercícios grátis.</p>
+    <p><a class="cta" href="../../#/licao/numero-texto-data-e-logico">Praticar esta aula jogando: “Número, texto, data e lógico”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>Número e texto</h3>
+      <p>Cada célula guarda um <strong>tipo</strong> de dado. <strong>Número</strong> dá para fazer conta e fica à direita. <strong>Texto</strong> é nome, código ou frase e fica à esquerda.</p>
+      <h3>O número disfarçado</h3>
+      <p>Cuidado com a unidade junto: <strong>12 kg</strong> vira texto, e a planilha não consegue somar. Ponha só <strong>12</strong> e escreva “kg” no cabeçalho.</p>
+      <div class="grade-rol" tabindex="0" role="region" aria-label="Planilha de exemplo"><table class="grade"><thead><tr><th><span class="visualmente-oculto">Linha</span></th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody><tr><th scope="row">1</th><td>Item</td><td>Peso (kg)</td></tr><tr><th scope="row">2</th><td>Nozes</td><td class="num">12</td></tr><tr><th scope="row">3</th><td>Avelãs</td><td>12 kg</td></tr></tbody></table></div>
+      <h3>Data e lógico</h3>
+      <p><strong>Data</strong> é um número por baixo (dias contados a partir de 1900), por isso dá para subtrair datas. E o tipo <strong>lógico</strong> só tem dois valores: VERDADEIRO ou FALSO.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Tipo de dado</dt><dd><p>O que a célula guarda: número, texto, data ou lógico. Só número entra em conta.</p></dd></div>
+        <div class="termo"><dt>Valor lógico</dt><dd><p>VERDADEIRO ou FALSO. Aparece quando a planilha compara coisas.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Ajude a Hazel a etiquetar cada conteúdo com o seu tipo.</p>
+      <p>Exemplo resolvido: 250 e 4,5 são números; Avelãs e 12 kg são texto; a data é data; VERDADEIRO é lógico.</p>
+      <p class="conclusao">Saber o tipo evita a surpresa de uma soma que ignora células.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Número (à direita, entra em conta), texto (à esquerda), data (é número por baixo) e lógico (VERDADEIRO/FALSO). Unidade vai no cabeçalho.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática numa planilha de verdade: você escreve a fórmula, copia para baixo, prevê o resultado antes de ver e o jogo testa a sua fórmula com outros números, com pistas em três degraus e a Hazel reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/numero-texto-data-e-logico">Jogar “Número, texto, data e lógico”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Excel data types: number, text, date and logical (free lesson)</summary>
+      <div>
+        <p>Learn the difference between numbers, text, dates and logical values in a spreadsheet, why &quot;12 kg&quot; won&#x27;t add up and how alignment gives the type away, with free exercises.</p>
+        <p>Every cell holds a <strong>type</strong> of data. A <strong>number</strong> can be used in maths and sits on the right. <strong>Text</strong> is a name, code or phrase and sits on the left.</p>
+        <p>Careful with units attached: <strong>12 kg</strong> becomes text, and the spreadsheet can&#x27;t add it up. Type just <strong>12</strong> and put “kg” in the header.</p>
+        <p>A <strong>date</strong> is a number underneath (days counted from 1900), which is why you can subtract dates. And the <strong>logical</strong> type has only two values: TRUE or FALSE.</p>
+        <p class="regra">Number (right, used in maths), text (left), date (a number underneath) and logical (TRUE/FALSE). Units go in the header.</p>
+        <p><a href="../../?lang=en#/licao/numero-texto-data-e-logico">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Squirrel.sheet</h2>
+      <ol>
+        <li><a href="../o-que-e-celula-excel/">Mundo 01 · O que é célula no Excel</a></li>
+        <li aria-current="page"><span>Mundo 01 · Tipos de dados no Excel</span></li>
+        <li><a href="../como-fazer-formula-excel/">Mundo 01 · Como fazer fórmula no Excel</a></li>
+        <li><a href="../formula-que-atualiza-sozinha-excel/">Mundo 01 · Fórmula que atualiza sozinha</a></li>
+        <li><a href="../referencia-relativa-excel/">Mundo 02 · Referência relativa no Excel</a></li>
+        <li><a href="../referencia-absoluta-excel-cifrao/">Mundo 02 · Referência absoluta no Excel</a></li>
+        <li><a href="../referencia-mista-excel/">Mundo 02 · Referência mista no Excel</a></li>
+        <li><a href="../intervalo-de-celulas-excel/">Mundo 02 · Intervalo de células no Excel</a></li>
+        <li><a href="../ordem-das-operacoes-excel/">Mundo 03 · Ordem das operações no Excel</a></li>
+        <li><a href="../funcao-soma-e-media-excel/">Mundo 03 · Função SOMA e MÉDIA no Excel</a></li>
+        <li><a href="../maximo-minimo-cont-num-excel/">Mundo 03 · MÁXIMO, MÍNIMO, CONT.NÚM e CONT.VALORES no Excel (grátis)</a></li>
+        <li><a href="../porcentagem-no-excel/">Mundo 03 · Como calcular porcentagem no Excel e arredondar (aula grátis)</a></li>
+        <li><a href="../operadores-de-comparacao-excel/">Mundo 04 · Comparações no Excel</a></li>
+        <li><a href="../funcao-se-excel/">Mundo 04 · Função SE no Excel</a></li>
+        <li><a href="../funcao-e-ou-excel/">Mundo 04 · Funções E e OU no Excel com SE</a></li>
+        <li><a href="../erros-excel-div0-nome-ref-seerro/">Mundo 04 · Erros do Excel</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Squirrel.sheet faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

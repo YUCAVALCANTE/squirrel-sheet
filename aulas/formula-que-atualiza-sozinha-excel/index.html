@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Fórmula que atualiza sozinha: aponte para células (aula grátis) · Squirrel.sheet</title>
+<meta name="description" content="Por que digitar o resultado ou números dentro da fórmula quebra a planilha, e como fazer fórmulas que se atualizam quando os dados mudam. Aula grátis com exercícios.">
+<link rel="canonical" href="https://yucavalcante.com/squirrel-sheet/aulas/formula-que-atualiza-sozinha-excel/">
+<meta name="theme-color" content="#2F5D46">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fórmula que atualiza sozinha: aponte para células (aula grátis)">
+<meta property="og:description" content="Por que digitar o resultado ou números dentro da fórmula quebra a planilha, e como fazer fórmulas que se atualizam quando os dados mudam. Aula grátis com exercícios.">
+<meta property="og:url" content="https://yucavalcante.com/squirrel-sheet/aulas/formula-que-atualiza-sozinha-excel/">
+<meta property="og:image" content="https://yucavalcante.com/squirrel-sheet/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Fórmula que atualiza sozinha: aponte para células (aula grátis)",
+  "description": "Por que digitar o resultado ou números dentro da fórmula quebra a planilha, e como fazer fórmulas que se atualizam quando os dados mudam. Aula grátis com exercícios.",
+  "url": "https://yucavalcante.com/squirrel-sheet/aulas/formula-que-atualiza-sozinha-excel/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Valor fixo (hardcode)"
+  ],
+  "image": "https://yucavalcante.com/squirrel-sheet/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de Excel grátis do zero · Squirrel.sheet",
+   "url": "https://yucavalcante.com/squirrel-sheet/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Squirrel.sheet",
+    "item": "https://yucavalcante.com/squirrel-sheet/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Fórmula que atualiza sozinha",
+    "item": "https://yucavalcante.com/squirrel-sheet/aulas/formula-que-atualiza-sozinha-excel/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Squirrel<em>.sheet</em></span></a>
+    <a class="b-jogar" href="../../#/licao/aponte-nao-digite">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Squirrel.sheet</a> › <a href="../../ementa/#ementa">Mundo 01 · <span lang="en">Cells</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 01 · Células</p>
+    <h1>Fórmula que atualiza sozinha: aponte para células (aula grátis)</h1>
+    <p class="lead">Por que digitar o resultado ou números dentro da fórmula quebra a planilha, e como fazer fórmulas que se atualizam quando os dados mudam. Aula grátis com exercícios.</p>
+    <p><a class="cta" href="../../#/licao/aponte-nao-digite">Praticar esta aula jogando: “Aponte, não digite”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Eu fiz as contas de cabeça e digitei os totais: 36, 40, 35. Ficou certinho!</p>
+      <div class="grade-rol" tabindex="0" role="region" aria-label="Planilha de exemplo"><table class="grade"><thead><tr><th><span class="visualmente-oculto">Linha</span></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row">1</th><td>Item</td><td>Qtd</td><td>Preço</td><td>Total</td></tr><tr><th scope="row">2</th><td>Nozes</td><td class="num">12</td><td class="num">3</td><td class="num">36</td></tr><tr><th scope="row">3</th><td>Avelãs</td><td class="num">20</td><td class="num">2</td><td class="num">40</td></tr><tr><th scope="row">4</th><td>Bolotas</td><td class="num">35</td><td class="num">1</td><td class="num">35</td></tr></tbody></table></div>
+      <h3>O número que não acompanha</h3>
+      <p>Hoje está certo. Mas chegaram mais nozes e a quantidade virou 15. O total continua <strong>36</strong>, porque é só um número digitado: ninguém refaz a conta.</p>
+      <h3>A regra de ouro</h3>
+      <p>Estudos com milhares de planilhas mostram que esse é um dos erros mais comuns: o valor digitado no lugar da fórmula, ou um número digitado <strong>dentro</strong> dela (=12*C2). A regra de ouro: <strong>aponte para a célula onde o dado mora</strong>.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Valor fixo (hardcode)</dt><dd><p>Número digitado à mão onde deveria haver uma fórmula ou uma referência. Não se atualiza quando os dados mudam.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Qual destas opções continua certa quando a quantidade (B2) mudar?</p>
+      <p>Exemplo resolvido: só <strong>=B2*C2</strong> lê a quantidade da célula. As outras repetem o número de hoje.</p>
+      <p class="conclusao">Fórmula boa aponta para os dados; não repete os dados.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Aponte, não digite: a fórmula lê os dados das células. Número digitado (no lugar ou dentro da fórmula) não acompanha as mudanças.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática numa planilha de verdade: você escreve a fórmula, copia para baixo, prevê o resultado antes de ver e o jogo testa a sua fórmula com outros números, com pistas em três degraus e a Hazel reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/aponte-nao-digite">Jogar “Aponte, não digite”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Formulas that update themselves: point to cells (free lesson)</summary>
+      <div>
+        <p>Why typing results or numbers inside formulas breaks a spreadsheet, and how to build formulas that update when the data changes. Free lesson with exercises.</p>
+        <p>I did the maths in my head and typed the totals: 36, 40, 35. It&#x27;s spot on!</p>
+        <p>It&#x27;s right today. But more walnuts arrived and the quantity became 15. The total is still <strong>36</strong>, because it&#x27;s just a typed number: nobody redoes the maths.</p>
+        <p>Studies of thousands of spreadsheets show this is one of the most common errors: a value typed instead of a formula, or a number typed <strong>inside</strong> one (=12*C2). The golden rule: <strong>point to the cell where the data lives</strong>.</p>
+        <p class="regra">Point, don&#x27;t type: a formula reads data from cells. A typed number (instead of or inside a formula) doesn&#x27;t keep up with changes.</p>
+        <p><a href="../../?lang=en#/licao/aponte-nao-digite">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Squirrel.sheet</h2>
+      <ol>
+        <li><a href="../o-que-e-celula-excel/">Mundo 01 · O que é célula no Excel</a></li>
+        <li><a href="../tipos-de-dados-excel/">Mundo 01 · Tipos de dados no Excel</a></li>
+        <li><a href="../como-fazer-formula-excel/">Mundo 01 · Como fazer fórmula no Excel</a></li>
+        <li aria-current="page"><span>Mundo 01 · Fórmula que atualiza sozinha</span></li>
+        <li><a href="../referencia-relativa-excel/">Mundo 02 · Referência relativa no Excel</a></li>
+        <li><a href="../referencia-absoluta-excel-cifrao/">Mundo 02 · Referência absoluta no Excel</a></li>
+        <li><a href="../referencia-mista-excel/">Mundo 02 · Referência mista no Excel</a></li>
+        <li><a href="../intervalo-de-celulas-excel/">Mundo 02 · Intervalo de células no Excel</a></li>
+        <li><a href="../ordem-das-operacoes-excel/">Mundo 03 · Ordem das operações no Excel</a></li>
+        <li><a href="../funcao-soma-e-media-excel/">Mundo 03 · Função SOMA e MÉDIA no Excel</a></li>
+        <li><a href="../maximo-minimo-cont-num-excel/">Mundo 03 · MÁXIMO, MÍNIMO, CONT.NÚM e CONT.VALORES no Excel (grátis)</a></li>
+        <li><a href="../porcentagem-no-excel/">Mundo 03 · Como calcular porcentagem no Excel e arredondar (aula grátis)</a></li>
+        <li><a href="../operadores-de-comparacao-excel/">Mundo 04 · Comparações no Excel</a></li>
+        <li><a href="../funcao-se-excel/">Mundo 04 · Função SE no Excel</a></li>
+        <li><a href="../funcao-e-ou-excel/">Mundo 04 · Funções E e OU no Excel com SE</a></li>
+        <li><a href="../erros-excel-div0-nome-ref-seerro/">Mundo 04 · Erros do Excel</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Squirrel.sheet faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

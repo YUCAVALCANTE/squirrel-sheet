@@ -1,26 +1,49 @@
 # Squirrel.sheet
 
 **Organize. Calculate. Discover.**
-Jogo educacional gratuito e open source da [Code Fauna](https://yucavalcante.com/code-fauna/): planilhas, em português e inglês.
+Jogo educacional gratuito e open source da [Code Fauna](https://yucavalcante.com/code-fauna/): um curso de Excel do zero, jogando, em português e inglês. Tudo o que se aprende vale para o Excel e para o Google Planilhas.
 
-> **Situação:** só o GDD conceitual (v1.0, dezembro de 2026). O jogo ainda não está em desenvolvimento e não tem página. Este repositório reserva o nome e já nasce com as licenças da coleção.
+**Jogar:** [yucavalcante.com/squirrel-sheet](https://yucavalcante.com/squirrel-sheet/) · **Ementa:** [/ementa/](https://yucavalcante.com/squirrel-sheet/ementa/)
 
 ## O jogo
 
-O armazém de Hazel perdeu controle de estoque e orçamento. Squirrel ensina a construir planilhas que respondam a problemas reais.
+O armazém da Hazel perdeu o controle do estoque e do orçamento. Com a esquilo Hazel e a aprendiz Tâmia, você monta planilhas que respondem a problemas reais, numa planilha de verdade: digita fórmulas, clica nas células para inserir o endereço, copia para baixo e confere.
 
-| Campo | Proposta do GDD |
-| --- | --- |
-| Categoria | Studio Experiences |
-| Mascote e arte | Esquilo — Papel quadriculado, interfaces editoriais; verde e areia |
-| Mundos (14) | Cells, References, Math, Logic, Text, Criteria, Lookup, Arrays, Clean, Pivot, Charts, Query, Audit, Automation |
+No ar: **mundos 01 a 04**, com 16 lições e 4 desafios.
 
-A referência oficial é o GDD conceitual, no hub da Code Fauna: [docs/gdd/squirrel-sheet.md](https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/squirrel-sheet.md).
+| Mundo | Tema | O que se aprende |
+| --- | --- | --- |
+| 01 Cells | Células | grade e endereço, número, texto, data e lógico, a primeira fórmula, apontar em vez de digitar |
+| 02 References | Referências | copiar fórmulas, o cifrão ($A$1), referências mistas, intervalos |
+| 03 Math | Contas | ordem das operações, SOMA e MÉDIA, MÍNIMO, MÁXIMO e contagens, porcentagem e ARRED |
+| 04 Logic | Lógica | comparações, SE, E e OU, erros (#DIV/0!, #NOME?, #REF!) e SEERRO |
+
+Os mundos 05 a 14 (texto, critérios, busca, matrizes, limpeza, tabela dinâmica, gráficos, Power Query, auditoria e automação) aparecem no mapa como "em breve". A escolha dos quatro primeiros mundos está registrada na decisão 0016 do hub.
+
+**Como é jogar:** como no Coral.py e no Silk.web, o endereço abre o jogo. Cada lição vem em tela focada, um passo por vez: cartões com a ideia, exercícios de escolha e de número e a planilha interativa. A planilha tem um motor de fórmulas próprio (`js/jogo/formulas.js`) que aceita os nomes em português e em inglês (SOMA e SUM, SE e IF) e mostra os mesmos erros do Excel. Ao conferir, o jogo também troca os números por baixo dos panos: assim percebe quem digitou o resultado no lugar da fórmula ou esqueceu o $ antes de copiar. Há pistas em três degraus, XP e níveis (da Semente à Lenda da floresta), sequência de dias, revisão espaçada, diagnóstico "Já sei um pouco", caderno de conceitos, conquistas, sons e certificado com código de validação.
+
+## Para desenvolver
+
+```
+python3 -m http.server 8765
+npm i --no-save playwright axe-core
+node testes/conteudo.test.mjs
+node testes/e2e.js http://localhost:8765/
+node testes/jogo.mjs http://localhost:8765/
+node testes/acessibilidade.mjs http://localhost:8765/
+```
+
+O conteúdo das lições mora em `ferramentas/gerar_conteudo.py`; depois de mudar, rode `python3 ferramentas/gerar_conteudo.py`, `python3 ferramentas/gerar_pagina.py` e `python3 ferramentas/gerar_aulas.py`. Veja [CONTRIBUTING.md](CONTRIBUTING.md) para saber onde fica cada coisa e [ACESSIBILIDADE.md](ACESSIBILIDADE.md) para a auditoria.
+
+A referência oficial do currículo é o GDD conceitual, no hub da Code Fauna: [docs/gdd/squirrel-sheet.md](https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/squirrel-sheet.md).
+
+Excel é marca da Microsoft e Google Planilhas é marca do Google. Este é um projeto independente, sem vínculo com essas empresas.
 
 ## Licenças
 
 - Código: [GNU AGPL-3.0](LICENSE).
 - Conteúdo, textos e arte: [CC BY-NC-SA 4.0](LICENSE-CONTEUDO).
+- Fontes (Fraunces, Atkinson Hyperlegible, JetBrains Mono): SIL Open Font License, em `fontes/`.
 - Nomes e logos da Code Fauna seguem a [política de marca](https://github.com/YUCAVALCANTE/code-fauna/blob/main/MARCA.md).
 
 Decisões da coleção: [0009 (licenças)](https://github.com/YUCAVALCANTE/code-fauna/blob/main/decisoes/0009-licencas-da-colecao.md) e [0012 (33 jogos)](https://github.com/YUCAVALCANTE/code-fauna/blob/main/decisoes/0012-colecao-planejada-com-31-jogos.md).

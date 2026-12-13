@@ -1,0 +1,360 @@
+{
+ "id": "a-primeira-formula",
+ "mundo": "01",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "A primeira fórmula",
+  "en": "The first formula"
+ },
+ "seo": {
+  "slug": "como-fazer-formula-excel",
+  "titulo": {
+   "pt": "Como fazer fórmula no Excel: o sinal de igual (aula grátis)",
+   "en": "How to write a formula in Excel: the equals sign (free lesson)"
+  },
+  "descricao": {
+   "pt": "Faça sua primeira fórmula de planilha: comece com =, aponte para as células e use + - * /. Exercícios numa planilha de verdade, grátis e do zero.",
+   "en": "Write your first spreadsheet formula: start with =, point to cells and use + - * /. Exercises in a real spreadsheet, free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Chegaram 8 nozes e eu tinha 12. Em vez de fazer a conta de cabeça, eu peço para a planilha. Toda **fórmula** começa com o sinal de **igual (=)**.",
+    "en": "8 walnuts arrived and I had 12. Instead of working it out in my head, I ask the spreadsheet. Every **formula** starts with the **equals sign (=)**."
+   },
+   "titulo": {
+    "pt": "O sinal de igual",
+    "en": "The equals sign"
+   },
+   "quem": "hazel",
+   "termo": {
+    "termo": {
+     "pt": "Fórmula",
+     "en": "Formula"
+    },
+    "def": {
+     "pt": "Uma conta que começa com =. A célula mostra o resultado; a barra fx mostra a fórmula.",
+     "en": "A calculation that starts with =. The cell shows the result; the fx bar shows the formula."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "**=B2+C2** quer dizer: “some o que está em B2 com o que está em C2”. A célula mostra **20**, e a barra **fx** mostra a fórmula. Clique em D2 para ver.",
+    "en": "**=B2+C2** means: “add what's in B2 to what's in C2”. The cell shows **20**, and the **fx** bar shows the formula. Click D2 to see."
+   },
+   "titulo": {
+    "pt": "Apontar para células",
+    "en": "Pointing to cells"
+   },
+   "formula": "=B2+C2",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 2,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Tinha",
+      "en": "Had"
+     },
+     "C1": {
+      "pt": "Chegou",
+      "en": "Arrived"
+     },
+     "D1": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": 12,
+     "C2": 8,
+     "D2": "=B2+C2"
+    },
+    "modo": "ver",
+    "destaque": [
+     "D2"
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "Os sinais das contas: **+** soma, **-** subtrai, o **asterisco (*)** multiplica e **/** divide. Para escrever, selecione a célula, digite e aperte **Enter**.",
+    "en": "The maths signs: **+** adds, **-** subtracts, the **asterisk (*)** multiplies and **/** divides. To write one, select the cell, type and press **Enter**."
+   },
+   "titulo": {
+    "pt": "Os quatro sinais",
+    "en": "The four signs"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **D2**, escreva a fórmula que soma o que a Hazel tinha (B2) com o que chegou (C2).",
+    "en": "In **D2**, write the formula that adds what Hazel had (B2) to what arrived (C2)."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 2,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Tinha",
+      "en": "Had"
+     },
+     "C1": {
+      "pt": "Chegou",
+      "en": "Arrived"
+     },
+     "D1": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": 12,
+     "C2": 8
+    },
+    "editaveis": [
+     "D2"
+    ],
+    "solucao": {
+     "D2": "=B2+C2"
+    },
+    "variacoes": [
+     {
+      "B2": 30
+     }
+    ],
+    "legenda": {
+     "pt": "Entrada de nozes",
+     "en": "Walnut delivery"
+    },
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Comece com o sinal de igual.",
+     "en": "Start with the equals sign."
+    },
+    {
+     "pt": "Depois aponte as duas células, com + no meio.",
+     "en": "Then point to the two cells, with + in between."
+    },
+    {
+     "pt": "Exemplo resolvido: em D2, digite **=B2+C2** e aperte Enter. A célula mostra 20.",
+     "en": "Worked example: in D2, type **=B2+C2** and press Enter. The cell shows 20."
+    }
+   ],
+   "explicacao": {
+    "pt": "A célula mostra o resultado e guarda a fórmula. Mude B2, e D2 refaz a conta.",
+    "en": "The cell shows the result and keeps the formula. Change B2, and D2 redoes the maths."
+   },
+   "id": "a-primeira-formula.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "B2 tem **6** e C2 tem **4**. O que aparece numa célula com **=B2*C2**?",
+    "en": "B2 holds **6** and C2 holds **4**. What appears in a cell with **=B2*C2**?"
+   },
+   "valor": 24,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 10,
+     "fb": {
+      "pt": "10 seria 6 + 4. O * multiplica.",
+      "en": "10 would be 6 + 4. The * multiplies."
+     }
+    },
+    {
+     "valor": 64,
+     "fb": {
+      "pt": "Você juntou os algarismos. O * multiplica: 6 × 4.",
+      "en": "You joined the digits. The * multiplies: 6 × 4."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O asterisco (*) é o sinal de multiplicar.",
+     "en": "The asterisk (*) is the multiplication sign."
+    },
+    {
+     "pt": "Troque cada endereço pelo valor que está nele.",
+     "en": "Replace each address with the value it holds."
+    },
+    {
+     "pt": "Exemplo resolvido: =B2*C2 → 6 × 4 = **24**.",
+     "en": "Worked example: =B2*C2 → 6 × 4 = **24**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Para prever uma fórmula, troque cada endereço pelo valor da célula.",
+    "en": "To predict a formula, replace each address with the cell's value."
+   },
+   "id": "a-primeira-formula.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Agora o valor do estoque: em **D2**, multiplique a quantidade (B2) pelo preço (C2).",
+    "en": "Now the stock value: in **D2**, multiply the quantity (B2) by the price (C2)."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 2,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "C1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "D1": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "A2": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B2": 20,
+     "C2": 2
+    },
+    "editaveis": [
+     "D2"
+    ],
+    "solucao": {
+     "D2": "=B2*C2"
+    },
+    "variacoes": [
+     {
+      "B2": 7,
+      "C2": 3
+     }
+    ],
+    "erros": [
+     {
+      "valor": 22,
+      "fb": {
+       "pt": "Deu 22: você somou. Valor do estoque é quantidade **vezes** preço (sinal *).",
+       "en": "You got 22: you added. Stock value is quantity **times** price (the * sign)."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Multiplicar é com *.",
+     "en": "Multiplying uses *."
+    },
+    {
+     "pt": "A fórmula aponta para B2 e C2.",
+     "en": "The formula points to B2 and C2."
+    },
+    {
+     "pt": "Exemplo resolvido: **=B2*C2**, que mostra 40.",
+     "en": "Worked example: **=B2*C2**, which shows 40."
+    }
+   ],
+   "explicacao": {
+    "pt": "Quantidade × preço = valor. Você acabou de escrever a fórmula mais usada do comércio.",
+    "en": "Quantity × price = value. You've just written the most used formula in trade."
+   },
+   "id": "a-primeira-formula.3"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A Tâmia esqueceu o igual e digitou **B2+C2** na célula. O que aparece?",
+    "en": "Tâmia forgot the equals sign and typed **B2+C2** in the cell. What appears?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O texto “B2+C2”",
+      "en": "The text “B2+C2”"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Sem o =, a planilha acha que é texto e mostra do jeito que foi digitado.",
+      "en": "Without the =, the spreadsheet thinks it's text and shows it as typed."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O resultado da soma",
+      "en": "The result of the sum"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Só calcula se começar com =.",
+      "en": "It only calculates if it starts with =."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Um erro vermelho",
+      "en": "A red error"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não dá erro: vira um texto comum.",
+      "en": "There's no error: it becomes ordinary text."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que avisa a planilha que é uma conta?",
+     "en": "What tells the spreadsheet it's a calculation?"
+    },
+    {
+     "pt": "Sem esse aviso, ela trata como texto.",
+     "en": "Without that signal, it treats it as text."
+    },
+    {
+     "pt": "Exemplo resolvido: “B2+C2” sem = aparece escrito assim mesmo, alinhado à esquerda.",
+     "en": "Worked example: “B2+C2” without = shows up exactly like that, aligned left."
+    }
+   ],
+   "explicacao": {
+    "pt": "Sem =, não é fórmula.",
+    "en": "No =, no formula."
+   },
+   "quem": "tamia",
+   "id": "a-primeira-formula.4"
+  }
+ ],
+ "diario": {
+  "pt": "Fórmula começa com =. Aponte para células (=B2*C2) e use + - * /. A célula mostra o resultado; a barra fx mostra a fórmula.",
+  "en": "A formula starts with =. Point to cells (=B2*C2) and use + - * /. The cell shows the result; the fx bar shows the formula."
+ }
+}

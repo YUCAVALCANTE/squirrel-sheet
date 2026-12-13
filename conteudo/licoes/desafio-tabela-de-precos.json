@@ -1,0 +1,197 @@
+{
+ "id": "desafio-tabela-de-precos",
+ "mundo": "02",
+ "tipo": "desafio",
+ "minutos": 7,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Desafio: a tabela de preços",
+  "en": "Challenge: the price table"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A tabela nova do armazém: em **C4**, o novo preço com o reajuste de **B1** (copie até C8); em **E4**, o total do item, novo preço × quantidade (copie até E8).",
+    "en": "The warehouse's new table: in **C4**, the new price with the rise in **B1** (copy down to C8); in **E4**, the item total, new price × quantity (copy down to E8)."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 5,
+    "linhas": 8,
+    "celulas": {
+     "A1": {
+      "pt": "Reajuste",
+      "en": "Price rise"
+     },
+     "B1": "8%",
+     "A3": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B3": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "C3": {
+      "pt": "Novo",
+      "en": "New"
+     },
+     "D3": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "E3": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "A4": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B4": 3,
+     "D4": 12,
+     "A5": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B5": 2,
+     "D5": 20,
+     "A6": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B6": 1,
+     "D6": 35,
+     "A7": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B7": 5,
+     "D7": 8,
+     "A8": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B8": 4,
+     "D8": 10
+    },
+    "editaveis": [
+     "C4:C8",
+     "E4:E8"
+    ],
+    "solucao": {
+     "C4": "=B4*(1+$B$1)",
+     "E4": "=C4*D4"
+    },
+    "preencher": [
+     "C4:C8",
+     "E4:E8"
+    ],
+    "variacoes": [
+     {
+      "B1": "15%",
+      "D6": 3
+     }
+    ],
+    "exige": {
+     "semNumeros": true
+    },
+    "numerosOk": [
+     1
+    ],
+    "chips": [
+     "$"
+    ],
+    "formatos": {
+     "B1": "pct",
+     "B": "moeda",
+     "C": "moeda",
+     "E": "moeda"
+    },
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Qual referência precisa de $: a do preço ou a do reajuste?",
+     "en": "Which reference needs a $: the price or the rise?"
+    },
+    {
+     "pt": "O total usa o preço novo (coluna C) e a quantidade (coluna D), ambos da mesma linha: nada de $.",
+     "en": "The total uses the new price (column C) and the quantity (column D), both on the same row: no $."
+    },
+    {
+     "pt": "Exemplo resolvido: C4 = **=B4*(1+$B$1)** até C8; E4 = **=C4*D4** até E8.",
+     "en": "Worked example: C4 = **=B4*(1+$B$1)** down to C8; E4 = **=C4*D4** down to E8."
+    }
+   ],
+   "explicacao": {
+    "pt": "Você decidiu, em cada fórmula, o que anda e o que fica. É isso que separa planilha frágil de planilha confiável.",
+    "en": "You decided, in each formula, what moves and what stays. That's what separates a fragile spreadsheet from a reliable one."
+   },
+   "id": "desafio-tabela-de-precos.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A Tâmia vai copiar **=B4/B$9** de C4 até C8 para calcular a fatia de cada item no total (que está em B9). Funciona?",
+    "en": "Tâmia will copy **=B4/B$9** from C4 down to C8 to work out each item's share of the total (in B9). Does it work?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Sim: para baixo só a linha andaria, e a do total está presa",
+      "en": "Yes: going down only the row would move, and the total's row is locked"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Copiando só para baixo, B$9 basta. $B$9 também funcionaria, e é mais seguro se um dia copiar para os lados.",
+      "en": "Copying only down, B$9 is enough. $B$9 would also work, and it's safer if you ever copy sideways."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não: precisa ser $B$9",
+      "en": "No: it has to be $B$9"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "$B$9 também funciona, mas para baixo só a linha muda, e ela já está presa.",
+      "en": "$B$9 works too, but going down only the row changes, and it's already locked."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não: B4 também precisa de $",
+      "en": "No: B4 needs a $ too"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "B4 tem que andar, para cada linha pegar o próprio item.",
+      "en": "B4 has to move, so each row takes its own item."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Copiando para baixo, que pedaço do endereço muda?",
+     "en": "Copying down, which part of the address changes?"
+    },
+    {
+     "pt": "Esse pedaço está preso no B$9?",
+     "en": "Is that part locked in B$9?"
+    },
+    {
+     "pt": "Exemplo resolvido: em C8 fica =B8/B$9. O item andou, o total ficou. Funciona.",
+     "en": "Worked example: C8 ends up with =B8/B$9. The item moved, the total stayed. It works."
+    }
+   ],
+   "explicacao": {
+    "pt": "Prenda só o que precisa ficar, na direção em que você copia.",
+    "en": "Lock only what must stay, in the direction you're copying."
+   },
+   "quem": "tamia",
+   "id": "desafio-tabela-de-precos.2"
+  }
+ ]
+}

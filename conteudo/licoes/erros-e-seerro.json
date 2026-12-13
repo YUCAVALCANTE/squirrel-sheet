@@ -1,0 +1,386 @@
+{
+ "id": "erros-e-seerro",
+ "mundo": "04",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "tamia",
+ "titulo": {
+  "pt": "Erros de fórmula e SEERRO",
+  "en": "Formula errors and IFERROR"
+ },
+ "seo": {
+  "slug": "erros-excel-div0-nome-ref-seerro",
+  "titulo": {
+   "pt": "Erros do Excel: #DIV/0!, #NOME?, #REF!, #VALOR! e SEERRO (grátis)",
+   "en": "Excel errors: #DIV/0!, #NAME?, #REF!, #VALUE! and IFERROR (free)"
+  },
+  "descricao": {
+   "pt": "Entenda o que significa cada erro de fórmula (#DIV/0!, #NOME?, #REF!, #VALOR!), como achar a causa e quando usar SEERRO (IFERROR). Aula grátis com exercícios.",
+   "en": "Understand what each formula error means (#DIV/0!, #NAME?, #REF!, #VALUE!), how to find the cause and when to use IFERROR. Free lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Apareceu um monte de símbolos estranhos na minha planilha! Será que eu quebrei tudo?",
+    "en": "A bunch of strange symbols showed up in my spreadsheet! Did I break everything?"
+   },
+   "quem": "tamia"
+  },
+  {
+   "texto": {
+    "pt": "Calma: erro é a planilha **avisando** de um problema. **#DIV/0!**: divisão por zero ou por vazio. **#NOME?**: nome que ela não conhece (função errada ou texto sem aspas). **#REF!**: referência a uma célula que não existe. **#VALOR!**: conta com texto.",
+    "en": "Relax: an error is the spreadsheet **warning** you about a problem. **#DIV/0!**: division by zero or by an empty cell. **#NAME?**: a name it doesn't know (wrong function or text without quotes). **#REF!**: a reference to a cell that doesn't exist. **#VALUE!**: maths with text."
+   },
+   "titulo": {
+    "pt": "Cada erro, uma pista",
+    "en": "Each error, a clue"
+   },
+   "quem": "hazel",
+   "termo": {
+    "termo": {
+     "pt": "Erro de fórmula",
+     "en": "Formula error"
+    },
+    "def": {
+     "pt": "Valor que começa com # e diz o tipo de problema: #DIV/0!, #NOME?, #REF!, #VALOR!.",
+     "en": "A value starting with # that tells you the kind of problem: #DIV/0!, #NAME?, #REF!, #VALUE!."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Quando o erro é esperado (pedido sem caixas ainda), **SEERRO(valor; alternativa)** mostra a alternativa no lugar do erro: **=SEERRO(B2/C2;0)**. Mas não use para esconder erro de verdade: primeiro entenda a causa.",
+    "en": "When the error is expected (an order with no boxes yet), **IFERROR(value, alternative)** shows the alternative instead of the error: **=IFERROR(B2/C2,0)**. But don't use it to hide real errors: understand the cause first."
+   },
+   "titulo": {
+    "pt": "SEERRO, com cuidado",
+    "en": "IFERROR, carefully"
+   },
+   "formula": "=SEERRO(B2/C2;0)"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Ligue cada erro à sua causa mais provável.",
+    "en": "Match each error to its most likely cause."
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "div",
+      "texto": {
+       "pt": "#DIV/0!",
+       "en": "#DIV/0!"
+      }
+     },
+     {
+      "id": "nome",
+      "texto": {
+       "pt": "#NOME?",
+       "en": "#NAME?"
+      }
+     },
+     {
+      "id": "ref",
+      "texto": {
+       "pt": "#REF!",
+       "en": "#REF!"
+      }
+     },
+     {
+      "id": "valor",
+      "texto": {
+       "pt": "#VALOR!",
+       "en": "#VALUE!"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "=B2/C2 com C2 vazia",
+       "en": "=B2/C2 with C2 empty"
+      },
+      "certa": "div",
+      "fb": {
+       "pt": "Vazia vale zero: divisão por zero.",
+       "en": "Empty counts as zero: division by zero."
+      }
+     },
+     {
+      "texto": {
+       "pt": "=SOME(B2:B6), com o nome da função errado",
+       "en": "=SUMM(B2:B6), with the function name misspelled"
+      },
+      "certa": "nome",
+      "fb": {
+       "pt": "A planilha não conhece esse nome de função.",
+       "en": "The spreadsheet doesn't know that function name."
+      }
+     },
+     {
+      "texto": {
+       "pt": "=SE(B2<C2;Repor;OK), sem aspas",
+       "en": "=IF(B2<C2,Restock,OK), without quotes"
+      },
+      "certa": "nome",
+      "fb": {
+       "pt": "Sem aspas, Repor parece um nome desconhecido.",
+       "en": "Without quotes, Restock looks like an unknown name."
+      }
+     },
+     {
+      "texto": {
+       "pt": "=A1 copiada uma linha para cima",
+       "en": "=A1 copied one row up"
+      },
+      "certa": "ref",
+      "fb": {
+       "pt": "Acima da linha 1 não existe célula.",
+       "en": "There's no cell above row 1."
+      }
+     },
+     {
+      "texto": {
+       "pt": "=B2+1 com B2 = “doze”",
+       "en": "=B2+1 with B2 = “twelve”"
+      },
+      "certa": "valor",
+      "fb": {
+       "pt": "Somar texto com número dá #VALOR!.",
+       "en": "Adding text to a number gives #VALUE!."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "#DIV/0! fala de divisão.",
+     "en": "#DIV/0! is about division."
+    },
+    {
+     "pt": "#NOME? fala de nomes; #REF!, de referências; #VALOR!, de tipos.",
+     "en": "#NAME? is about names; #REF!, references; #VALUE!, types."
+    },
+    {
+     "pt": "Exemplo resolvido: vazia no divisor → #DIV/0!; função errada ou sem aspas → #NOME?; célula fora da grade → #REF!; texto na conta → #VALOR!.",
+     "en": "Worked example: empty divisor → #DIV/0!; wrong function or no quotes → #NAME?; cell off the grid → #REF!; text in maths → #VALUE!."
+    }
+   ],
+   "explicacao": {
+    "pt": "O nome do erro já diz onde procurar.",
+    "en": "The error's name already tells you where to look."
+   },
+   "id": "erros-e-seerro.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Valor por caixa: em **D2**, divida o valor (B2) pelas caixas (C2), mostrando **0** quando não houver caixas. Copie até **D6**.",
+    "en": "Value per box: in **D2**, divide the amount (B2) by the boxes (C2), showing **0** when there are no boxes. Copy down to **D6**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "C1": {
+      "pt": "Caixas",
+      "en": "Boxes"
+     },
+     "D1": {
+      "pt": "Por caixa",
+      "en": "Per box"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": 60,
+     "C2": 4,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": 45,
+     "C3": 0,
+     "A4": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B4": 30,
+     "C4": 3,
+     "A5": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B5": 80,
+     "C5": 0,
+     "A6": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B6": 50,
+     "C6": 5
+    },
+    "editaveis": [
+     "D2:D6"
+    ],
+    "solucao": {
+     "D2": "=SEERRO(B2/C2;0)"
+    },
+    "preencher": "D2:D6",
+    "variacoes": [
+     {
+      "C3": 9
+     }
+    ],
+    "exige": {
+     "funcao": "IFERROR"
+    },
+    "numerosOk": [
+     0
+    ],
+    "chips": [
+     "SEERRO(",
+     "/"
+    ],
+    "erros": [
+     {
+      "celula": "D3",
+      "valor": {
+       "erro": "div0"
+      },
+      "fb": {
+       "pt": "D3 mostra #DIV/0!: as avelãs têm 0 caixas. Envolva a divisão com SEERRO(…;0).",
+       "en": "D3 shows #DIV/0!: the hazelnuts have 0 boxes. Wrap the division in IFERROR(…, 0)."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "A conta é B2/C2.",
+     "en": "The calculation is B2/C2."
+    },
+    {
+     "pt": "SEERRO(conta; o que mostrar se der erro).",
+     "en": "IFERROR(calculation, what to show on error)."
+    },
+    {
+     "pt": "Exemplo resolvido: D2 = **=SEERRO(B2/C2;0)**, copiada até D6.",
+     "en": "Worked example: D2 = **=IFERROR(B2/C2,0)**, copied down to D6."
+    }
+   ],
+   "explicacao": {
+    "pt": "O erro era esperado (pedido sem caixas), então SEERRO faz sentido aqui.",
+    "en": "The error was expected (an order with no boxes), so IFERROR makes sense here."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Sem SEERRO, o que aparece para as avelãs (45 e 0 caixas)?",
+     "en": "Without IFERROR, what shows for the hazelnuts (45 and 0 boxes)?"
+    },
+    "opcoes": [
+     {
+      "pt": "0",
+      "en": "0"
+     },
+     {
+      "pt": "45",
+      "en": "45"
+     },
+     {
+      "pt": "#DIV/0!",
+      "en": "#DIV/0!"
+     }
+    ],
+    "certa": 2,
+    "explica": {
+     "pt": "Dividir por zero dá #DIV/0!.",
+     "en": "Dividing by zero gives #DIV/0!."
+    }
+   },
+   "id": "erros-e-seerro.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A Tâmia pôs **SEERRO(…;0)** em todas as fórmulas “para nunca mais ver erro”. Qual o risco?",
+    "en": "Tâmia put **IFERROR(…, 0)** on every formula “so she never sees an error again”. What's the risk?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Erros de verdade (nome errado, referência quebrada) viram 0 e ninguém percebe",
+      "en": "Real errors (wrong name, broken reference) become 0 and nobody notices"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "SEERRO esconde todo tipo de erro. Use só onde o erro é esperado.",
+      "en": "IFERROR hides every kind of error. Use it only where the error is expected."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nenhum, a planilha fica mais bonita",
+      "en": "None, the spreadsheet looks nicer"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Bonita e errada: um #NOME? escondido vira um 0 que parece certo.",
+      "en": "Nice and wrong: a hidden #NAME? becomes a 0 that looks right."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A planilha fica mais lenta",
+      "en": "The spreadsheet gets slower"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O problema não é velocidade: é esconder erros.",
+      "en": "The problem isn't speed: it's hiding errors."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que acontece com um #NOME? dentro do SEERRO?",
+     "en": "What happens to a #NAME? inside IFERROR?"
+    },
+    {
+     "pt": "Um zero falso parece um resultado de verdade.",
+     "en": "A false zero looks like a real result."
+    },
+    {
+     "pt": "Exemplo resolvido: =SEERRO(SOME(B2:B6);0) mostra 0, e a soma nunca aconteceu.",
+     "en": "Worked example: =IFERROR(SUMM(B2:B6),0) shows 0, and the sum never happened."
+    }
+   ],
+   "explicacao": {
+    "pt": "Erro é informação. Esconda só o que você entende.",
+    "en": "An error is information. Hide only what you understand."
+   },
+   "quem": "tamia",
+   "id": "erros-e-seerro.3"
+  }
+ ],
+ "diario": {
+  "pt": "#DIV/0! divisão por zero; #NOME? nome desconhecido ou texto sem aspas; #REF! célula que não existe; #VALOR! conta com texto. SEERRO só para erro esperado.",
+  "en": "#DIV/0! division by zero; #NAME? unknown name or text without quotes; #REF! cell that doesn't exist; #VALUE! maths with text. IFERROR only for expected errors."
+ }
+}

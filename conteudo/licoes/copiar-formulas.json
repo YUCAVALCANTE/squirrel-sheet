@@ -1,0 +1,372 @@
+{
+ "id": "copiar-formulas",
+ "mundo": "02",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Copiar fórmulas",
+  "en": "Copying formulas"
+ },
+ "seo": {
+  "slug": "referencia-relativa-excel",
+  "titulo": {
+   "pt": "Referência relativa no Excel: copiar fórmula para baixo (aula grátis)",
+   "en": "Relative reference in Excel: copying a formula down (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda o que acontece quando você copia uma fórmula: as referências relativas andam junto. Pratique a alça de preenchimento numa planilha de verdade, grátis.",
+   "en": "Understand what happens when you copy a formula: relative references move along. Practise the fill handle in a real spreadsheet, for free."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Escrever a mesma fórmula linha por linha cansa. Escreva uma vez e **copie para baixo**: no Excel e no Google Planilhas, é arrastar o quadradinho do canto da célula (a **alça de preenchimento**).",
+    "en": "Writing the same formula row by row is tiring. Write it once and **copy it down**: in Excel and Google Sheets, you drag the little square at the cell's corner (the **fill handle**)."
+   },
+   "titulo": {
+    "pt": "Escreva uma vez",
+    "en": "Write it once"
+   },
+   "quem": "hazel",
+   "termo": {
+    "termo": {
+     "pt": "Alça de preenchimento",
+     "en": "Fill handle"
+    },
+    "def": {
+     "pt": "O quadradinho no canto da célula selecionada. Arrastar copia a fórmula para as células vizinhas.",
+     "en": "The little square at the corner of the selected cell. Dragging it copies the formula to neighbouring cells."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "A fórmula copiada não fica igual: **=B2*C2** vira **=B3*C3** na linha de baixo. Ela guarda um caminho, “as duas células à esquerda na mesma linha”, e não endereços fixos. Use **Mostrar fórmulas** para ver.",
+    "en": "The copied formula doesn't stay the same: **=B2*C2** becomes **=B3*C3** on the row below. It stores a path, “the two cells to my left on the same row”, not fixed addresses. Use **Show formulas** to see."
+   },
+   "titulo": {
+    "pt": "A referência anda junto",
+    "en": "The reference moves along"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Referência relativa",
+     "en": "Relative reference"
+    },
+    "def": {
+     "pt": "Endereço sem $, como B2. Ao copiar a fórmula, ele anda junto com ela.",
+     "en": "An address without $, like B2. When you copy the formula, it moves along with it."
+    }
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 5,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "C1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "D1": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": 12,
+     "C2": 3,
+     "D2": "=B2*C2",
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": 20,
+     "C3": 2,
+     "D3": "=B3*C3",
+     "A4": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B4": 35,
+     "C4": 1,
+     "D4": "=B4*C4",
+     "A5": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B5": 8,
+     "C5": 5,
+     "D5": "=B5*C5"
+    },
+    "modo": "ver"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Copiar para baixo soma 1 nas linhas; copiar para a direita avança as letras. **=B2+C2** copiada uma coluna para a direita vira **=C2+D2**.",
+    "en": "Copying down adds 1 to the rows; copying right moves the letters forward. **=B2+C2** copied one column to the right becomes **=C2+D2**."
+   },
+   "titulo": {
+    "pt": "Para baixo e para os lados",
+    "en": "Down and sideways"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "D2 tem **=B2*C2**. A Hazel copia para **D5**. Que fórmula aparece em D5?",
+    "en": "D2 holds **=B2*C2**. Hazel copies it to **D5**. What formula appears in D5?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "=B5*C5",
+      "en": "=B5*C5"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Desceu 3 linhas, as referências também desceram 3.",
+      "en": "It went down 3 rows; the references went down 3 too."
+     }
+    },
+    {
+     "texto": {
+      "pt": "=B2*C2",
+      "en": "=B2*C2"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Assim todas as linhas mostrariam o valor das nozes. A referência relativa anda.",
+      "en": "Then every row would show the walnuts' value. A relative reference moves."
+     }
+    },
+    {
+     "texto": {
+      "pt": "=B3*C3",
+      "en": "=B3*C3"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Essa é a da linha 3. Até a linha 5 são 3 linhas.",
+      "en": "That's the one for row 3. Row 5 is 3 rows down."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quantas linhas há de D2 até D5?",
+     "en": "How many rows from D2 to D5?"
+    },
+    {
+     "pt": "Cada referência sem $ anda o mesmo tanto.",
+     "en": "Each reference without $ moves the same amount."
+    },
+    {
+     "pt": "Exemplo resolvido: de 2 para 5 são +3 linhas. B2 → B5 e C2 → C5: **=B5*C5**.",
+     "en": "Worked example: from 2 to 5 is +3 rows. B2 → B5 and C2 → C5: **=B5*C5**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Copiar mantém o caminho, não o endereço.",
+    "en": "Copying keeps the path, not the address."
+   },
+   "id": "copiar-formulas.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Escreva o total das nozes em **D2** e copie até **D6**.",
+    "en": "Write the walnuts' total in **D2** and copy it down to **D6**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "C1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "D1": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": 12,
+     "C2": 3,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": 20,
+     "C3": 2,
+     "A4": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B4": 35,
+     "C4": 1,
+     "A5": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B5": 8,
+     "C5": 5,
+     "A6": {
+      "pt": "Girassol",
+      "en": "Sunflower"
+     },
+     "B6": 40,
+     "C6": 1
+    },
+    "editaveis": [
+     "D2:D6"
+    ],
+    "solucao": {
+     "D2": "=B2*C2"
+    },
+    "preencher": "D2:D6",
+    "variacoes": [
+     {
+      "B4": 10
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro a fórmula de D2: quantidade × preço.",
+     "en": "First the D2 formula: quantity × price."
+    },
+    {
+     "pt": "Depois o botão de copiar para baixo.",
+     "en": "Then the copy-down button."
+    },
+    {
+     "pt": "Exemplo resolvido: D2 = **=B2*C2**; copiar até D6 cria =B3*C3 … =B6*C6.",
+     "en": "Worked example: D2 = **=B2*C2**; copying down to D6 creates =B3*C3 … =B6*C6."
+    }
+   ],
+   "explicacao": {
+    "pt": "Uma fórmula, cinco linhas. Clique em Mostrar fórmulas para ver cada uma apontando para a própria linha.",
+    "en": "One formula, five rows. Click Show formulas to see each one pointing to its own row."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Depois de copiar, que fórmula vai estar em D4?",
+     "en": "After copying, what formula will be in D4?"
+    },
+    "opcoes": [
+     {
+      "pt": "=B2*C2",
+      "en": "=B2*C2"
+     },
+     {
+      "pt": "=B4*C4",
+      "en": "=B4*C4"
+     },
+     {
+      "pt": "=D2*D3",
+      "en": "=D2*D3"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Desce 2 linhas, as referências descem 2: =B4*C4.",
+     "en": "Down 2 rows, the references go down 2: =B4*C4."
+    }
+   },
+   "id": "copiar-formulas.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "E2 tem **=C2+D2**. Copiada **uma coluna para a direita** (F2), vira o quê?",
+    "en": "E2 holds **=C2+D2**. Copied **one column to the right** (F2), what does it become?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "=D2+E2",
+      "en": "=D2+E2"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Para a direita, as letras avançam uma: C → D e D → E.",
+      "en": "To the right, the letters move one forward: C → D and D → E."
+     }
+    },
+    {
+     "texto": {
+      "pt": "=C3+D3",
+      "en": "=C3+D3"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso seria copiar para baixo. Para a direita mudam as letras.",
+      "en": "That would be copying down. Going right changes the letters."
+     }
+    },
+    {
+     "texto": {
+      "pt": "=C2+D2",
+      "en": "=C2+D2"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem $, a referência anda também para os lados.",
+      "en": "Without $, the reference moves sideways too."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Para a direita, o que muda: letra ou número?",
+     "en": "Going right, what changes: letter or number?"
+    },
+    {
+     "pt": "Cada letra avança uma.",
+     "en": "Each letter moves one forward."
+    },
+    {
+     "pt": "Exemplo resolvido: C2 → D2 e D2 → E2, então **=D2+E2**.",
+     "en": "Worked example: C2 → D2 and D2 → E2, so **=D2+E2**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Para baixo mudam os números; para os lados, as letras.",
+    "en": "Down changes the numbers; sideways changes the letters."
+   },
+   "id": "copiar-formulas.3"
+  }
+ ],
+ "diario": {
+  "pt": "Ao copiar, referência relativa (sem $) anda junto: para baixo muda o número, para os lados muda a letra.",
+  "en": "When copying, a relative reference (no $) moves along: down changes the number, sideways changes the letter."
+ }
+}

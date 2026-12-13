@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Função SOMA e MÉDIA no Excel: aula grátis com exercícios · Squirrel.sheet</title>
+<meta name="description" content="Aprenda as funções SOMA e MÉDIA (SUM e AVERAGE): como escrever, como usar intervalos e por que a média ignora células vazias. Exercícios grátis numa planilha.">
+<link rel="canonical" href="https://yucavalcante.com/squirrel-sheet/aulas/funcao-soma-e-media-excel/">
+<meta name="theme-color" content="#2F5D46">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Função SOMA e MÉDIA no Excel: aula grátis com exercícios">
+<meta property="og:description" content="Aprenda as funções SOMA e MÉDIA (SUM e AVERAGE): como escrever, como usar intervalos e por que a média ignora células vazias. Exercícios grátis numa planilha.">
+<meta property="og:url" content="https://yucavalcante.com/squirrel-sheet/aulas/funcao-soma-e-media-excel/">
+<meta property="og:image" content="https://yucavalcante.com/squirrel-sheet/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Função SOMA e MÉDIA no Excel: aula grátis com exercícios",
+  "description": "Aprenda as funções SOMA e MÉDIA (SUM e AVERAGE): como escrever, como usar intervalos e por que a média ignora células vazias. Exercícios grátis numa planilha.",
+  "url": "https://yucavalcante.com/squirrel-sheet/aulas/funcao-soma-e-media-excel/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Função"
+  ],
+  "image": "https://yucavalcante.com/squirrel-sheet/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de Excel grátis do zero · Squirrel.sheet",
+   "url": "https://yucavalcante.com/squirrel-sheet/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Squirrel.sheet",
+    "item": "https://yucavalcante.com/squirrel-sheet/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Função SOMA e MÉDIA no Excel",
+    "item": "https://yucavalcante.com/squirrel-sheet/aulas/funcao-soma-e-media-excel/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Squirrel<em>.sheet</em></span></a>
+    <a class="b-jogar" href="../../#/licao/soma-e-media">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Squirrel.sheet</a> › <a href="../../ementa/#ementa">Mundo 03 · <span lang="en">Math</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 03 · Contas</p>
+    <h1>Função SOMA e MÉDIA no Excel: aula grátis com exercícios</h1>
+    <p class="lead">Aprenda as funções SOMA e MÉDIA (SUM e AVERAGE): como escrever, como usar intervalos e por que a média ignora células vazias. Exercícios grátis numa planilha.</p>
+    <p><a class="cta" href="../../#/licao/soma-e-media">Praticar esta aula jogando: “SOMA e MÉDIA”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>Contas prontas</h3>
+      <p>Uma <strong>função</strong> é uma conta pronta, com nome. Você escreve o nome e, entre parênteses, os <strong>argumentos</strong>: <strong>=SOMA(B2:B7)</strong> soma tudo de B2 a B7.</p>
+      <p class="formula"><code>=SOMA(B2:B7)</code></p>
+      <h3>A média</h3>
+      <p><strong>MÉDIA</strong> soma e divide pela quantidade de números. <strong>=MÉDIA(B2:B7)</strong> dá o valor típico de um dia de vendas.</p>
+      <p class="formula"><code>=MÉDIA(B2:B7)</code></p>
+      <h3>Vazio não é zero</h3>
+      <p>Detalhe que pega muita gente: a MÉDIA <strong>ignora células vazias</strong>. Célula vazia não é zero para ela. Se um dia ficou sem registro, ele não conta na divisão.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Função</dt><dd><p>Conta pronta com nome, como SOMA. Recebe argumentos entre parênteses.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A semana do armazém: em <strong>B8</strong>, o total de vendas (SOMA). Em <strong>B9</strong>, a média por dia (MÉDIA). Use os dias de B2 a B7.</p>
+      <p>Exemplo resolvido: B8 = <strong>=SOMA(B2:B7)</strong> (800); B9 = <strong>=MÉDIA(B2:B7)</strong> (133,33…).</p>
+      <p class="conclusao">SOMA e MÉDIA são as funções mais usadas do mundo. Agora são suas.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Função = nome + (argumentos). SOMA(B2:B7) soma; MÉDIA(B2:B7) soma e divide pela quantidade de números (vazias não contam).</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática numa planilha de verdade: você escreve a fórmula, copia para baixo, prevê o resultado antes de ver e o jogo testa a sua fórmula com outros números, com pistas em três degraus e a Hazel reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/soma-e-media">Jogar “SOMA e MÉDIA”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: SUM and AVERAGE in Excel: free lesson with exercises</summary>
+      <div>
+        <p>Learn the SUM and AVERAGE functions: how to write them, how to use ranges and why the average ignores empty cells. Free exercises in a spreadsheet.</p>
+        <p>A <strong>function</strong> is a ready-made calculation with a name. You write the name and, in brackets, the <strong>arguments</strong>: <strong>=SUM(B2:B7)</strong> adds everything from B2 to B7.</p>
+        <p><strong>AVERAGE</strong> adds up and divides by how many numbers there are. <strong>=AVERAGE(B2:B7)</strong> gives a typical day of sales.</p>
+        <p>A detail that catches many people: AVERAGE <strong>ignores empty cells</strong>. An empty cell isn&#x27;t zero to it. If a day has no record, it doesn&#x27;t count in the division.</p>
+        <p class="regra">Function = name + (arguments). SUM(B2:B7) adds; AVERAGE(B2:B7) adds and divides by how many numbers (empty cells don&#x27;t count).</p>
+        <p><a href="../../?lang=en#/licao/soma-e-media">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Squirrel.sheet</h2>
+      <ol>
+        <li><a href="../o-que-e-celula-excel/">Mundo 01 · O que é célula no Excel</a></li>
+        <li><a href="../tipos-de-dados-excel/">Mundo 01 · Tipos de dados no Excel</a></li>
+        <li><a href="../como-fazer-formula-excel/">Mundo 01 · Como fazer fórmula no Excel</a></li>
+        <li><a href="../formula-que-atualiza-sozinha-excel/">Mundo 01 · Fórmula que atualiza sozinha</a></li>
+        <li><a href="../referencia-relativa-excel/">Mundo 02 · Referência relativa no Excel</a></li>
+        <li><a href="../referencia-absoluta-excel-cifrao/">Mundo 02 · Referência absoluta no Excel</a></li>
+        <li><a href="../referencia-mista-excel/">Mundo 02 · Referência mista no Excel</a></li>
+        <li><a href="../intervalo-de-celulas-excel/">Mundo 02 · Intervalo de células no Excel</a></li>
+        <li><a href="../ordem-das-operacoes-excel/">Mundo 03 · Ordem das operações no Excel</a></li>
+        <li aria-current="page"><span>Mundo 03 · Função SOMA e MÉDIA no Excel</span></li>
+        <li><a href="../maximo-minimo-cont-num-excel/">Mundo 03 · MÁXIMO, MÍNIMO, CONT.NÚM e CONT.VALORES no Excel (grátis)</a></li>
+        <li><a href="../porcentagem-no-excel/">Mundo 03 · Como calcular porcentagem no Excel e arredondar (aula grátis)</a></li>
+        <li><a href="../operadores-de-comparacao-excel/">Mundo 04 · Comparações no Excel</a></li>
+        <li><a href="../funcao-se-excel/">Mundo 04 · Função SE no Excel</a></li>
+        <li><a href="../funcao-e-ou-excel/">Mundo 04 · Funções E e OU no Excel com SE</a></li>
+        <li><a href="../erros-excel-div0-nome-ref-seerro/">Mundo 04 · Erros do Excel</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Squirrel.sheet faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Referência absoluta no Excel: para que serve o $ (aula grátis) · Squirrel.sheet</title>
+<meta name="description" content="Aprenda a usar o cifrão ($A$1) para prender uma célula quando copia a fórmula, como num reajuste ou numa taxa. Exercícios grátis numa planilha de verdade.">
+<link rel="canonical" href="https://yucavalcante.com/squirrel-sheet/aulas/referencia-absoluta-excel-cifrao/">
+<meta name="theme-color" content="#2F5D46">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Referência absoluta no Excel: para que serve o $ (aula grátis)">
+<meta property="og:description" content="Aprenda a usar o cifrão ($A$1) para prender uma célula quando copia a fórmula, como num reajuste ou numa taxa. Exercícios grátis numa planilha de verdade.">
+<meta property="og:url" content="https://yucavalcante.com/squirrel-sheet/aulas/referencia-absoluta-excel-cifrao/">
+<meta property="og:image" content="https://yucavalcante.com/squirrel-sheet/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Referência absoluta no Excel: para que serve o $ (aula grátis)",
+  "description": "Aprenda a usar o cifrão ($A$1) para prender uma célula quando copia a fórmula, como num reajuste ou numa taxa. Exercícios grátis numa planilha de verdade.",
+  "url": "https://yucavalcante.com/squirrel-sheet/aulas/referencia-absoluta-excel-cifrao/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Referência absoluta"
+  ],
+  "image": "https://yucavalcante.com/squirrel-sheet/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de Excel grátis do zero · Squirrel.sheet",
+   "url": "https://yucavalcante.com/squirrel-sheet/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Squirrel.sheet",
+    "item": "https://yucavalcante.com/squirrel-sheet/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Referência absoluta no Excel",
+    "item": "https://yucavalcante.com/squirrel-sheet/aulas/referencia-absoluta-excel-cifrao/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Squirrel<em>.sheet</em></span></a>
+    <a class="b-jogar" href="../../#/licao/o-cifrao">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Squirrel.sheet</a> › <a href="../../ementa/#ementa">Mundo 02 · <span lang="en">References</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 02 · Referências</p>
+    <h1>Referência absoluta no Excel: para que serve o $ (aula grátis)</h1>
+    <p class="lead">Aprenda a usar o cifrão ($A$1) para prender uma célula quando copia a fórmula, como num reajuste ou numa taxa. Exercícios grátis numa planilha de verdade.</p>
+    <p><a class="cta" href="../../#/licao/o-cifrao">Praticar esta aula jogando: “O cifrão: prender uma célula”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Vou reajustar os preços em 10%. Guardei o reajuste numa célula só, a <strong>B1</strong>, para mudar num lugar e tudo acompanhar. O novo preço das nozes é <strong>=B4*(1+B1)</strong>.</p>
+      <p class="formula"><code>=B4*(1+B1)</code></p>
+      <h3>O reajuste que fugiu</h3>
+      <p>Copiei para baixo e… as avelãs não subiram! A fórmula de C5 virou <strong>=B5*(1+B2)</strong>: o B1 andou junto e foi parar em B2, que está vazia. Clique nas células para ver.</p>
+      <div class="grade-rol" tabindex="0" role="region" aria-label="Planilha de exemplo"><table class="grade"><thead><tr><th><span class="visualmente-oculto">Linha</span></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody><tr><th scope="row">1</th><td>Reajuste</td><td>10%</td><td></td></tr><tr><th scope="row">2</th><td></td><td></td><td></td></tr><tr><th scope="row">3</th><td>Item</td><td>Preço</td><td>Novo preço</td></tr><tr><th scope="row">4</th><td>Nozes</td><td class="num">3</td><td class="f">=B4*(1+B1)</td></tr><tr><th scope="row">5</th><td>Avelãs</td><td class="num">2</td><td class="f">=B5*(1+B2)</td></tr><tr><th scope="row">6</th><td>Bolotas</td><td class="num">1</td><td class="f">=B6*(1+B3)</td></tr><tr><th scope="row">7</th><td>Pinhões</td><td class="num">5</td><td></td></tr><tr><th scope="row">8</th><td>Castanhas</td><td class="num">4</td><td></td></tr></tbody></table></div>
+      <h3>$B$1 não sai do lugar</h3>
+      <p>O <strong>cifrão ($)</strong> prende a referência. <strong>$B$1</strong> não anda quando a fórmula é copiada: $ antes do B prende a coluna, $ antes do 1 prende a linha. A fórmula certa é <strong>=B4*(1+$B$1)</strong>. No Excel, a tecla <strong>F4</strong> põe os cifrões para você.</p>
+      <p class="formula"><code>=B4*(1+$B$1)</code></p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Referência absoluta</dt><dd><p>Endereço com $ na coluna e na linha, como $B$1. Não muda quando a fórmula é copiada.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Por que o preço das avelãs não mudou depois de copiar <strong>=B4*(1+B1)</strong>?</p>
+      <p>Exemplo resolvido: em C5 ficou =B5*(1+B2). B2 está vazia, então é B5 × 1: o preço não muda.</p>
+      <p class="conclusao">Referência relativa a uma célula única de configuração quebra ao copiar.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">$ prende a referência ao copiar: $B$1 fica fixo. Use para células de configuração (taxa, reajuste). No Excel, F4 alterna os $.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática numa planilha de verdade: você escreve a fórmula, copia para baixo, prevê o resultado antes de ver e o jogo testa a sua fórmula com outros números, com pistas em três degraus e a Hazel reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/o-cifrao">Jogar “O cifrão: prender uma célula”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Absolute reference in Excel: what the $ is for (free lesson)</summary>
+      <div>
+        <p>Learn to use the dollar sign ($A$1) to lock a cell when copying a formula, such as a price rise or a rate. Free exercises in a real spreadsheet.</p>
+        <p>I&#x27;m raising prices by 10%. I kept the rise in a single cell, <strong>B1</strong>, so I change it in one place and everything follows. The walnuts&#x27; new price is <strong>=B4*(1+B1)</strong>.</p>
+        <p>I copied it down and… the hazelnuts didn&#x27;t go up! The C5 formula became <strong>=B5*(1+B2)</strong>: B1 moved along and ended up at B2, which is empty. Click the cells to see.</p>
+        <p>The <strong>dollar sign ($)</strong> locks the reference. <strong>$B$1</strong> doesn&#x27;t move when the formula is copied: $ before B locks the column, $ before 1 locks the row. The right formula is <strong>=B4*(1+$B$1)</strong>. In Excel, the <strong>F4</strong> key adds the dollar signs for you.</p>
+        <p class="regra">$ locks the reference when copying: $B$1 stays fixed. Use it for settings cells (rate, price rise). In Excel, F4 toggles the $.</p>
+        <p><a href="../../?lang=en#/licao/o-cifrao">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Squirrel.sheet</h2>
+      <ol>
+        <li><a href="../o-que-e-celula-excel/">Mundo 01 · O que é célula no Excel</a></li>
+        <li><a href="../tipos-de-dados-excel/">Mundo 01 · Tipos de dados no Excel</a></li>
+        <li><a href="../como-fazer-formula-excel/">Mundo 01 · Como fazer fórmula no Excel</a></li>
+        <li><a href="../formula-que-atualiza-sozinha-excel/">Mundo 01 · Fórmula que atualiza sozinha</a></li>
+        <li><a href="../referencia-relativa-excel/">Mundo 02 · Referência relativa no Excel</a></li>
+        <li aria-current="page"><span>Mundo 02 · Referência absoluta no Excel</span></li>
+        <li><a href="../referencia-mista-excel/">Mundo 02 · Referência mista no Excel</a></li>
+        <li><a href="../intervalo-de-celulas-excel/">Mundo 02 · Intervalo de células no Excel</a></li>
+        <li><a href="../ordem-das-operacoes-excel/">Mundo 03 · Ordem das operações no Excel</a></li>
+        <li><a href="../funcao-soma-e-media-excel/">Mundo 03 · Função SOMA e MÉDIA no Excel</a></li>
+        <li><a href="../maximo-minimo-cont-num-excel/">Mundo 03 · MÁXIMO, MÍNIMO, CONT.NÚM e CONT.VALORES no Excel (grátis)</a></li>
+        <li><a href="../porcentagem-no-excel/">Mundo 03 · Como calcular porcentagem no Excel e arredondar (aula grátis)</a></li>
+        <li><a href="../operadores-de-comparacao-excel/">Mundo 04 · Comparações no Excel</a></li>
+        <li><a href="../funcao-se-excel/">Mundo 04 · Função SE no Excel</a></li>
+        <li><a href="../funcao-e-ou-excel/">Mundo 04 · Funções E e OU no Excel com SE</a></li>
+        <li><a href="../erros-excel-div0-nome-ref-seerro/">Mundo 04 · Erros do Excel</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Squirrel.sheet faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>
