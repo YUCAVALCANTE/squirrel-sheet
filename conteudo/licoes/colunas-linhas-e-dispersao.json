@@ -1,0 +1,334 @@
+{
+ "id": "colunas-linhas-e-dispersao",
+ "mundo": "11",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Colunas, linhas e dispersão",
+  "en": "Columns, lines and scatter"
+ },
+ "seo": {
+  "slug": "grafico-de-linhas-e-dispersao-excel",
+  "titulo": {
+   "pt": "Gráfico de linhas e de dispersão no Excel: quando usar cada um (aula grátis)",
+   "en": "Line and scatter charts in Excel: when to use each (free lesson)"
+  },
+  "descricao": {
+   "pt": "Veja a diferença entre gráfico de colunas, de linhas e de dispersão, e como ler uma tendência e uma relação entre duas medidas. Aula grátis de Excel com exercícios.",
+   "en": "See the difference between column, line and scatter charts, and how to read a trend and a relationship between two measures. Free Excel lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "O gráfico de **linhas** liga os pontos na ordem: serve quando a ordem significa algo, como os meses. Ligar itens (nozes, avelãs, bolotas) com uma linha inventa uma \"subida\" entre coisas que não têm ordem.",
+    "en": "A **line** chart joins the points in order: it works when the order means something, like months. Joining items (walnuts, hazelnuts, acorns) with a line invents a \"rise\" between things that have no order."
+   },
+   "quem": "hazel"
+  },
+  {
+   "texto": {
+    "pt": "A **dispersão** põe uma medida em cada eixo: cada ponto é um dia, com a temperatura (x) e as garrafas de suco vendidas (y). Se os pontos sobem juntos, as duas coisas andam juntas, o que não prova que uma causa a outra.",
+    "en": "A **scatter** chart puts one measure on each axis: each point is a day, with the temperature (x) and the juice bottles sold (y). If the points rise together, the two things move together, which doesn't prove one causes the other."
+   },
+   "titulo": {
+    "pt": "Duas medidas, um ponto por registro",
+    "en": "Two measures, one point per record"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Dispersão",
+     "en": "Scatter chart"
+    },
+    "def": {
+     "pt": "Gráfico com uma medida em cada eixo e um ponto por registro; mostra se duas medidas andam juntas.",
+     "en": "A chart with one measure on each axis and one point per record; it shows whether two measures move together."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte o gráfico que mostra **como as vendas evoluíram** de janeiro a junho.",
+    "en": "Build the chart that shows **how sales evolved** from January to June."
+   },
+   "bancada": {
+    "tipo": "grafico",
+    "categorias": [
+     {
+      "pt": "jan",
+      "en": "Jan"
+     },
+     {
+      "pt": "fev",
+      "en": "Feb"
+     },
+     {
+      "pt": "mar",
+      "en": "Mar"
+     },
+     {
+      "pt": "abr",
+      "en": "Apr"
+     },
+     {
+      "pt": "mai",
+      "en": "May"
+     },
+     {
+      "pt": "jun",
+      "en": "Jun"
+     }
+    ],
+    "series": [
+     {
+      "nome": {
+       "pt": "Vendas (R$)",
+       "en": "Sales ($)"
+      },
+      "valores": [
+       80,
+       114,
+       113,
+       126,
+       140,
+       151
+      ]
+     }
+    ],
+    "meta": {
+     "tipo": "linhas"
+    },
+    "eixos": {
+     "x": {
+      "pt": "Mês",
+      "en": "Month"
+     }
+    },
+    "titulo": {
+     "pt": "Vendas por mês",
+     "en": "Sales by month"
+    },
+    "inicial": {
+     "tipo": "pizza",
+     "zero": true
+    },
+    "tipos": [
+     "colunas",
+     "linhas",
+     "pizza"
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "A pergunta é sobre o tempo.",
+     "en": "The question is about time."
+    },
+    {
+     "pt": "Qual gráfico liga os meses em ordem?",
+     "en": "Which chart joins the months in order?"
+    },
+    {
+     "pt": "Exemplo resolvido: **Linhas**.",
+     "en": "Worked example: **Lines**."
+    }
+   ],
+   "explicacao": {
+    "pt": "A linha sobe quase todo mês: o semestre foi de crescimento.",
+    "en": "The line rises almost every month: the half-year was one of growth."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "De janeiro a junho, as vendas…",
+     "en": "From January to June, sales…"
+    },
+    "opcoes": [
+     {
+      "pt": "subiram",
+      "en": "went up"
+     },
+     {
+      "pt": "caíram",
+      "en": "went down"
+     },
+     {
+      "pt": "ficaram iguais",
+      "en": "stayed the same"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "De 80 para 151: quase dobraram.",
+     "en": "From 80 to 151: they almost doubled."
+    }
+   },
+   "id": "colunas-linhas-e-dispersao.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A Tâmia desconfia que **dia quente vende mais suco**. Escolha o gráfico que mostra a relação entre temperatura e garrafas vendidas.",
+    "en": "Tâmia suspects that **hot days sell more juice**. Choose the chart that shows the relationship between temperature and bottles sold."
+   },
+   "bancada": {
+    "tipo": "grafico",
+    "categorias": [],
+    "series": [],
+    "meta": {
+     "tipo": "dispersao"
+    },
+    "pontos": [
+     [
+      14,
+      12
+     ],
+     [
+      16,
+      15
+     ],
+     [
+      18,
+      19
+     ],
+     [
+      19,
+      18
+     ],
+     [
+      21,
+      24
+     ],
+     [
+      23,
+      27
+     ],
+     [
+      24,
+      26
+     ],
+     [
+      26,
+      33
+     ],
+     [
+      28,
+      35
+     ],
+     [
+      30,
+      40
+     ]
+    ],
+    "eixos": {
+     "x": {
+      "pt": "Temperatura (°C)",
+      "en": "Temperature (°C)"
+     },
+     "y": {
+      "pt": "Garrafas de suco",
+      "en": "Juice bottles"
+     }
+    },
+    "titulo": {
+     "pt": "Temperatura × garrafas de suco (10 dias)",
+     "en": "Temperature × juice bottles (10 days)"
+    },
+    "inicial": {
+     "tipo": "colunas",
+     "zero": false
+    },
+    "tipos": [
+     "colunas",
+     "dispersao"
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "São duas medidas por dia.",
+     "en": "There are two measures per day."
+    },
+    {
+     "pt": "Um ponto por dia, uma medida em cada eixo.",
+     "en": "One point per day, one measure on each axis."
+    },
+    {
+     "pt": "Exemplo resolvido: **Dispersão**.",
+     "en": "Worked example: **Scatter**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Os pontos sobem para a direita: mais calor, mais suco.",
+    "en": "The points rise to the right: more heat, more juice."
+   },
+   "id": "colunas-linhas-e-dispersao.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Os pontos da dispersão sobem juntos. O que dá para concluir?",
+    "en": "The scatter points rise together. What can you conclude?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Que temperatura e vendas de suco andam juntas; não prova sozinho que uma causa a outra",
+      "en": "That temperature and juice sales move together; on its own it doesn't prove one causes the other"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: andar junto é correlação. Aqui a causa é plausível, mas o gráfico sozinho não prova.",
+      "en": "Right: moving together is correlation. Here the cause is plausible, but the chart alone doesn't prove it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Que o calor causa as vendas, com certeza",
+      "en": "That heat causes the sales, for sure"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pode ser, mas o gráfico mostra só que andam juntos: pode haver outra causa (férias, feira cheia).",
+      "en": "It may, but the chart only shows they move together: there could be another cause (holidays, a busy market)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nada, porque não é gráfico de colunas",
+      "en": "Nothing, because it isn't a column chart"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A dispersão é exatamente o gráfico para essa pergunta.",
+      "en": "Scatter is exactly the chart for this question."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que a dispersão mostra: causa ou relação?",
+     "en": "What does scatter show: cause or relationship?"
+    },
+    {
+     "pt": "Pense em outras coisas que mudam no verão.",
+     "en": "Think of other things that change in summer."
+    },
+    {
+     "pt": "Exemplo resolvido: **andam juntas** (correlação), causa **não provada**.",
+     "en": "Worked example: **move together** (correlation), cause **not proven**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Correlação aponta onde investigar; não fecha a investigação.",
+    "en": "Correlation points where to investigate; it doesn't close the investigation."
+   },
+   "id": "colunas-linhas-e-dispersao.3"
+  }
+ ],
+ "diario": {
+  "pt": "Linhas só quando a ordem significa algo (tempo). Dispersão: duas medidas, um ponto por registro; mostra relação, não causa.",
+  "en": "Lines only when the order means something (time). Scatter: two measures, one point per record; it shows a relationship, not a cause."
+ }
+}

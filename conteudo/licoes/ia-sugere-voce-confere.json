@@ -1,0 +1,299 @@
+{
+ "id": "ia-sugere-voce-confere",
+ "mundo": "14",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "tamia",
+ "titulo": {
+  "pt": "IA sugere, você confere",
+  "en": "AI suggests, you check"
+ },
+ "seo": {
+  "slug": "formula-excel-com-ia-como-conferir",
+  "titulo": {
+   "pt": "Fórmula do Excel sugerida por IA: como conferir antes de confiar (aula grátis)",
+   "en": "Excel formula suggested by AI: how to check it before trusting it (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a testar uma fórmula do Excel sugerida por IA (Copilot, ChatGPT ou outra) com casos de borda, antes de usar na planilha de verdade. Aula grátis com exercícios.",
+   "en": "Learn to test an Excel formula suggested by AI (Copilot, ChatGPT or another) with edge cases, before using it on the real sheet. Free lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Pedi para uma IA: \"fórmula que dá 10% de desconto para pedidos **a partir de** 100\". Ela respondeu na hora: **=SE(B2>100;B2*0,9;B2)**. Colei e pronto, né?",
+    "en": "I asked an AI: \"a formula that gives a 10% discount for orders **from** 100\". It answered instantly: **=IF(B2>100,B2*0.9,B2)**. Pasted it and done, right?"
+   },
+   "quem": "tamia"
+  },
+  {
+   "texto": {
+    "pt": "Fórmula de IA é como fórmula de colega novo: pode estar certa, mas **você** assina. Teste os **casos de borda**: exatamente 100, 99,90, zero, célula vazia, texto. \"A partir de 100\" inclui o 100, e **>** não inclui: o P3 ficou sem desconto.",
+    "en": "An AI formula is like a new colleague's formula: it may be right, but **you** sign it. Test the **edge cases**: exactly 100, 99.90, zero, an empty cell, text. \"From 100\" includes 100, and **>** doesn't: P3 got no discount."
+   },
+   "titulo": {
+    "pt": "Quem assina é você",
+    "en": "You're the one signing"
+   },
+   "quem": "hazel",
+   "termo": {
+    "termo": {
+     "pt": "Caso de borda",
+     "en": "Edge case"
+    },
+    "def": {
+     "pt": "Um valor no limite da regra (exatamente 100, zero, vazio), onde as fórmulas costumam errar.",
+     "en": "A value at the rule's limit (exactly 100, zero, empty), where formulas tend to go wrong."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual pedido é o **caso de borda** que derruba a fórmula da IA?",
+    "en": "Which order is the **edge case** that breaks the AI's formula?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "P3, de exatamente 100",
+      "en": "P3, of exactly 100"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: \"a partir de 100\" inclui o 100, mas 100 > 100 é FALSO.",
+      "en": "Right: \"from 100\" includes 100, but 100 > 100 is FALSE."
+     }
+    },
+    {
+     "texto": {
+      "pt": "P5, de 230",
+      "en": "P5, of 230"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "230 está longe da borda: qualquer versão dá desconto.",
+      "en": "230 is far from the edge: any version gives the discount."
+     }
+    },
+    {
+     "texto": {
+      "pt": "P1, de 80",
+      "en": "P1, of 80"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "80 está longe da borda: nenhuma versão dá desconto.",
+      "en": "80 is far from the edge: no version gives the discount."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Onde fica o limite da regra?",
+     "en": "Where is the rule's limit?"
+    },
+    {
+     "pt": "Qual pedido está exatamente nele?",
+     "en": "Which order sits exactly on it?"
+    },
+    {
+     "pt": "Exemplo resolvido: **P3 = 100**.",
+     "en": "Worked example: **P3 = 100**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Teste sempre o valor exato do limite.",
+    "en": "Always test the exact limit value."
+   },
+   "id": "ia-sugere-voce-confere.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A coluna C tem a fórmula da IA. **Corrija** para que pedidos **a partir de 100** tenham 10% de desconto, e copie para baixo.",
+    "en": "Column C has the AI's formula. **Fix** it so orders **from 100** get a 10% discount, and copy it down."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 3,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Pedido",
+      "en": "Order"
+     },
+     "B1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "C1": {
+      "pt": "A pagar",
+      "en": "To pay"
+     },
+     "A2": "P1",
+     "B2": 80,
+     "A3": "P2",
+     "B3": 150,
+     "A4": "P3",
+     "B4": 100,
+     "A5": "P4",
+     "B5": 99.9,
+     "A6": "P5",
+     "B6": 230,
+     "C2": "=SE(B2>100;B2*0,9;B2)",
+     "C3": "=SE(B3>100;B3*0,9;B3)",
+     "C4": "=SE(B4>100;B4*0,9;B4)",
+     "C5": "=SE(B5>100;B5*0,9;B5)",
+     "C6": "=SE(B6>100;B6*0,9;B6)"
+    },
+    "editaveis": [
+     "C2:C6"
+    ],
+    "solucao": {
+     "C2": "=SE(B2>=100;B2*0,9;B2)"
+    },
+    "preencher": "C2:C6",
+    "variacoes": [
+     {
+      "B6": 100
+     }
+    ],
+    "exige": {
+     "funcao": "IF"
+    },
+    "numerosOk": [
+     100,
+     0.9
+    ],
+    "formatos": {
+     "B": "moeda",
+     "C": "moeda"
+    },
+    "chips": [
+     ">=",
+     "SE("
+    ],
+    "erros": [
+     {
+      "celula": "C4",
+      "valor": 100,
+      "fb": {
+       "pt": "C4 continua 100: com **>**, o pedido de exatamente 100 fica sem desconto. Use **>=**.",
+       "en": "C4 is still 100: with **>**, the order of exactly 100 gets no discount. Use **>=**."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "O problema está no sinal da comparação.",
+     "en": "The problem is in the comparison sign."
+    },
+    {
+     "pt": "\"A partir de\" = maior **ou igual**.",
+     "en": "\"From\" = greater **or equal**."
+    },
+    {
+     "pt": "Exemplo resolvido: C2 = **=SE(B2>=100;B2*0,9;B2)** e copiar até C6.",
+     "en": "Worked example: C2 = **=IF(B2>=100,B2*0.9,B2)** and copy down to C6."
+    }
+   ],
+   "explicacao": {
+    "pt": "P3 agora paga 90. Um sinal, e a regra ficou certa.",
+    "en": "P3 now pays 90. One sign, and the rule is right."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Com a fórmula da IA, quanto o P3 (100) paga?",
+     "en": "With the AI's formula, how much does P3 (100) pay?"
+    },
+    "opcoes": [
+     {
+      "pt": "90",
+      "en": "90"
+     },
+     {
+      "pt": "100",
+      "en": "100"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "100 > 100 é FALSO: sem desconto.",
+     "en": "100 > 100 is FALSE: no discount."
+    }
+   },
+   "id": "ia-sugere-voce-confere.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual destes é o **melhor pedido** para uma IA, para receber uma fórmula fácil de conferir?",
+    "en": "Which of these is the **best request** to an AI, to get a formula that's easy to check?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "\"Pedidos em B2:B6; 10% de desconto quando B for maior ou igual a 100. Explique a fórmula e diga 3 casos para eu testar.\"",
+      "en": "\"Orders in B2:B6; 10% discount when B is greater than or equal to 100. Explain the formula and give me 3 cases to test.\""
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: diz onde estão os dados, a regra exata e pede como testar.",
+      "en": "Right: it says where the data is, the exact rule and asks how to test."
+     }
+    },
+    {
+     "texto": {
+      "pt": "\"Fórmula de desconto\"",
+      "en": "\"Discount formula\""
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Vago demais: a IA vai chutar a regra e as células.",
+      "en": "Too vague: the AI will guess the rule and the cells."
+     }
+    },
+    {
+     "texto": {
+      "pt": "\"Faz a planilha inteira para mim\"",
+      "en": "\"Make the whole spreadsheet for me\""
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Você recebe muito para conferir e entende pouco do que recebeu.",
+      "en": "You get a lot to check and understand little of what you got."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que a IA precisa saber para não chutar?",
+     "en": "What does the AI need to know so it doesn't guess?"
+    },
+    {
+     "pt": "E o que você precisa para conferir?",
+     "en": "And what do you need to check it?"
+    },
+    {
+     "pt": "Exemplo resolvido: **dados + regra exata + explicação + casos de teste**.",
+     "en": "Worked example: **data + exact rule + explanation + test cases**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Pedido claro, resposta conferível.",
+    "en": "A clear request, a checkable answer."
+   },
+   "id": "ia-sugere-voce-confere.3"
+  }
+ ],
+ "diario": {
+  "pt": "Fórmula de IA: você assina. Teste os casos de borda (o valor exato do limite, zero, vazio) e peça explicação e casos de teste junto.",
+  "en": "AI formula: you sign it. Test the edge cases (the exact limit value, zero, empty) and ask for an explanation and test cases along with it."
+ }
+}

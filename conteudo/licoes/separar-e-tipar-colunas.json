@@ -1,0 +1,427 @@
+{
+ "id": "separar-e-tipar-colunas",
+ "mundo": "12",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Separar e tipar colunas",
+  "en": "Splitting and typing columns"
+ },
+ "seo": {
+  "slug": "dividir-coluna-power-query-excel",
+  "titulo": {
+   "pt": "Dividir coluna por delimitador e mudar o tipo de dados no Power Query (aula grátis)",
+   "en": "Splitting a column by delimiter and changing data types in Power Query (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a dividir uma coluna em duas, aparar espaços e mudar o tipo de texto para número no Power Query do Excel, com passos que se repetem. Aula grátis.",
+   "en": "Learn to split a column in two, trim spaces and change the type from text to number in Excel's Power Query, with steps that repeat. Free lesson."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "O arquivo de março tem tudo numa coluna só: \"N01 - Nozes\". E os números vieram como **texto** (o ícone **ABC** no cabeçalho). Repare também nos ␣: são espaços sobrando.",
+    "en": "March's file has everything in a single column: \"N01 - Walnuts\". And the numbers came as **text** (the **ABC** icon in the header). Notice the ␣ too: they're extra spaces."
+   },
+   "quem": "hazel",
+   "bancada": {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "pt": "Código e produto",
+      "en": "Code and product"
+     },
+     {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     {
+      "pt": "Preço",
+      "en": "Price"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "N01 - Nozes",
+       "en": "N01 - Walnuts"
+      },
+      "120",
+      "3,50"
+     ],
+     [
+      {
+       "pt": "A02 - Avelãs  ",
+       "en": "A02 - Hazelnuts  "
+      },
+      "80",
+      "4,00"
+     ],
+     [
+      {
+       "pt": "B03 - Bolotas",
+       "en": "B03 - Acorns"
+      },
+      "1.200",
+      "0,25"
+     ],
+     [
+      {
+       "pt": "P04 -  Pinhões",
+       "en": "P04 -  Pine nuts"
+      },
+      "40",
+      "12,00"
+     ]
+    ],
+    "legenda": {
+     "pt": "O arquivo de março, como chegou",
+     "en": "March's file, as it arrived"
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "**Dividir coluna › Por delimitador** separa no \" - \": uma coluna vira duas. **Aparar** tira os espaços das pontas, como o ARRUMAR. **Tipo de dados** diz se a coluna é texto, número inteiro, decimal ou data; o ícone do cabeçalho muda de ABC para 1.2.",
+    "en": "**Split column › By delimiter** splits at \" - \": one column becomes two. **Trim** removes spaces at the ends, like TRIM. **Data type** says whether the column is text, whole number, decimal or date; the header icon changes from ABC to 1.2."
+   },
+   "titulo": {
+    "pt": "Dividir, aparar, tipar",
+    "en": "Split, trim, type"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Delimitador",
+     "en": "Delimiter"
+    },
+    "def": {
+     "pt": "O caractere (ou trecho) que separa as partes de um texto, como ; , ou \" - \".",
+     "en": "The character (or snippet) that separates the parts of a text, such as ; , or \" - \"."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual delimitador separa \"N01 - Nozes\" em código e produto sem sobrar hífen?",
+    "en": "Which delimiter splits \"N01 - Walnuts\" into code and product with no leftover hyphen?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "\" - \" (espaço, hífen, espaço)",
+      "en": "\" - \" (space, hyphen, space)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o trecho inteiro some, e cada parte fica limpa.",
+      "en": "Right: the whole snippet disappears, and each part stays clean."
+     }
+    },
+    {
+     "texto": {
+      "pt": "\"-\" (só o hífen)",
+      "en": "\"-\" (just the hyphen)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Funciona, mas deixa um espaço no fim do código e outro no começo do produto.",
+      "en": "It works, but leaves a space at the end of the code and another at the start of the product."
+     }
+    },
+    {
+     "texto": {
+      "pt": "\" \" (só o espaço)",
+      "en": "\" \" (just the space)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Dividiria em três partes, e produtos com duas palavras quebrariam de novo.",
+      "en": "It would split into three parts, and two-word products would break again."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que fica entre o código e o nome?",
+     "en": "What sits between the code and the name?"
+    },
+    {
+     "pt": "O delimitador pode ter mais de um caractere.",
+     "en": "The delimiter can have more than one character."
+    },
+    {
+     "pt": "Exemplo resolvido: **\" - \"**.",
+     "en": "Worked example: **\" - \"**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Delimitador bem escolhido = menos passos de limpeza depois.",
+    "en": "A well-chosen delimiter = fewer cleanup steps later."
+   },
+   "id": "separar-e-tipar-colunas.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Deixe o arquivo de março pronto: cabeçalho, **Código** e **Produto** separados e sem espaços sobrando, **Qtd** e **Preço** como números.",
+    "en": "Get March's file ready: headers, **Code** and **Product** separated with no extra spaces, **Qty** and **Price** as numbers."
+   },
+   "bancada": {
+    "tipo": "consulta",
+    "linhas": [
+     [
+      {
+       "pt": "Código e produto",
+       "en": "Code and product"
+      },
+      {
+       "pt": "Qtd",
+       "en": "Qty"
+      },
+      {
+       "pt": "Preço",
+       "en": "Price"
+      }
+     ],
+     [
+      {
+       "pt": "N01 - Nozes",
+       "en": "N01 - Walnuts"
+      },
+      "120",
+      "3,50"
+     ],
+     [
+      {
+       "pt": "A02 - Avelãs  ",
+       "en": "A02 - Hazelnuts  "
+      },
+      "80",
+      "4,00"
+     ],
+     [
+      {
+       "pt": "B03 - Bolotas",
+       "en": "B03 - Acorns"
+      },
+      "1.200",
+      "0,25"
+     ],
+     [
+      {
+       "pt": "P04 -  Pinhões",
+       "en": "P04 -  Pine nuts"
+      },
+      "40",
+      "12,00"
+     ]
+    ],
+    "passos": [
+     {
+      "id": "cabecalho",
+      "rotulo": {
+       "pt": "Usar a primeira linha como cabeçalho",
+       "en": "Use first row as headers"
+      },
+      "acao": {
+       "op": "cabecalho"
+      },
+      "fbOrdem": {
+       "pt": "O cabeçalho vem primeiro: antes dele, as colunas se chamam Coluna1, Coluna2…, e os outros passos não acham a coluna pelo nome.",
+       "en": "Headers come first: before that, the columns are called Column1, Column2…, and the other steps can't find the column by name."
+      }
+     },
+     {
+      "id": "dividir",
+      "rotulo": {
+       "pt": "Dividir \"Código e produto\" pelo delimitador \" - \"",
+       "en": "Split \"Code and product\" by delimiter \" - \""
+      },
+      "acao": {
+       "op": "dividir",
+       "col": "Código e produto",
+       "sep": " - ",
+       "nomes": [
+        {
+         "pt": "Código",
+         "en": "Code"
+        },
+        {
+         "pt": "Produto",
+         "en": "Product"
+        }
+       ]
+      },
+      "fbOrdem": {
+       "pt": "Dividir só funciona depois do cabeçalho, quando a coluna já se chama \"Código e produto\".",
+       "en": "Split only works after the headers, when the column is already called \"Code and product\"."
+      }
+     },
+     {
+      "id": "aparar",
+      "rotulo": {
+       "pt": "Aparar espaços em Produto",
+       "en": "Trim spaces in Product"
+      },
+      "acao": {
+       "op": "arrumar",
+       "col": "Produto"
+      },
+      "fbOrdem": {
+       "pt": "Aparar Produto só depois de dividir: antes disso a coluna Produto nem existe.",
+       "en": "Trim Product only after splitting: before that the Product column doesn't even exist."
+      }
+     },
+     {
+      "id": "tipo-qtd",
+      "rotulo": {
+       "pt": "Mudar o tipo de Qtd para número inteiro",
+       "en": "Change Qty type to whole number"
+      },
+      "acao": {
+       "op": "tipo",
+       "col": "Qtd",
+       "tipo": "numero",
+       "local": "pt"
+      }
+     },
+     {
+      "id": "tipo-preco",
+      "rotulo": {
+       "pt": "Mudar o tipo de Preço para número decimal",
+       "en": "Change Price type to decimal number"
+      },
+      "acao": {
+       "op": "tipo",
+       "col": "Preço",
+       "tipo": "numero",
+       "local": "pt"
+      }
+     },
+     {
+      "id": "tipo-qtd-en",
+      "rotulo": {
+       "pt": "Mudar o tipo de Qtd para número (localidade: Inglês, EUA)",
+       "en": "Change Qty type to number (locale: English, US)"
+      },
+      "acao": {
+       "op": "tipo",
+       "col": "Qtd",
+       "tipo": "numero",
+       "local": "en"
+      },
+      "fb": {
+       "pt": "Este arquivo é brasileiro: 1.200 é mil e duzentos. Com a localidade dos EUA ele vira 1,2.",
+       "en": "This file is Brazilian: 1.200 is one thousand two hundred. With the US locale it becomes 1.2."
+      }
+     }
+    ],
+    "meta": [
+     "cabecalho",
+     "dividir",
+     "aparar",
+     "tipo-qtd",
+     "tipo-preco"
+    ],
+    "legenda": {
+     "pt": "Arquivo fornecedor-marco.csv",
+     "en": "File supplier-march.csv"
+    }
+   },
+   "pistas": [
+    {
+     "pt": "O cabeçalho vem antes de tudo.",
+     "en": "Headers come before everything."
+    },
+    {
+     "pt": "Dividir antes de aparar: o Produto só existe depois da divisão.",
+     "en": "Split before trimming: Product only exists after the split."
+    },
+    {
+     "pt": "Exemplo resolvido: **cabeçalho → dividir → aparar Produto → Qtd inteiro → Preço decimal**.",
+     "en": "Worked example: **headers → split → trim Product → Qty whole number → Price decimal**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Quatro colunas limpas, números com 1.2 no cabeçalho. Agora dá para somar.",
+    "en": "Four clean columns, numbers with 1.2 in the header. Now you can sum."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Se a Qtd for tipada com a localidade dos EUA, as bolotas (1.200) viram…",
+     "en": "If Qty is typed with the US locale, the acorns (1.200) become…"
+    },
+    "opcoes": [
+     {
+      "pt": "1.200",
+      "en": "1,200"
+     },
+     {
+      "pt": "1,2",
+      "en": "1.2"
+     },
+     {
+      "pt": "Erro",
+      "en": "Error"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "No padrão dos EUA o ponto é decimal: 1.200 → 1,2.",
+     "en": "In the US standard the dot is the decimal: 1.200 → 1.2."
+    }
+   },
+   "id": "separar-e-tipar-colunas.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Com Qtd e Preço como números, quanto vale o estoque de **bolotas** (Qtd × Preço)?",
+    "en": "With Qty and Price as numbers, what is the **acorns** stock worth (Qty × Price)?"
+   },
+   "valor": 300,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 0.3,
+     "fb": {
+      "pt": "Isso é 1,2 × 0,25: a Qtd foi lida com a localidade errada.",
+      "en": "That's 1.2 × 0.25: Qty was read with the wrong locale."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qtd das bolotas: 1.200. Preço: 0,25.",
+     "en": "Acorns Qty: 1,200. Price: 0.25."
+    },
+    {
+     "pt": "1.200 × 0,25.",
+     "en": "1,200 × 0.25."
+    },
+    {
+     "pt": "Exemplo resolvido: 1.200 × 0,25 = **300**.",
+     "en": "Worked example: 1,200 × 0.25 = **300**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Com texto no lugar do número, essa conta daria #VALOR! ou zero.",
+    "en": "With text instead of the number, this sum would give #VALUE! or zero."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "id": "separar-e-tipar-colunas.3"
+  }
+ ],
+ "diario": {
+  "pt": "Dividir por delimitador, Aparar e Tipo de dados (ícone ABC → 1.2). Ordem: cabeçalho, dividir, aparar, tipar.",
+  "en": "Split by delimiter, Trim and Data type (ABC icon → 1.2). Order: headers, split, trim, type."
+ }
+}

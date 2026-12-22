@@ -1,0 +1,335 @@
+{
+ "id": "desafio-painel-do-armazem",
+ "mundo": "11",
+ "tipo": "desafio",
+ "minutos": 8,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Desafio: o painel do armazém",
+  "en": "Challenge: the warehouse dashboard"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Pergunta 1 do painel: **qual item está com o estoque mais baixo?** Monte o gráfico honesto.",
+    "en": "Dashboard question 1: **which item has the lowest stock?** Build the honest chart."
+   },
+   "bancada": {
+    "tipo": "grafico",
+    "categorias": [
+     {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     }
+    ],
+    "series": [
+     {
+      "nome": {
+       "pt": "Estoque (un.)",
+       "en": "Stock (units)"
+      },
+      "valores": [
+       42,
+       18,
+       7,
+       25
+      ]
+     }
+    ],
+    "meta": {
+     "tipo": "colunas",
+     "zero": true
+    },
+    "eixos": {
+     "x": {
+      "pt": "Item",
+      "en": "Item"
+     }
+    },
+    "titulo": {
+     "pt": "Bolotas: só 7 unidades no estoque",
+     "en": "Acorns: only 7 units in stock"
+    },
+    "inicial": {
+     "tipo": "pizza",
+     "zero": false
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Comparar itens.",
+     "en": "Comparing items."
+    },
+    {
+     "pt": "Colunas comparam; o eixo vai no zero.",
+     "en": "Columns compare; the axis goes at zero."
+    },
+    {
+     "pt": "Exemplo resolvido: **Colunas** + **eixo no zero**.",
+     "en": "Worked example: **Columns** + **axis at zero**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Bolotas lá embaixo: hora de repor.",
+    "en": "Acorns way down: time to restock."
+   },
+   "id": "desafio-painel-do-armazem.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Pergunta 2: **as vendas estão crescendo?**",
+    "en": "Question 2: **are sales growing?**"
+   },
+   "bancada": {
+    "tipo": "grafico",
+    "categorias": [
+     {
+      "pt": "jan",
+      "en": "Jan"
+     },
+     {
+      "pt": "fev",
+      "en": "Feb"
+     },
+     {
+      "pt": "mar",
+      "en": "Mar"
+     },
+     {
+      "pt": "abr",
+      "en": "Apr"
+     },
+     {
+      "pt": "mai",
+      "en": "May"
+     },
+     {
+      "pt": "jun",
+      "en": "Jun"
+     }
+    ],
+    "series": [
+     {
+      "nome": {
+       "pt": "Vendas (R$)",
+       "en": "Sales ($)"
+      },
+      "valores": [
+       80,
+       114,
+       113,
+       126,
+       140,
+       151
+      ]
+     }
+    ],
+    "meta": {
+     "tipo": "linhas"
+    },
+    "eixos": {
+     "x": {
+      "pt": "Mês",
+      "en": "Month"
+     }
+    },
+    "titulo": {
+     "pt": "Vendas quase dobraram no semestre",
+     "en": "Sales almost doubled in the half-year"
+    },
+    "inicial": {
+     "tipo": "colunas",
+     "zero": true
+    }
+   },
+   "pistas": [
+    {
+     "pt": "É sobre o tempo.",
+     "en": "It's about time."
+    },
+    {
+     "pt": "A linha liga os meses.",
+     "en": "The line joins the months."
+    },
+    {
+     "pt": "Exemplo resolvido: **Linhas**.",
+     "en": "Worked example: **Lines**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Linha subindo: o painel responde em um segundo.",
+    "en": "A rising line: the dashboard answers in a second."
+   },
+   "id": "desafio-painel-do-armazem.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Pergunta 3: **o calor tem a ver com as vendas de suco?**",
+    "en": "Question 3: **does heat have anything to do with juice sales?**"
+   },
+   "bancada": {
+    "tipo": "grafico",
+    "categorias": [],
+    "series": [],
+    "meta": {
+     "tipo": "dispersao"
+    },
+    "pontos": [
+     [
+      14,
+      12
+     ],
+     [
+      16,
+      15
+     ],
+     [
+      18,
+      19
+     ],
+     [
+      19,
+      18
+     ],
+     [
+      21,
+      24
+     ],
+     [
+      23,
+      27
+     ],
+     [
+      24,
+      26
+     ],
+     [
+      26,
+      33
+     ],
+     [
+      28,
+      35
+     ],
+     [
+      30,
+      40
+     ]
+    ],
+    "eixos": {
+     "x": {
+      "pt": "Temperatura (°C)",
+      "en": "Temperature (°C)"
+     },
+     "y": {
+      "pt": "Garrafas de suco",
+      "en": "Juice bottles"
+     }
+    },
+    "titulo": {
+     "pt": "Dias mais quentes, mais suco vendido",
+     "en": "Hotter days, more juice sold"
+    },
+    "inicial": {
+     "tipo": "colunas",
+     "zero": true
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Duas medidas por dia.",
+     "en": "Two measures per day."
+    },
+    {
+     "pt": "Um ponto por dia.",
+     "en": "One point per day."
+    },
+    {
+     "pt": "Exemplo resolvido: **Dispersão**.",
+     "en": "Worked example: **Scatter**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Três perguntas, três gráficos certos.",
+    "en": "Three questions, three right charts."
+   },
+   "id": "desafio-painel-do-armazem.3"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Para fechar o painel, qual texto alternativo vai no gráfico do estoque?",
+    "en": "To finish the dashboard, which alt text goes on the stock chart?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Gráfico de colunas do estoque por item: nozes 42, pinhões 25, avelãs 18, bolotas 7. Bolotas estão no nível mais baixo e precisam de reposição.",
+      "en": "Column chart of stock by item: walnuts 42, pine nuts 25, hazelnuts 18, acorns 7. Acorns are at the lowest level and need restocking."
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: tipo, números e conclusão, na ordem que importa.",
+      "en": "Right: type, figures and conclusion, in the order that matters."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Colunas verdes de altura variada",
+      "en": "Green columns of varying height"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Aparência, sem informação.",
+      "en": "Appearance, no information."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Ver tabela",
+      "en": "See table"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ajuda pouco: diga a conclusão no próprio texto.",
+      "en": "That helps little: state the conclusion in the text itself."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Tipo, assunto, números, conclusão.",
+     "en": "Type, subject, figures, conclusion."
+    },
+    {
+     "pt": "Qual é a conclusão do gráfico do estoque?",
+     "en": "What's the stock chart's conclusion?"
+    },
+    {
+     "pt": "Exemplo resolvido: o texto que termina em **bolotas precisam de reposição**.",
+     "en": "Worked example: the text ending in **acorns need restocking**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Painel pronto: três perguntas, três gráficos honestos e cada um contado em texto.",
+    "en": "Dashboard ready: three questions, three honest charts, each one told in text."
+   },
+   "id": "desafio-painel-do-armazem.4"
+  }
+ ]
+}

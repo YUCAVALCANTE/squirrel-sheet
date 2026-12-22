@@ -1,0 +1,401 @@
+{
+ "id": "desafio-auditar-o-orcamento",
+ "mundo": "13",
+ "tipo": "desafio",
+ "minutos": 8,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Desafio: auditar o orçamento",
+  "en": "Challenge: auditing the budget"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Erro 1 de 3: o custo das **lanternas** parece certo hoje, mas vai quebrar se o preço mudar. Aponte a célula.",
+    "en": "Error 1 of 3: the **lanterns** cost looks right today, but will break if the price changes. Point to the cell."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 5,
+    "linhas": 8,
+    "celulas": {
+     "A1": {
+      "pt": "Taxa do cartão",
+      "en": "Card fee"
+     },
+     "B1": "3%",
+     "A3": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B3": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "C3": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "D3": {
+      "pt": "Custo",
+      "en": "Cost"
+     },
+     "E3": {
+      "pt": "Com taxa",
+      "en": "With fee"
+     },
+     "A4": {
+      "pt": "Comida",
+      "en": "Food"
+     },
+     "B4": 60,
+     "C4": 5,
+     "A5": {
+      "pt": "Bebida",
+      "en": "Drinks"
+     },
+     "B5": 60,
+     "C5": 2,
+     "A6": {
+      "pt": "Lanternas",
+      "en": "Lanterns"
+     },
+     "B6": 20,
+     "C6": 4,
+     "A7": {
+      "pt": "Lembrancinha",
+      "en": "Party favour"
+     },
+     "B7": 60,
+     "C7": 1.5,
+     "D4": "=B4*C4",
+     "D5": "=B5*C5",
+     "D6": "=B6*20",
+     "D7": "=B7*C7",
+     "E4": "=D4*(1+$B$1)",
+     "E5": "=D5*(1+$B$1)",
+     "E6": "=D6*(1+$B$1)",
+     "E7": "=D7*(1+B4)",
+     "A8": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "D8": "=SOMA(D4:D6)",
+     "E8": "=SOMA(E4:E7)"
+    },
+    "modo": "apontar",
+    "resposta": "D6",
+    "inicio": "D4",
+    "rastrear": true,
+    "formatos": {
+     "C": "moeda",
+     "D": "moeda",
+     "E": "moeda"
+    },
+    "fbCerto": {
+     "pt": "D6 tem **=B6*20**: o preço está digitado na fórmula, em vez de apontar para C6.",
+     "en": "D6 has **=B6*20**: the price is typed into the formula, instead of pointing to C6."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Ligue Mostrar fórmulas ou o rastro na linha das lanternas.",
+     "en": "Turn on Show formulas or the trace on the lanterns row."
+    },
+    {
+     "pt": "Compare com as vizinhas: as outras usam a coluna C.",
+     "en": "Compare with its neighbours: the others use column C."
+    },
+    {
+     "pt": "Exemplo resolvido: **D6** (=B6*20).",
+     "en": "Worked example: **D6** (=B6*20)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Um achado. Faltam dois.",
+    "en": "One found. Two to go."
+   },
+   "id": "desafio-auditar-o-orcamento.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Erro 2 de 3: a taxa do cartão de uma linha não vem de B1. Aponte a célula.",
+    "en": "Error 2 of 3: one row's card fee doesn't come from B1. Point to the cell."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 5,
+    "linhas": 8,
+    "celulas": {
+     "A1": {
+      "pt": "Taxa do cartão",
+      "en": "Card fee"
+     },
+     "B1": "3%",
+     "A3": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B3": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "C3": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "D3": {
+      "pt": "Custo",
+      "en": "Cost"
+     },
+     "E3": {
+      "pt": "Com taxa",
+      "en": "With fee"
+     },
+     "A4": {
+      "pt": "Comida",
+      "en": "Food"
+     },
+     "B4": 60,
+     "C4": 5,
+     "A5": {
+      "pt": "Bebida",
+      "en": "Drinks"
+     },
+     "B5": 60,
+     "C5": 2,
+     "A6": {
+      "pt": "Lanternas",
+      "en": "Lanterns"
+     },
+     "B6": 20,
+     "C6": 4,
+     "A7": {
+      "pt": "Lembrancinha",
+      "en": "Party favour"
+     },
+     "B7": 60,
+     "C7": 1.5,
+     "D4": "=B4*C4",
+     "D5": "=B5*C5",
+     "D6": "=B6*20",
+     "D7": "=B7*C7",
+     "E4": "=D4*(1+$B$1)",
+     "E5": "=D5*(1+$B$1)",
+     "E6": "=D6*(1+$B$1)",
+     "E7": "=D7*(1+B4)",
+     "A8": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "D8": "=SOMA(D4:D6)",
+     "E8": "=SOMA(E4:E7)"
+    },
+    "modo": "apontar",
+    "resposta": "E7",
+    "inicio": "E4",
+    "rastrear": true,
+    "formatos": {
+     "C": "moeda",
+     "D": "moeda",
+     "E": "moeda"
+    },
+    "fbCerto": {
+     "pt": "E7 usa **B4** (60 convidados!) em vez de **$B$1**: foi uma cópia sem o cifrão.",
+     "en": "E7 uses **B4** (60 guests!) instead of **$B$1**: it was a copy without the dollar sign."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Rastreie os precedentes de cada célula da coluna E.",
+     "en": "Trace the precedents of each cell in column E."
+    },
+    {
+     "pt": "Qual delas não aponta para B1?",
+     "en": "Which one doesn't point to B1?"
+    },
+    {
+     "pt": "Exemplo resolvido: **E7** aponta para B4.",
+     "en": "Worked example: **E7** points to B4."
+    }
+   ],
+   "explicacao": {
+    "pt": "Dois achados.",
+    "en": "Two found."
+   },
+   "id": "desafio-auditar-o-orcamento.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Erro 3 de 3: um total deixa um item de fora. Aponte a célula.",
+    "en": "Error 3 of 3: one total leaves an item out. Point to the cell."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 5,
+    "linhas": 8,
+    "celulas": {
+     "A1": {
+      "pt": "Taxa do cartão",
+      "en": "Card fee"
+     },
+     "B1": "3%",
+     "A3": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B3": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "C3": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "D3": {
+      "pt": "Custo",
+      "en": "Cost"
+     },
+     "E3": {
+      "pt": "Com taxa",
+      "en": "With fee"
+     },
+     "A4": {
+      "pt": "Comida",
+      "en": "Food"
+     },
+     "B4": 60,
+     "C4": 5,
+     "A5": {
+      "pt": "Bebida",
+      "en": "Drinks"
+     },
+     "B5": 60,
+     "C5": 2,
+     "A6": {
+      "pt": "Lanternas",
+      "en": "Lanterns"
+     },
+     "B6": 20,
+     "C6": 4,
+     "A7": {
+      "pt": "Lembrancinha",
+      "en": "Party favour"
+     },
+     "B7": 60,
+     "C7": 1.5,
+     "D4": "=B4*C4",
+     "D5": "=B5*C5",
+     "D6": "=B6*20",
+     "D7": "=B7*C7",
+     "E4": "=D4*(1+$B$1)",
+     "E5": "=D5*(1+$B$1)",
+     "E6": "=D6*(1+$B$1)",
+     "E7": "=D7*(1+B4)",
+     "A8": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "D8": "=SOMA(D4:D6)",
+     "E8": "=SOMA(E4:E7)"
+    },
+    "modo": "apontar",
+    "resposta": "D8",
+    "inicio": "E8",
+    "rastrear": true,
+    "formatos": {
+     "C": "moeda",
+     "D": "moeda",
+     "E": "moeda"
+    },
+    "fbCerto": {
+     "pt": "D8 soma **D4:D6** e esquece a lembrancinha (D7). O E8 soma até a linha 7.",
+     "en": "D8 adds **D4:D6** and forgets the party favour (D7). E8 adds down to row 7."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Compare os intervalos dos dois totais.",
+     "en": "Compare the ranges of the two totals."
+    },
+    {
+     "pt": "Um vai até a linha 7, o outro não.",
+     "en": "One goes down to row 7, the other doesn't."
+    },
+    {
+     "pt": "Exemplo resolvido: **D8** (=SOMA(D4:D6)).",
+     "en": "Worked example: **D8** (=SUM(D4:D6))."
+    }
+   ],
+   "explicacao": {
+    "pt": "Três erros achados, sem refazer o orçamento.",
+    "en": "Three errors found, without redoing the budget."
+   },
+   "id": "desafio-auditar-o-orcamento.3"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Para fechar a auditoria, o que você entrega para a Tâmia?",
+    "en": "To close the audit, what do you hand to Tâmia?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Um registro: o que foi conferido, os 3 erros com célula e correção, e um teste de sanidade para o total",
+      "en": "A record: what was checked, the 3 errors with cell and fix, and a sanity check for the total"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: quem vier depois sabe o que já foi visto, e o teste continua vigiando.",
+      "en": "Right: whoever comes next knows what's been looked at, and the check keeps watch."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A planilha corrigida, sem comentar nada",
+      "en": "The fixed spreadsheet, without commenting on anything"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem registro, ninguém sabe o que mudou nem por quê, e o mesmo erro volta.",
+      "en": "Without a record, nobody knows what changed or why, and the same error comes back."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma planilha nova do zero",
+      "en": "A brand-new spreadsheet from scratch"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Refazer tudo traz erros novos; auditar é achar e corrigir.",
+      "en": "Redoing everything brings new errors; auditing is finding and fixing."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que a próxima pessoa precisa saber?",
+     "en": "What does the next person need to know?"
+    },
+    {
+     "pt": "O que foi visto, o que mudou, o que continua vigiando.",
+     "en": "What was seen, what changed, what keeps watch."
+    },
+    {
+     "pt": "Exemplo resolvido: **registro + correções + teste**.",
+     "en": "Worked example: **record + fixes + check**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Auditoria sem registro é só uma opinião.",
+    "en": "An audit without a record is just an opinion."
+   },
+   "id": "desafio-auditar-o-orcamento.4"
+  }
+ ]
+}

@@ -1,0 +1,282 @@
+{
+ "id": "testes-de-sanidade",
+ "mundo": "13",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Testes de sanidade",
+  "en": "Sanity checks"
+ },
+ "seo": {
+  "slug": "testes-de-sanidade-planilha-excel",
+  "titulo": {
+   "pt": "Testes de sanidade na planilha: fórmulas que conferem a planilha sozinhas (aula grátis)",
+   "en": "Sanity checks in a spreadsheet: formulas that check the sheet by themselves (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a escrever testes de sanidade no Excel, como conferir se o total bate com a soma das partes e se as porcentagens fecham 100%. Aula grátis com exercícios.",
+   "en": "Learn to write sanity checks in Excel, such as checking the total matches the sum of the parts and percentages add up to 100%. Free lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Auditor bom não confere tudo à mão toda vez: ele deixa **testes** na planilha que gritam quando algo sai do lugar. O mais simples: o total digitado bate com a soma das partes? **=B6=SOMA(B2:B5)** responde VERDADEIRO ou FALSO.",
+    "en": "A good auditor doesn't check everything by hand every time: they leave **checks** in the spreadsheet that shout when something goes wrong. The simplest: does the typed total match the sum of the parts? **=B6=SUM(B2:B5)** answers TRUE or FALSE."
+   },
+   "quem": "hazel",
+   "termo": {
+    "termo": {
+     "pt": "Teste de sanidade",
+     "en": "Sanity check"
+    },
+    "def": {
+     "pt": "Uma fórmula que confere uma regra que sempre deveria valer (total = soma, partes = 100%) e avisa quando não vale.",
+     "en": "A formula that checks a rule that should always hold (total = sum, parts = 100%) and warns when it doesn't."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Outros testes que pegam muita coisa: as porcentagens somam **100%**? Algum valor ficou **negativo** onde não pode (=MÍNIMO(B2:B5)>=0)? A contagem de linhas bate com a do arquivo de origem? Deixe os testes numa área visível, com um rótulo dizendo o que cada um confere.",
+    "en": "Other checks that catch a lot: do the percentages add up to **100%**? Did any value go **negative** where it can't (=MIN(B2:B5)>=0)? Does the row count match the source file's? Keep the checks in a visible area, with a label saying what each one checks."
+   },
+   "titulo": {
+    "pt": "Regras que sempre valem",
+    "en": "Rules that always hold"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "O total em B6 foi **digitado**. Escreva em D3 o teste que confere se **B6 é igual à soma de B2:B5**.",
+    "en": "The total in B6 was **typed**. Write in D3 the check that tests whether **B6 equals the sum of B2:B5**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "D1": {
+      "pt": "Teste",
+      "en": "Check"
+     },
+     "A2": {
+      "pt": "Decoração",
+      "en": "Decorations"
+     },
+     "B2": 120,
+     "A3": {
+      "pt": "Comida",
+      "en": "Food"
+     },
+     "B3": 300,
+     "A4": {
+      "pt": "Música",
+      "en": "Music"
+     },
+     "B4": 180,
+     "A5": {
+      "pt": "Lanternas",
+      "en": "Lanterns"
+     },
+     "B5": 80,
+     "A6": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "B6": 640,
+     "D2": {
+      "pt": "Total bate com a soma?",
+      "en": "Does the total match the sum?"
+     }
+    },
+    "editaveis": [
+     "D3"
+    ],
+    "solucao": {
+     "D3": "=B6=SOMA(B2:B5)"
+    },
+    "variacoes": [
+     {
+      "B6": 680
+     }
+    ],
+    "formatos": {
+     "B": "moeda"
+    },
+    "chips": [
+     "=",
+     "SOMA("
+    ],
+    "erros": [
+     {
+      "valor": 680,
+      "fb": {
+       "pt": "Isso é só a soma; o teste compara a soma com B6 e responde VERDADEIRO ou FALSO.",
+       "en": "That's just the sum; the check compares the sum with B6 and answers TRUE or FALSE."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "O teste é uma comparação: algo = outra coisa.",
+     "en": "The check is a comparison: something = something else."
+    },
+    {
+     "pt": "De um lado B6, do outro SOMA(B2:B5).",
+     "en": "On one side B6, on the other SUM(B2:B5)."
+    },
+    {
+     "pt": "Exemplo resolvido: **=B6=SOMA(B2:B5)**.",
+     "en": "Worked example: **=B6=SUM(B2:B5)**."
+    }
+   ],
+   "explicacao": {
+    "pt": "FALSO: alguém digitou 640, mas as partes somam 680. O teste achou sozinho.",
+    "en": "FALSE: someone typed 640, but the parts add up to 680. The check found it by itself."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "O teste vai dar…",
+     "en": "The check will give…"
+    },
+    "opcoes": [
+     {
+      "pt": "VERDADEIRO",
+      "en": "TRUE"
+     },
+     {
+      "pt": "FALSO",
+      "en": "FALSE"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "120 + 300 + 180 + 80 = 680, não 640.",
+     "en": "120 + 300 + 180 + 80 = 680, not 640."
+    }
+   },
+   "id": "testes-de-sanidade.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Numa tabela de **fatias do orçamento** (comida 45%, música 25%, decoração 20%, lanternas 15%), qual teste de sanidade faz sentido?",
+    "en": "In a table of **budget shares** (food 45%, music 25%, decorations 20%, lanterns 15%), which sanity check makes sense?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "=SOMA(das fatias)=100%, que aqui dá FALSO (soma 105%)",
+      "en": "=SUM(of the shares)=100%, which here gives FALSE (it adds to 105%)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: fatias de um todo têm que fechar 100%. Sobraram 5%.",
+      "en": "Right: shares of a whole must add up to 100%. There's 5% too much."
+     }
+    },
+    {
+     "texto": {
+      "pt": "=MÁXIMO(das fatias)<50%",
+      "en": "=MAX(of the shares)<50%"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não é uma regra que sempre vale: uma fatia pode passar de 50%.",
+      "en": "It isn't a rule that always holds: a share can be over 50%."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nenhum: porcentagem não se testa",
+      "en": "None: percentages can't be checked"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Porcentagem de um todo é das coisas mais fáceis de testar.",
+      "en": "Shares of a whole are among the easiest things to check."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual regra sempre vale para fatias de um todo?",
+     "en": "Which rule always holds for shares of a whole?"
+    },
+    {
+     "pt": "Some: 45 + 25 + 20 + 15.",
+     "en": "Add: 45 + 25 + 20 + 15."
+    },
+    {
+     "pt": "Exemplo resolvido: soma **= 100%**; aqui dá 105%, FALSO.",
+     "en": "Worked example: sum **= 100%**; here it's 105%, FALSE."
+    }
+   ],
+   "explicacao": {
+    "pt": "Teste bom confere uma regra que **sempre** deveria valer.",
+    "en": "A good check tests a rule that should **always** hold."
+   },
+   "id": "testes-de-sanidade.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Valores de dinheiro com centavos às vezes dão 0,30000000004 em vez de 0,3. Num teste de \"total = soma\", qual diferença máxima você aceitaria, em reais, usando =ABS(B6−SOMA(…))<limite?",
+    "en": "Money values with cents sometimes give 0.30000000004 instead of 0.3. In a \"total = sum\" check, what maximum difference would you accept, in dollars, using =ABS(B6−SUM(…))<limit?"
+   },
+   "valor": 0.01,
+   "tol": 0.0001,
+   "erros": [
+    {
+     "valor": 1,
+     "fb": {
+      "pt": "Um real inteiro esconderia erros de verdade de até R$ 0,99.",
+      "en": "A whole dollar would hide real errors of up to $0.99."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Diferença menor que um centavo é ruído de arredondamento.",
+     "en": "A difference smaller than one cent is rounding noise."
+    },
+    {
+     "pt": "Um centavo em reais é…",
+     "en": "One cent in dollars is…"
+    },
+    {
+     "pt": "Exemplo resolvido: **0,01**.",
+     "en": "Worked example: **0.01**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Com tolerância de um centavo, o teste não dá alarme falso por arredondamento.",
+    "en": "With a one-cent tolerance, the check doesn't raise a false alarm over rounding."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "id": "testes-de-sanidade.3"
+  }
+ ],
+ "diario": {
+  "pt": "Teste de sanidade = fórmula que confere uma regra que sempre vale (=B6=SOMA(...), fatias = 100%, nada negativo). Com centavos, use uma tolerância: =ABS(dif)<0,01.",
+  "en": "Sanity check = a formula testing a rule that always holds (=B6=SUM(...), shares = 100%, nothing negative). With cents, use a tolerance: =ABS(diff)<0.01."
+ }
+}

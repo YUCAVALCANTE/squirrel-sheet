@@ -1,0 +1,637 @@
+{
+ "id": "projeto-final-orcamento-e-vendas",
+ "mundo": "14",
+ "tipo": "desafio",
+ "minutos": 15,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Projeto final: orçamento e vendas da feira",
+  "en": "Final project: the market's budget and sales"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "**Parte 1 · Orçamento.** Calcule a **Diferença** (Realizado − Orçado) e o **% usado** (Realizado ÷ Orçado, com SEERRO para o orçado zero), copie para baixo e feche os **totais** da linha 6.",
+    "en": "**Part 1 · Budget.** Calculate the **Difference** (Actual − Budget) and **% used** (Actual ÷ Budget, with IFERROR for the zero budget), copy down and complete the **totals** on row 6."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 5,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "B1": {
+      "pt": "Orçado",
+      "en": "Budget"
+     },
+     "C1": {
+      "pt": "Realizado",
+      "en": "Actual"
+     },
+     "D1": {
+      "pt": "Diferença",
+      "en": "Difference"
+     },
+     "E1": {
+      "pt": "% usado",
+      "en": "% used"
+     },
+     "A2": {
+      "pt": "Mercadoria",
+      "en": "Stock"
+     },
+     "B2": 1200,
+     "C2": 1150,
+     "A3": {
+      "pt": "Barraca",
+      "en": "Stall"
+     },
+     "B3": 300,
+     "C3": 300,
+     "A4": {
+      "pt": "Transporte",
+      "en": "Transport"
+     },
+     "B4": 200,
+     "C4": 260,
+     "A5": {
+      "pt": "Imprevistos",
+      "en": "Contingency"
+     },
+     "B5": 0,
+     "C5": 40,
+     "A6": {
+      "pt": "Total",
+      "en": "Total"
+     }
+    },
+    "editaveis": [
+     "D2:E5",
+     "B6:E6"
+    ],
+    "solucao": {
+     "D2": "=C2-B2",
+     "E2": "=SEERRO(C2/B2;0)",
+     "B6": "=SOMA(B2:B5)",
+     "C6": "=SOMA(C2:C5)",
+     "D6": "=SOMA(D2:D5)",
+     "E6": "=SEERRO(C6/B6;0)"
+    },
+    "preencher": [
+     "D2:D5",
+     "E2:E5"
+    ],
+    "variacoes": [
+     {
+      "C3": 350,
+      "B5": 50
+     }
+    ],
+    "exige": {
+     "semNumeros": true,
+     "funcao": {
+      "E2": "IFERROR",
+      "E3": "IFERROR",
+      "E4": "IFERROR",
+      "E5": "IFERROR",
+      "E6": "IFERROR"
+     }
+    },
+    "numerosOk": [
+     0
+    ],
+    "formatos": {
+     "B": "moeda",
+     "C": "moeda",
+     "D": "moeda",
+     "E": "pct"
+    },
+    "chips": [
+     "SEERRO(",
+     "SOMA(",
+     "/"
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Diferença: realizado menos orçado. % usado: realizado dividido pelo orçado.",
+     "en": "Difference: actual minus budget. % used: actual divided by budget."
+    },
+    {
+     "pt": "Imprevistos tem orçado 0: a divisão daria #DIV/0!. Proteja com SEERRO(…;0).",
+     "en": "Contingency has a 0 budget: the division would give #DIV/0!. Protect it with IFERROR(…,0)."
+    },
+    {
+     "pt": "Exemplo resolvido: D2 = **=C2-B2**, E2 = **=SEERRO(C2/B2;0)** (copiar até a linha 5); B6:D6 = **=SOMA(…2:…5)**; E6 = **=SEERRO(C6/B6;0)**.",
+     "en": "Worked example: D2 = **=C2-B2**, E2 = **=IFERROR(C2/B2,0)** (copy to row 5); B6:D6 = **=SUM(…2:…5)**; E6 = **=IFERROR(C6/B6,0)**."
+    }
+   ],
+   "explicacao": {
+    "pt": "O orçamento fecha: gastou R$ 1.750 de R$ 1.700 (103%). O transporte estourou 30%.",
+    "en": "The budget closes: spent $1,750 of $1,700 (103%). Transport overran by 30%."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "No total, a feira gastou mais ou menos do que o orçado?",
+     "en": "In total, did the market spend more or less than budgeted?"
+    },
+    "opcoes": [
+     {
+      "pt": "Mais",
+      "en": "More"
+     },
+     {
+      "pt": "Menos",
+      "en": "Less"
+     },
+     {
+      "pt": "Exatamente o orçado",
+      "en": "Exactly the budget"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "1.750 contra 1.700: R$ 50 acima.",
+     "en": "1,750 against 1,700: $50 over."
+    }
+   },
+   "id": "projeto-final-orcamento-e-vendas.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "**Parte 2 · Vendas.** Em F2, some as vendas de cada mês com **SOMASE**, travando os intervalos com $, e copie até F4.",
+    "en": "**Part 2 · Sales.** In F2, add up each month's sales with **SUMIF**, locking the ranges with $, and copy down to F4."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 6,
+    "linhas": 9,
+    "celulas": {
+     "A1": {
+      "pt": "Mês",
+      "en": "Month"
+     },
+     "B1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "C1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "E1": {
+      "pt": "Mês",
+      "en": "Month"
+     },
+     "F1": {
+      "pt": "Vendas",
+      "en": "Sales"
+     },
+     "A2": {
+      "pt": "jan",
+      "en": "Jan"
+     },
+     "B2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "C2": 320,
+     "E2": {
+      "pt": "jan",
+      "en": "Jan"
+     },
+     "A3": {
+      "pt": "jan",
+      "en": "Jan"
+     },
+     "B3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "C3": 180,
+     "E3": {
+      "pt": "fev",
+      "en": "Feb"
+     },
+     "A4": {
+      "pt": "fev",
+      "en": "Feb"
+     },
+     "B4": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "C4": 410,
+     "E4": {
+      "pt": "mar",
+      "en": "Mar"
+     },
+     "A5": {
+      "pt": "fev",
+      "en": "Feb"
+     },
+     "B5": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "C5": 90,
+     "A6": {
+      "pt": "fev",
+      "en": "Feb"
+     },
+     "B6": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "C6": 150,
+     "A7": {
+      "pt": "mar",
+      "en": "Mar"
+     },
+     "B7": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "C7": 380,
+     "A8": {
+      "pt": "mar",
+      "en": "Mar"
+     },
+     "B8": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "C8": 260,
+     "A9": {
+      "pt": "mar",
+      "en": "Mar"
+     },
+     "B9": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "C9": 210
+    },
+    "editaveis": [
+     "F2:F4"
+    ],
+    "solucao": {
+     "F2": "=SOMASE($A$2:$A$9;E2;$C$2:$C$9)"
+    },
+    "preencher": "F2:F4",
+    "variacoes": [
+     {
+      "C3": 200,
+      "A6": {
+       "pt": "mar",
+       "en": "Mar"
+      }
+     }
+    ],
+    "exige": {
+     "funcao": "SUMIF"
+    },
+    "formatos": {
+     "C": "moeda",
+     "F": "moeda"
+    },
+    "chips": [
+     "SOMASE(",
+     "$"
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Onde olhar: a coluna dos meses. Critério: o mês em E2. O que somar: os valores.",
+     "en": "Where to look: the months column. Criterion: the month in E2. What to sum: the amounts."
+    },
+    {
+     "pt": "Prenda A2:A9 e C2:C9 com $; o E2 anda.",
+     "en": "Lock A2:A9 and C2:C9 with $; E2 moves."
+    },
+    {
+     "pt": "Exemplo resolvido: F2 = **=SOMASE($A$2:$A$9;E2;$C$2:$C$9)** e copiar até F4.",
+     "en": "Worked example: F2 = **=SUMIF($A$2:$A$9,E2,$C$2:$C$9)** and copy down to F4."
+    }
+   ],
+   "explicacao": {
+    "pt": "Jan 500, fev 650, mar 850: o resumo se refaz sozinho quando entra venda nova.",
+    "en": "Jan 500, Feb 650, Mar 850: the summary redoes itself when a new sale comes in."
+   },
+   "id": "projeto-final-orcamento-e-vendas.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "**Parte 3 · Auditoria.** Em F6, escreva o teste de sanidade: o **total do resumo (F2:F4)** é igual ao **total da lista (C2:C9)**?",
+    "en": "**Part 3 · Audit.** In F6, write the sanity check: does the **summary total (F2:F4)** equal the **list total (C2:C9)**?"
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 6,
+    "linhas": 9,
+    "celulas": {
+     "A1": {
+      "pt": "Mês",
+      "en": "Month"
+     },
+     "B1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "C1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "E1": {
+      "pt": "Mês",
+      "en": "Month"
+     },
+     "F1": {
+      "pt": "Vendas",
+      "en": "Sales"
+     },
+     "A2": {
+      "pt": "jan",
+      "en": "Jan"
+     },
+     "B2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "C2": 320,
+     "E2": {
+      "pt": "jan",
+      "en": "Jan"
+     },
+     "A3": {
+      "pt": "jan",
+      "en": "Jan"
+     },
+     "B3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "C3": 180,
+     "E3": {
+      "pt": "fev",
+      "en": "Feb"
+     },
+     "A4": {
+      "pt": "fev",
+      "en": "Feb"
+     },
+     "B4": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "C4": 410,
+     "E4": {
+      "pt": "mar",
+      "en": "Mar"
+     },
+     "A5": {
+      "pt": "fev",
+      "en": "Feb"
+     },
+     "B5": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "C5": 90,
+     "A6": {
+      "pt": "fev",
+      "en": "Feb"
+     },
+     "B6": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "C6": 150,
+     "A7": {
+      "pt": "mar",
+      "en": "Mar"
+     },
+     "B7": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "C7": 380,
+     "A8": {
+      "pt": "mar",
+      "en": "Mar"
+     },
+     "B8": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "C8": 260,
+     "A9": {
+      "pt": "mar",
+      "en": "Mar"
+     },
+     "B9": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "C9": 210,
+     "F2": "=SOMASE($A$2:$A$9;E2;$C$2:$C$9)",
+     "F3": "=SOMASE($A$2:$A$9;E3;$C$2:$C$9)",
+     "F4": "=SOMASE($A$2:$A$9;E4;$C$2:$C$9)",
+     "E6": {
+      "pt": "Confere?",
+      "en": "Checks?"
+     }
+    },
+    "editaveis": [
+     "F6"
+    ],
+    "solucao": {
+     "F6": "=SOMA(F2:F4)=SOMA(C2:C9)"
+    },
+    "variacoes": [
+     {
+      "A6": {
+       "pt": "abr",
+       "en": "Apr"
+      }
+     }
+    ],
+    "formatos": {
+     "C": "moeda",
+     "F": "moeda"
+    },
+    "chips": [
+     "SOMA(",
+     "="
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "O teste compara duas somas.",
+     "en": "The check compares two sums."
+    },
+    {
+     "pt": "Uma do resumo, outra da lista.",
+     "en": "One of the summary, the other of the list."
+    },
+    {
+     "pt": "Exemplo resolvido: **=SOMA(F2:F4)=SOMA(C2:C9)**.",
+     "en": "Worked example: **=SUM(F2:F4)=SUM(C2:C9)**."
+    }
+   ],
+   "explicacao": {
+    "pt": "VERDADEIRO. E se entrar uma venda de abril, que o resumo não tem, o teste vira FALSO e avisa.",
+    "en": "TRUE. And if an April sale comes in, which the summary doesn't have, the check turns FALSE and warns."
+   },
+   "id": "projeto-final-orcamento-e-vendas.3"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "**Parte 4 · Visualização.** Mostre no painel **como as vendas evoluíram** no trimestre, com um gráfico honesto.",
+    "en": "**Part 4 · Visualisation.** Show on the dashboard **how sales evolved** over the quarter, with an honest chart."
+   },
+   "bancada": {
+    "tipo": "grafico",
+    "categorias": [
+     {
+      "pt": "jan",
+      "en": "Jan"
+     },
+     {
+      "pt": "fev",
+      "en": "Feb"
+     },
+     {
+      "pt": "mar",
+      "en": "Mar"
+     }
+    ],
+    "series": [
+     {
+      "nome": {
+       "pt": "Vendas (R$)",
+       "en": "Sales ($)"
+      },
+      "valores": [
+       500,
+       650,
+       850
+      ]
+     }
+    ],
+    "eixos": {
+     "x": {
+      "pt": "Mês",
+      "en": "Month"
+     }
+    },
+    "titulo": {
+     "pt": "Vendas cresceram 70% no trimestre",
+     "en": "Sales grew 70% over the quarter"
+    },
+    "inicial": {
+     "tipo": "pizza",
+     "zero": true
+    },
+    "meta": {
+     "tipo": "linhas"
+    },
+    "tipos": [
+     "colunas",
+     "linhas",
+     "pizza"
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "A pergunta é sobre o tempo.",
+     "en": "The question is about time."
+    },
+    {
+     "pt": "Pizza não mostra evolução.",
+     "en": "A pie doesn't show change."
+    },
+    {
+     "pt": "Exemplo resolvido: **Linhas**.",
+     "en": "Worked example: **Lines**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Linha subindo de 500 para 850. O título já conta a conclusão.",
+    "en": "A line rising from 500 to 850. The title already tells the conclusion."
+   },
+   "id": "projeto-final-orcamento-e-vendas.4"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "**Parte 5 · Limitação.** Toda solução tem limites. Qual é uma limitação **real** desta planilha que você deveria escrever para quem vai usá-la?",
+    "en": "**Part 5 · Limitation.** Every solution has limits. Which is a **real** limitation of this spreadsheet that you should write down for whoever uses it?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O resumo só tem jan, fev e mar: vendas de um mês novo ficam fora até alguém acrescentar a linha (o teste de sanidade avisa)",
+      "en": "The summary only has Jan, Feb and Mar: a new month's sales stay out until someone adds the row (the sanity check warns)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: é um limite concreto, com o que fazer e o que avisa quando acontece.",
+      "en": "Right: it's a concrete limit, with what to do and what warns when it happens."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nenhuma: com testes, a planilha está perfeita",
+      "en": "None: with checks, the spreadsheet is perfect"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Testes reduzem o risco; não eliminam limites. Dizer \"nenhuma\" é o que mais preocupa um auditor.",
+      "en": "Checks reduce risk; they don't eliminate limits. Saying \"none\" is what worries an auditor most."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Excel é ruim",
+      "en": "Excel is bad"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não é uma limitação desta solução, nem ajuda quem vai usar.",
+      "en": "That's not a limitation of this solution, nor does it help the user."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que acontece em abril?",
+     "en": "What happens in April?"
+    },
+    {
+     "pt": "Uma boa limitação diz o limite e o que fazer.",
+     "en": "A good limitation states the limit and what to do."
+    },
+    {
+     "pt": "Exemplo resolvido: **meses fixos no resumo**, e o teste avisa.",
+     "en": "Worked example: **fixed months in the summary**, and the check warns."
+    }
+   ],
+   "explicacao": {
+    "pt": "Projeto entregue: orçamento com fórmulas auditáveis, resumo de vendas, teste de sanidade, gráfico honesto e uma limitação documentada.",
+    "en": "Project delivered: a budget with auditable formulas, a sales summary, a sanity check, an honest chart and a documented limitation."
+   },
+   "id": "projeto-final-orcamento-e-vendas.5"
+  }
+ ]
+}

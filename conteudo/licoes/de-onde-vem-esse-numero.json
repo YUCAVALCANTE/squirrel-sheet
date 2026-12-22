@@ -1,0 +1,276 @@
+{
+ "id": "de-onde-vem-esse-numero",
+ "mundo": "13",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "De onde vem esse número?",
+  "en": "Where does this number come from?"
+ },
+ "seo": {
+  "slug": "rastrear-precedentes-excel",
+  "titulo": {
+   "pt": "Rastrear precedentes e dependentes no Excel: de onde vem esse número (aula grátis)",
+   "en": "Trace precedents and dependents in Excel: where this number comes from (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a usar Rastrear Precedentes e Rastrear Dependentes no Excel para seguir um número até a origem e achar somas que contam duas vezes. Aula grátis com exercícios.",
+   "en": "Learn to use Trace Precedents and Trace Dependents in Excel to follow a number to its source and find sums that count twice. Free lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "O total da festa deu R$ 1.280, mas a Tâmia jura que gastou menos de mil. Antes de mexer em qualquer coisa, o auditor pergunta: **de onde vem esse número?**",
+    "en": "The festival total came to $1,280, but Tâmia swears she spent less than a thousand. Before touching anything, the auditor asks: **where does this number come from?**"
+   },
+   "quem": "hazel"
+  },
+  {
+   "texto": {
+    "pt": "**Rastrear precedentes** (Fórmulas › Rastrear Precedentes) desenha setas das células que entram na conta. **Rastrear dependentes** faz o contrário: mostra quem usa a célula. Clique numa fórmula, ligue o rastro e siga as setas.",
+    "en": "**Trace precedents** (Formulas › Trace Precedents) draws arrows from the cells that go into the calculation. **Trace dependents** does the opposite: it shows who uses the cell. Click a formula, turn on the trace and follow the arrows."
+   },
+   "titulo": {
+    "pt": "Setas até a origem",
+    "en": "Arrows to the source"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Precedente",
+     "en": "Precedent"
+    },
+    "def": {
+     "pt": "Uma célula que entra na fórmula de outra. Dependente é o contrário: a célula cuja fórmula usa esta.",
+     "en": "A cell that feeds into another's formula. A dependent is the opposite: the cell whose formula uses this one."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "B7 tem **=SOMA(B2:B6)** e B5 tem **=SOMA(B2:B4)**. O que está acontecendo com decoração, comida e música?",
+    "en": "B7 has **=SUM(B2:B6)** and B5 has **=SUM(B2:B4)**. What's happening to decorations, food and music?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Estão sendo contadas duas vezes: uma direto e outra dentro do subtotal",
+      "en": "They're being counted twice: once directly and again inside the subtotal"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o intervalo B2:B6 inclui o subtotal B5, que já soma B2:B4.",
+      "en": "Right: the range B2:B6 includes subtotal B5, which already adds B2:B4."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nada: SOMA ignora subtotais",
+      "en": "Nothing: SUM ignores subtotals"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "SOMA não ignora; quem ignora é o SUBTOTAL, outra função.",
+      "en": "SUM doesn't ignore them; SUBTOTAL, a different function, does."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Estão faltando no total",
+      "en": "They're missing from the total"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É o contrário: entram em dobro.",
+      "en": "It's the opposite: they come in double."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Que células B2:B6 inclui?",
+     "en": "Which cells does B2:B6 include?"
+    },
+    {
+     "pt": "B5 é uma soma de quê?",
+     "en": "B5 is a sum of what?"
+    },
+    {
+     "pt": "Exemplo resolvido: B2:B4 entram **duas vezes** (direto e via B5).",
+     "en": "Worked example: B2:B4 come in **twice** (directly and via B5)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Total que soma subtotal conta em dobro.",
+    "en": "A total that adds a subtotal counts double."
+   },
+   "id": "de-onde-vem-esse-numero.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Selecione o Total (B7), ligue **Rastrear precedentes** e aponte a célula que **não deveria** entrar nessa soma.",
+    "en": "Select the Total (B7), turn on **Trace precedents** and point to the cell that **shouldn't** be in this sum."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 2,
+    "linhas": 7,
+    "celulas": {
+     "A1": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "A2": {
+      "pt": "Decoração",
+      "en": "Decorations"
+     },
+     "B2": 120,
+     "A3": {
+      "pt": "Comida",
+      "en": "Food"
+     },
+     "B3": 300,
+     "A4": {
+      "pt": "Música",
+      "en": "Music"
+     },
+     "B4": 180,
+     "A5": {
+      "pt": "Subtotal",
+      "en": "Subtotal"
+     },
+     "B5": "=SOMA(B2:B4)",
+     "A6": {
+      "pt": "Lanternas",
+      "en": "Lanterns"
+     },
+     "B6": 80,
+     "A7": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "B7": "=SOMA(B2:B6)"
+    },
+    "modo": "apontar",
+    "resposta": "B5",
+    "inicio": "B7",
+    "rastrear": true,
+    "formatos": {
+     "B": "moeda"
+    },
+    "fbCerto": {
+     "pt": "B5 é o subtotal: somá-lo junto com B2:B4 conta 600 a mais. O total certo é R$ 680.",
+     "en": "B5 is the subtotal: adding it together with B2:B4 counts 600 extra. The right total is $680."
+    },
+    "fbApontar": {
+     "B7": {
+      "pt": "B7 é o total que está errado; a pergunta é qual das células que ele usa sobra.",
+      "en": "B7 is the wrong total; the question is which of the cells it uses is extra."
+     },
+     "B6": {
+      "pt": "As lanternas são um gasto de verdade: precisam entrar.",
+      "en": "The lanterns are a real expense: they must be included."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Com o rastro ligado, as células usadas pelo total ficam marcadas.",
+     "en": "With the trace on, the cells the total uses are marked."
+    },
+    {
+     "pt": "Qual delas já é uma soma de outras?",
+     "en": "Which of them is already a sum of others?"
+    },
+    {
+     "pt": "Exemplo resolvido: **B5**, o subtotal.",
+     "en": "Worked example: **B5**, the subtotal."
+    }
+   ],
+   "explicacao": {
+    "pt": "Achou a origem do número inflado sem refazer nenhuma conta.",
+    "en": "You found the source of the inflated number without redoing any maths."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Quanto o total está **a mais** do que deveria?",
+     "en": "How much **too high** is the total?"
+    },
+    "opcoes": [
+     {
+      "pt": "R$ 80",
+      "en": "$80"
+     },
+     {
+      "pt": "R$ 600",
+      "en": "$600"
+     },
+     {
+      "pt": "R$ 1.280",
+      "en": "$1,280"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O subtotal (600) entrou em dobro.",
+     "en": "The subtotal (600) came in twice."
+    }
+   },
+   "id": "de-onde-vem-esse-numero.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Qual é o total **certo** da festa?",
+    "en": "What is the festival's **correct** total?"
+   },
+   "valor": 680,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 1280,
+     "fb": {
+      "pt": "Esse é o total errado, com o subtotal somado de novo.",
+      "en": "That's the wrong total, with the subtotal added again."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Some só os gastos, sem o subtotal.",
+     "en": "Add only the expenses, without the subtotal."
+    },
+    {
+     "pt": "120 + 300 + 180 + 80.",
+     "en": "120 + 300 + 180 + 80."
+    },
+    {
+     "pt": "Exemplo resolvido: **680** (ou =B5+B6).",
+     "en": "Worked example: **680** (or =B5+B6)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Abaixo de mil, como a Tâmia lembrava. A fórmula certa seria =B5+B6.",
+    "en": "Under a thousand, as Tâmia remembered. The right formula would be =B5+B6."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "id": "de-onde-vem-esse-numero.3"
+  }
+ ],
+ "diario": {
+  "pt": "Rastrear precedentes: quem entra na conta. Dependentes: quem usa a célula. Total que inclui subtotal conta em dobro.",
+  "en": "Trace precedents: who goes into the calculation. Dependents: who uses the cell. A total that includes a subtotal counts double."
+ }
+}

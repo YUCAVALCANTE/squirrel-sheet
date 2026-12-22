@@ -1,0 +1,290 @@
+{
+ "id": "painel-simples-e-texto-alternativo",
+ "mundo": "11",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Painel simples e texto alternativo",
+  "en": "A simple dashboard and alt text"
+ },
+ "seo": {
+  "slug": "painel-dashboard-excel-texto-alternativo",
+  "titulo": {
+   "pt": "Painel (dashboard) simples no Excel e texto alternativo do gráfico (aula grátis)",
+   "en": "A simple Excel dashboard and chart alt text (free lesson)"
+  },
+  "descricao": {
+   "pt": "Monte um painel simples no Excel com poucos gráficos que respondem perguntas claras e escreva o texto alternativo que descreve cada gráfico. Aula grátis com exercícios.",
+   "en": "Build a simple Excel dashboard with a few charts that answer clear questions and write the alt text that describes each chart. Free lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Um **painel** bom tem poucos gráficos, cada um com um **título que é a resposta** (\"Nozes vendem o dobro das avelãs\"), e não o nome dos dados (\"Vendas por item\"). Cores só para destacar o que importa, e nada de 3D: o efeito distorce o tamanho.",
+    "en": "A good **dashboard** has few charts, each with a **title that is the answer** (\"Walnuts sell double the hazelnuts\"), not the name of the data (\"Sales by item\"). Colours only to highlight what matters, and no 3D: the effect distorts size."
+   },
+   "quem": "hazel",
+   "termo": {
+    "termo": {
+     "pt": "Painel",
+     "en": "Dashboard"
+    },
+    "def": {
+     "pt": "Uma página com poucos gráficos e números que respondem às perguntas principais de um assunto.",
+     "en": "A page with a few charts and numbers answering the main questions on a subject."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Nem todo mundo vê o gráfico: quem usa leitor de tela ouve o **texto alternativo**. Ele diz o tipo, o que é comparado e a conclusão: \"Gráfico de colunas das vendas por item no semestre: nozes R$ 176, avelãs 90, pinhões 62, bolotas 34. Nozes vendem quase o dobro do segundo colocado.\" No Excel: botão direito no gráfico › Exibir Texto Alt.",
+    "en": "Not everyone sees the chart: screen reader users hear the **alt text**. It says the type, what's being compared and the conclusion: \"Column chart of sales by item in the half-year: walnuts $176, hazelnuts 90, pine nuts 62, acorns 34. Walnuts sell almost double the runner-up.\" In Excel: right-click the chart › View Alt Text."
+   },
+   "titulo": {
+    "pt": "O gráfico em palavras",
+    "en": "The chart in words"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Texto alternativo",
+     "en": "Alt text"
+    },
+    "def": {
+     "pt": "A descrição em texto de uma imagem ou gráfico, lida por leitores de tela.",
+     "en": "The text description of an image or chart, read by screen readers."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual é o melhor texto alternativo para o gráfico de vendas por mês?",
+    "en": "Which is the best alt text for the sales-by-month chart?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Gráfico de linhas das vendas de janeiro a junho: de R$ 80 para R$ 151, subindo quase todo mês.",
+      "en": "Line chart of sales from January to June: from $80 to $151, rising almost every month."
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: tipo, o que mostra, os números-chave e a conclusão.",
+      "en": "Right: type, what it shows, the key figures and the conclusion."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Gráfico",
+      "en": "Chart"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não diz nada: quem não vê o gráfico fica sem a informação.",
+      "en": "It says nothing: anyone who can't see the chart gets no information."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Imagem colorida com uma linha verde bonita",
+      "en": "Colourful image with a nice green line"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Descreve a aparência, não a informação.",
+      "en": "It describes the look, not the information."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que quem não vê precisa saber?",
+     "en": "What does someone who can't see it need to know?"
+    },
+    {
+     "pt": "Tipo, assunto, números-chave, conclusão.",
+     "en": "Type, subject, key figures, conclusion."
+    },
+    {
+     "pt": "Exemplo resolvido: o texto com **linhas, jan a jun, 80 → 151, subindo**.",
+     "en": "Worked example: the text with **lines, Jan to Jun, 80 → 151, rising**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Texto alternativo = o gráfico contado em uma ou duas frases.",
+    "en": "Alt text = the chart told in one or two sentences."
+   },
+   "id": "painel-simples-e-texto-alternativo.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Classifique cada escolha de painel: ajuda ou atrapalha?",
+    "en": "Classify each dashboard choice: helps or hinders?"
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "ajuda",
+      "texto": {
+       "pt": "Ajuda",
+       "en": "Helps"
+      }
+     },
+     {
+      "id": "atrapalha",
+      "texto": {
+       "pt": "Atrapalha",
+       "en": "Hinders"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Título que diz a conclusão: \"Vendas quase dobraram no semestre\"",
+       "en": "A title stating the conclusion: \"Sales almost doubled in the half-year\""
+      },
+      "certa": "ajuda"
+     },
+     {
+      "texto": {
+       "pt": "Gráfico de pizza em 3D com 9 fatias",
+       "en": "A 3D pie chart with 9 slices"
+      },
+      "certa": "atrapalha",
+      "fb": {
+       "pt": "3D distorce as fatias, e 9 fatias ninguém compara.",
+       "en": "3D distorts the slices, and nobody can compare 9 slices."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Uma cor de destaque só na barra que importa",
+       "en": "One highlight colour only on the bar that matters"
+      },
+      "certa": "ajuda"
+     },
+     {
+      "texto": {
+       "pt": "Doze gráficos na mesma página",
+       "en": "Twelve charts on the same page"
+      },
+      "certa": "atrapalha",
+      "fb": {
+       "pt": "Muitos gráficos escondem a resposta; escolha os que respondem às perguntas principais.",
+       "en": "Too many charts hide the answer; pick the ones that answer the main questions."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Texto alternativo em cada gráfico",
+       "en": "Alt text on every chart"
+      },
+      "certa": "ajuda"
+     },
+     {
+      "texto": {
+       "pt": "Cor como único jeito de saber qual linha é qual",
+       "en": "Colour as the only way to tell which line is which"
+      },
+      "certa": "atrapalha",
+      "fb": {
+       "pt": "Quem não distingue cores se perde; ponha rótulos ou legenda com texto.",
+       "en": "People who can't tell colours apart get lost; add labels or a text legend."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Pense em quem lê o painel de longe, com pressa ou sem ver cores.",
+     "en": "Think of someone reading the dashboard from afar, in a hurry or without seeing colours."
+    },
+    {
+     "pt": "3D, excesso e cor sozinha atrapalham.",
+     "en": "3D, excess and colour alone hinder."
+    },
+    {
+     "pt": "Exemplo resolvido: **ajudam** título-conclusão, um destaque e texto alternativo; **atrapalham** pizza 3D, doze gráficos e cor sozinha.",
+     "en": "Worked example: **helping** are the conclusion title, one highlight and alt text; **hindering** are the 3D pie, twelve charts and colour alone."
+    }
+   ],
+   "explicacao": {
+    "pt": "Painel bom é curto, honesto e legível por todo mundo.",
+    "en": "A good dashboard is short, honest and readable by everyone."
+   },
+   "id": "painel-simples-e-texto-alternativo.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual é o melhor **título** para o gráfico de colunas das vendas por item?",
+    "en": "Which is the best **title** for the sales-by-item column chart?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Nozes vendem quase o dobro das avelãs",
+      "en": "Walnuts sell almost double the hazelnuts"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o título já entrega a resposta, e o gráfico prova.",
+      "en": "Right: the title delivers the answer, and the chart proves it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Gráfico 1",
+      "en": "Chart 1"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não diz nada sobre o que olhar.",
+      "en": "It says nothing about what to look at."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Vendas_semestre_v3_final",
+      "en": "Sales_halfyear_v3_final"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nome de arquivo não é título.",
+      "en": "A file name isn't a title."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O título pode responder à pergunta.",
+     "en": "The title can answer the question."
+    },
+    {
+     "pt": "Qual é a conclusão do gráfico?",
+     "en": "What is the chart's conclusion?"
+    },
+    {
+     "pt": "Exemplo resolvido: **Nozes vendem quase o dobro das avelãs**.",
+     "en": "Worked example: **Walnuts sell almost double the hazelnuts**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Título-conclusão: quem passa rápido já leva a mensagem.",
+    "en": "Conclusion title: anyone skimming still gets the message."
+   },
+   "id": "painel-simples-e-texto-alternativo.3"
+  }
+ ],
+ "diario": {
+  "pt": "Painel: poucos gráficos, título que é a conclusão, destaque com propósito, sem 3D. Texto alternativo: tipo, assunto, números-chave e conclusão.",
+  "en": "Dashboard: few charts, a title that is the conclusion, purposeful highlight, no 3D. Alt text: type, subject, key figures and conclusion."
+ }
+}

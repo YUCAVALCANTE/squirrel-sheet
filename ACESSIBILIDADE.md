@@ -31,6 +31,8 @@ A meta, como nos outros jogos da Code Fauna, é **avaliar a aderência à WCAG 2
 - **Som:** ligado por padrão, com botão no topo e ajuste; nenhum conteúdo depende só do som.
 - **Texto maior e mais contraste:** ajustes do jogo, testados nas telas novas.
 
+**Bancadas novas dos mundos 05 a 14 (22/12/2026):** a tabela dinâmica (montada, com dados abertos e conferência errada), o gráfico (troca de tipo, eixo cortado, dados abertos e conferência errada), a consulta no jeito do Power Query (passos aplicados e conferência errada), o Avaliar Fórmula (no meio da avaliação) e a leitura de código (linha errada escolhida) entram na mesma auditoria, nos três tamanhos, com 0 problemas. Cada gráfico tem um texto equivalente gerado a partir dos dados (o `aria-label` do SVG) e a tabela dos dados logo abaixo; cor nunca é o único sinal (a legenda tem texto, a célula com Error tem fundo e a palavra).
+
 ## Revisão de UI/UX (heurísticas de Nielsen e consistência com Coral.py e Silk.web)
 
 | Heurística | Como o jogo atende |

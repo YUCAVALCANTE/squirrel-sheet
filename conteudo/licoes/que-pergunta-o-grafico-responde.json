@@ -1,0 +1,340 @@
+{
+ "id": "que-pergunta-o-grafico-responde",
+ "mundo": "11",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Que pergunta o gráfico responde?",
+  "en": "What question does the chart answer?"
+ },
+ "seo": {
+  "slug": "qual-grafico-usar-excel",
+  "titulo": {
+   "pt": "Qual gráfico usar no Excel: colunas, linhas, dispersão ou pizza (aula grátis)",
+   "en": "Which chart to use in Excel: columns, lines, scatter or pie (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a escolher o gráfico pela pergunta: comparar categorias, mostrar evolução no tempo, relação entre duas medidas ou partes de um todo. Aula grátis de Excel com exercícios.",
+   "en": "Learn to choose the chart by the question: comparing categories, showing change over time, the relationship between two measures or parts of a whole. Free Excel lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Antes de clicar em Inserir › Gráfico, eu escrevo a **pergunta** que o gráfico vai responder. O tipo de gráfico sai dela, não do gosto.",
+    "en": "Before clicking Insert › Chart, I write down the **question** the chart will answer. The chart type comes from it, not from taste."
+   },
+   "quem": "hazel"
+  },
+  {
+   "texto": {
+    "pt": "**Comparar** categorias (qual item vende mais?): **colunas**. **Evolução** no tempo (as vendas estão subindo?): **linhas**. **Relação** entre duas medidas (calor vende mais suco?): **dispersão**. **Partes de um todo**, com poucas fatias: **pizza**.",
+    "en": "**Comparing** categories (which item sells most?): **columns**. **Change** over time (are sales going up?): **lines**. **Relationship** between two measures (does heat sell more juice?): **scatter**. **Parts of a whole**, with few slices: **pie**."
+   },
+   "titulo": {
+    "pt": "Quatro perguntas, quatro gráficos",
+    "en": "Four questions, four charts"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Gráfico de colunas",
+     "en": "Column chart"
+    },
+    "def": {
+     "pt": "Barras verticais, uma por categoria; o melhor para comparar quantidades.",
+     "en": "Vertical bars, one per category; the best for comparing amounts."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Mesmos dados, quatro jeitos de mostrar. Troque o tipo e veja qual deixa a resposta óbvia.",
+    "en": "Same data, four ways to show it. Switch the type and see which makes the answer obvious."
+   },
+   "quem": "tamia",
+   "bancada": {
+    "tipo": "grafico",
+    "categorias": [
+     {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     }
+    ],
+    "series": [
+     {
+      "nome": {
+       "pt": "Vendas (R$)",
+       "en": "Sales ($)"
+      },
+      "valores": [
+       176,
+       90,
+       34,
+       62
+      ]
+     }
+    ],
+    "eixos": {
+     "x": {
+      "pt": "Item",
+      "en": "Item"
+     }
+    },
+    "titulo": {
+     "pt": "Vendas por item no semestre",
+     "en": "Sales by item in the half-year"
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A pergunta é \"**as vendas estão subindo** mês a mês?\". Qual gráfico?",
+    "en": "The question is \"**are sales going up** month by month?\". Which chart?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Linhas",
+      "en": "Lines"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a linha mostra a direção ao longo do tempo.",
+      "en": "Right: the line shows the direction over time."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Pizza",
+      "en": "Pie"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pizza mostra partes de um todo; meses não são fatias de nada.",
+      "en": "Pie shows parts of a whole; months aren't slices of anything."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Dispersão",
+      "en": "Scatter"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Dispersão cruza duas medidas; aqui há uma medida no tempo.",
+      "en": "Scatter crosses two measures; here there's one measure over time."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A palavra-chave é \"subindo\": é sobre o tempo.",
+     "en": "The key word is \"going up\": it's about time."
+    },
+    {
+     "pt": "Qual gráfico liga os pontos em ordem?",
+     "en": "Which chart joins the points in order?"
+    },
+    {
+     "pt": "Exemplo resolvido: evolução no tempo → **linhas**.",
+     "en": "Worked example: change over time → **lines**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Tempo no eixo horizontal, linha ligando os meses.",
+    "en": "Time on the horizontal axis, a line joining the months."
+   },
+   "id": "que-pergunta-o-grafico-responde.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A Hazel quer saber **qual item vendeu mais** no semestre. Escolha o gráfico que deixa isso óbvio.",
+    "en": "Hazel wants to know **which item sold the most** in the half-year. Choose the chart that makes this obvious."
+   },
+   "bancada": {
+    "tipo": "grafico",
+    "categorias": [
+     {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     }
+    ],
+    "series": [
+     {
+      "nome": {
+       "pt": "Vendas (R$)",
+       "en": "Sales ($)"
+      },
+      "valores": [
+       176,
+       90,
+       34,
+       62
+      ]
+     }
+    ],
+    "meta": {
+     "tipo": "colunas",
+     "zero": true
+    },
+    "eixos": {
+     "x": {
+      "pt": "Item",
+      "en": "Item"
+     }
+    },
+    "titulo": {
+     "pt": "Vendas por item no semestre",
+     "en": "Sales by item in the half-year"
+    },
+    "inicial": {
+     "tipo": "linhas",
+     "zero": true
+    },
+    "tipos": [
+     "colunas",
+     "linhas",
+     "pizza"
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "É uma comparação entre categorias.",
+     "en": "It's a comparison between categories."
+    },
+    {
+     "pt": "Linha ligando itens sugere uma ordem que não existe.",
+     "en": "A line joining items suggests an order that doesn't exist."
+    },
+    {
+     "pt": "Exemplo resolvido: **Colunas**, com o eixo no zero.",
+     "en": "Worked example: **Columns**, with the axis at zero."
+    }
+   ],
+   "explicacao": {
+    "pt": "Uma coluna por item: as nozes saltam aos olhos.",
+    "en": "One column per item: the walnuts jump out."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Qual item vai aparecer com a coluna mais alta?",
+     "en": "Which item will have the tallest column?"
+    },
+    "opcoes": [
+     {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "Nozes: 176, quase o dobro das avelãs.",
+     "en": "Walnuts: 176, almost double the hazelnuts."
+    }
+   },
+   "id": "que-pergunta-o-grafico-responde.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Quando a **pizza** é uma boa escolha?",
+    "en": "When is a **pie** a good choice?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Partes de um todo, com poucas fatias (até umas 4 ou 5)",
+      "en": "Parts of a whole, with few slices (up to about 4 or 5)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: com muitas fatias, ninguém compara ângulos parecidos.",
+      "en": "Right: with many slices, nobody can compare similar angles."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sempre que houver porcentagens",
+      "en": "Whenever there are percentages"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Porcentagens que não somam 100% (como crescimento) não são fatias.",
+      "en": "Percentages that don't add up to 100% (such as growth) aren't slices."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Para mostrar a evolução no tempo",
+      "en": "To show change over time"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Tempo pede linhas.",
+      "en": "Time calls for lines."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "As fatias juntas precisam formar o quê?",
+     "en": "Together the slices must form what?"
+    },
+    {
+     "pt": "Olho humano compara mal ângulos parecidos.",
+     "en": "The human eye compares similar angles badly."
+    },
+    {
+     "pt": "Exemplo resolvido: **um todo, poucas fatias**.",
+     "en": "Worked example: **one whole, few slices**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Na dúvida entre pizza e colunas, colunas comparam melhor.",
+    "en": "When in doubt between pie and columns, columns compare better."
+   },
+   "id": "que-pergunta-o-grafico-responde.3"
+  }
+ ],
+ "diario": {
+  "pt": "Pergunta primeiro, gráfico depois: comparar = colunas; tempo = linhas; relação = dispersão; partes de um todo (poucas) = pizza.",
+  "en": "Question first, chart second: compare = columns; time = lines; relationship = scatter; parts of a whole (few) = pie."
+ }
+}

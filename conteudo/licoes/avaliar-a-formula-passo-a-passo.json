@@ -1,0 +1,300 @@
+{
+ "id": "avaliar-a-formula-passo-a-passo",
+ "mundo": "13",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Avaliar a fórmula passo a passo",
+  "en": "Evaluating the formula step by step"
+ },
+ "seo": {
+  "slug": "avaliar-formula-excel-passo-a-passo",
+  "titulo": {
+   "pt": "Avaliar Fórmula no Excel: ver o cálculo passo a passo e achar o erro (aula grátis)",
+   "en": "Evaluate Formula in Excel: seeing the calculation step by step and finding the error (free lesson)"
+  },
+  "descricao": {
+   "pt": "Use o Avaliar Fórmula do Excel para ver cada parte de uma fórmula longa sendo calculada e descobrir onde está o erro, e a tecla F9 para testar trechos. Aula grátis.",
+   "en": "Use Excel's Evaluate Formula to see each part of a long formula being calculated and find where the error is, and the F9 key to test snippets. Free lesson."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Fórmula longa é caixa-preta: entra número, sai número, e ninguém sabe o caminho. **Fórmulas › Avaliar Fórmula** abre a caixa: a cada clique em Avaliar, a parte sublinhada vira o resultado dela.",
+    "en": "A long formula is a black box: a number goes in, a number comes out, and nobody knows the path. **Formulas › Evaluate Formula** opens the box: each click on Evaluate turns the underlined part into its result."
+   },
+   "quem": "hazel",
+   "termo": {
+    "termo": {
+     "pt": "Avaliar Fórmula",
+     "en": "Evaluate Formula"
+    },
+    "def": {
+     "pt": "Ferramenta do Excel que calcula uma fórmula por partes, mostrando o resultado de cada trecho na ordem.",
+     "en": "An Excel tool that calculates a formula piece by piece, showing each snippet's result in order."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "A célula D2 dá desconto de 10% (em F1) para pedidos de 100 ou mais. O pedido é de 12 cestas (B2) a R$ 9 (C2). Avalie até o fim e veja o caminho.",
+    "en": "Cell D2 gives a 10% discount (in F1) to orders of 100 or more. The order is 12 baskets (B2) at $9 (C2). Evaluate to the end and see the path."
+   },
+   "quem": "tamia",
+   "bancada": {
+    "tipo": "avaliar",
+    "celula": "D2",
+    "etapas": [
+     {
+      "pt": "=SE(**B2*C2**>=100;B2*C2*(1-$F$1);B2*C2)",
+      "en": "=IF(**B2*C2**>=100,B2*C2*(1-$F$1),B2*C2)"
+     },
+     {
+      "pt": "=SE(**108>=100**;B2*C2*(1-$F$1);B2*C2)",
+      "en": "=IF(**108>=100**,B2*C2*(1-$F$1),B2*C2)"
+     },
+     {
+      "pt": "=SE(VERDADEIRO;**B2*C2***(1-$F$1);B2*C2)",
+      "en": "=IF(TRUE,**B2*C2***(1-$F$1),B2*C2)"
+     },
+     {
+      "pt": "=SE(VERDADEIRO;108*(1-**$F$1**);B2*C2)",
+      "en": "=IF(TRUE,108*(1-**$F$1**),B2*C2)"
+     },
+     {
+      "pt": "=SE(VERDADEIRO;108*(**1-10%**);B2*C2)",
+      "en": "=IF(TRUE,108*(**1-10%**),B2*C2)"
+     },
+     {
+      "pt": "=SE(VERDADEIRO;**108*0,9**;B2*C2)",
+      "en": "=IF(TRUE,**108*0.9**,B2*C2)"
+     },
+     {
+      "pt": "=SE(VERDADEIRO;**97,2**;B2*C2)",
+      "en": "=IF(TRUE,**97.2**,B2*C2)"
+     },
+     {
+      "pt": "**97,2**",
+      "en": "**97.2**"
+     }
+    ]
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Na avaliação de D2, o teste **108>=100** virou o quê?",
+    "en": "In D2's evaluation, what did the test **108>=100** become?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "VERDADEIRO, então o SE seguiu o caminho do desconto",
+      "en": "TRUE, so the IF took the discount path"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: 108 é maior que 100, e o SE usa o segundo argumento.",
+      "en": "Right: 108 is greater than 100, and the IF uses the second argument."
+     }
+    },
+    {
+     "texto": {
+      "pt": "FALSO, então não houve desconto",
+      "en": "FALSE, so there was no discount"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "108 ≥ 100 é verdadeiro.",
+      "en": "108 ≥ 100 is true."
+     }
+    },
+    {
+     "texto": {
+      "pt": "108",
+      "en": "108"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "108 é o pedido; a comparação dá VERDADEIRO ou FALSO.",
+      "en": "108 is the order; the comparison gives TRUE or FALSE."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Compare 108 e 100.",
+     "en": "Compare 108 and 100."
+    },
+    {
+     "pt": "Comparação sempre dá VERDADEIRO ou FALSO.",
+     "en": "A comparison always gives TRUE or FALSE."
+    },
+    {
+     "pt": "Exemplo resolvido: **VERDADEIRO** → caminho do desconto.",
+     "en": "Worked example: **TRUE** → discount path."
+    }
+   ],
+   "explicacao": {
+    "pt": "Ver o teste lógico virar VERDADEIRO/FALSO explica qual caminho o SE seguiu.",
+    "en": "Seeing the logical test become TRUE/FALSE explains which path the IF took."
+   },
+   "ver": {
+    "tipo": "avaliar",
+    "celula": "D2",
+    "etapas": [
+     {
+      "pt": "=SE(**B2*C2**>=100;B2*C2*(1-$F$1);B2*C2)",
+      "en": "=IF(**B2*C2**>=100,B2*C2*(1-$F$1),B2*C2)"
+     },
+     {
+      "pt": "=SE(**108>=100**;B2*C2*(1-$F$1);B2*C2)",
+      "en": "=IF(**108>=100**,B2*C2*(1-$F$1),B2*C2)"
+     },
+     {
+      "pt": "=SE(VERDADEIRO;**B2*C2***(1-$F$1);B2*C2)",
+      "en": "=IF(TRUE,**B2*C2***(1-$F$1),B2*C2)"
+     },
+     {
+      "pt": "=SE(VERDADEIRO;108*(1-**$F$1**);B2*C2)",
+      "en": "=IF(TRUE,108*(1-**$F$1**),B2*C2)"
+     },
+     {
+      "pt": "=SE(VERDADEIRO;108*(**1-10%**);B2*C2)",
+      "en": "=IF(TRUE,108*(**1-10%**),B2*C2)"
+     },
+     {
+      "pt": "=SE(VERDADEIRO;**108*0,9**;B2*C2)",
+      "en": "=IF(TRUE,**108*0.9**,B2*C2)"
+     },
+     {
+      "pt": "=SE(VERDADEIRO;**97,2**;B2*C2)",
+      "en": "=IF(TRUE,**97.2**,B2*C2)"
+     },
+     {
+      "pt": "**97,2**",
+      "en": "**97.2**"
+     }
+    ]
+   },
+   "id": "avaliar-a-formula-passo-a-passo.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Se o desconto em F1 fosse **20%**, qual seria o resultado final de D2?",
+    "en": "If the discount in F1 were **20%**, what would D2's final result be?"
+   },
+   "valor": 86.4,
+   "tol": 0.01,
+   "erros": [
+    {
+     "valor": 97.2,
+     "fb": {
+      "pt": "Esse é com 10%. Troque F1 por 20%.",
+      "en": "That's with 10%. Change F1 to 20%."
+     }
+    },
+    {
+     "valor": 21.6,
+     "fb": {
+      "pt": "Isso é só o desconto (108 × 20%); a pergunta é o valor final.",
+      "en": "That's just the discount (108 × 20%); the question is the final amount."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O caminho é o mesmo; só muda o (1 − F1).",
+     "en": "The path is the same; only (1 − F1) changes."
+    },
+    {
+     "pt": "108 × (1 − 20%) = 108 × 0,8.",
+     "en": "108 × (1 − 20%) = 108 × 0.8."
+    },
+    {
+     "pt": "Exemplo resolvido: 108 × 0,8 = **86,4**.",
+     "en": "Worked example: 108 × 0.8 = **86.4**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Quem entende o caminho prevê o resultado sem abrir a planilha.",
+    "en": "Anyone who understands the path predicts the result without opening the spreadsheet."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "id": "avaliar-a-formula-passo-a-passo.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Numa fórmula enorme, você seleciona só o trecho **B2*C2** na barra de fórmulas e aperta **F9**. O que acontece?",
+    "en": "In a huge formula, you select just the snippet **B2*C2** in the formula bar and press **F9**. What happens?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O trecho mostra o resultado (108); depois aperte Esc para não gravar a troca",
+      "en": "The snippet shows its result (108); then press Esc so the change isn't saved"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: F9 avalia o trecho na hora. Com Enter, o 108 ficaria digitado no lugar da conta.",
+      "en": "Right: F9 evaluates the snippet on the spot. With Enter, the 108 would be typed in place of the calculation."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A planilha recalcula tudo e nada muda na fórmula",
+      "en": "The spreadsheet recalculates everything and nothing changes in the formula"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Fora da edição, F9 recalcula; com um trecho selecionado na edição, ele avalia o trecho.",
+      "en": "Outside editing, F9 recalculates; with a snippet selected while editing, it evaluates the snippet."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Apaga o trecho",
+      "en": "It deletes the snippet"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não apaga: troca pelo valor (e o Esc desfaz).",
+      "en": "It doesn't delete: it replaces it with the value (and Esc undoes it)."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "F9 é \"calcular\".",
+     "en": "F9 is \"calculate\"."
+    },
+    {
+     "pt": "E se você confirmar com Enter depois?",
+     "en": "And if you confirm with Enter afterwards?"
+    },
+    {
+     "pt": "Exemplo resolvido: mostra **108**; saia com **Esc**.",
+     "en": "Worked example: shows **108**; leave with **Esc**."
+    }
+   ],
+   "explicacao": {
+    "pt": "F9 num trecho é um Avaliar Fórmula de bolso; Esc para sair sem estragar.",
+    "en": "F9 on a snippet is a pocket Evaluate Formula; Esc to leave without breaking it."
+   },
+   "id": "avaliar-a-formula-passo-a-passo.3"
+  }
+ ],
+ "diario": {
+  "pt": "Avaliar Fórmula: cada clique calcula a parte sublinhada. F9 num trecho selecionado mostra o valor; Esc para sair sem gravar.",
+  "en": "Evaluate Formula: each click calculates the underlined part. F9 on a selected snippet shows the value; Esc to leave without saving."
+ }
+}

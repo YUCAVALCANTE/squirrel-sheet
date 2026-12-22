@@ -1,0 +1,303 @@
+{
+ "id": "gravar-e-ler-uma-macro",
+ "mundo": "14",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Gravar e ler uma macro",
+  "en": "Recording and reading a macro"
+ },
+ "seo": {
+  "slug": "gravar-macro-excel-vba",
+  "titulo": {
+   "pt": "Como gravar uma macro no Excel e ler o código VBA gerado (aula grátis)",
+   "en": "How to record a macro in Excel and read the generated VBA code (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a gravar uma macro no Excel, ler o código VBA que o gravador escreve e achar o intervalo fixo que quebra quando a planilha cresce. Aula grátis com exercícios.",
+   "en": "Learn to record a macro in Excel, read the VBA code the recorder writes and spot the fixed range that breaks when the sheet grows. Free lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Toda segunda eu ordeno as vendas, ponho os valores em negrito e copio o total para o Resumo. Liguei **Exibir › Macros › Gravar Macro**, fiz tudo uma vez e parei a gravação. O Excel escreveu isto, em VBA:",
+    "en": "Every Monday I sort the sales, make the amounts bold and copy the total to the Summary. I turned on **View › Macros › Record Macro**, did it all once and stopped recording. Excel wrote this, in VBA:"
+   },
+   "quem": "hazel",
+   "bancada": {
+    "tipo": "codigo",
+    "linguagem": "VBA",
+    "linhas": [
+     "Sub RelatorioSemanal()",
+     {
+      "pt": "    ' Gravada por Hazel em 02/09",
+      "en": "    ' Recorded by Hazel on 09/02"
+     },
+     "    Sheets(\"Vendas\").Select",
+     "    Range(\"A1:D20\").Select",
+     "    Selection.Sort Key1:=Range(\"D1\"), Order1:=xlDescending, Header:=xlYes",
+     "    Range(\"D1:D20\").Font.Bold = True",
+     "    Sheets(\"Resumo\").Range(\"B2\").Value = Application.Sum(Range(\"D2:D20\"))",
+     "End Sub"
+    ],
+    "modo": "ver"
+   }
+  },
+  {
+   "texto": {
+    "pt": "O gravador anota **exatamente** o que você clicou: se você selecionou A1:D20, a macro sempre vai usar A1:D20, mesmo quando a lista tiver 25 linhas. Ler a macro gravada é o jeito de achar esses endereços fixos antes que eles deixem vendas de fora.",
+    "en": "The recorder writes down **exactly** what you clicked: if you selected A1:D20, the macro will always use A1:D20, even when the list has 25 rows. Reading the recorded macro is how you find those fixed addresses before they leave sales out."
+   },
+   "titulo": {
+    "pt": "O gravador é literal",
+    "en": "The recorder is literal"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Macro",
+     "en": "Macro"
+    },
+    "def": {
+     "pt": "Uma sequência de ações gravada (em VBA, no Excel) que se repete com um clique ou atalho.",
+     "en": "A recorded sequence of actions (in VBA, in Excel) that repeats with a click or shortcut."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A lista de vendas cresceu para **25 linhas**. O que a macro faz com as linhas 21 a 25?",
+    "en": "The sales list grew to **25 rows**. What does the macro do with rows 21 to 25?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Deixa de fora: não ordena, não põe negrito e não soma",
+      "en": "Leaves them out: doesn't sort, bold or sum them"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: os endereços gravados param na linha 20.",
+      "en": "Right: the recorded addresses stop at row 20."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Inclui sozinha, porque a macro sabe o tamanho da lista",
+      "en": "Includes them by itself, because the macro knows the list's size"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A macro gravada não sabe: ela repete A1:D20.",
+      "en": "The recorded macro doesn't know: it repeats A1:D20."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Dá erro e para",
+      "en": "Errors and stops"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nem isso: roda sem avisar, e o total sai menor. É o pior caso.",
+      "en": "Not even that: it runs without warning, and the total comes out smaller. That's the worst case."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Procure os endereços dentro da macro.",
+     "en": "Look for the addresses inside the macro."
+    },
+    {
+     "pt": "Até que linha eles vão?",
+     "en": "Down to which row do they go?"
+    },
+    {
+     "pt": "Exemplo resolvido: tudo para na **linha 20**; as novas ficam **de fora**.",
+     "en": "Worked example: everything stops at **row 20**; the new ones are **left out**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Erro silencioso: o relatório sai, só que errado.",
+    "en": "A silent error: the report comes out, only wrong."
+   },
+   "ver": {
+    "tipo": "codigo",
+    "linguagem": "VBA",
+    "linhas": [
+     "Sub RelatorioSemanal()",
+     {
+      "pt": "    ' Gravada por Hazel em 02/09",
+      "en": "    ' Recorded by Hazel on 09/02"
+     },
+     "    Sheets(\"Vendas\").Select",
+     "    Range(\"A1:D20\").Select",
+     "    Selection.Sort Key1:=Range(\"D1\"), Order1:=xlDescending, Header:=xlYes",
+     "    Range(\"D1:D20\").Font.Bold = True",
+     "    Sheets(\"Resumo\").Range(\"B2\").Value = Application.Sum(Range(\"D2:D20\"))",
+     "End Sub"
+    ],
+    "modo": "ver"
+   },
+   "id": "gravar-e-ler-uma-macro.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Aponte a linha que **soma o total** e vai deixar vendas de fora quando a lista crescer.",
+    "en": "Point to the line that **adds up the total** and will leave sales out when the list grows."
+   },
+   "bancada": {
+    "tipo": "codigo",
+    "linguagem": "VBA",
+    "linhas": [
+     "Sub RelatorioSemanal()",
+     {
+      "pt": "    ' Gravada por Hazel em 02/09",
+      "en": "    ' Recorded by Hazel on 09/02"
+     },
+     "    Sheets(\"Vendas\").Select",
+     "    Range(\"A1:D20\").Select",
+     "    Selection.Sort Key1:=Range(\"D1\"), Order1:=xlDescending, Header:=xlYes",
+     "    Range(\"D1:D20\").Font.Bold = True",
+     "    Sheets(\"Resumo\").Range(\"B2\").Value = Application.Sum(Range(\"D2:D20\"))",
+     "End Sub"
+    ],
+    "modo": "apontar",
+    "resposta": 6,
+    "fbCerto": {
+     "pt": "A linha 7 soma **D2:D20**: venda na linha 21 não entra no Resumo. Trocar por uma Tabela (ListObject) ou calcular a última linha resolve.",
+     "en": "Line 7 sums **D2:D20**: a sale on row 21 doesn't reach the Summary. Switching to a Table (ListObject) or finding the last row fixes it."
+    },
+    "fbLinhas": {
+     "3": {
+      "pt": "Essa linha também é fixa, mas ela só seleciona para ordenar. A pergunta é a do total.",
+      "en": "That line is fixed too, but it only selects for sorting. The question is about the total."
+     },
+     "4": {
+      "pt": "Essa ordena; a pergunta é a linha que soma o total.",
+      "en": "That one sorts; the question is the line that adds up the total."
+     },
+     "5": {
+      "pt": "Essa põe negrito; a pergunta é a linha que soma.",
+      "en": "That one makes text bold; the question is the line that sums."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Procure Sum na macro.",
+     "en": "Look for Sum in the macro."
+    },
+    {
+     "pt": "Qual intervalo ela soma?",
+     "en": "Which range does it sum?"
+    },
+    {
+     "pt": "Exemplo resolvido: a linha 7, com **Sum(Range(\"D2:D20\"))**.",
+     "en": "Worked example: line 7, with **Sum(Range(\"D2:D20\"))**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Achou o endereço fixo antes do relatório sair errado.",
+    "en": "You found the fixed address before the report went out wrong."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Em quantas linhas a macro tem endereço fixo que para na linha 20?",
+     "en": "On how many lines does the macro have a fixed address stopping at row 20?"
+    },
+    "opcoes": [
+     {
+      "pt": "1",
+      "en": "1"
+     },
+     {
+      "pt": "3",
+      "en": "3"
+     },
+     {
+      "pt": "5",
+      "en": "5"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Ordenar (A1:D20), negrito (D1:D20) e soma (D2:D20).",
+     "en": "Sort (A1:D20), bold (D1:D20) and sum (D2:D20)."
+    }
+   },
+   "id": "gravar-e-ler-uma-macro.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual é o jeito mais simples de a macro acompanhar a lista que cresce?",
+    "en": "What's the simplest way for the macro to follow a growing list?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Transformar a lista em Tabela (Ctrl+T) e a macro usar o nome da Tabela",
+      "en": "Turn the list into a Table (Ctrl+T) and have the macro use the Table's name"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a Tabela cresce sozinha, e a macro aponta para ela, não para um endereço.",
+      "en": "Right: the Table grows by itself, and the macro points to it, not to an address."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Gravar a macro de novo toda semana",
+      "en": "Record the macro again every week"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Aí a macro não economiza nada.",
+      "en": "Then the macro saves nothing."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Trocar 20 por 1000 na macro",
+      "en": "Change 20 to 1000 in the macro"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Funciona até a linha 1000, e o negrito e a soma passam a pegar linhas vazias. É um remendo.",
+      "en": "It works until row 1000, and the bold and sum start picking up empty rows. It's a patch."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que cresce sozinho no Excel?",
+     "en": "What grows by itself in Excel?"
+    },
+    {
+     "pt": "Você viu isso na tabela dinâmica.",
+     "en": "You saw this with the pivot table."
+    },
+    {
+     "pt": "Exemplo resolvido: **Tabela (Ctrl+T)**.",
+     "en": "Worked example: **Table (Ctrl+T)**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Gravar é um bom começo; ler e ajustar é o que deixa a macro confiável.",
+    "en": "Recording is a good start; reading and adjusting is what makes the macro reliable."
+   },
+   "id": "gravar-e-ler-uma-macro.3"
+  }
+ ],
+ "diario": {
+  "pt": "Gravar macro: Exibir › Macros › Gravar. O gravador é literal: endereços fixos (A1:D20) deixam linhas novas de fora. Use Tabela.",
+  "en": "Record macro: View › Macros › Record. The recorder is literal: fixed addresses (A1:D20) leave new rows out. Use a Table."
+ }
+}

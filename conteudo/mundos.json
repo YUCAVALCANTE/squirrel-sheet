@@ -302,25 +302,23 @@
     "pt": "Montar o painel do armazém com três gráficos que respondem três perguntas, com descrição em texto para quem não vê o gráfico.",
     "en": "Build the warehouse dashboard with three charts answering three questions, with a text description for anyone who can't see the chart."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "Que pergunta o gráfico responde?",
-     "en": "What question does the chart answer?"
-    },
-    {
-     "pt": "Colunas, linhas e dispersão",
-     "en": "Columns, lines and scatter"
-    },
-    {
-     "pt": "Eixo que começa no zero",
-     "en": "An axis that starts at zero"
-    },
-    {
-     "pt": "Painel simples e texto alternativo",
-     "en": "A simple dashboard and alt text"
-    }
-   ]
+   "jogavel": true,
+   "titulo": {
+    "pt": "Gráficos",
+    "en": "Charts"
+   },
+   "abertura": {
+    "pt": "A Hazel vai apresentar o armazém para a vila. Tabela ninguém lê de longe: você escolhe o gráfico pela pergunta, deixa o eixo honesto e escreve o texto que descreve o gráfico para quem não pode vê-lo.",
+    "en": "Hazel is presenting the warehouse to the village. Nobody reads a table from far away: you choose the chart by the question, keep the axis honest and write the text that describes the chart for anyone who can't see it."
+   },
+   "cor": "#3D6FB0",
+   "licoes": [
+    "que-pergunta-o-grafico-responde",
+    "colunas-linhas-e-dispersao",
+    "eixo-que-comeca-no-zero",
+    "painel-simples-e-texto-alternativo"
+   ],
+   "desafio": "desafio-painel-do-armazem"
   },
   {
    "numero": "12",
@@ -333,25 +331,23 @@
     "pt": "Transformar o arquivo mensal do fornecedor sempre do mesmo jeito, sem refazer à mão.",
     "en": "Transform the supplier's monthly file the same way every time, without redoing it by hand."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "Importar CSV sem estragar os dados",
-     "en": "Importing CSV without breaking the data"
-    },
-    {
-     "pt": "Separar e tipar colunas",
-     "en": "Splitting and typing columns"
-    },
-    {
-     "pt": "Mesclar e acrescentar tabelas",
-     "en": "Merging and appending tables"
-    },
-    {
-     "pt": "Passos que se repetem sozinhos",
-     "en": "Steps that repeat themselves"
-    }
-   ]
+   "jogavel": true,
+   "titulo": {
+    "pt": "Consulta",
+    "en": "Query"
+   },
+   "abertura": {
+    "pt": "Todo mês o fornecedor manda o mesmo arquivo bagunçado, e todo mês alguém arruma à mão. Aqui você grava os passos uma vez, como no Power Query, e no mês seguinte é só Atualizar.",
+    "en": "Every month the supplier sends the same messy file, and every month someone tidies it by hand. Here you record the steps once, as in Power Query, and next month you just Refresh."
+   },
+   "cor": "#5B6B2E",
+   "licoes": [
+    "importar-csv-sem-estragar",
+    "separar-e-tipar-colunas",
+    "mesclar-e-acrescentar-tabelas",
+    "passos-que-se-repetem"
+   ],
+   "desafio": "desafio-arquivo-do-fornecedor"
   },
   {
    "numero": "13",
@@ -364,25 +360,23 @@
     "pt": "Auditar a planilha de orçamento de outra pessoa, achar três erros e deixar um registro do que foi conferido.",
     "en": "Audit someone else's budget sheet, find three errors and leave a record of what was checked."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "De onde vem esse número?",
-     "en": "Where does this number come from?"
-    },
-    {
-     "pt": "Avaliar a fórmula passo a passo",
-     "en": "Evaluating the formula step by step"
-    },
-    {
-     "pt": "Testes de sanidade",
-     "en": "Sanity checks"
-    },
-    {
-     "pt": "Premissas documentadas",
-     "en": "Documented assumptions"
-    }
-   ]
+   "jogavel": true,
+   "titulo": {
+    "pt": "Auditoria",
+    "en": "Audit"
+   },
+   "abertura": {
+    "pt": "A Tâmia montou o orçamento da festa da colheita e pediu para alguém conferir antes de gastar. Você vira o auditor: segue cada número até a origem, avalia as fórmulas por partes, escreve testes que avisam sozinhos e deixa as premissas à vista.",
+    "en": "Tâmia built the harvest festival budget and asked someone to check it before spending. You become the auditor: you follow each number to its source, evaluate formulas piece by piece, write checks that warn by themselves and leave the assumptions in plain sight."
+   },
+   "cor": "#7A4A8C",
+   "licoes": [
+    "de-onde-vem-esse-numero",
+    "avaliar-a-formula-passo-a-passo",
+    "testes-de-sanidade",
+    "premissas-documentadas"
+   ],
+   "desafio": "desafio-auditar-o-orcamento"
   },
   {
    "numero": "14",
@@ -395,25 +389,23 @@
     "pt": "Automatizar o relatório semanal e revisar uma fórmula sugerida por IA antes de confiar nela.",
     "en": "Automate the weekly report and review an AI-suggested formula before trusting it."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "Gravar e ler uma macro",
-     "en": "Recording and reading a macro"
-    },
-    {
-     "pt": "Scripts simples com revisão",
-     "en": "Simple scripts with review"
-    },
-    {
-     "pt": "IA sugere, você confere",
-     "en": "AI suggests, you check"
-    },
-    {
-     "pt": "Quando não automatizar",
-     "en": "When not to automate"
-    }
-   ]
+   "jogavel": true,
+   "titulo": {
+    "pt": "Automação",
+    "en": "Automation"
+   },
+   "abertura": {
+    "pt": "O relatório de toda segunda-feira leva meia hora de cliques. Aqui você lê uma macro gravada, revisa um script antes de rodar, confere a fórmula que uma IA sugeriu e decide o que vale automatizar. No fim, o projeto final: o orçamento e as vendas da feira, do zero ao gráfico.",
+    "en": "Every Monday's report takes half an hour of clicks. Here you read a recorded macro, review a script before running it, check the formula an AI suggested and decide what's worth automating. At the end, the final project: the market's budget and sales, from scratch to chart."
+   },
+   "cor": "#2E6E73",
+   "licoes": [
+    "gravar-e-ler-uma-macro",
+    "scripts-simples-com-revisao",
+    "ia-sugere-voce-confere",
+    "quando-nao-automatizar"
+   ],
+   "desafio": "projeto-final-orcamento-e-vendas"
   }
  ]
 }

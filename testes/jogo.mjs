@@ -78,6 +78,19 @@ async function resolverBancada(ex) {
     if (m.agrupar) await area.locator('.dn-agrupar').check();
     if (m.filtro) { await area.locator('.dn-filtro').selectOption(String(m.filtro.campo)); await area.locator('.dn-filtro-valor').selectOption(pt(m.filtro.valor)); }
     await area.locator('.dn-conferir').click();
+  } else if (d.tipo === 'grafico') {
+    await area.locator(`.gr-tipos input[value="${d.meta.tipo}"]`).check();
+    if (d.meta.zero != null && (await area.locator('.gr-zero').isChecked()) !== d.meta.zero) await area.locator('.gr-zero').click();
+    await area.locator('.gr-conferir').click();
+  } else if (d.tipo === 'consulta') {
+    if (d.novos) { await area.locator('.cq-novo').click(); await area.locator('.cq-atualizar').click(); }
+    for (const id of d.meta) if (!(d.inicial || []).includes(id)) await area.locator(`.cq-add[data-passo="${id}"]`).click();
+    await area.locator('.cq-conferir').click();
+  } else if (d.tipo === 'avaliar') {
+    for (let i = 1; i < d.etapas.length; i++) await area.locator('.av-avancar').click();
+  } else if (d.tipo === 'codigo') {
+    await area.locator(`.cd-op input[value="${d.resposta}"]`).check();
+    await area.locator('.cd-apontar').click();
   } else if (d.tipo === 'classificar') {
     const fs_ = area.locator('.cl-item');
     for (let i = 0; i < d.itens.length; i++) await fs_.nth(i).locator(`input[value="${d.itens[i].certa}"]`).check();
@@ -184,7 +197,7 @@ ok(await p.locator('.celula-ativa').count() === 1, 'a próxima lição não est�
 await p.locator('[role="tab"]').first().focus(); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight');
 ok(await p.locator('[role="tab"][aria-selected="true"]').getAttribute('data-mundo') === '02', 'as setas não trocam de aba');
 await p.keyboard.press('End');
-ok(await p.locator('.aviso-protegida').count() === 1, 'a última aba deveria ser uma planilha protegida');
+ok(await p.locator('.aviso-protegida').count() === (MUNDOS.length < 14 ? 1 : 0), MUNDOS.length < 14 ? 'a última aba deveria ser uma planilha protegida' : 'com os 14 mundos prontos, nenhuma aba deveria estar protegida');
 await p.reload(); await p.waitForSelector('.cartao-jornada');
 ok(await p.locator('.cel-trancada').count() >= 4, 'as lições seguintes deveriam estar travadas');
 await p.goto(`${BASE}?lang=pt#/licao/${IDS[1]}`); await esperar(300);

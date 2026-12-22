@@ -1,0 +1,350 @@
+{
+ "id": "importar-csv-sem-estragar",
+ "mundo": "12",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Importar CSV sem estragar os dados",
+  "en": "Importing CSV without breaking the data"
+ },
+ "seo": {
+  "slug": "importar-csv-excel-power-query",
+  "titulo": {
+   "pt": "Como importar CSV no Excel sem estragar números e datas (Power Query, aula grátis)",
+   "en": "How to import CSV into Excel without breaking numbers and dates (Power Query, free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a importar um CSV no Excel com o Power Query, escolhendo o cabeçalho e a localidade certa para números com ponto ou vírgula. Aula grátis com exercícios.",
+   "en": "Learn to import a CSV into Excel with Power Query, choosing the headers and the right locale for numbers with a dot or a comma. Free lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Abri o CSV do fornecedor com dois cliques e o preço das nozes virou 350. Ninguém mexeu em nada!",
+    "en": "I opened the supplier's CSV with a double-click and the walnut price became 350. Nobody touched anything!"
+   },
+   "quem": "tamia"
+  },
+  {
+   "texto": {
+    "pt": "O fornecedor é dos EUA: lá, **3.50** é três e cinquenta. Aqui, o ponto separa milhar, e o Excel leu **350**. Em vez de abrir com dois cliques, use **Dados › Obter Dados › De Texto/CSV**: o Power Query mostra uma prévia e você diz como ler cada coluna.",
+    "en": "The supplier is in the US: there, **3.50** is three fifty. Here, the dot separates thousands, and Excel read **350**. Instead of opening with a double-click, use **Data › Get Data › From Text/CSV**: Power Query shows a preview and you say how to read each column."
+   },
+   "titulo": {
+    "pt": "O mesmo texto, dois países",
+    "en": "The same text, two countries"
+   },
+   "quem": "hazel",
+   "termo": {
+    "termo": {
+     "pt": "Localidade",
+     "en": "Locale"
+    },
+    "def": {
+     "pt": "O conjunto de regras de um país para ler números e datas: separador decimal, de milhar e ordem dia/mês.",
+     "en": "A country's set of rules for reading numbers and dates: decimal and thousands separators and day/month order."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Cada coisa que você faz vira um **passo** na lista **Etapas aplicadas**. Os dados originais não mudam: a consulta guarda a receita. Tire um passo e veja o efeito; ponha de novo.",
+    "en": "Everything you do becomes a **step** in the **Applied steps** list. The original data doesn't change: the query keeps the recipe. Remove a step and see the effect; add it back."
+   },
+   "titulo": {
+    "pt": "A receita fica guardada",
+    "en": "The recipe is saved"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Power Query",
+     "en": "Power Query"
+    },
+    "def": {
+     "pt": "Ferramenta do Excel (Dados › Obter Dados) que importa e transforma dados gravando cada passo, para repetir depois.",
+     "en": "An Excel tool (Data › Get Data) that imports and transforms data by recording each step, to repeat later."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Um CSV dos EUA traz **1,250.00**. Lido com a localidade **Português**, o que pode acontecer?",
+    "en": "A US CSV contains **1,250.00**. Read with the **Portuguese** locale, what can happen?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Ser lido errado (a vírgula vira decimal) ou virar texto",
+      "en": "It's read wrong (the comma becomes the decimal) or becomes text"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: no padrão brasileiro, vírgula é decimal e ponto é milhar, o contrário dos EUA.",
+      "en": "Right: in the Brazilian standard, the comma is decimal and the dot is thousands, the opposite of the US."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nada: número é número em qualquer país",
+      "en": "Nothing: a number is a number in any country"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O número sim; o jeito de escrever, não.",
+      "en": "The number is; the way it's written isn't."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Vira data",
+      "en": "It becomes a date"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pode acontecer com 3.5 em alguns casos, mas aqui o problema é vírgula e ponto trocados.",
+      "en": "That can happen with 3.5 in some cases, but here the problem is the swapped comma and dot."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "No Brasil, 1.250,00 é mil duzentos e cinquenta.",
+     "en": "In Brazil, 1.250,00 is one thousand two hundred and fifty."
+    },
+    {
+     "pt": "E nos EUA, como se escreve?",
+     "en": "And in the US, how is it written?"
+    },
+    {
+     "pt": "Exemplo resolvido: separadores **trocados** → lido errado ou texto.",
+     "en": "Worked example: **swapped** separators → read wrong or as text."
+    }
+   ],
+   "explicacao": {
+    "pt": "Arquivo de fora: diga a localidade dele na importação.",
+    "en": "File from abroad: state its locale on import."
+   },
+   "id": "importar-csv-sem-estragar.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte a consulta que deixa o arquivo do fornecedor pronto: **cabeçalho** certo e **Preço** como número **certo**.",
+    "en": "Build the query that gets the supplier's file ready: the right **headers** and **Price** as a **correct** number."
+   },
+   "bancada": {
+    "tipo": "consulta",
+    "linhas": [
+     [
+      {
+       "pt": "Código",
+       "en": "Code"
+      },
+      {
+       "pt": "Item",
+       "en": "Item"
+      },
+      {
+       "pt": "Preço (US$)",
+       "en": "Price (US$)"
+      }
+     ],
+     [
+      "N01",
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      "3.50"
+     ],
+     [
+      "A02",
+      {
+       "pt": "Avelãs",
+       "en": "Hazelnuts"
+      },
+      "4.25"
+     ],
+     [
+      "B03",
+      {
+       "pt": "Bolotas",
+       "en": "Acorns"
+      },
+      "0.80"
+     ],
+     [
+      "P04",
+      {
+       "pt": "Pinhões",
+       "en": "Pine nuts"
+      },
+      "12.00"
+     ]
+    ],
+    "passos": [
+     {
+      "id": "cabecalho",
+      "rotulo": {
+       "pt": "Usar a primeira linha como cabeçalho",
+       "en": "Use first row as headers"
+      },
+      "acao": {
+       "op": "cabecalho"
+      },
+      "fbOrdem": {
+       "pt": "O cabeçalho vem primeiro: antes dele, as colunas se chamam Coluna1, Coluna2…, e os outros passos não acham a coluna pelo nome.",
+       "en": "Headers come first: before that, the columns are called Column1, Column2…, and the other steps can't find the column by name."
+      }
+     },
+     {
+      "id": "tipo-en",
+      "rotulo": {
+       "pt": "Mudar o tipo de Preço para número (localidade: Inglês, EUA)",
+       "en": "Change Price type to number (locale: English, US)"
+      },
+      "acao": {
+       "op": "tipo",
+       "col": "Preço (US$)",
+       "tipo": "numero",
+       "local": "en"
+      }
+     },
+     {
+      "id": "tipo-pt",
+      "rotulo": {
+       "pt": "Mudar o tipo de Preço para número (localidade: Português)",
+       "en": "Change Price type to number (locale: Portuguese)"
+      },
+      "acao": {
+       "op": "tipo",
+       "col": "Preço (US$)",
+       "tipo": "numero",
+       "local": "pt"
+      },
+      "fb": {
+       "pt": "Com a localidade **Português**, o ponto é separador de milhar: 3.50 virou **350**. O arquivo veio dos EUA: use a localidade dele.",
+       "en": "With the **Portuguese** locale, the dot is a thousands separator: 3.50 became **350**. The file came from the US: use its locale."
+      }
+     },
+     {
+      "id": "vazias",
+      "rotulo": {
+       "pt": "Remover linhas em branco",
+       "en": "Remove blank rows"
+      },
+      "acao": {
+       "op": "remover_vazias"
+      },
+      "fb": {
+       "pt": "Não há linha em branco neste arquivo: o passo não muda nada, só ocupa a lista.",
+       "en": "There's no blank row in this file: the step changes nothing, it just takes up space in the list."
+      }
+     }
+    ],
+    "meta": [
+     "cabecalho",
+     "tipo-en"
+    ],
+    "legenda": {
+     "pt": "Arquivo precos.csv, do fornecedor dos EUA",
+     "en": "File prices.csv, from the US supplier"
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro, a linha 1 tem os nomes das colunas.",
+     "en": "First, row 1 has the column names."
+    },
+    {
+     "pt": "Depois, o preço: qual país escreveu esse arquivo?",
+     "en": "Then, the price: which country wrote this file?"
+    },
+    {
+     "pt": "Exemplo resolvido: **Usar a primeira linha como cabeçalho** e **Mudar o tipo de Preço (localidade: Inglês, EUA)**.",
+     "en": "Worked example: **Use first row as headers** and **Change Price type (locale: English, US)**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Nozes a 3,50, como o fornecedor queria dizer. E a receita fica salva.",
+    "en": "Walnuts at 3.50, as the supplier meant. And the recipe is saved."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Se você mudar o tipo usando a localidade **Português**, o preço das nozes vai aparecer como…",
+     "en": "If you change the type using the **Portuguese** locale, the walnut price will show as…"
+    },
+    "opcoes": [
+     {
+      "pt": "3,5",
+      "en": "3.5"
+     },
+     {
+      "pt": "350",
+      "en": "350"
+     },
+     {
+      "pt": "Erro",
+      "en": "Error"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O ponto vira separador de milhar: 3.50 → 350.",
+     "en": "The dot becomes a thousands separator: 3.50 → 350."
+    }
+   },
+   "id": "importar-csv-sem-estragar.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Depois da consulta certa, quanto custam **10 kg de pinhões** (preço por kg)?",
+    "en": "After the right query, how much do **10 kg of pine nuts** cost (price per kg)?"
+   },
+   "valor": 120,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 12000,
+     "fb": {
+      "pt": "Isso é com o preço lido errado (1.200). Use o preço do arquivo dos EUA: 12.",
+      "en": "That's with the price read wrong (1,200). Use the US file's price: 12."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Ache o preço dos pinhões na prévia.",
+     "en": "Find the pine nut price in the preview."
+    },
+    {
+     "pt": "12.00 lido do jeito americano é 12.",
+     "en": "12.00 read the American way is 12."
+    },
+    {
+     "pt": "Exemplo resolvido: 10 × 12 = **120**.",
+     "en": "Worked example: 10 × 12 = **120**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Com a localidade errada seria 10 × 1.200 = 12.000. Um passo, e a conta fica certa.",
+    "en": "With the wrong locale it would be 10 × 1,200 = 12,000. One step, and the maths is right."
+   },
+   "unidade": {
+    "pt": "US$",
+    "en": "US$"
+   },
+   "id": "importar-csv-sem-estragar.3"
+  }
+ ],
+ "diario": {
+  "pt": "Importe por Dados › Obter Dados › De Texto/CSV, use a 1ª linha como cabeçalho e diga a localidade do arquivo. Cada ação vira um passo guardado.",
+  "en": "Import via Data › Get Data › From Text/CSV, use the 1st row as headers and state the file's locale. Each action becomes a saved step."
+ }
+}

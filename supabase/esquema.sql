@@ -66,7 +66,7 @@ begin
   execute format('alter table public.certificado_cursos add constraint certificado_cursos_tabela_check check (tabela in (%s))', lista);
 end $$;
 insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, chave, campo_ok, minimo)
-values ('sheet', 'SQS', 'Squirrel.sheet · Planilhas (Excel e Google Planilhas)', 'Squirrel.sheet · Spreadsheets (Excel and Google Sheets)', 'progresso_sheet', 'licoes', 'concluida', 50)
+values ('sheet', 'SQS', 'Squirrel.sheet · Planilhas (Excel e Google Planilhas)', 'Squirrel.sheet · Spreadsheets (Excel and Google Sheets)', 'progresso_sheet', 'licoes', 'concluida', 70)
 on conflict (jogo) do update set curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok, minimo = excluded.minimo;
 

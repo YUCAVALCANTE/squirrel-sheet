@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Testes de sanidade na planilha: fórmulas que conferem a planilha sozinhas (aula grátis) · Squirrel.sheet</title>
+<meta name="description" content="Aprenda a escrever testes de sanidade no Excel, como conferir se o total bate com a soma das partes e se as porcentagens fecham 100%. Aula grátis com exercícios.">
+<link rel="canonical" href="https://yucavalcante.com/squirrel-sheet/aulas/testes-de-sanidade-planilha-excel/">
+<meta name="theme-color" content="#2F5D46">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Testes de sanidade na planilha: fórmulas que conferem a planilha sozinhas (aula grátis)">
+<meta property="og:description" content="Aprenda a escrever testes de sanidade no Excel, como conferir se o total bate com a soma das partes e se as porcentagens fecham 100%. Aula grátis com exercícios.">
+<meta property="og:url" content="https://yucavalcante.com/squirrel-sheet/aulas/testes-de-sanidade-planilha-excel/">
+<meta property="og:image" content="https://yucavalcante.com/squirrel-sheet/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Testes de sanidade na planilha: fórmulas que conferem a planilha sozinhas (aula grátis)",
+  "description": "Aprenda a escrever testes de sanidade no Excel, como conferir se o total bate com a soma das partes e se as porcentagens fecham 100%. Aula grátis com exercícios.",
+  "url": "https://yucavalcante.com/squirrel-sheet/aulas/testes-de-sanidade-planilha-excel/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Teste de sanidade"
+  ],
+  "image": "https://yucavalcante.com/squirrel-sheet/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de Excel grátis do zero · Squirrel.sheet",
+   "url": "https://yucavalcante.com/squirrel-sheet/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Squirrel.sheet",
+    "item": "https://yucavalcante.com/squirrel-sheet/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Testes de sanidade na planilha",
+    "item": "https://yucavalcante.com/squirrel-sheet/aulas/testes-de-sanidade-planilha-excel/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Squirrel<em>.sheet</em></span></a>
+    <a class="b-jogar" href="../../#/licao/testes-de-sanidade">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Squirrel.sheet</a> › <a href="../../ementa/#ementa">Mundo 13 · <span lang="en">Audit</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 13 · Auditoria</p>
+    <h1>Testes de sanidade na planilha: fórmulas que conferem a planilha sozinhas (aula grátis)</h1>
+    <p class="lead">Aprenda a escrever testes de sanidade no Excel, como conferir se o total bate com a soma das partes e se as porcentagens fecham 100%. Aula grátis com exercícios.</p>
+    <p><a class="cta" href="../../#/licao/testes-de-sanidade">Praticar esta aula jogando: “Testes de sanidade”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Auditor bom não confere tudo à mão toda vez: ele deixa <strong>testes</strong> na planilha que gritam quando algo sai do lugar. O mais simples: o total digitado bate com a soma das partes? <strong>=B6=SOMA(B2:B5)</strong> responde VERDADEIRO ou FALSO.</p>
+      <h3>Regras que sempre valem</h3>
+      <p>Outros testes que pegam muita coisa: as porcentagens somam <strong>100%</strong>? Algum valor ficou <strong>negativo</strong> onde não pode (=MÍNIMO(B2:B5)&gt;=0)? A contagem de linhas bate com a do arquivo de origem? Deixe os testes numa área visível, com um rótulo dizendo o que cada um confere.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Teste de sanidade</dt><dd><p>Uma fórmula que confere uma regra que sempre deveria valer (total = soma, partes = 100%) e avisa quando não vale.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O total em B6 foi <strong>digitado</strong>. Escreva em D3 o teste que confere se <strong>B6 é igual à soma de B2:B5</strong>.</p>
+      <p>Exemplo resolvido: <strong>=B6=SOMA(B2:B5)</strong>.</p>
+      <p class="conclusao">FALSO: alguém digitou 640, mas as partes somam 680. O teste achou sozinho.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Teste de sanidade = fórmula que confere uma regra que sempre vale (=B6=SOMA(...), fatias = 100%, nada negativo). Com centavos, use uma tolerância: =ABS(dif)&lt;0,01.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática numa planilha de verdade: você escreve a fórmula, copia para baixo, prevê o resultado antes de ver e o jogo testa a sua fórmula com outros números, com pistas em três degraus e a Hazel reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/testes-de-sanidade">Jogar “Testes de sanidade”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Sanity checks in a spreadsheet: formulas that check the sheet by themselves (free lesson)</summary>
+      <div>
+        <p>Learn to write sanity checks in Excel, such as checking the total matches the sum of the parts and percentages add up to 100%. Free lesson with exercises.</p>
+        <p>A good auditor doesn&#x27;t check everything by hand every time: they leave <strong>checks</strong> in the spreadsheet that shout when something goes wrong. The simplest: does the typed total match the sum of the parts? <strong>=B6=SUM(B2:B5)</strong> answers TRUE or FALSE.</p>
+        <p>Other checks that catch a lot: do the percentages add up to <strong>100%</strong>? Did any value go <strong>negative</strong> where it can&#x27;t (=MIN(B2:B5)&gt;=0)? Does the row count match the source file&#x27;s? Keep the checks in a visible area, with a label saying what each one checks.</p>
+        <p class="regra">Sanity check = a formula testing a rule that always holds (=B6=SUM(...), shares = 100%, nothing negative). With cents, use a tolerance: =ABS(diff)&lt;0.01.</p>
+        <p><a href="../../?lang=en#/licao/testes-de-sanidade">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Squirrel.sheet</h2>
+      <ol>
+        <li><a href="../o-que-e-celula-excel/">Mundo 01 · O que é célula no Excel</a></li>
+        <li><a href="../tipos-de-dados-excel/">Mundo 01 · Tipos de dados no Excel</a></li>
+        <li><a href="../como-fazer-formula-excel/">Mundo 01 · Como fazer fórmula no Excel</a></li>
+        <li><a href="../formula-que-atualiza-sozinha-excel/">Mundo 01 · Fórmula que atualiza sozinha</a></li>
+        <li><a href="../referencia-relativa-excel/">Mundo 02 · Referência relativa no Excel</a></li>
+        <li><a href="../referencia-absoluta-excel-cifrao/">Mundo 02 · Referência absoluta no Excel</a></li>
+        <li><a href="../referencia-mista-excel/">Mundo 02 · Referência mista no Excel</a></li>
+        <li><a href="../intervalo-de-celulas-excel/">Mundo 02 · Intervalo de células no Excel</a></li>
+        <li><a href="../ordem-das-operacoes-excel/">Mundo 03 · Ordem das operações no Excel</a></li>
+        <li><a href="../funcao-soma-e-media-excel/">Mundo 03 · Função SOMA e MÉDIA no Excel</a></li>
+        <li><a href="../maximo-minimo-cont-num-excel/">Mundo 03 · MÁXIMO, MÍNIMO, CONT.NÚM e CONT.VALORES no Excel (grátis)</a></li>
+        <li><a href="../porcentagem-no-excel/">Mundo 03 · Como calcular porcentagem no Excel e arredondar (aula grátis)</a></li>
+        <li><a href="../operadores-de-comparacao-excel/">Mundo 04 · Comparações no Excel</a></li>
+        <li><a href="../funcao-se-excel/">Mundo 04 · Função SE no Excel</a></li>
+        <li><a href="../funcao-e-ou-excel/">Mundo 04 · Funções E e OU no Excel com SE</a></li>
+        <li><a href="../erros-excel-div0-nome-ref-seerro/">Mundo 04 · Erros do Excel</a></li>
+        <li><a href="../concatenar-excel-e-comercial/">Mundo 05 · Como juntar textos no Excel com &amp; e CONCAT (aula grátis)</a></li>
+        <li><a href="../esquerda-direita-ext-texto-excel/">Mundo 05 · ESQUERDA, DIREITA e EXT.TEXTO no Excel</a></li>
+        <li><a href="../calcular-dias-entre-datas-excel/">Mundo 05 · Como calcular dias entre duas datas no Excel (aula grátis)</a></li>
+        <li><a href="../dias-uteis-excel-diatrabalho/">Mundo 05 · Dias úteis no Excel</a></li>
+        <li><a href="../cont-se-excel/">Mundo 06 · CONT.SE no Excel</a></li>
+        <li><a href="../somase-excel/">Mundo 06 · SOMASE no Excel</a></li>
+        <li><a href="../somases-cont-ses-excel/">Mundo 06 · SOMASES e CONT.SES no Excel</a></li>
+        <li><a href="../criterios-curingas-excel-cont-se/">Mundo 06 · Critérios no CONT.SE e SOMASE</a></li>
+        <li><a href="../procx-excel/">Mundo 07 · PROCX no Excel</a></li>
+        <li><a href="../procv-excel-falso/">Mundo 07 · PROCV no Excel</a></li>
+        <li><a href="../erro-nd-procx-excel/">Mundo 07 · Erro #N/D no PROCX e no PROCV</a></li>
+        <li><a href="../indice-corresp-excel/">Mundo 07 · ÍNDICE e CORRESP no Excel</a></li>
+        <li><a href="../matriz-dinamica-excel/">Mundo 08 · Matrizes dinâmicas no Excel</a></li>
+        <li><a href="../unico-classificar-excel/">Mundo 08 · ÚNICO e CLASSIFICAR no Excel</a></li>
+        <li><a href="../funcao-filtro-excel/">Mundo 08 · Função FILTRO no Excel</a></li>
+        <li><a href="../erro-despejar-spill-excel/">Mundo 08 · Erro #DESPEJAR! (#SPILL!) no Excel</a></li>
+        <li><a href="../arrumar-excel-tirar-espacos/">Mundo 09 · Como tirar espaços extras no Excel com ARRUMAR (aula grátis)</a></li>
+        <li><a href="../encontrar-duplicados-excel/">Mundo 09 · Como encontrar e remover duplicados no Excel com fórmula (aula grátis)</a></li>
+        <li><a href="../numero-como-texto-excel-valor/">Mundo 09 · Número armazenado como texto no Excel</a></li>
+        <li><a href="../validacao-de-dados-lista-suspensa-excel/">Mundo 09 · Validação de dados e lista suspensa no Excel</a></li>
+        <li><a href="../o-que-e-tabela-dinamica-excel/">Mundo 10 · O que é tabela dinâmica no Excel e como fazer a primeira (aula grátis)</a></li>
+        <li><a href="../tabela-dinamica-linhas-colunas-valores/">Mundo 10 · Tabela dinâmica</a></li>
+        <li><a href="../tabela-dinamica-agrupar-por-mes-filtro/">Mundo 10 · Tabela dinâmica</a></li>
+        <li><a href="../atualizar-tabela-dinamica-excel/">Mundo 10 · Por que a tabela dinâmica não atualiza sozinha e como atualizar (aula grátis)</a></li>
+        <li><a href="../qual-grafico-usar-excel/">Mundo 11 · Qual gráfico usar no Excel</a></li>
+        <li><a href="../grafico-de-linhas-e-dispersao-excel/">Mundo 11 · Gráfico de linhas e de dispersão no Excel</a></li>
+        <li><a href="../grafico-eixo-comeca-no-zero/">Mundo 11 · Gráfico enganoso</a></li>
+        <li><a href="../painel-dashboard-excel-texto-alternativo/">Mundo 11 · Painel (dashboard) simples no Excel e texto alternativo do gráfico (aula grátis)</a></li>
+        <li><a href="../importar-csv-excel-power-query/">Mundo 12 · Como importar CSV no Excel sem estragar números e datas (Power Query, aula grátis)</a></li>
+        <li><a href="../dividir-coluna-power-query-excel/">Mundo 12 · Dividir coluna por delimitador e mudar o tipo de dados no Power Query (aula grátis)</a></li>
+        <li><a href="../mesclar-acrescentar-consultas-power-query/">Mundo 12 · Mesclar e acrescentar consultas no Power Query</a></li>
+        <li><a href="../atualizar-consulta-power-query/">Mundo 12 · Atualizar consulta do Power Query</a></li>
+        <li><a href="../rastrear-precedentes-excel/">Mundo 13 · Rastrear precedentes e dependentes no Excel</a></li>
+        <li><a href="../avaliar-formula-excel-passo-a-passo/">Mundo 13 · Avaliar Fórmula no Excel</a></li>
+        <li aria-current="page"><span>Mundo 13 · Testes de sanidade na planilha</span></li>
+        <li><a href="../premissas-planilha-orcamento-excel/">Mundo 13 · Premissas na planilha</a></li>
+        <li><a href="../gravar-macro-excel-vba/">Mundo 14 · Como gravar uma macro no Excel e ler o código VBA gerado (aula grátis)</a></li>
+        <li><a href="../office-scripts-excel-revisar-codigo/">Mundo 14 · Office Scripts no Excel</a></li>
+        <li><a href="../formula-excel-com-ia-como-conferir/">Mundo 14 · Fórmula do Excel sugerida por IA</a></li>
+        <li><a href="../quando-automatizar-planilha-excel/">Mundo 14 · Quando vale a pena automatizar uma planilha (e quando não vale)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Squirrel.sheet faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

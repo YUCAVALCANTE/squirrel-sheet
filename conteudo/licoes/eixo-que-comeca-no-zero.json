@@ -1,0 +1,300 @@
+{
+ "id": "eixo-que-comeca-no-zero",
+ "mundo": "11",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "tamia",
+ "titulo": {
+  "pt": "Eixo que começa no zero",
+  "en": "An axis that starts at zero"
+ },
+ "seo": {
+  "slug": "grafico-eixo-comeca-no-zero",
+  "titulo": {
+   "pt": "Gráfico enganoso: por que o eixo das colunas começa no zero (aula grátis)",
+   "en": "Misleading charts: why the column axis starts at zero (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a reconhecer um gráfico de colunas que exagera diferenças porque o eixo não começa no zero, e quando o gráfico de linhas pode cortar o eixo. Aula grátis de Excel.",
+   "en": "Learn to spot a column chart that exaggerates differences because the axis doesn't start at zero, and when a line chart can cut the axis. Free Excel lesson."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Olha que diferença enorme entre as lojas! A loja C vende o triplo da A!",
+    "en": "Look at the huge difference between the shops! Shop C sells triple what A does!"
+   },
+   "quem": "tamia",
+   "bancada": {
+    "tipo": "grafico",
+    "categorias": [
+     {
+      "pt": "Loja A",
+      "en": "Shop A"
+     },
+     {
+      "pt": "Loja B",
+      "en": "Shop B"
+     },
+     {
+      "pt": "Loja C",
+      "en": "Shop C"
+     }
+    ],
+    "series": [
+     {
+      "nome": {
+       "pt": "Vendas (R$)",
+       "en": "Sales ($)"
+      },
+      "valores": [
+       100,
+       102,
+       104
+      ]
+     }
+    ],
+    "eixos": {
+     "x": {
+      "pt": "Loja",
+      "en": "Shop"
+     }
+    },
+    "titulo": {
+     "pt": "Vendas por loja",
+     "en": "Sales by shop"
+    },
+    "inicial": {
+     "tipo": "colunas",
+     "zero": false
+    },
+    "fixo": true
+   }
+  },
+  {
+   "texto": {
+    "pt": "Leia os números: 100, 102 e 104. A diferença é de 4%. O gráfico engana porque o eixo começa em 99: a coluna da A quase some. Na coluna, o **tamanho** é a mensagem, então o eixo precisa começar no **zero**. O Excel às vezes corta o eixo sozinho: confira em Formatar Eixo › Mínimo.",
+    "en": "Read the numbers: 100, 102 and 104. The difference is 4%. The chart misleads because the axis starts at 99: column A almost vanishes. In a column chart, **size** is the message, so the axis must start at **zero**. Excel sometimes cuts the axis by itself: check Format Axis › Minimum."
+   },
+   "titulo": {
+    "pt": "Coluna: o tamanho é a mensagem",
+    "en": "Column: size is the message"
+   },
+   "quem": "hazel",
+   "termo": {
+    "termo": {
+     "pt": "Eixo truncado",
+     "en": "Truncated axis"
+    },
+    "def": {
+     "pt": "Eixo que não começa no zero; numa coluna, faz diferenças pequenas parecerem enormes.",
+     "en": "An axis that doesn't start at zero; in a column chart, it makes small differences look huge."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "No gráfico de **linhas**, a mensagem é a **variação**, não o tamanho. Aí pode começar o eixo perto dos dados, para a subida aparecer, desde que os números do eixo estejam à vista.",
+    "en": "In a **line** chart, the message is the **change**, not the size. There you can start the axis near the data, so the rise shows, as long as the axis numbers are visible."
+   },
+   "titulo": {
+    "pt": "Linhas podem aproximar",
+    "en": "Lines can zoom in"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Conserte o gráfico da Tâmia para que ele não exagere a diferença entre as lojas.",
+    "en": "Fix Tâmia's chart so it doesn't exaggerate the difference between the shops."
+   },
+   "bancada": {
+    "tipo": "grafico",
+    "categorias": [
+     {
+      "pt": "Loja A",
+      "en": "Shop A"
+     },
+     {
+      "pt": "Loja B",
+      "en": "Shop B"
+     },
+     {
+      "pt": "Loja C",
+      "en": "Shop C"
+     }
+    ],
+    "series": [
+     {
+      "nome": {
+       "pt": "Vendas (R$)",
+       "en": "Sales ($)"
+      },
+      "valores": [
+       100,
+       102,
+       104
+      ]
+     }
+    ],
+    "meta": {
+     "tipo": "colunas",
+     "zero": true
+    },
+    "eixos": {
+     "x": {
+      "pt": "Loja",
+      "en": "Shop"
+     }
+    },
+    "titulo": {
+     "pt": "Vendas por loja",
+     "en": "Sales by shop"
+    },
+    "inicial": {
+     "tipo": "colunas",
+     "zero": false
+    },
+    "tipos": [
+     "colunas",
+     "linhas"
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O tipo está certo: é comparação entre lojas.",
+     "en": "The type is right: it's a comparison between shops."
+    },
+    {
+     "pt": "O problema está onde o eixo começa.",
+     "en": "The problem is where the axis starts."
+    },
+    {
+     "pt": "Exemplo resolvido: **Colunas** com **O eixo começa no zero** marcado.",
+     "en": "Worked example: **Columns** with **The axis starts at zero** ticked."
+    }
+   ],
+   "explicacao": {
+    "pt": "Com o eixo no zero, as três colunas ficam quase iguais, que é a verdade.",
+    "en": "With the axis at zero, the three columns look almost the same, which is the truth."
+   },
+   "id": "eixo-que-comeca-no-zero.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Em porcentagem, quanto a loja C (104) vende **a mais** que a loja A (100)?",
+    "en": "As a percentage, how much **more** does shop C (104) sell than shop A (100)?"
+   },
+   "valor": 4,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 300,
+     "fb": {
+      "pt": "Isso é o que o gráfico cortado parece dizer; os números dizem 4%.",
+      "en": "That's what the cut chart seems to say; the numbers say 4%."
+     }
+    },
+    {
+     "valor": 0.04,
+     "fb": {
+      "pt": "Escreva em porcentagem: 4.",
+      "en": "Write it as a percentage: 4."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Diferença dividida pelo valor de base.",
+     "en": "Difference divided by the base value."
+    },
+    {
+     "pt": "(104 − 100) ÷ 100.",
+     "en": "(104 − 100) ÷ 100."
+    },
+    {
+     "pt": "Exemplo resolvido: 4 ÷ 100 = **4%**.",
+     "en": "Worked example: 4 ÷ 100 = **4%**."
+    }
+   ],
+   "explicacao": {
+    "pt": "4% a mais, não o triplo. O gráfico cortado contava outra história.",
+    "en": "4% more, not triple. The cut chart told a different story."
+   },
+   "unidade": {
+    "pt": "%",
+    "en": "%"
+   },
+   "id": "eixo-que-comeca-no-zero.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Num gráfico de **linhas** da temperatura da semana (entre 18 °C e 24 °C), o eixo pode começar em 15 °C?",
+    "en": "In a **line** chart of the week's temperature (between 18 °C and 24 °C), can the axis start at 15 °C?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Pode: na linha a mensagem é a variação, e os números do eixo ficam à vista",
+      "en": "Yes: in a line the message is the change, and the axis numbers stay visible"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: começar em zero deixaria a linha achatada, escondendo a variação que importa.",
+      "en": "Right: starting at zero would flatten the line, hiding the change that matters."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não: todo eixo tem que começar no zero",
+      "en": "No: every axis has to start at zero"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Essa regra vale para colunas e barras, onde o comprimento é a mensagem.",
+      "en": "That rule is for columns and bars, where length is the message."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Só se tirar os números do eixo",
+      "en": "Only if you remove the axis numbers"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pelo contrário: os números precisam aparecer para ninguém se enganar.",
+      "en": "On the contrary: the numbers must show so nobody is misled."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual é a mensagem de uma linha?",
+     "en": "What is a line's message?"
+    },
+    {
+     "pt": "Colunas: tamanho. Linhas: …",
+     "en": "Columns: size. Lines: …"
+    },
+    {
+     "pt": "Exemplo resolvido: linhas mostram **variação**; pode aproximar com os números visíveis.",
+     "en": "Worked example: lines show **change**; you can zoom in with the numbers visible."
+    }
+   ],
+   "explicacao": {
+    "pt": "Colunas no zero; linhas podem aproximar.",
+    "en": "Columns at zero; lines can zoom in."
+   },
+   "id": "eixo-que-comeca-no-zero.3"
+  }
+ ],
+ "diario": {
+  "pt": "Coluna: o tamanho é a mensagem, eixo no zero. Linha: a variação é a mensagem, pode aproximar com os números à vista.",
+  "en": "Column: size is the message, axis at zero. Line: change is the message, you can zoom in with the numbers visible."
+ }
+}

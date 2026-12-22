@@ -1,0 +1,310 @@
+{
+ "id": "premissas-documentadas",
+ "mundo": "13",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "tamia",
+ "titulo": {
+  "pt": "Premissas documentadas",
+  "en": "Documented assumptions"
+ },
+ "seo": {
+  "slug": "premissas-planilha-orcamento-excel",
+  "titulo": {
+   "pt": "Premissas na planilha: tirar números de dentro das fórmulas e documentar a fonte (aula grátis)",
+   "en": "Assumptions in a spreadsheet: taking numbers out of formulas and documenting the source (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a separar as premissas de um orçamento no Excel em células com rótulo e fonte, para qualquer pessoa conferir e mudar sem mexer nas fórmulas. Aula grátis.",
+   "en": "Learn to separate a budget's assumptions in Excel into cells with a label and source, so anyone can check and change them without touching the formulas. Free lesson."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Na minha primeira versão eu escrevi **=B6*60*1,08**. Funcionava! Mas ninguém sabia o que era 60 nem 1,08, e quando a lista de convidados mudou, tive que caçar o 60 em vinte fórmulas.",
+    "en": "In my first version I wrote **=B6*60*1.08**. It worked! But nobody knew what 60 or 1.08 were, and when the guest list changed, I had to hunt for the 60 in twenty formulas."
+   },
+   "quem": "tamia"
+  },
+  {
+   "texto": {
+    "pt": "**Premissa** é tudo que você supõe: número de convidados, reajuste, câmbio. Cada uma vai numa célula própria, com **rótulo** e **fonte** (de onde veio, quando). As fórmulas apontam para lá, com $. Mudou a premissa, muda tudo, e quem audita vê de onde veio cada suposição.",
+    "en": "An **assumption** is anything you suppose: number of guests, price rise, exchange rate. Each goes in its own cell, with a **label** and **source** (where it came from, when). The formulas point there, with $. Change the assumption and everything changes, and the auditor sees where each supposition came from."
+   },
+   "titulo": {
+    "pt": "Uma célula, um rótulo, uma fonte",
+    "en": "One cell, one label, one source"
+   },
+   "quem": "hazel",
+   "termo": {
+    "termo": {
+     "pt": "Premissa",
+     "en": "Assumption"
+    },
+    "def": {
+     "pt": "Um valor suposto que a planilha usa (convidados, reajuste, câmbio), guardado em célula própria com rótulo e fonte.",
+     "en": "A supposed value the spreadsheet uses (guests, price rise, exchange rate), kept in its own cell with a label and source."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que há de errado em **=B6*60*1,08**?",
+    "en": "What's wrong with **=B6*60*1.08**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "As premissas (60 convidados e 8% de reajuste) estão escondidas dentro da fórmula",
+      "en": "The assumptions (60 guests and an 8% rise) are hidden inside the formula"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: ninguém vê, ninguém confere e, quando mudam, é preciso caçar em cada fórmula.",
+      "en": "Right: nobody sees them, nobody checks them and, when they change, you have to hunt in every formula."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A conta está errada",
+      "en": "The maths is wrong"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A conta até dá certo hoje; o problema é manter e auditar.",
+      "en": "The maths even works today; the problem is maintaining and auditing it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Falta um SE",
+      "en": "It's missing an IF"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não há decisão aqui: o problema são os números soltos.",
+      "en": "There's no decision here: the problem is the loose numbers."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que são 60 e 1,08?",
+     "en": "What are 60 and 1.08?"
+    },
+    {
+     "pt": "E se a lista de convidados mudar?",
+     "en": "And if the guest list changes?"
+    },
+    {
+     "pt": "Exemplo resolvido: **premissas escondidas** na fórmula.",
+     "en": "Worked example: **hidden assumptions** in the formula."
+    }
+   ],
+   "explicacao": {
+    "pt": "Número solto em fórmula é premissa sem nome.",
+    "en": "A loose number in a formula is an unnamed assumption."
+   },
+   "id": "premissas-documentadas.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Preencha o **Previsto** (C6:C8): custo por convidado × **convidados** × (1 + **reajuste**), apontando para as premissas no topo, sem digitar 60 nem 8%.",
+    "en": "Fill in the **Forecast** (C6:C8): cost per guest × **guests** × (1 + **price rise**), pointing to the assumptions at the top, without typing 60 or 8%."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 3,
+    "linhas": 8,
+    "celulas": {
+     "A1": {
+      "pt": "Premissa",
+      "en": "Assumption"
+     },
+     "B1": {
+      "pt": "Valor",
+      "en": "Value"
+     },
+     "C1": {
+      "pt": "Fonte",
+      "en": "Source"
+     },
+     "A2": {
+      "pt": "Convidados",
+      "en": "Guests"
+     },
+     "B2": 60,
+     "C2": {
+      "pt": "Lista da Tâmia, 02/09",
+      "en": "Tâmia's list, 09/02"
+     },
+     "A3": {
+      "pt": "Reajuste dos preços",
+      "en": "Price rise"
+     },
+     "B3": "8%",
+     "C3": {
+      "pt": "Feira do mês passado",
+      "en": "Last month's market"
+     },
+     "A5": {
+      "pt": "Item",
+      "en": "Item"
+     },
+     "B5": {
+      "pt": "Por convidado (ano passado)",
+      "en": "Per guest (last year)"
+     },
+     "C5": {
+      "pt": "Previsto",
+      "en": "Forecast"
+     },
+     "A6": {
+      "pt": "Comida",
+      "en": "Food"
+     },
+     "B6": 5,
+     "A7": {
+      "pt": "Bebida",
+      "en": "Drinks"
+     },
+     "B7": 2,
+     "A8": {
+      "pt": "Lembrancinha",
+      "en": "Party favour"
+     },
+     "B8": 1.5
+    },
+    "editaveis": [
+     "C6:C8"
+    ],
+    "solucao": {
+     "C6": "=B6*$B$2*(1+$B$3)"
+    },
+    "preencher": "C6:C8",
+    "variacoes": [
+     {
+      "B2": 80,
+      "B3": "10%"
+     }
+    ],
+    "exige": {
+     "semNumeros": true
+    },
+    "numerosOk": [
+     1
+    ],
+    "formatos": {
+     "B": "dec2",
+     "C": "moeda"
+    },
+    "chips": [
+     "$",
+     "(1+"
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Os convidados estão em B2 e o reajuste em B3: prenda os dois com $.",
+     "en": "Guests are in B2 and the price rise in B3: lock both with $."
+    },
+    {
+     "pt": "Custo por convidado na própria linha (B6).",
+     "en": "Cost per guest on its own row (B6)."
+    },
+    {
+     "pt": "Exemplo resolvido: C6 = **=B6*$B$2*(1+$B$3)** e copiar até C8.",
+     "en": "Worked example: C6 = **=B6*$B$2*(1+$B$3)** and copy down to C8."
+    }
+   ],
+   "explicacao": {
+    "pt": "Mude os convidados para 80 e tudo acompanha. A fonte de cada premissa está do lado.",
+    "en": "Change guests to 80 and everything follows. Each assumption's source sits alongside."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Qual vai ser o previsto da **comida**?",
+     "en": "What will the **food** forecast be?"
+    },
+    "opcoes": [
+     {
+      "pt": "R$ 300",
+      "en": "$300"
+     },
+     {
+      "pt": "R$ 324",
+      "en": "$324"
+     },
+     {
+      "pt": "R$ 5,40",
+      "en": "$5.40"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "5 × 60 × 1,08 = 324.",
+     "en": "5 × 60 × 1.08 = 324."
+    }
+   },
+   "id": "premissas-documentadas.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Se a lista subir para **80 convidados** (reajuste 8%), qual o previsto da **bebida**?",
+    "en": "If the list rises to **80 guests** (8% rise), what is the **drinks** forecast?"
+   },
+   "valor": 172.8,
+   "tol": 0.01,
+   "erros": [
+    {
+     "valor": 129.6,
+     "fb": {
+      "pt": "Esse é com 60 convidados.",
+      "en": "That's with 60 guests."
+     }
+    },
+    {
+     "valor": 160,
+     "fb": {
+      "pt": "Faltou o reajuste de 8%.",
+      "en": "The 8% rise is missing."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "2 por convidado.",
+     "en": "2 per guest."
+    },
+    {
+     "pt": "2 × 80 × 1,08.",
+     "en": "2 × 80 × 1.08."
+    },
+    {
+     "pt": "Exemplo resolvido: 2 × 80 × 1,08 = **172,8**.",
+     "en": "Worked example: 2 × 80 × 1.08 = **172.8**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Com premissas em células, a pergunta \"e se?\" se responde mudando uma célula.",
+    "en": "With assumptions in cells, the \"what if?\" question is answered by changing one cell."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "id": "premissas-documentadas.3"
+  }
+ ],
+ "diario": {
+  "pt": "Premissa em célula própria, com rótulo e fonte; fórmulas apontam para ela com $. Nada de número solto na fórmula.",
+  "en": "Assumption in its own cell, with a label and source; formulas point to it with $. No loose numbers in the formula."
+ }
+}
