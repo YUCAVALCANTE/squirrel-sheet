@@ -1,0 +1,702 @@
+{
+ "id": "cont-se",
+ "mundo": "06",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "CONT.SE: contar com condição",
+  "en": "COUNTIF: counting with a condition"
+ },
+ "seo": {
+  "slug": "cont-se-excel",
+  "titulo": {
+   "pt": "CONT.SE no Excel: como contar com condição (aula grátis)",
+   "en": "COUNTIF in Excel: how to count with a condition (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a usar CONT.SE para contar quantas vezes um item aparece numa lista do Excel, com exercícios grátis numa planilha de verdade.",
+   "en": "Learn to use COUNTIF to count how many times an item appears in an Excel list, with free exercises in a real spreadsheet."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Este é o livro de vendas do primeiro trimestre. Pergunta simples: quantas vendas foram de **Sementes**? Contar com o dedo funciona com 9 linhas. Com 900, não.",
+    "en": "This is the sales book for the first quarter. Simple question: how many sales were **Seeds**? Counting with your finger works with 9 rows. With 900, it doesn't."
+   },
+   "quem": "hazel",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 10,
+    "celulas": {
+     "A1": {
+      "pt": "Mês",
+      "en": "Month"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "D1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "A2": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D2": 120,
+     "A3": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B3": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C3": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D3": 45,
+     "A4": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B4": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C4": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "D4": 80,
+     "A5": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "D5": 60,
+     "A6": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C6": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D6": 150,
+     "A7": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B7": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C7": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D7": 30,
+     "A8": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D8": 90,
+     "A9": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B9": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C9": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D9": 75,
+     "A10": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B10": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C10": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D10": 40
+    },
+    "modo": "ver",
+    "formatos": {
+     "D": "moeda"
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "**CONT.SE(intervalo; critério)** conta as células do intervalo que obedecem ao critério. **=CONT.SE(B2:B10;\"Sementes\")** olha a coluna de categorias e conta as que dizem Sementes: **4**.",
+    "en": "**COUNTIF(range, criterion)** counts the cells in the range that meet the criterion. **=COUNTIF(B2:B10,\"Seeds\")** looks at the category column and counts those that say Seeds: **4**."
+   },
+   "titulo": {
+    "pt": "Contar só o que interessa",
+    "en": "Count only what matters"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Critério",
+     "en": "Criterion"
+    },
+    "def": {
+     "pt": "A regra que decide se uma célula entra na conta: um texto, um número ou uma comparação como \">100\".",
+     "en": "The rule that decides whether a cell counts: a text, a number or a comparison such as \">100\"."
+    }
+   },
+   "formula": "=CONT.SE(B2:B10;\"Sementes\")"
+  },
+  {
+   "texto": {
+    "pt": "Melhor ainda: em vez de escrever \"Sementes\" dentro da fórmula, aponte para uma célula que tem o nome. **=CONT.SE($B$2:$B$10;F2)** pode ser copiada para baixo e conta cada categoria da lista. O intervalo fica preso com $; o critério anda.",
+    "en": "Even better: instead of writing \"Seeds\" inside the formula, point to a cell that holds the name. **=COUNTIF($B$2:$B$10,F2)** can be copied down and counts each category in the list. The range is locked with $; the criterion moves."
+   },
+   "titulo": {
+    "pt": "Critério numa célula",
+    "en": "The criterion in a cell"
+   },
+   "quem": "hazel",
+   "formula": "=CONT.SE($B$2:$B$10;F2)"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "No livro de vendas, quanto dá **=CONT.SE(B2:B10;\"Frutas\")**?",
+    "en": "In the sales book, what does **=COUNTIF(B2:B10,\"Fruit\")** give?"
+   },
+   "valor": 3,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 180,
+     "fb": {
+      "pt": "180 é a soma dos valores das frutas. CONT.SE conta linhas.",
+      "en": "180 is the sum of the fruit amounts. COUNTIF counts rows."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Olhe só a coluna B, de categorias.",
+     "en": "Look only at column B, the categories."
+    },
+    {
+     "pt": "Conte as linhas que dizem Frutas.",
+     "en": "Count the rows that say Fruit."
+    },
+    {
+     "pt": "Exemplo resolvido: Amoras (jan), Maçãs (fev), Amoras (mar) → **3**.",
+     "en": "Worked example: Blackberries (Jan), Apples (Feb), Blackberries (Mar) → **3**."
+    }
+   ],
+   "explicacao": {
+    "pt": "CONT.SE devolve quantas células batem, não a soma delas.",
+    "en": "COUNTIF returns how many cells match, not their sum."
+   },
+   "ver": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 10,
+    "celulas": {
+     "A1": {
+      "pt": "Mês",
+      "en": "Month"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "D1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "A2": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D2": 120,
+     "A3": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B3": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C3": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D3": 45,
+     "A4": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B4": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C4": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "D4": 80,
+     "A5": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "D5": 60,
+     "A6": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C6": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D6": 150,
+     "A7": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B7": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C7": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D7": 30,
+     "A8": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D8": 90,
+     "A9": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B9": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C9": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D9": 75,
+     "A10": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B10": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C10": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D10": 40
+    },
+    "modo": "ver",
+    "formatos": {
+     "D": "moeda"
+    }
+   },
+   "id": "cont-se.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **G2**, quantas vendas teve a categoria de **F2**. Prenda o intervalo e copie até **G4**.",
+    "en": "In **G2**, how many sales the category in **F2** had. Lock the range and copy down to **G4**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 7,
+    "linhas": 10,
+    "celulas": {
+     "A1": {
+      "pt": "Mês",
+      "en": "Month"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "D1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "A2": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D2": 120,
+     "A3": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B3": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C3": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D3": 45,
+     "A4": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B4": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C4": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "D4": 80,
+     "A5": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "D5": 60,
+     "A6": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C6": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D6": 150,
+     "A7": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B7": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C7": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D7": 30,
+     "A8": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D8": 90,
+     "A9": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B9": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C9": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D9": 75,
+     "A10": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B10": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C10": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D10": 40,
+     "F1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "F2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "F3": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "F4": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "G1": {
+      "pt": "Vendas",
+      "en": "Sales"
+     }
+    },
+    "editaveis": [
+     "G2:G4"
+    ],
+    "solucao": {
+     "G2": "=CONT.SE($B$2:$B$10;F2)"
+    },
+    "preencher": "G2:G4",
+    "variacoes": [
+     {
+      "B3": {
+       "pt": "Sementes",
+       "en": "Seeds"
+      }
+     }
+    ],
+    "formatos": {
+     "D": "moeda"
+    },
+    "chips": [
+     "CONT.SE(",
+     "$"
+    ],
+    "exige": {
+     "funcao": "COUNTIF"
+    },
+    "erros": [
+     {
+      "formula": "=CONT.SE(B2:B10;F2)",
+      "fb": {
+       "pt": "A primeira está certa, mas ao copiar o intervalo desceu (B3:B11). Prenda com $B$2:$B$10.",
+       "en": "The first one is right, but when copied the range moved down (B3:B11). Lock it with $B$2:$B$10."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Intervalo: as categorias, B2:B10. Critério: a categoria de F2.",
+     "en": "Range: the categories, B2:B10. Criterion: the category in F2."
+    },
+    {
+     "pt": "O intervalo é o mesmo para todas as linhas: prenda com $.",
+     "en": "The range is the same for every row: lock it with $."
+    },
+    {
+     "pt": "Exemplo resolvido: G2 = **=CONT.SE($B$2:$B$10;F2)**, copiada até G4.",
+     "en": "Worked example: G2 = **=COUNTIF($B$2:$B$10,F2)**, copied down to G4."
+    }
+   ],
+   "explicacao": {
+    "pt": "4 + 3 + 2 = 9: todas as vendas foram contadas uma vez. Testei trocando a categoria de uma venda.",
+    "en": "4 + 3 + 2 = 9: every sale was counted once. I tested it by changing one sale's category."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Se a fórmula de G2 for copiada **sem** $, o que G4 vai usar como intervalo?",
+     "en": "If G2's formula is copied **without** $, what range will G4 use?"
+    },
+    "opcoes": [
+     {
+      "pt": "B2:B10",
+      "en": "B2:B10"
+     },
+     {
+      "pt": "B4:B12",
+      "en": "B4:B12"
+     },
+     {
+      "pt": "F4:F12",
+      "en": "F4:F12"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Sem $, o intervalo desce duas linhas junto com a fórmula e perde as primeiras vendas.",
+     "en": "Without $, the range moves down two rows with the formula and loses the first sales."
+    }
+   },
+   "id": "cont-se.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Para que serve **=CONT.SE(C2:C10;C2)>1** ao lado de cada linha?",
+    "en": "What is **=COUNTIF(C2:C10,C2)>1** next to each row for?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Marcar com VERDADEIRO os produtos que aparecem mais de uma vez",
+      "en": "Mark with TRUE the products that appear more than once"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: conta quantas vezes o produto da linha aparece; mais de 1 é repetido.",
+      "en": "Right: it counts how many times the row's product appears; more than 1 means repeated."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Somar o valor do produto",
+      "en": "Add up the product's amount"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "CONT.SE conta; para somar seria SOMASE.",
+      "en": "COUNTIF counts; summing would be SUMIF."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Contar quantas vendas passam de 1 real",
+      "en": "Count how many sales are above 1"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O critério é o nome do produto em C2, não um valor.",
+      "en": "The criterion is the product name in C2, not an amount."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O critério é a própria célula C2.",
+     "en": "The criterion is cell C2 itself."
+    },
+    {
+     "pt": "CONT.SE devolve quantas vezes aparece; >1 compara.",
+     "en": "COUNTIF returns how many times it appears; >1 compares."
+    },
+    {
+     "pt": "Exemplo resolvido: Nozes aparece 3 vezes → 3>1 → **VERDADEIRO**: é repetido.",
+     "en": "Worked example: Walnuts appears 3 times → 3>1 → **TRUE**: it's repeated."
+    }
+   ],
+   "explicacao": {
+    "pt": "CONT.SE com a própria célula é o detector de repetidos mais usado.",
+    "en": "COUNTIF with the cell itself is the most common duplicate detector."
+   },
+   "id": "cont-se.3"
+  }
+ ],
+ "diario": {
+  "pt": "CONT.SE(intervalo; critério) conta as células que batem. Critério numa célula + intervalo preso com $ = uma fórmula para a lista toda.",
+  "en": "COUNTIF(range, criterion) counts the matching cells. Criterion in a cell + range locked with $ = one formula for the whole list."
+ }
+}

@@ -1,0 +1,459 @@
+{
+ "id": "quando-nao-encontra",
+ "mundo": "07",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Quando não encontra: #N/D",
+  "en": "When nothing is found: #N/A"
+ },
+ "seo": {
+  "slug": "erro-nd-procx-excel",
+  "titulo": {
+   "pt": "Erro #N/D no PROCX e no PROCV: o que significa e como tratar (aula grátis)",
+   "en": "#N/A error in XLOOKUP and VLOOKUP: what it means and how to handle it (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda o erro #N/D, encontre códigos que faltam no cadastro e trate a busca sem esconder problemas, com PROCX e o argumento se não encontrado.",
+   "en": "Understand the #N/A error, find codes missing from the register and handle the lookup without hiding problems, with XLOOKUP's if-not-found argument."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Duas vendas vieram com códigos que **não existem** no cadastro: X99 e Z12. O PROCX procura, não acha e mostra **#N/D** (não disponível). Não é defeito da fórmula: é uma pista de que os dados não batem.",
+    "en": "Two sales came with codes that **don't exist** in the register: X99 and Z12. XLOOKUP searches, finds nothing and shows **#N/A** (not available). It's not a fault in the formula: it's a clue that the data doesn't match."
+   },
+   "quem": "hazel",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 9,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "B1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "C1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "D1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "A2": "N01",
+     "B2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "C2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D2": 3,
+     "A3": "A02",
+     "B3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "C3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D3": 2,
+     "A4": "M03",
+     "B4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "C4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "D4": 4,
+     "A5": "C04",
+     "B5": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "C5": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "D5": 1,
+     "A6": "P05",
+     "B6": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "C6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D6": 5,
+     "F1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "G1": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "H1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "I1": {
+      "pt": "Receita",
+      "en": "Revenue"
+     },
+     "F2": "A02",
+     "G2": 10,
+     "F3": "X99",
+     "G3": 3,
+     "F4": "N01",
+     "G4": 4,
+     "F5": "Z12",
+     "G5": 2,
+     "F6": "M03",
+     "G6": 5,
+     "H2": "=PROCX(F2;$A$2:$A$6;$D$2:$D$6)",
+     "H3": "=PROCX(F3;$A$2:$A$6;$D$2:$D$6)",
+     "H4": "=PROCX(F4;$A$2:$A$6;$D$2:$D$6)",
+     "H5": "=PROCX(F5;$A$2:$A$6;$D$2:$D$6)",
+     "H6": "=PROCX(F6;$A$2:$A$6;$D$2:$D$6)"
+    },
+    "modo": "ver",
+    "destaque": [
+     "H3",
+     "H5"
+    ],
+    "formatos": {
+     "D": "moeda",
+     "H": "moeda"
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "A Tâmia quis sumir com o erro: **=SEERRO(PROCX(…);0)**. A receita das vendas X99 e Z12 virou zero e ninguém percebeu que faltava cadastro. Esconder o erro trocou um aviso por um número errado.",
+    "en": "Tâmia wanted the error gone: **=IFERROR(XLOOKUP(…),0)**. The revenue for X99 and Z12 became zero and nobody noticed the register was missing them. Hiding the error swapped a warning for a wrong number."
+   },
+   "titulo": {
+    "pt": "Zero não é \"não sei\"",
+    "en": "Zero isn't \"I don't know\""
+   },
+   "quem": "tamia"
+  },
+  {
+   "texto": {
+    "pt": "O PROCX tem um 4º argumento só para isso: **se não encontrado**. **=PROCX(F2;$A$2:$A$6;$D$2:$D$6;\"Sem cadastro\")** deixa o problema visível, com uma palavra clara. E para listar os ausentes: **=CONT.SE($A$2:$A$6;F2)=0** dá VERDADEIRO para quem falta.",
+    "en": "XLOOKUP has a 4th argument just for this: **if not found**. **=XLOOKUP(F2,$A$2:$A$6,$D$2:$D$6,\"Not registered\")** keeps the problem visible, with a clear word. And to list the missing ones: **=COUNTIF($A$2:$A$6,F2)=0** gives TRUE for those missing."
+   },
+   "titulo": {
+    "pt": "Avisar com clareza",
+    "en": "Warn clearly"
+   },
+   "formula": "=PROCX(F2;$A$2:$A$6;$D$2:$D$6;\"Sem cadastro\")"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O PROCX mostra **#N/D** para a venda do código **X99**. O que isso quer dizer?",
+    "en": "XLOOKUP shows **#N/A** for the sale with code **X99**. What does that mean?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O código X99 não está na coluna onde a fórmula procurou",
+      "en": "Code X99 isn't in the column where the formula searched"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: ou falta cadastro, ou o código foi digitado diferente, ou a busca está no intervalo errado.",
+      "en": "Right: either it's missing from the register, or the code was typed differently, or the search is in the wrong range."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A venda tem quantidade zero",
+      "en": "The sale has zero quantity"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A quantidade não entra na busca.",
+      "en": "The quantity isn't part of the lookup."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A fórmula está com erro de digitação no nome PROCX",
+      "en": "The formula has a typo in the name XLOOKUP"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nome errado daria #NOME?, não #N/D.",
+      "en": "A wrong name would give #NAME?, not #N/A."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "#N/D = não disponível.",
+     "en": "#N/A = not available."
+    },
+    {
+     "pt": "Procure X99 na coluna A do cadastro.",
+     "en": "Look for X99 in column A of the register."
+    },
+    {
+     "pt": "Exemplo resolvido: X99 não aparece em A2:A6, então a busca **não encontrou**.",
+     "en": "Worked example: X99 doesn't appear in A2:A6, so the lookup **found nothing**."
+    }
+   ],
+   "explicacao": {
+    "pt": "#N/D é a busca dizendo: procurei e não achei.",
+    "en": "#N/A is the lookup saying: I looked and didn't find it."
+   },
+   "id": "quando-nao-encontra.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **H2**, o preço buscado no cadastro, mostrando **Sem cadastro** quando o código não existir. Copie até **H6**. Em **I2**, VERDADEIRO se o código de F2 **falta** no cadastro (use CONT.SE), copiada até **I6**.",
+    "en": "In **H2**, the price looked up in the register, showing **Not registered** when the code doesn't exist. Copy down to **H6**. In **I2**, TRUE if F2's code is **missing** from the register (use COUNTIF), copied down to **I6**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 9,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "B1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "C1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "D1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "A2": "N01",
+     "B2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "C2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D2": 3,
+     "A3": "A02",
+     "B3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "C3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D3": 2,
+     "A4": "M03",
+     "B4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "C4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "D4": 4,
+     "A5": "C04",
+     "B5": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "C5": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "D5": 1,
+     "A6": "P05",
+     "B6": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "C6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D6": 5,
+     "F1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "G1": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "H1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "I1": {
+      "pt": "Falta?",
+      "en": "Missing?"
+     },
+     "F2": "A02",
+     "G2": 10,
+     "F3": "X99",
+     "G3": 3,
+     "F4": "N01",
+     "G4": 4,
+     "F5": "Z12",
+     "G5": 2,
+     "F6": "M03",
+     "G6": 5
+    },
+    "editaveis": [
+     "H2:H6",
+     "I2:I6"
+    ],
+    "solucao": {
+     "H2": {
+      "pt": "=PROCX(F2;$A$2:$A$6;$D$2:$D$6;\"Sem cadastro\")",
+      "en": "=PROCX(F2;$A$2:$A$6;$D$2:$D$6;\"Not registered\")"
+     },
+     "I2": "=CONT.SE($A$2:$A$6;F2)=0"
+    },
+    "preencher": [
+     "H2:H6",
+     "I2:I6"
+    ],
+    "variacoes": [
+     {
+      "F4": "Q77"
+     }
+    ],
+    "formatos": {
+     "D": "moeda",
+     "H": "moeda"
+    },
+    "chips": [
+     "PROCX(",
+     "CONT.SE(",
+     "\"",
+     "$"
+    ],
+    "erros": [
+     {
+      "formula": "=SEERRO(PROCX(F2;$A$2:$A$6;$D$2:$D$6);0)",
+      "fb": {
+       "pt": "O zero esconde o problema: parece um produto de graça. Use o 4º argumento do PROCX com o texto Sem cadastro.",
+       "en": "The zero hides the problem: it looks like a free product. Use XLOOKUP's 4th argument with the text Not registered."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "O 4º argumento do PROCX é o que mostrar quando não encontra.",
+     "en": "XLOOKUP's 4th argument is what to show when nothing is found."
+    },
+    {
+     "pt": "Para a coluna I: quantas vezes o código aparece no cadastro? Zero quer dizer que falta.",
+     "en": "For column I: how many times does the code appear in the register? Zero means it's missing."
+    },
+    {
+     "pt": "Exemplo resolvido: H2 = **=PROCX(F2;$A$2:$A$6;$D$2:$D$6;\"Sem cadastro\")**; I2 = **=CONT.SE($A$2:$A$6;F2)=0**; as duas copiadas até a linha 6.",
+     "en": "Worked example: H2 = **=XLOOKUP(F2,$A$2:$A$6,$D$2:$D$6,\"Not registered\")**; I2 = **=COUNTIF($A$2:$A$6,F2)=0**; both copied down to row 6."
+    }
+   ],
+   "explicacao": {
+    "pt": "Agora a planilha aponta quais códigos cadastrar, em vez de esconder. Testei com um código novo inventado.",
+    "en": "Now the spreadsheet points out which codes to register, instead of hiding them. I tested it with a new made-up code."
+   },
+   "id": "quando-nao-encontra.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Quando faz sentido usar **SEERRO** numa busca?",
+    "en": "When does it make sense to use **IFERROR** on a lookup?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Quando você sabe que a ausência é normal e o valor alternativo é verdadeiro (ex.: sem desconto cadastrado = desconto 0)",
+      "en": "When you know absence is normal and the fallback value is true (e.g. no discount registered = 0 discount)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: esconder só o erro que você entende e cujo substituto é correto.",
+      "en": "Right: hide only the error you understand and whose replacement is correct."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sempre, para a planilha ficar limpa",
+      "en": "Always, to keep the spreadsheet tidy"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Limpa e errada: o erro some e o problema fica.",
+      "en": "Tidy and wrong: the error vanishes and the problem stays."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nunca",
+      "en": "Never"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Há casos legítimos, quando a ausência tem um valor verdadeiro conhecido.",
+      "en": "There are legitimate cases, when absence has a known true value."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O valor substituto é verdade ou é um disfarce?",
+     "en": "Is the replacement value true, or a disguise?"
+    },
+    {
+     "pt": "Preço que falta não é zero; desconto que não existe é zero.",
+     "en": "A missing price isn't zero; a discount that doesn't exist is zero."
+    },
+    {
+     "pt": "Exemplo resolvido: **=SEERRO(PROCX(F2;…descontos…);0)** está certo: quem não tem desconto cadastrado tem desconto 0.",
+     "en": "Worked example: **=IFERROR(XLOOKUP(F2,…discounts…),0)** is right: whoever has no discount registered has a discount of 0."
+    }
+   ],
+   "explicacao": {
+    "pt": "Erro é informação. Troque por um valor só quando ele for verdadeiro.",
+    "en": "An error is information. Replace it with a value only when that value is true."
+   },
+   "id": "quando-nao-encontra.3"
+  }
+ ],
+ "diario": {
+  "pt": "#N/D = a busca não achou. Não esconda com SEERRO(…;0): use o 4º argumento do PROCX com um aviso claro, e CONT.SE(cadastro;código)=0 para listar os ausentes.",
+  "en": "#N/A = the lookup found nothing. Don't hide it with IFERROR(…,0): use XLOOKUP's 4th argument with a clear warning, and COUNTIF(register,code)=0 to list the missing ones."
+ }
+}

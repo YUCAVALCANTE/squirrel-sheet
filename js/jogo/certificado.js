@@ -1,4 +1,4 @@
-// Squirrel.sheet: certificado dos mundos 01 a 04 (16 lições e 4 desafios), com código de validação e QR pela base comum do hub
+// Squirrel.sheet: certificado de todos os mundos jogáveis (lições e desafios), com código de validação e QR pela base comum do hub
 // (docs/certificados.md da Code Fauna: sigla SQS, emissão só para quem entrou e concluiu, conferida no banco).
 // Sem conta, o certificado aparece sem código, com o aviso de que só o emitido pela conta é validável.
 import { t, tx, L, getLang } from './i18n.js';
@@ -97,7 +97,12 @@ export function telaCertificado(C, raiz) {
     h('p', { class: 'cert-marca' }, 'Code Fauna · Squirrel.sheet'),
     h('h2', { id: 'cert-h' }, L('Certificado de conclusão', 'Certificate of completion')),
     h('p', { class: 'cert-texto' }, L('Certificamos que', 'This certifies that'), ' ', nomeTxt, ' ',
-      L(`concluiu as 16 lições e os 4 desafios dos quatro primeiros mundos de Squirrel.sheet · Planilhas (Excel e Google Sheets): células e tipos de dado, fórmulas e referências relativas, absolutas e mistas, SOMA, MÉDIA, contagens e porcentagem, e lógica com SE, E, OU e SEERRO.`, `completed all 16 lessons and 4 challenges in the first four worlds of Squirrel.sheet · Spreadsheets (Excel and Google Sheets): cells and data types, formulas and relative, absolute and mixed references, SUM, AVERAGE, counts and percentages, and logic with IF, AND, OR and IFERROR.`)),
+      (() => {
+        const jog = C.mundos.filter(m => m.jogavel);
+        const nl = jog.reduce((n, m) => n + m.licoes.length, 0), nd = jog.length, ult = jog.at(-1).numero;
+        return L(`concluiu as ${nl} lições e os ${nd} desafios ${jog.length === C.mundos.length ? 'dos 14 mundos' : `dos mundos 01 a ${ult}`} de Squirrel.sheet · Planilhas (Excel e Google Sheets), com fórmulas conferidas numa planilha de verdade e testadas com outros dados:`,
+          `completed all ${nl} lessons and ${nd} challenges ${jog.length === C.mundos.length ? 'in the 14 worlds' : `in worlds 01 to ${ult}`} of Squirrel.sheet · Spreadsheets (Excel and Google Sheets), with formulas checked in a real spreadsheet and tested against other data:`);
+      })()),
     h('ul', { class: 'cert-labs' }, C.mundos.filter(m => m.jogavel).map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', h('span', { lang: 'en' }, m.nome), ` · ${tx(m.titulo)}`))),
     carga,
     conquistas.length ? h('div', { class: 'cert-selos' }, conquistas.map(c => h('span', { class: 'selo' }, seloSVG(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,

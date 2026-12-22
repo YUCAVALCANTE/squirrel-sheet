@@ -1,0 +1,339 @@
+{
+ "id": "juntar-textos",
+ "mundo": "05",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Juntar textos com &",
+  "en": "Joining text with &"
+ },
+ "seo": {
+  "slug": "concatenar-excel-e-comercial",
+  "titulo": {
+   "pt": "Como juntar textos no Excel com & e CONCAT (aula grátis)",
+   "en": "How to join text in Excel with & and CONCAT (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a juntar o conteúdo de células no Excel com o & e com CONCAT, incluindo espaços e traços, numa planilha de verdade com exercícios grátis.",
+   "en": "Learn to join cell contents in Excel with & and CONCAT, including spaces and dashes, in a real spreadsheet with free exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Cada fornecedor tem uma sigla (coluna A) e cada pedido tem um número (coluna B). O código que eu uso no armazém é os dois juntos, com um traço no meio: **ROB-42**.",
+    "en": "Each supplier has an abbreviation (column A) and each order has a number (column B). The code I use in the warehouse is both together, with a dash in between: **ROB-42**."
+   },
+   "quem": "hazel",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 3,
+    "linhas": 5,
+    "celulas": {
+     "A1": {
+      "pt": "Fornecedor",
+      "en": "Supplier"
+     },
+     "B1": {
+      "pt": "Número",
+      "en": "Number"
+     },
+     "C1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "A2": "ROB",
+     "B2": 42,
+     "A3": "CAR",
+     "B3": 7,
+     "A4": "PIC",
+     "B4": 130,
+     "A5": "ROB",
+     "B5": 58
+    },
+    "modo": "ver",
+    "destaque": [
+     "A2",
+     "B2"
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "O **&** (e comercial) cola textos: **=A2&B2** dá ROB42. O que fica entre aspas entra igualzinho, então **=A2&\"-\"&B2** dá ROB-42. Número também vira texto quando é colado.",
+    "en": "The **&** (ampersand) glues text together: **=A2&B2** gives ROB42. Whatever is in quotes goes in exactly as written, so **=A2&\"-\"&B2** gives ROB-42. Numbers become text too when glued."
+   },
+   "titulo": {
+    "pt": "O & cola",
+    "en": "The & glues"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Concatenar",
+     "en": "Concatenate"
+    },
+    "def": {
+     "pt": "Juntar textos num só. No Excel, com & ou com a função CONCAT.",
+     "en": "To join pieces of text into one. In Excel, with & or with the CONCAT function."
+    }
+   },
+   "formula": "=A2&\"-\"&B2"
+  },
+  {
+   "texto": {
+    "pt": "A Tâmia escreveu **=A2&-&B2** e deu erro: o traço sem aspas parece uma conta de menos. Texto digitado dentro da fórmula sempre vai entre aspas. Espaço também: **=A2&\" \"&B2**.",
+    "en": "Tâmia wrote **=A2&-&B2** and got an error: a dash without quotes looks like a minus sign. Text typed inside the formula always goes in quotes. Spaces too: **=A2&\" \"&B2**."
+   },
+   "titulo": {
+    "pt": "Aspas em volta do que é texto",
+    "en": "Quotes around what is text"
+   },
+   "quem": "tamia"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Em A2 está **ROB** e em B2 está **42**. O que **=A2&\" \"&B2** mostra?",
+    "en": "A2 holds **ROB** and B2 holds **42**. What does **=A2&\" \"&B2** show?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "ROB 42",
+      "en": "ROB 42"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o espaço entre aspas entrou no meio.",
+      "en": "Right: the space in quotes went in the middle."
+     }
+    },
+    {
+     "texto": {
+      "pt": "ROB42",
+      "en": "ROB42"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esse seria =A2&B2. O \" \" acrescenta um espaço.",
+      "en": "That would be =A2&B2. The \" \" adds a space."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A2 B2",
+      "en": "A2 B2"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem aspas, A2 é endereço: a fórmula usa o que está dentro da célula.",
+      "en": "Without quotes, A2 is an address: the formula uses what's inside the cell."
+     }
+    },
+    {
+     "texto": {
+      "pt": "84",
+      "en": "84"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O & não soma: ele cola os textos.",
+      "en": "The & doesn't add: it glues the text together."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O & cola um pedaço no outro, na ordem.",
+     "en": "The & glues one piece to the next, in order."
+    },
+    {
+     "pt": "O que está entre aspas entra igualzinho.",
+     "en": "What's in quotes goes in exactly as written."
+    },
+    {
+     "pt": "Exemplo resolvido: ROB, depois um espaço, depois 42 → **ROB 42**.",
+     "en": "Worked example: ROB, then a space, then 42 → **ROB 42**."
+    }
+   ],
+   "explicacao": {
+    "pt": "& cola; aspas guardam o texto fixo, inclusive espaços.",
+    "en": "& glues; quotes keep the fixed text, spaces included."
+   },
+   "id": "juntar-textos.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte os códigos: em **C2**, a sigla, um traço e o número (ROB-42). Depois copie até **C5**.",
+    "en": "Build the codes: in **C2**, the abbreviation, a dash and the number (ROB-42). Then copy down to **C5**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 3,
+    "linhas": 5,
+    "celulas": {
+     "A1": {
+      "pt": "Fornecedor",
+      "en": "Supplier"
+     },
+     "B1": {
+      "pt": "Número",
+      "en": "Number"
+     },
+     "C1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "A2": "ROB",
+     "B2": 42,
+     "A3": "CAR",
+     "B3": 7,
+     "A4": "PIC",
+     "B4": 130,
+     "A5": "ROB",
+     "B5": 58
+    },
+    "editaveis": [
+     "C2:C5"
+    ],
+    "solucao": {
+     "C2": "=A2&\"-\"&B2"
+    },
+    "preencher": "C2:C5",
+    "variacoes": [
+     {
+      "B3": 9,
+      "A4": "NOZ"
+     }
+    ],
+    "chips": [
+     "&",
+     "\"-\""
+    ],
+    "erros": [
+     {
+      "formula": "=A2&B2",
+      "fb": {
+       "pt": "Quase: faltou o traço no meio. Cole um \"-\" entre a sigla e o número.",
+       "en": "Almost: the dash in the middle is missing. Glue a \"-\" between the abbreviation and the number."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "A sigla está em A2 e o número em B2.",
+     "en": "The abbreviation is in A2 and the number in B2."
+    },
+    {
+     "pt": "O traço é texto fixo: vai entre aspas, colado com & dos dois lados.",
+     "en": "The dash is fixed text: it goes in quotes, glued with & on both sides."
+    },
+    {
+     "pt": "Exemplo resolvido: C2 = **=A2&\"-\"&B2**, copiada até C5.",
+     "en": "Worked example: C2 = **=A2&\"-\"&B2**, copied down to C5."
+    }
+   ],
+   "explicacao": {
+    "pt": "Se a sigla ou o número mudar, o código muda junto. Eu testei trocando um número e uma sigla.",
+    "en": "If the abbreviation or the number changes, the code changes too. I tested it by changing a number and an abbreviation."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Se **B3** mudar de 7 para 9, o que acontece com **C3**?",
+     "en": "If **B3** changes from 7 to 9, what happens to **C3**?"
+    },
+    "opcoes": [
+     {
+      "pt": "Continua CAR-7",
+      "en": "It stays CAR-7"
+     },
+     {
+      "pt": "Vira CAR-9",
+      "en": "It becomes CAR-9"
+     },
+     {
+      "pt": "Dá erro",
+      "en": "It shows an error"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "A fórmula cola o que está na célula agora, então acompanha a mudança.",
+     "en": "The formula glues whatever is in the cell now, so it follows the change."
+    }
+   },
+   "id": "juntar-textos.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual fórmula escreve **Nozes - 12 kg** a partir de A2 (Nozes) e B2 (12)?",
+    "en": "Which formula writes **Walnuts - 12 kg** from A2 (Walnuts) and B2 (12)?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "=A2&\" - \"&B2&\" kg\"",
+      "en": "=A2&\" - \"&B2&\" kg\""
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: cada pedaço fixo vai entre aspas, com os espaços dentro delas.",
+      "en": "Right: each fixed piece goes in quotes, with the spaces inside them."
+     }
+    },
+    {
+     "texto": {
+      "pt": "=A2&\" - \"&B2&kg",
+      "en": "=A2&\" - \"&B2&kg"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "kg sem aspas parece um nome de função ou célula: dá #NOME?.",
+      "en": "kg without quotes looks like a function or cell name: it gives #NAME?."
+     }
+    },
+    {
+     "texto": {
+      "pt": "=A2+\" - \"+B2+\" kg\"",
+      "en": "=A2+\" - \"+B2+\" kg\""
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O + tenta somar texto e dá #VALOR!. Para colar, use &.",
+      "en": "The + tries to add text and gives #VALUE!. To glue, use &."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quantos pedaços tem o resultado? Nome, \" - \", número, \" kg\".",
+     "en": "How many pieces does the result have? Name, \" - \", number, \" kg\"."
+    },
+    {
+     "pt": "Todo pedaço fixo vai entre aspas.",
+     "en": "Every fixed piece goes in quotes."
+    },
+    {
+     "pt": "Exemplo resolvido: **=A2&\" - \"&B2&\" kg\"**.",
+     "en": "Worked example: **=A2&\" - \"&B2&\" kg\"**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Para colar, &; para somar, +. Texto fixo, sempre entre aspas.",
+    "en": "To glue, &; to add, +. Fixed text, always in quotes."
+   },
+   "id": "juntar-textos.3"
+  }
+ ],
+ "diario": {
+  "pt": "& junta textos: =A2&\"-\"&B2. O que é fixo (traço, espaço, palavra) vai entre aspas. CONCAT(A2;\"-\";B2) faz o mesmo.",
+  "en": "& joins text: =A2&\"-\"&B2. Whatever is fixed (dash, space, word) goes in quotes. CONCAT(A2,\"-\",B2) does the same."
+ }
+}

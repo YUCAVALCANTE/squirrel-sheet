@@ -1,0 +1,356 @@
+{
+ "id": "procv-e-por-que-quebra",
+ "mundo": "07",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "tamia",
+ "titulo": {
+  "pt": "PROCV e por que ele quebra",
+  "en": "VLOOKUP and why it breaks"
+ },
+ "seo": {
+  "slug": "procv-excel-falso",
+  "titulo": {
+   "pt": "PROCV no Excel: como usar e por que ele traz o valor errado (aula grátis)",
+   "en": "VLOOKUP in Excel: how to use it and why it returns the wrong value (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda o PROCV, o número da coluna, o FALSO no último argumento e as armadilhas que trazem o valor errado sem avisar. Aula grátis do Excel com exercícios.",
+   "en": "Understand VLOOKUP, the column number, the FALSE in the last argument and the traps that return the wrong value without warning. Free Excel lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Eu aprendi com PROCV, que existe em toda versão de planilha: **=PROCV(F2;A2:D6;4;FALSO)**. Procura F2 na **primeira coluna** da tabela A:D e devolve a **4ª coluna** dela, o preço.",
+    "en": "I learned with VLOOKUP, which exists in every spreadsheet version: **=VLOOKUP(F2,A2:D6,4,FALSE)**. It looks for F2 in the table's **first column** A:D and returns its **4th column**, the price."
+   },
+   "quem": "tamia",
+   "formula": "=PROCV(F2;A2:D6;4;FALSO)"
+  },
+  {
+   "texto": {
+    "pt": "Primeira armadilha: sem o **FALSO** no fim, o PROCV faz busca **aproximada**. Ele supõe que a primeira coluna está em ordem e para no maior valor menor ou igual. Com códigos fora de ordem, ele devolve o preço de outro produto, ou #N/D, **sem avisar que errou**.",
+    "en": "First trap: without the **FALSE** at the end, VLOOKUP does an **approximate** match. It assumes the first column is sorted and stops at the largest value less than or equal. With codes out of order, it returns another product's price, or #N/A, **without warning you it got it wrong**."
+   },
+   "titulo": {
+    "pt": "O FALSO que salva",
+    "en": "The FALSE that saves you"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Correspondência exata",
+     "en": "Exact match"
+    },
+    "def": {
+     "pt": "Só aceita o valor idêntico ao procurado. No PROCV, é o FALSO (ou 0) no último argumento; no PROCX, é o padrão.",
+     "en": "Accepts only a value identical to the one sought. In VLOOKUP it's FALSE (or 0) in the last argument; in XLOOKUP it's the default."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Segunda armadilha: o **4** está digitado. Se alguém inserir uma coluna \"Fornecedor\" no meio do cadastro, o preço vira a 5ª coluna e o PROCV passa a trazer a categoria. O PROCX aponta para a coluna do preço em si, então não quebra. E o PROCV só busca para a direita.",
+    "en": "Second trap: the **4** is typed in. If someone inserts a \"Supplier\" column in the middle of the register, the price becomes the 5th column and VLOOKUP starts returning the category. XLOOKUP points at the price column itself, so it doesn't break. And VLOOKUP only looks to the right."
+   },
+   "titulo": {
+    "pt": "O número da coluna é frágil",
+    "en": "The column number is fragile"
+   },
+   "quem": "hazel"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A Tâmia escreveu **=PROCV(F2;$A$2:$D$6;4)**, sem o último argumento. O que pode acontecer?",
+    "en": "Tâmia wrote **=VLOOKUP(F2,$A$2:$D$6,4)**, without the last argument. What can happen?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Trazer o preço de outro produto, ou #N/D, porque a busca vira aproximada e os códigos não estão em ordem",
+      "en": "Return another product's price, or #N/A, because the match becomes approximate and the codes aren't sorted"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o padrão do PROCV é aproximado. Com a primeira coluna fora de ordem, o resultado não é confiável.",
+      "en": "Right: VLOOKUP's default is approximate. With the first column unsorted, the result isn't reliable."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nada: sem o último argumento a busca é exata",
+      "en": "Nothing: without the last argument the match is exact"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É o contrário: sem ele, o PROCV supõe busca aproximada.",
+      "en": "It's the opposite: without it, VLOOKUP assumes an approximate match."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Dá erro de sintaxe",
+      "en": "It gives a syntax error"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A fórmula é válida, e é por isso que o erro passa despercebido.",
+      "en": "The formula is valid, which is exactly why the mistake goes unnoticed."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual é o padrão do 4º argumento do PROCV?",
+     "en": "What is the default of VLOOKUP's 4th argument?"
+    },
+    {
+     "pt": "Busca aproximada supõe a primeira coluna em ordem crescente.",
+     "en": "Approximate match assumes the first column is in ascending order."
+    },
+    {
+     "pt": "Exemplo resolvido: N01, A02, M03, C04, P05 não estão em ordem, então a busca aproximada **pode errar** sem avisar.",
+     "en": "Worked example: N01, A02, M03, C04, P05 aren't sorted, so the approximate match **can be wrong** without warning."
+    }
+   ],
+   "explicacao": {
+    "pt": "PROCV para códigos: sempre com FALSO no fim.",
+    "en": "VLOOKUP for codes: always with FALSE at the end."
+   },
+   "id": "procv-e-por-que-quebra.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Conserte os preços em **H2:H5**: escreva em **H2** um PROCV com correspondência exata, prendendo o cadastro, e copie até **H5**.",
+    "en": "Fix the prices in **H2:H5**: in **H2**, write a VLOOKUP with exact match, locking the register, and copy down to **H5**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 9,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "B1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "C1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "D1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "A2": "N01",
+     "B2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "C2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D2": 3,
+     "A3": "A02",
+     "B3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "C3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D3": 2,
+     "A4": "M03",
+     "B4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "C4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "D4": 4,
+     "A5": "C04",
+     "B5": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "C5": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "D5": 1,
+     "A6": "P05",
+     "B6": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "C6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D6": 5,
+     "F1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "G1": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "H1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "I1": {
+      "pt": "Receita",
+      "en": "Revenue"
+     },
+     "F2": "A02",
+     "G2": 10,
+     "F3": "N01",
+     "G3": 4,
+     "F4": "P05",
+     "G4": 6,
+     "F5": "M03",
+     "G5": 3,
+     "H2": "=PROCV(F2;$A$2:$D$6;4)",
+     "H3": "=PROCV(F3;$A$2:$D$6;4)",
+     "H4": "=PROCV(F4;$A$2:$D$6;4)",
+     "H5": "=PROCV(F5;$A$2:$D$6;4)"
+    },
+    "editaveis": [
+     "H2:H5"
+    ],
+    "solucao": {
+     "H2": "=PROCV(F2;$A$2:$D$6;4;FALSO)"
+    },
+    "preencher": "H2:H5",
+    "variacoes": [
+     {
+      "D4": 8
+     }
+    ],
+    "formatos": {
+     "D": "moeda",
+     "H": "moeda"
+    },
+    "chips": [
+     "PROCV(",
+     "FALSO",
+     "$"
+    ],
+    "exige": {
+     "funcao": "VLOOKUP"
+    },
+    "erros": [
+     {
+      "formula": "=PROCV(F2;$A$2:$D$6;4)",
+      "fb": {
+       "pt": "Ainda sem o último argumento: a busca continua aproximada. Acrescente ;FALSO.",
+       "en": "Still no last argument: the match is still approximate. Add ,FALSE."
+      }
+     },
+     {
+      "formula": "=PROCV(F2;$A$2:$D$6;3;FALSO)",
+      "fb": {
+       "pt": "A coluna 3 é a categoria. O preço é a 4ª coluna da tabela A:D.",
+       "en": "Column 3 is the category. The price is the 4th column of the table A:D."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "PROCV(o que procuro; tabela; nº da coluna; FALSO).",
+     "en": "VLOOKUP(what I look for, table, column no., FALSE)."
+    },
+    {
+     "pt": "A tabela é $A$2:$D$6 e o preço é a 4ª coluna dela.",
+     "en": "The table is $A$2:$D$6 and the price is its 4th column."
+    },
+    {
+     "pt": "Exemplo resolvido: H2 = **=PROCV(F2;$A$2:$D$6;4;FALSO)**, copiada até H5.",
+     "en": "Worked example: H2 = **=VLOOKUP(F2,$A$2:$D$6,4,FALSE)**, copied down to H5."
+    }
+   ],
+   "explicacao": {
+    "pt": "Repare como estava antes: algumas linhas pareciam certas por sorte. É o erro mais perigoso, o que parece certo.",
+    "en": "Look at how it was before: some rows looked right by luck. That's the most dangerous kind of error, the one that looks right."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Antes de consertar: a fórmula sem FALSO acertou o preço do **A02**?",
+     "en": "Before fixing: did the formula without FALSE get **A02**'s price right?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim",
+      "en": "Yes"
+     },
+     {
+      "pt": "Não",
+      "en": "No"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "A busca aproximada parou antes de chegar ao A02 e devolveu #N/D. Em outra ordem, poderia ter trazido o preço errado.",
+     "en": "The approximate match stopped before reaching A02 and returned #N/A. In another order, it could have brought the wrong price."
+    }
+   },
+   "id": "procv-e-por-que-quebra.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "No cadastro com as colunas **Código | Fornecedor | Produto | Categoria | Preço**, qual número de coluna o PROCV precisa para trazer o **preço**?",
+    "en": "In a register with the columns **Code | Supplier | Product | Category | Price**, what column number does VLOOKUP need to return the **price**?"
+   },
+   "valor": 5,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 4,
+     "fb": {
+      "pt": "4 era antes da coluna Fornecedor entrar. Agora o preço andou uma casa.",
+      "en": "4 was before the Supplier column came in. Now the price has moved one place."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Conte as colunas a partir da primeira da tabela.",
+     "en": "Count the columns from the table's first one."
+    },
+    {
+     "pt": "Código é a 1, Fornecedor a 2…",
+     "en": "Code is 1, Supplier is 2…"
+    },
+    {
+     "pt": "Exemplo resolvido: Código 1, Fornecedor 2, Produto 3, Categoria 4, **Preço 5**.",
+     "en": "Worked example: Code 1, Supplier 2, Product 3, Category 4, **Price 5**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Inserir uma coluna muda esse número, e o PROCV antigo passa a trazer a categoria. O PROCX não tem esse problema.",
+    "en": "Inserting a column changes this number, and the old VLOOKUP starts returning the category. XLOOKUP doesn't have this problem."
+   },
+   "id": "procv-e-por-que-quebra.3"
+  }
+ ],
+ "diario": {
+  "pt": "PROCV(procuro; tabela; nº coluna; FALSO). Sem FALSO a busca é aproximada e erra calada. O nº da coluna quebra quando se insere coluna. Prefira PROCX quando existir.",
+  "en": "VLOOKUP(look for, table, col no., FALSE). Without FALSE the match is approximate and fails silently. The col no. breaks when a column is inserted. Prefer XLOOKUP when available."
+ }
+}

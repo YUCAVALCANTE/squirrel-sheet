@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>PROCX no Excel: como buscar um valor em outra tabela (aula grátis) · Squirrel.sheet</title>
+<meta name="description" content="Aprenda a usar o PROCX para trazer o preço de um produto pelo código, do cadastro para a tabela de vendas. Aula grátis com exercícios numa planilha de verdade.">
+<link rel="canonical" href="https://yucavalcante.com/squirrel-sheet/aulas/procx-excel/">
+<meta name="theme-color" content="#2F5D46">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PROCX no Excel: como buscar um valor em outra tabela (aula grátis)">
+<meta property="og:description" content="Aprenda a usar o PROCX para trazer o preço de um produto pelo código, do cadastro para a tabela de vendas. Aula grátis com exercícios numa planilha de verdade.">
+<meta property="og:url" content="https://yucavalcante.com/squirrel-sheet/aulas/procx-excel/">
+<meta property="og:image" content="https://yucavalcante.com/squirrel-sheet/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "PROCX no Excel: como buscar um valor em outra tabela (aula grátis)",
+  "description": "Aprenda a usar o PROCX para trazer o preço de um produto pelo código, do cadastro para a tabela de vendas. Aula grátis com exercícios numa planilha de verdade.",
+  "url": "https://yucavalcante.com/squirrel-sheet/aulas/procx-excel/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Chave"
+  ],
+  "image": "https://yucavalcante.com/squirrel-sheet/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de Excel grátis do zero · Squirrel.sheet",
+   "url": "https://yucavalcante.com/squirrel-sheet/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Squirrel.sheet",
+    "item": "https://yucavalcante.com/squirrel-sheet/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "PROCX no Excel",
+    "item": "https://yucavalcante.com/squirrel-sheet/aulas/procx-excel/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Squirrel<em>.sheet</em></span></a>
+    <a class="b-jogar" href="../../#/licao/procx">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Squirrel.sheet</a> › <a href="../../ementa/#ementa">Mundo 07 · <span lang="en">Lookup</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 07 · Busca</p>
+    <h1>PROCX no Excel: como buscar um valor em outra tabela (aula grátis)</h1>
+    <p class="lead">Aprenda a usar o PROCX para trazer o preço de um produto pelo código, do cadastro para a tabela de vendas. Aula grátis com exercícios numa planilha de verdade.</p>
+    <p><a class="cta" href="../../#/licao/procx">Praticar esta aula jogando: “PROCX: buscar pelo código”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>À esquerda, o <strong>cadastro</strong>: cada código com o seu produto, categoria e preço. À direita, as <strong>vendas</strong>: só o código e a quantidade. Para saber a receita, preciso do preço de cada código. Copiar à mão é como errar em silêncio.</p>
+      <div class="grade-rol" tabindex="0" role="region" aria-label="Planilha de exemplo"><table class="grade"><thead><tr><th><span class="visualmente-oculto">Linha</span></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th><th scope="col">G</th><th scope="col">H</th><th scope="col">I</th></tr></thead><tbody><tr><th scope="row">1</th><td>Código</td><td>Produto</td><td>Categoria</td><td>Preço</td><td></td><td>Código</td><td>Qtd</td><td>Preço</td><td>Receita</td></tr><tr><th scope="row">2</th><td>N01</td><td>Nozes</td><td>Sementes</td><td class="num">3</td><td></td><td>A02</td><td class="num">10</td><td></td><td></td></tr><tr><th scope="row">3</th><td>A02</td><td>Avelãs</td><td>Sementes</td><td class="num">2</td><td></td><td>N01</td><td class="num">4</td><td></td><td></td></tr><tr><th scope="row">4</th><td>M03</td><td>Amoras</td><td>Frutas</td><td class="num">4</td><td></td><td>C04</td><td class="num">20</td><td></td><td></td></tr><tr><th scope="row">5</th><td>C04</td><td>Cenouras</td><td>Raízes</td><td class="num">1</td><td></td><td>P05</td><td class="num">6</td><td></td><td></td></tr><tr><th scope="row">6</th><td>P05</td><td>Pinhões</td><td>Sementes</td><td class="num">5</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+      <h3>Procure aqui, devolva dali</h3>
+      <p><strong>PROCX(o que procuro; onde procuro; o que devolvo)</strong>. <strong>=PROCX(F2;A2:A6;D2:D6)</strong> procura o código de F2 na coluna de códigos e devolve o preço da mesma linha. A02 está na 3ª linha do cadastro, então volta o preço da 3ª linha: 2.</p>
+      <p class="formula"><code>=PROCX(F2;A2:A6;D2:D6)</code></p>
+      <h3>O cadastro fica preso</h3>
+      <p>Para copiar para as outras vendas, os intervalos do cadastro não podem andar: <strong>=PROCX(F2;$A$2:$A$6;$D$2:$D$6)</strong>. Só o F2 anda, para cada venda procurar o seu próprio código.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Chave</dt><dd><p>O valor que identifica uma linha sem confusão, como o código do produto. As duas tabelas se ligam pela chave.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Em <strong>=PROCX(F2;A2:A6;C2:C6)</strong>, o que a fórmula devolve para o código <strong>M03</strong>?</p>
+      <p>Exemplo resolvido: M03 está na linha 4; C4 = <strong>Frutas</strong>.</p>
+      <p class="conclusao">Mudar o terceiro argumento muda a informação trazida, sem mexer na busca.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">PROCX(o que procuro; onde procuro; o que devolvo). Prenda o cadastro com $ ao copiar. Busque pela chave (código), não pelo nome.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática numa planilha de verdade: você escreve a fórmula, copia para baixo, prevê o resultado antes de ver e o jogo testa a sua fórmula com outros números, com pistas em três degraus e a Hazel reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/procx">Jogar “PROCX: buscar pelo código”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: XLOOKUP in Excel: how to fetch a value from another table (free lesson)</summary>
+      <div>
+        <p>Learn to use XLOOKUP to bring a product&#x27;s price by its code, from the register into the sales table. Free lesson with exercises in a real spreadsheet.</p>
+        <p>On the left, the <strong>register</strong>: each code with its product, category and price. On the right, the <strong>sales</strong>: just the code and the quantity. To know the revenue, I need each code&#x27;s price. Copying by hand is a way of making mistakes silently.</p>
+        <p><strong>XLOOKUP(what I look for, where I look, what I return)</strong>. <strong>=XLOOKUP(F2,A2:A6,D2:D6)</strong> looks for F2&#x27;s code in the code column and returns the price from the same row. A02 is on the register&#x27;s 3rd row, so it returns the 3rd row&#x27;s price: 2.</p>
+        <p>To copy it to the other sales, the register&#x27;s ranges must not move: <strong>=XLOOKUP(F2,$A$2:$A$6,$D$2:$D$6)</strong>. Only F2 moves, so each sale looks up its own code.</p>
+        <p class="regra">XLOOKUP(what I look for, where I look, what I return). Lock the register with $ when copying. Look up by the key (code), not the name.</p>
+        <p><a href="../../?lang=en#/licao/procx">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Squirrel.sheet</h2>
+      <ol>
+        <li><a href="../o-que-e-celula-excel/">Mundo 01 · O que é célula no Excel</a></li>
+        <li><a href="../tipos-de-dados-excel/">Mundo 01 · Tipos de dados no Excel</a></li>
+        <li><a href="../como-fazer-formula-excel/">Mundo 01 · Como fazer fórmula no Excel</a></li>
+        <li><a href="../formula-que-atualiza-sozinha-excel/">Mundo 01 · Fórmula que atualiza sozinha</a></li>
+        <li><a href="../referencia-relativa-excel/">Mundo 02 · Referência relativa no Excel</a></li>
+        <li><a href="../referencia-absoluta-excel-cifrao/">Mundo 02 · Referência absoluta no Excel</a></li>
+        <li><a href="../referencia-mista-excel/">Mundo 02 · Referência mista no Excel</a></li>
+        <li><a href="../intervalo-de-celulas-excel/">Mundo 02 · Intervalo de células no Excel</a></li>
+        <li><a href="../ordem-das-operacoes-excel/">Mundo 03 · Ordem das operações no Excel</a></li>
+        <li><a href="../funcao-soma-e-media-excel/">Mundo 03 · Função SOMA e MÉDIA no Excel</a></li>
+        <li><a href="../maximo-minimo-cont-num-excel/">Mundo 03 · MÁXIMO, MÍNIMO, CONT.NÚM e CONT.VALORES no Excel (grátis)</a></li>
+        <li><a href="../porcentagem-no-excel/">Mundo 03 · Como calcular porcentagem no Excel e arredondar (aula grátis)</a></li>
+        <li><a href="../operadores-de-comparacao-excel/">Mundo 04 · Comparações no Excel</a></li>
+        <li><a href="../funcao-se-excel/">Mundo 04 · Função SE no Excel</a></li>
+        <li><a href="../funcao-e-ou-excel/">Mundo 04 · Funções E e OU no Excel com SE</a></li>
+        <li><a href="../erros-excel-div0-nome-ref-seerro/">Mundo 04 · Erros do Excel</a></li>
+        <li><a href="../concatenar-excel-e-comercial/">Mundo 05 · Como juntar textos no Excel com &amp; e CONCAT (aula grátis)</a></li>
+        <li><a href="../esquerda-direita-ext-texto-excel/">Mundo 05 · ESQUERDA, DIREITA e EXT.TEXTO no Excel</a></li>
+        <li><a href="../calcular-dias-entre-datas-excel/">Mundo 05 · Como calcular dias entre duas datas no Excel (aula grátis)</a></li>
+        <li><a href="../dias-uteis-excel-diatrabalho/">Mundo 05 · Dias úteis no Excel</a></li>
+        <li><a href="../cont-se-excel/">Mundo 06 · CONT.SE no Excel</a></li>
+        <li><a href="../somase-excel/">Mundo 06 · SOMASE no Excel</a></li>
+        <li><a href="../somases-cont-ses-excel/">Mundo 06 · SOMASES e CONT.SES no Excel</a></li>
+        <li><a href="../criterios-curingas-excel-cont-se/">Mundo 06 · Critérios no CONT.SE e SOMASE</a></li>
+        <li aria-current="page"><span>Mundo 07 · PROCX no Excel</span></li>
+        <li><a href="../procv-excel-falso/">Mundo 07 · PROCV no Excel</a></li>
+        <li><a href="../erro-nd-procx-excel/">Mundo 07 · Erro #N/D no PROCX e no PROCV</a></li>
+        <li><a href="../indice-corresp-excel/">Mundo 07 · ÍNDICE e CORRESP no Excel</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Squirrel.sheet faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

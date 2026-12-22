@@ -1,0 +1,175 @@
+{
+ "id": "desafio-codigos-e-prazos",
+ "mundo": "05",
+ "tipo": "desafio",
+ "minutos": 8,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Desafio: códigos e prazos",
+  "en": "Challenge: codes and deadlines"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "O sistema mandou as siglas em minúsculas. Em **D2**, a sigla em MAIÚSCULAS (os 3 primeiros caracteres). Em **E2**, a etiqueta: sigla maiúscula, traço e estado (ROB-SP). Em **F2**, os dias que o pedido levou. Copie as três até a linha 5.",
+    "en": "The system sent the abbreviations in lower case. In **D2**, the abbreviation in CAPITALS (the first 3 characters). In **E2**, the label: capital abbreviation, dash and state (ROB-SP). In **F2**, the days the order took. Copy all three down to row 5."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 6,
+    "linhas": 5,
+    "celulas": {
+     "A1": {
+      "pt": "Código bruto",
+      "en": "Raw code"
+     },
+     "B1": {
+      "pt": "Pedido em",
+      "en": "Ordered on"
+     },
+     "C1": {
+      "pt": "Chegou em",
+      "en": "Arrived on"
+     },
+     "D1": {
+      "pt": "Sigla",
+      "en": "Abbrev."
+     },
+     "E1": {
+      "pt": "Etiqueta",
+      "en": "Label"
+     },
+     "F1": {
+      "pt": "Dias",
+      "en": "Days"
+     },
+     "A2": "rob-0042-SP",
+     "B2": "2026-03-02",
+     "C2": "2026-03-09",
+     "A3": "car-0007-MG",
+     "B3": "2026-03-05",
+     "C3": "2026-03-20",
+     "A4": "pic-0130-RS",
+     "B4": "2026-03-10",
+     "C4": "2026-03-12",
+     "A5": "rob-0058-SP",
+     "B5": "2026-03-25",
+     "C5": "2026-04-06"
+    },
+    "editaveis": [
+     "D2:D5",
+     "E2:E5",
+     "F2:F5"
+    ],
+    "solucao": {
+     "D2": "=MAIÚSCULA(ESQUERDA(A2;3))",
+     "E2": "=D2&\"-\"&DIREITA(A2;2)",
+     "F2": "=C2-B2"
+    },
+    "preencher": [
+     "D2:D5",
+     "E2:E5",
+     "F2:F5"
+    ],
+    "variacoes": [
+     {
+      "A3": "noz-0011-BA",
+      "C4": "2026-03-17"
+     }
+    ],
+    "formatos": {
+     "B": "data",
+     "C": "data"
+    },
+    "chips": [
+     "MAIÚSCULA(",
+     "ESQUERDA(",
+     "DIREITA(",
+     "&"
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "MAIÚSCULA(texto) põe tudo em maiúsculas; dá para usar por fora do ESQUERDA.",
+     "en": "UPPER(text) puts everything in capitals; you can wrap it around LEFT."
+    },
+    {
+     "pt": "A etiqueta pode reaproveitar D2: D2 & \"-\" & os 2 últimos de A2. Os dias são chegada menos pedido.",
+     "en": "The label can reuse D2: D2 & \"-\" & the last 2 of A2. The days are arrival minus order."
+    },
+    {
+     "pt": "Exemplo resolvido: D2 = **=MAIÚSCULA(ESQUERDA(A2;3))**; E2 = **=D2&\"-\"&DIREITA(A2;2)**; F2 = **=C2-B2**; as três copiadas até a linha 5.",
+     "en": "Worked example: D2 = **=UPPER(LEFT(A2,3))**; E2 = **=D2&\"-\"&RIGHT(A2,2)**; F2 = **=C2-B2**; all three copied down to row 5."
+    }
+   ],
+   "explicacao": {
+    "pt": "Códigos padronizados e prazos medidos: o caderno da Hazel já fala a mesma língua do fornecedor.",
+    "en": "Standardised codes and measured deadlines: Hazel's book now speaks the supplier's language."
+   },
+   "id": "desafio-codigos-e-prazos.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A Tâmia quer o prazo de um pedido que sai hoje com **10 dias úteis** e escreveu **=HOJE()+10**. O que está errado?",
+    "en": "Tâmia wants the deadline for an order leaving today with **10 working days** and wrote **=TODAY()+10**. What's wrong?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Conta 10 dias corridos, com fins de semana; o certo é DIATRABALHO(HOJE();10)",
+      "en": "It counts 10 calendar days, weekends included; the right one is WORKDAY(TODAY(),10)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: dias úteis pedem DIATRABALHO, e os feriados podem entrar no terceiro argumento.",
+      "en": "Right: working days call for WORKDAY, and holidays can go in the third argument."
+     }
+    },
+    {
+     "texto": {
+      "pt": "HOJE() não pode entrar em conta",
+      "en": "TODAY() can't be used in maths"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pode: HOJE() devolve o número de série de hoje.",
+      "en": "It can: TODAY() returns today's serial number."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nada: dá no mesmo",
+      "en": "Nothing: it's the same"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Dez dias corridos são só uns 8 dias úteis: a entrega ficaria cedo demais.",
+      "en": "Ten calendar days are only about 8 working days: the delivery would be too early."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "10 dias úteis são 2 semanas de trabalho.",
+     "en": "10 working days are 2 working weeks."
+    },
+    {
+     "pt": "=HOJE()+10 inclui sábados e domingos.",
+     "en": "=TODAY()+10 includes Saturdays and Sundays."
+    },
+    {
+     "pt": "Exemplo resolvido: **=DIATRABALHO(HOJE();10)** pula os fins de semana.",
+     "en": "Worked example: **=WORKDAY(TODAY(),10)** skips the weekends."
+    }
+   ],
+   "explicacao": {
+    "pt": "HOJE() muda todo dia: ótimo para prazos vivos, ruim para registros que não podem mudar.",
+    "en": "TODAY() changes every day: great for live deadlines, bad for records that must not change."
+   },
+   "id": "desafio-codigos-e-prazos.2"
+  }
+ ]
+}

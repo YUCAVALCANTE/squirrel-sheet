@@ -1,0 +1,744 @@
+{
+ "id": "somases-e-cont-ses",
+ "mundo": "06",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "SOMASES e CONT.SES: vários critérios",
+  "en": "SUMIFS and COUNTIFS: several criteria"
+ },
+ "seo": {
+  "slug": "somases-cont-ses-excel",
+  "titulo": {
+   "pt": "SOMASES e CONT.SES no Excel: somar com vários critérios (aula grátis)",
+   "en": "SUMIFS and COUNTIFS in Excel: summing with several criteria (free lesson)"
+  },
+  "descricao": {
+   "pt": "Monte uma tabela de vendas por categoria e por mês com SOMASES e referências mistas. Aula grátis do Excel com exercícios numa planilha de verdade.",
+   "en": "Build a table of sales by category and month with SUMIFS and mixed references. Free Excel lesson with exercises in a real spreadsheet."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "A pergunta de verdade tem duas condições: quanto vendemos de Sementes **em fevereiro**? SOMASE só aceita uma. Para várias, existe a irmã com S no fim.",
+    "en": "The real question has two conditions: how much did we sell of Seeds **in February**? SUMIF accepts only one. For several, there's its sister with an S at the end."
+   },
+   "quem": "hazel"
+  },
+  {
+   "texto": {
+    "pt": "**SOMASES(o que somar; onde olhar 1; critério 1; onde olhar 2; critério 2; …)**. Atenção: aqui o que somar vem **primeiro**. **=SOMASES(D2:D10;B2:B10;\"Sementes\";A2:A10;\"Fev\")** dá **150**. Uma linha só entra se obedecer a todos os critérios.",
+    "en": "**SUMIFS(what to sum, where to look 1, criterion 1, where to look 2, criterion 2, …)**. Note: here what to sum comes **first**. **=SUMIFS(D2:D10,B2:B10,\"Seeds\",A2:A10,\"Feb\")** gives **150**. A row only counts if it meets every criterion."
+   },
+   "titulo": {
+    "pt": "Todos os critérios ao mesmo tempo",
+    "en": "All the criteria at once"
+   },
+   "formula": "=SOMASES(D2:D10;B2:B10;\"Sementes\";A2:A10;\"Fev\")"
+  },
+  {
+   "texto": {
+    "pt": "A tabela cruzada: categorias descendo em F, meses atravessando na linha 1. Uma fórmula só, com **referências mistas**: **$F2** prende a coluna da categoria e **G$1** prende a linha do mês. Copiada para a tabela toda, cada célula acha o seu par.",
+    "en": "The cross table: categories going down in F, months going across in row 1. A single formula, with **mixed references**: **$F2** locks the category's column and **G$1** locks the month's row. Copied across the whole table, each cell finds its own pair."
+   },
+   "titulo": {
+    "pt": "Uma fórmula para a tabela inteira",
+    "en": "One formula for the whole table"
+   },
+   "formula": "=SOMASES($D$2:$D$10;$B$2:$B$10;$F2;$A$2:$A$10;G$1)",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 9,
+    "linhas": 10,
+    "celulas": {
+     "A1": {
+      "pt": "Mês",
+      "en": "Month"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "D1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "A2": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D2": 120,
+     "A3": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B3": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C3": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D3": 45,
+     "A4": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B4": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C4": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "D4": 80,
+     "A5": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "D5": 60,
+     "A6": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C6": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D6": 150,
+     "A7": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B7": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C7": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D7": 30,
+     "A8": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D8": 90,
+     "A9": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B9": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C9": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D9": 75,
+     "A10": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B10": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C10": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D10": 40,
+     "F1": {
+      "pt": "Cat. \\ mês",
+      "en": "Cat. \\ month"
+     },
+     "G1": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "H1": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "I1": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "F2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "F3": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "F4": {
+      "pt": "Raízes",
+      "en": "Roots"
+     }
+    },
+    "modo": "ver",
+    "destaque": [
+     "F2",
+     "G1"
+    ],
+    "formatos": {
+     "D": "moeda"
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual é a diferença de ordem entre SOMASE e SOMASES?",
+    "en": "What's the difference in order between SUMIF and SUMIFS?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Em SOMASES o intervalo a somar vem primeiro; em SOMASE, por último",
+      "en": "In SUMIFS the range to sum comes first; in SUMIF, last"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso, e é a pegadinha mais comum entre as duas.",
+      "en": "Right, and it's the most common trap between the two."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não há diferença",
+      "en": "There's no difference"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Há: em SOMASES o que somar abre a lista, porque os pares de critério podem ser muitos.",
+      "en": "There is: in SUMIFS what to sum opens the list, because there can be many criterion pairs."
+     }
+    },
+    {
+     "texto": {
+      "pt": "SOMASES não precisa do intervalo a somar",
+      "en": "SUMIFS doesn't need the range to sum"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Precisa, e ele é o primeiro argumento.",
+      "en": "It does, and it's the first argument."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Compare as duas fórmulas dos cartões.",
+     "en": "Compare the two formulas on the cards."
+    },
+    {
+     "pt": "SOMASE termina com D2:D10; SOMASES começa com D2:D10.",
+     "en": "SUMIF ends with D2:D10; SUMIFS starts with D2:D10."
+    },
+    {
+     "pt": "Exemplo resolvido: SOMASES(**D2:D10**; B2:B10; …) × SOMASE(B2:B10; …; **D2:D10**).",
+     "en": "Worked example: SUMIFS(**D2:D10**, B2:B10, …) × SUMIF(B2:B10, …, **D2:D10**)."
+    }
+   ],
+   "explicacao": {
+    "pt": "SOMASES: o que somar primeiro, depois os pares (onde olhar; critério).",
+    "en": "SUMIFS: what to sum first, then the pairs (where to look, criterion)."
+   },
+   "id": "somases-e-cont-ses.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Preencha a tabela de **G2:I4** com o total de cada categoria (coluna F) em cada mês (linha 1). Escreva uma fórmula em **G2** e copie para a tabela toda.",
+    "en": "Fill the table **G2:I4** with each category's total (column F) in each month (row 1). Write one formula in **G2** and copy it across the whole table."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 9,
+    "linhas": 10,
+    "celulas": {
+     "A1": {
+      "pt": "Mês",
+      "en": "Month"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "D1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "A2": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D2": 120,
+     "A3": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B3": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C3": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D3": 45,
+     "A4": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B4": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C4": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "D4": 80,
+     "A5": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "D5": 60,
+     "A6": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C6": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D6": 150,
+     "A7": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B7": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C7": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D7": 30,
+     "A8": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D8": 90,
+     "A9": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B9": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C9": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D9": 75,
+     "A10": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B10": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C10": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D10": 40,
+     "F1": {
+      "pt": "Cat. \\ mês",
+      "en": "Cat. \\ month"
+     },
+     "G1": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "H1": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "I1": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "F2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "F3": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "F4": {
+      "pt": "Raízes",
+      "en": "Roots"
+     }
+    },
+    "editaveis": [
+     "G2:I4"
+    ],
+    "solucao": {
+     "G2": "=SOMASES($D$2:$D$10;$B$2:$B$10;$F2;$A$2:$A$10;G$1)"
+    },
+    "preencher": "G2:I4",
+    "variacoes": [
+     {
+      "D3": 10
+     },
+     {
+      "A4": {
+       "pt": "Fev",
+       "en": "Feb"
+      }
+     }
+    ],
+    "formatos": {
+     "D": "moeda",
+     "G": "moeda",
+     "H": "moeda",
+     "I": "moeda"
+    },
+    "chips": [
+     "SOMASES(",
+     "$"
+    ],
+    "exige": {
+     "funcao": "SUMIFS"
+    },
+    "erros": [
+     {
+      "formula": "=SOMASES($D$2:$D$10;$B$2:$B$10;F2;$A$2:$A$10;G1)",
+      "fb": {
+       "pt": "A primeira célula está certa, mas copiada para o lado o critério da categoria anda para G, e para baixo o mês desce. Use $F2 e G$1.",
+       "en": "The first cell is right, but copied sideways the category criterion moves to G, and copied down the month moves down. Use $F2 and G$1."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "O que somar: valores. Critério 1: categoria (F). Critério 2: mês (linha 1).",
+     "en": "What to sum: amounts. Criterion 1: category (F). Criterion 2: month (row 1)."
+    },
+    {
+     "pt": "A categoria está sempre na coluna F: $F2. O mês está sempre na linha 1: G$1.",
+     "en": "The category is always in column F: $F2. The month is always in row 1: G$1."
+    },
+    {
+     "pt": "Exemplo resolvido: G2 = **=SOMASES($D$2:$D$10;$B$2:$B$10;$F2;$A$2:$A$10;G$1)**, copiada até I4.",
+     "en": "Worked example: G2 = **=SUMIFS($D$2:$D$10,$B$2:$B$10,$F2,$A$2:$A$10,G$1)**, copied to I4."
+    }
+   ],
+   "explicacao": {
+    "pt": "Nove células, uma fórmula. Testei mudando um valor e o mês de uma venda: a tabela acompanha.",
+    "en": "Nine cells, one formula. I tested it by changing an amount and a sale's month: the table keeps up."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Quanto deve aparecer em **Sementes × Fev**?",
+     "en": "What should appear in **Seeds × Feb**?"
+    },
+    "opcoes": [
+     {
+      "pt": "150",
+      "en": "150"
+     },
+     {
+      "pt": "440",
+      "en": "440"
+     },
+     {
+      "pt": "240",
+      "en": "240"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "Só uma venda é de Sementes em fevereiro: Nozes, 150. 440 é Sementes no trimestre; 240, fevereiro inteiro.",
+     "en": "Only one sale is Seeds in February: Walnuts, 150. 440 is Seeds for the quarter; 240, all of February."
+    }
+   },
+   "id": "somases-e-cont-ses.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quanto dá **=CONT.SES(B2:B10;\"Frutas\";D2:D10;\">50\")**?",
+    "en": "What does **=COUNTIFS(B2:B10,\"Fruit\",D2:D10,\">50\")** give?"
+   },
+   "valor": 2,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 3,
+     "fb": {
+      "pt": "3 são todas as frutas. Falta o segundo critério: valor acima de 50.",
+      "en": "3 is all the fruit. The second criterion is missing: amount above 50."
+     }
+    },
+    {
+     "valor": 135,
+     "fb": {
+      "pt": "135 é a soma (60 + 75). CONT.SES conta.",
+      "en": "135 is the sum (60 + 75). COUNTIFS counts."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Precisa ser Fruta **e** ter valor acima de 50.",
+     "en": "It must be Fruit **and** have an amount above 50."
+    },
+    {
+     "pt": "As frutas são 45, 60 e 75.",
+     "en": "The fruit sales are 45, 60 and 75."
+    },
+    {
+     "pt": "Exemplo resolvido: 60 e 75 passam; 45 não → **2**.",
+     "en": "Worked example: 60 and 75 pass; 45 doesn't → **2**."
+    }
+   ],
+   "explicacao": {
+    "pt": "CONT.SES conta as linhas que obedecem a todos os critérios.",
+    "en": "COUNTIFS counts the rows that meet every criterion."
+   },
+   "ver": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 10,
+    "celulas": {
+     "A1": {
+      "pt": "Mês",
+      "en": "Month"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "D1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "A2": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D2": 120,
+     "A3": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B3": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C3": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D3": 45,
+     "A4": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B4": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C4": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "D4": 80,
+     "A5": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "D5": 60,
+     "A6": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C6": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D6": 150,
+     "A7": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B7": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C7": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D7": 30,
+     "A8": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D8": 90,
+     "A9": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B9": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C9": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D9": 75,
+     "A10": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B10": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C10": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D10": 40
+    },
+    "modo": "ver",
+    "formatos": {
+     "D": "moeda"
+    }
+   },
+   "id": "somases-e-cont-ses.3"
+  }
+ ],
+ "diario": {
+  "pt": "SOMASES(o que somar; onde 1; critério 1; onde 2; critério 2). CONT.SES igual, sem o que somar. Tabela cruzada: $F2 e G$1.",
+  "en": "SUMIFS(what to sum, where 1, criterion 1, where 2, criterion 2). COUNTIFS the same, without what to sum. Cross table: $F2 and G$1."
+ }
+}

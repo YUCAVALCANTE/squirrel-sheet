@@ -229,6 +229,9 @@ body.em-foco #topo { display: none; }
 .foco-cont { font: 700 .9rem var(--titulo); color: var(--tinta-2); white-space: nowrap; }
 .foco-topo .foco-barra { height: 8px; border-radius: 0; }
 .foco-palco { flex: 1; max-width: 780px; padding: 1.6rem 0 12rem; }
+/* planilhas largas (8 colunas ou mais) ganham a largura da tela no computador */
+.foco-palco:has(.pl-larga) { max-width: 1180px; }
+.pl-larga .pl-grade td { min-width: 3.6rem; }
 .foco-palco.entra > * { animation: entrar .35s both; }
 .foco-rodape { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--branco); border-top: 2px solid var(--linha); transition: background .2s; padding-bottom: env(safe-area-inset-bottom); }
 .foco-rodape.ok { background: var(--ok-claro); border-color: #9ED2B4; }
@@ -535,6 +538,12 @@ body.em-foco #topo { display: none; }
 .pl-grade td.certo { background: var(--ok-claro); } .pl-grade td.certo::before { content: '✓'; position: absolute; left: 3px; top: 1px; font-size: .7rem; color: var(--ok); }
 .pl-grade td.errado { background: var(--nao-claro); } .pl-grade td.errado::before { content: '!'; position: absolute; left: 4px; top: 1px; font: 700 .75rem var(--titulo); color: var(--nao); }
 .pl-grade td.apontada { animation: piscarCor .5s ease-out; }
+/* matriz dinâmica: a fórmula fica na âncora e o resultado "despeja" nas vizinhas, com a moldura azul do Excel */
+.pl-grade td.despejada { background: #F1F6FB; color: #1F3F5C; box-shadow: inset 1px 0 0 #6D93B8, inset -1px 0 0 #6D93B8; }
+.pl-grade td.ancora { box-shadow: inset 0 0 0 2px #4F7DA6; }
+.pl-grade td.precedente { background: #E4EEF8; box-shadow: inset 0 0 0 2px #2F5E8C; }
+.pl-grade td.precedente::after { content: '◆'; position: absolute; right: 3px; top: 1px; font-size: .55rem; color: #2F5E8C; }
+.pl-campo.pl-fantasma { color: #5B6F80; font-style: italic; }
 .pl-grade td.copiada { animation: piscarCor .7s ease-out both; animation-delay: var(--atraso, 0ms); }
 .pl-dica { margin: 0; }
 .pl-acoes { margin: .2rem 0 0; }
@@ -803,3 +812,5 @@ html.sem-movimento .painel-folha.entra, html.sem-movimento .bf-txt::after { anim
 .foco .fala-quem { display: inline-block; color: #fff; background: var(--turq-tx); border-radius: 4px; padding: .05rem .4rem; font-size: .7rem; }
 .foco .fala-tamia .fala-quem { background: var(--rosa-tx); }
 .foco .fala .retrato { border-radius: 6px; }
+/* números das linhas fixos ao rolar uma planilha larga para o lado */
+.pl-grade th.pl-lin, .pl-grade th.pl-canto { position: sticky; left: 0; z-index: 2; }

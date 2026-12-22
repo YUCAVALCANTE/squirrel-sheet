@@ -1,0 +1,368 @@
+{
+ "id": "prazos-e-dias-uteis",
+ "mundo": "05",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Prazos e dias úteis",
+  "en": "Deadlines and working days"
+ },
+ "seo": {
+  "slug": "dias-uteis-excel-diatrabalho",
+  "titulo": {
+   "pt": "Dias úteis no Excel: DIATRABALHO e DIATRABALHOTOTAL (aula grátis)",
+   "en": "Working days in Excel: WORKDAY and NETWORKDAYS (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a calcular prazos em dias úteis no Excel, pulando fins de semana e feriados, com DIATRABALHO e DIATRABALHOTOTAL. Exercícios grátis numa planilha de verdade.",
+   "en": "Learn to calculate deadlines in working days in Excel, skipping weekends and holidays, with WORKDAY and NETWORKDAYS. Free exercises in a real spreadsheet."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "O fornecedor promete entregar em **5 dias úteis**. A Tâmia somou **=B2+5** e marcou a entrega para um sábado. Fornecedor não entrega no fim de semana, nem no feriado.",
+    "en": "The supplier promises delivery in **5 working days**. Tâmia added **=B2+5** and set the delivery on a Saturday. Suppliers don't deliver at weekends, nor on holidays."
+   },
+   "quem": "tamia",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 6,
+    "linhas": 5,
+    "celulas": {
+     "A1": {
+      "pt": "Pedido",
+      "en": "Order"
+     },
+     "B1": {
+      "pt": "Pedido em",
+      "en": "Ordered on"
+     },
+     "C1": {
+      "pt": "Dias úteis",
+      "en": "Working days"
+     },
+     "D1": {
+      "pt": "Entrega",
+      "en": "Delivery"
+     },
+     "A2": "ROB-42",
+     "B2": "2026-03-02",
+     "C2": 5,
+     "A3": "CAR-7",
+     "B3": "2026-03-05",
+     "C3": 3,
+     "A4": "PIC-130",
+     "B4": "2026-03-27",
+     "C4": 5,
+     "A5": "ROB-58",
+     "B5": "2026-04-01",
+     "C5": 2,
+     "F1": {
+      "pt": "Feriados",
+      "en": "Holidays"
+     },
+     "F2": "2026-04-03",
+     "F3": "2026-04-21"
+    },
+    "modo": "ver",
+    "destaque": [
+     "B2",
+     "C2"
+    ],
+    "formatos": {
+     "B": "data",
+     "D": "data",
+     "F": "data"
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "**DIATRABALHO(início; dias; feriados)** anda só pelos dias úteis: pula sábado, domingo e as datas da lista de feriados. **=DIATRABALHO(B2;C2;$F$2:$F$3)** dá a data certa de entrega. Os feriados ficam presos com $ porque a lista é a mesma para todos.",
+    "en": "**WORKDAY(start, days, holidays)** moves only through working days: it skips Saturday, Sunday and the dates in the holiday list. **=WORKDAY(B2,C2,$F$2:$F$3)** gives the right delivery date. The holidays are locked with $ because the list is the same for everyone."
+   },
+   "titulo": {
+    "pt": "Contar só dias de trabalho",
+    "en": "Counting only working days"
+   },
+   "formula": "=DIATRABALHO(B2;C2;$F$2:$F$3)"
+  },
+  {
+   "texto": {
+    "pt": "O caminho inverso: quantos dias úteis existem entre duas datas? **DIATRABALHOTOTAL(início; fim; feriados)** conta, incluindo as duas pontas. De segunda 02/03 a sexta 13/03 são **10** dias úteis.",
+    "en": "The reverse: how many working days are there between two dates? **NETWORKDAYS(start, end, holidays)** counts them, including both ends. From Monday 2 Mar to Friday 13 Mar there are **10** working days."
+   },
+   "titulo": {
+    "pt": "E quantos dias úteis cabem?",
+    "en": "And how many working days fit?"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Dia útil",
+     "en": "Working day"
+    },
+    "def": {
+     "pt": "Segunda a sexta, menos os feriados que você listar.",
+     "en": "Monday to Friday, minus the holidays you list."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O pedido saiu numa **sexta-feira**, com prazo de **1 dia útil**. Quando chega?",
+    "en": "The order went out on a **Friday**, with a deadline of **1 working day**. When does it arrive?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Na segunda-feira",
+      "en": "On Monday"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: sábado e domingo não contam.",
+      "en": "Right: Saturday and Sunday don't count."
+     }
+    },
+    {
+     "texto": {
+      "pt": "No sábado",
+      "en": "On Saturday"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esse é o =B2+1, que conta o fim de semana.",
+      "en": "That's =B2+1, which counts the weekend."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Na própria sexta",
+      "en": "That same Friday"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O dia de saída não conta: o prazo começa no dia seguinte.",
+      "en": "The day it leaves doesn't count: the deadline starts the next day."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quais dias depois da sexta são úteis?",
+     "en": "Which days after Friday are working days?"
+    },
+    {
+     "pt": "Sábado e domingo são pulados.",
+     "en": "Saturday and Sunday are skipped."
+    },
+    {
+     "pt": "Exemplo resolvido: sexta + 1 dia útil = **segunda-feira** (se não for feriado).",
+     "en": "Worked example: Friday + 1 working day = **Monday** (if it isn't a holiday)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Prazo em dias úteis pede DIATRABALHO, não soma simples.",
+    "en": "A deadline in working days calls for WORKDAY, not a simple addition."
+   },
+   "id": "prazos-e-dias-uteis.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **D2**, a data de entrega: a data do pedido mais os dias úteis, pulando fins de semana e os feriados de **F2:F3**. Copie até **D5**.",
+    "en": "In **D2**, the delivery date: the order date plus the working days, skipping weekends and the holidays in **F2:F3**. Copy down to **D5**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 6,
+    "linhas": 5,
+    "celulas": {
+     "A1": {
+      "pt": "Pedido",
+      "en": "Order"
+     },
+     "B1": {
+      "pt": "Pedido em",
+      "en": "Ordered on"
+     },
+     "C1": {
+      "pt": "Dias úteis",
+      "en": "Working days"
+     },
+     "D1": {
+      "pt": "Entrega",
+      "en": "Delivery"
+     },
+     "A2": "ROB-42",
+     "B2": "2026-03-02",
+     "C2": 5,
+     "A3": "CAR-7",
+     "B3": "2026-03-05",
+     "C3": 3,
+     "A4": "PIC-130",
+     "B4": "2026-03-27",
+     "C4": 5,
+     "A5": "ROB-58",
+     "B5": "2026-04-01",
+     "C5": 2,
+     "F1": {
+      "pt": "Feriados",
+      "en": "Holidays"
+     },
+     "F2": "2026-04-03",
+     "F3": "2026-04-21"
+    },
+    "editaveis": [
+     "D2:D5"
+    ],
+    "solucao": {
+     "D2": "=DIATRABALHO(B2;C2;$F$2:$F$3)"
+    },
+    "preencher": "D2:D5",
+    "variacoes": [
+     {
+      "F2": "2026-03-04"
+     },
+     {
+      "C3": 6
+     }
+    ],
+    "formatos": {
+     "B": "data",
+     "D": "data",
+     "F": "data"
+    },
+    "chips": [
+     "DIATRABALHO(",
+     "$"
+    ],
+    "exige": {
+     "funcao": "WORKDAY"
+    },
+    "erros": [
+     {
+      "formula": "=B2+C2",
+      "fb": {
+       "pt": "Soma simples conta sábado e domingo. Use DIATRABALHO(B2;C2;$F$2:$F$3).",
+       "en": "A plain addition counts Saturday and Sunday. Use WORKDAY(B2,C2,$F$2:$F$3)."
+      }
+     },
+     {
+      "formula": "=DIATRABALHO(B2;C2)",
+      "fb": {
+       "pt": "Faltaram os feriados: acrescente $F$2:$F$3 como terceiro argumento.",
+       "en": "The holidays are missing: add $F$2:$F$3 as the third argument."
+      }
+     },
+     {
+      "formula": "=DIATRABALHO(B2;C2;F2:F3)",
+      "fb": {
+       "pt": "A primeira está certa, mas ao copiar a lista de feriados andou junto. Prenda com $F$2:$F$3.",
+       "en": "The first one is right, but when copied the holiday list moved along. Lock it with $F$2:$F$3."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "DIATRABALHO(início; dias; feriados).",
+     "en": "WORKDAY(start, days, holidays)."
+    },
+    {
+     "pt": "Os feriados são sempre F2:F3: prenda com $.",
+     "en": "The holidays are always F2:F3: lock them with $."
+    },
+    {
+     "pt": "Exemplo resolvido: D2 = **=DIATRABALHO(B2;C2;$F$2:$F$3)**, copiada até D5.",
+     "en": "Worked example: D2 = **=WORKDAY(B2,C2,$F$2:$F$3)**, copied down to D5."
+    }
+   ],
+   "explicacao": {
+    "pt": "Repare no PIC-130: o feriado de 03/04 empurrou a entrega. Eu testei mudando um feriado e um prazo.",
+    "en": "Look at PIC-130: the 3 April holiday pushed the delivery back. I tested it by changing a holiday and a deadline."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "O **ROB-42** saiu na segunda 02/03 com 5 dias úteis. Em que dia chega?",
+     "en": "**ROB-42** went out on Monday 2 Mar with 5 working days. What day does it arrive?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sábado 07/03",
+      "en": "Saturday 7 Mar"
+     },
+     {
+      "pt": "Segunda 09/03",
+      "en": "Monday 9 Mar"
+     },
+     {
+      "pt": "Sexta 06/03",
+      "en": "Friday 6 Mar"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Terça a sexta são 4 dias úteis; o 5º é a segunda seguinte.",
+     "en": "Tuesday to Friday is 4 working days; the 5th is the following Monday."
+    }
+   },
+   "id": "prazos-e-dias-uteis.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quantos dias úteis há de **segunda 02/03/2026** a **sexta 13/03/2026**, sem feriados, contando as duas pontas?",
+    "en": "How many working days are there from **Monday 2 Mar 2026** to **Friday 13 Mar 2026**, with no holidays, counting both ends?"
+   },
+   "valor": 10,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 12,
+     "fb": {
+      "pt": "12 é a diferença em dias corridos (13 − 2 + 1 = 12 inclui o fim de semana). Tire sábado e domingo.",
+      "en": "12 is the difference in calendar days (13 − 2 + 1 = 12 includes the weekend). Take out Saturday and Sunday."
+     }
+    },
+    {
+     "valor": 11,
+     "fb": {
+      "pt": "11 é 13 − 2, em dias corridos. Conte só de segunda a sexta.",
+      "en": "11 is 13 − 2, in calendar days. Count only Monday to Friday."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "São duas semanas de segunda a sexta.",
+     "en": "It's two weeks, Monday to Friday."
+    },
+    {
+     "pt": "Cada semana tem 5 dias úteis.",
+     "en": "Each week has 5 working days."
+    },
+    {
+     "pt": "Exemplo resolvido: 5 + 5 = **10**, que é o que =DIATRABALHOTOTAL(…) devolve.",
+     "en": "Worked example: 5 + 5 = **10**, which is what =NETWORKDAYS(…) returns."
+    }
+   ],
+   "explicacao": {
+    "pt": "DIATRABALHOTOTAL conta os dias úteis incluindo o primeiro e o último.",
+    "en": "NETWORKDAYS counts the working days including the first and the last."
+   },
+   "formula": "=DIATRABALHOTOTAL(DATA(2026;3;2);DATA(2026;3;13))",
+   "id": "prazos-e-dias-uteis.3"
+  }
+ ],
+ "diario": {
+  "pt": "DIATRABALHO(início;dias;feriados) dá a data depois de n dias úteis. DIATRABALHOTOTAL(início;fim;feriados) conta os dias úteis entre duas datas. Prenda a lista de feriados com $.",
+  "en": "WORKDAY(start,days,holidays) gives the date after n working days. NETWORKDAYS(start,end,holidays) counts the working days between two dates. Lock the holiday list with $."
+ }
+}

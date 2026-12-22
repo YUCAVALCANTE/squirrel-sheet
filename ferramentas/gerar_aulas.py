@@ -102,6 +102,9 @@ def pagina(d, missoes):
             tds = []
             for c in range(b["cols"]):
                 v = cel.get(f"{chr(65 + c)}{lin + 1}", "")
+                m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", v) if isinstance(v, str) else None
+                if m:  # datas gravadas como 2026-03-02 aparecem como no Brasil
+                    v = f"{m[3]}/{m[2]}/{m[1]}"
                 txt = str(v).replace(".", ",") if isinstance(v, (int, float)) and not isinstance(v, bool) else str(v)
                 cls = ' class="num"' if isinstance(v, (int, float)) else ' class="f"' if txt.startswith("=") else ""
                 tds.append(f"<td{cls}>{e(txt)}</td>")
@@ -208,7 +211,7 @@ def pagina(d, missoes):
       <ol>
 {lista_aulas(missoes, s["slug"])}
       </ol>
-      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (14 mundos)</a></p>
     </nav>
   </article>
 </main>

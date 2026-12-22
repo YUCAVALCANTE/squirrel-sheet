@@ -1,0 +1,536 @@
+{
+ "id": "indice-e-corresp",
+ "mundo": "07",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "ÍNDICE e CORRESP",
+  "en": "INDEX and MATCH"
+ },
+ "seo": {
+  "slug": "indice-corresp-excel",
+  "titulo": {
+   "pt": "ÍNDICE e CORRESP no Excel: a busca que olha para a esquerda (aula grátis)",
+   "en": "INDEX and MATCH in Excel: the lookup that looks to the left (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda ÍNDICE e CORRESP juntos para buscar em qualquer direção no Excel, inclusive à esquerda, com exercícios grátis numa planilha de verdade.",
+   "en": "Learn INDEX and MATCH together to look up in any direction in Excel, including to the left, with free exercises in a real spreadsheet."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Agora recebi uma lista só com **nomes** de produtos e preciso do **código**. O código está à esquerda do nome no cadastro: o PROCV não olha para a esquerda. Existe uma dupla que funciona em qualquer planilha, antiga ou nova.",
+    "en": "Now I got a list with just product **names** and I need the **code**. The code is to the left of the name in the register: VLOOKUP doesn't look left. There's a pair that works in any spreadsheet, old or new."
+   },
+   "quem": "hazel",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 8,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "B1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "C1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "D1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "A2": "N01",
+     "B2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "C2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D2": 3,
+     "A3": "A02",
+     "B3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "C3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D3": 2,
+     "A4": "M03",
+     "B4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "C4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "D4": 4,
+     "A5": "C04",
+     "B5": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "C5": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "D5": 1,
+     "A6": "P05",
+     "B6": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "C6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D6": 5,
+     "F1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "G1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "H1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "F2": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "F3": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "F4": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "F5": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     }
+    },
+    "modo": "ver",
+    "destaque": [
+     "F2"
+    ],
+    "formatos": {
+     "D": "moeda"
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "**CORRESP(o que; onde; 0)** diz **em que posição** o valor está: **=CORRESP(\"Pinhões\";B2:B6;0)** dá **5**, a 5ª linha da lista. O 0 pede correspondência exata.",
+    "en": "**MATCH(what, where, 0)** says **in which position** the value is: **=MATCH(\"Pine nuts\",B2:B6,0)** gives **5**, the list's 5th row. The 0 asks for an exact match."
+   },
+   "titulo": {
+    "pt": "CORRESP: em que posição?",
+    "en": "MATCH: in which position?"
+   },
+   "formula": "=CORRESP(\"Pinhões\";B2:B6;0)"
+  },
+  {
+   "texto": {
+    "pt": "**ÍNDICE(lista; posição)** devolve o item daquela posição: **=ÍNDICE(A2:A6;5)** dá P05. Juntos: **=ÍNDICE($A$2:$A$6;CORRESP(F2;$B$2:$B$6;0))**. O CORRESP acha a linha pelo nome; o ÍNDICE pega o código dessa linha, de qualquer coluna, à esquerda ou à direita.",
+    "en": "**INDEX(list, position)** returns the item at that position: **=INDEX(A2:A6,5)** gives P05. Together: **=INDEX($A$2:$A$6,MATCH(F2,$B$2:$B$6,0))**. MATCH finds the row by name; INDEX takes the code from that row, from any column, left or right."
+   },
+   "titulo": {
+    "pt": "A dupla",
+    "en": "The pair"
+   },
+   "formula": "=ÍNDICE($A$2:$A$6;CORRESP(F2;$B$2:$B$6;0))"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quanto dá **=CORRESP(\"Amoras\";B2:B6;0)** no cadastro?",
+    "en": "What does **=MATCH(\"Blackberries\",B2:B6,0)** give in the register?"
+   },
+   "valor": 3,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 4,
+     "fb": {
+      "pt": "4 é a linha da planilha. Dentro de B2:B6, Amoras é a 3ª.",
+      "en": "4 is the spreadsheet row. Within B2:B6, Blackberries is the 3rd."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "CORRESP devolve a posição dentro do intervalo, não a linha da planilha.",
+     "en": "MATCH returns the position within the range, not the spreadsheet row."
+    },
+    {
+     "pt": "B2 é a posição 1.",
+     "en": "B2 is position 1."
+    },
+    {
+     "pt": "Exemplo resolvido: Nozes 1, Avelãs 2, **Amoras 3**.",
+     "en": "Worked example: Walnuts 1, Hazelnuts 2, **Blackberries 3**."
+    }
+   ],
+   "explicacao": {
+    "pt": "A posição conta a partir do começo do intervalo.",
+    "en": "The position counts from the start of the range."
+   },
+   "ver": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "B1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "C1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "D1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "A2": "N01",
+     "B2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "C2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D2": 3,
+     "A3": "A02",
+     "B3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "C3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D3": 2,
+     "A4": "M03",
+     "B4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "C4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "D4": 4,
+     "A5": "C04",
+     "B5": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "C5": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "D5": 1,
+     "A6": "P05",
+     "B6": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "C6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D6": 5
+    },
+    "modo": "ver",
+    "formatos": {
+     "D": "moeda"
+    }
+   },
+   "id": "indice-e-corresp.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **G2**, o código do produto de **F2** (use ÍNDICE e CORRESP). Em **H2**, o preço, também com ÍNDICE e CORRESP. Copie as duas até a linha 5.",
+    "en": "In **G2**, the code for the product in **F2** (use INDEX and MATCH). In **H2**, the price, also with INDEX and MATCH. Copy both down to row 5."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 8,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "B1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "C1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "D1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "A2": "N01",
+     "B2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "C2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D2": 3,
+     "A3": "A02",
+     "B3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "C3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D3": 2,
+     "A4": "M03",
+     "B4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "C4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "D4": 4,
+     "A5": "C04",
+     "B5": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "C5": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "D5": 1,
+     "A6": "P05",
+     "B6": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "C6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D6": 5,
+     "F1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "G1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "H1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "F2": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "F3": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "F4": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "F5": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     }
+    },
+    "editaveis": [
+     "G2:G5",
+     "H2:H5"
+    ],
+    "solucao": {
+     "G2": "=ÍNDICE($A$2:$A$6;CORRESP(F2;$B$2:$B$6;0))",
+     "H2": "=ÍNDICE($D$2:$D$6;CORRESP(F2;$B$2:$B$6;0))"
+    },
+    "preencher": [
+     "G2:G5",
+     "H2:H5"
+    ],
+    "variacoes": [
+     {
+      "F3": {
+       "pt": "Avelãs",
+       "en": "Hazelnuts"
+      }
+     },
+     {
+      "D5": 7
+     }
+    ],
+    "formatos": {
+     "D": "moeda",
+     "H": "moeda"
+    },
+    "chips": [
+     "ÍNDICE(",
+     "CORRESP(",
+     "$"
+    ],
+    "erros": [
+     {
+      "formula": "=ÍNDICE($A$2:$A$6;CORRESP(F2;$B$2:$B$6))",
+      "fb": {
+       "pt": "Faltou o 0 no CORRESP: sem ele, a busca é aproximada, como o PROCV sem FALSO.",
+       "en": "The 0 in MATCH is missing: without it, the match is approximate, like VLOOKUP without FALSE."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "CORRESP(F2; nomes; 0) acha a posição do produto.",
+     "en": "MATCH(F2, names, 0) finds the product's position."
+    },
+    {
+     "pt": "ÍNDICE(coluna que você quer; essa posição). Códigos estão em A, preços em D.",
+     "en": "INDEX(the column you want, that position). Codes are in A, prices in D."
+    },
+    {
+     "pt": "Exemplo resolvido: G2 = **=ÍNDICE($A$2:$A$6;CORRESP(F2;$B$2:$B$6;0))**; H2 = **=ÍNDICE($D$2:$D$6;CORRESP(F2;$B$2:$B$6;0))**.",
+     "en": "Worked example: G2 = **=INDEX($A$2:$A$6,MATCH(F2,$B$2:$B$6,0))**; H2 = **=INDEX($D$2:$D$6,MATCH(F2,$B$2:$B$6,0))**."
+    }
+   ],
+   "explicacao": {
+    "pt": "A mesma posição serve para qualquer coluna. Foi para a esquerda (código) e para a direita (preço) com a mesma busca.",
+    "en": "The same position works for any column. It went left (code) and right (price) with the same lookup."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Para o produto **Pinhões**, que posição o CORRESP devolve?",
+     "en": "For the product **Pine nuts**, what position does MATCH return?"
+    },
+    "opcoes": [
+     {
+      "pt": "5",
+      "en": "5"
+     },
+     {
+      "pt": "6",
+      "en": "6"
+     },
+     {
+      "pt": "P05",
+      "en": "P05"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "É a 5ª linha de B2:B6. P05 é o que o ÍNDICE devolve depois.",
+     "en": "It's the 5th row of B2:B6. P05 is what INDEX returns afterwards."
+    }
+   },
+   "id": "indice-e-corresp.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual destas buscas **não** consegue trazer um valor que está à **esquerda** da coluna procurada?",
+    "en": "Which of these lookups **can't** return a value to the **left** of the searched column?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "PROCV",
+      "en": "VLOOKUP"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o PROCV procura na primeira coluna da tabela e só devolve colunas à direita dela.",
+      "en": "Right: VLOOKUP searches the table's first column and only returns columns to its right."
+     }
+    },
+    {
+     "texto": {
+      "pt": "PROCX",
+      "en": "XLOOKUP"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O PROCX aceita qualquer coluna para devolver.",
+      "en": "XLOOKUP accepts any column to return from."
+     }
+    },
+    {
+     "texto": {
+      "pt": "ÍNDICE com CORRESP",
+      "en": "INDEX with MATCH"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A dupla funciona em qualquer direção.",
+      "en": "The pair works in any direction."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual delas depende de a chave estar na primeira coluna?",
+     "en": "Which one depends on the key being in the first column?"
+    },
+    {
+     "pt": "Pense no número da coluna: ele conta para a direita.",
+     "en": "Think about the column number: it counts to the right."
+    },
+    {
+     "pt": "Exemplo resolvido: o **PROCV** só olha para a direita.",
+     "en": "Worked example: **VLOOKUP** only looks to the right."
+    }
+   ],
+   "explicacao": {
+    "pt": "PROCX e ÍNDICE+CORRESP buscam em qualquer direção.",
+    "en": "XLOOKUP and INDEX+MATCH look up in any direction."
+   },
+   "id": "indice-e-corresp.3"
+  }
+ ],
+ "diario": {
+  "pt": "CORRESP(o que; onde; 0) = posição. ÍNDICE(lista; posição) = valor. Juntos buscam em qualquer direção, em qualquer versão de planilha.",
+  "en": "MATCH(what, where, 0) = position. INDEX(list, position) = value. Together they look up in any direction, in any spreadsheet version."
+ }
+}

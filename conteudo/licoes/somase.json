@@ -1,0 +1,690 @@
+{
+ "id": "somase",
+ "mundo": "06",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "SOMASE: somar com condição",
+  "en": "SUMIF: summing with a condition"
+ },
+ "seo": {
+  "slug": "somase-excel",
+  "titulo": {
+   "pt": "SOMASE no Excel: somar com condição, passo a passo (aula grátis)",
+   "en": "SUMIF in Excel: summing with a condition, step by step (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a usar SOMASE para somar valores por categoria no Excel sem filtrar à mão, com exercícios grátis numa planilha de verdade.",
+   "en": "Learn to use SUMIF to total amounts by category in Excel without filtering by hand, with free exercises in a real spreadsheet."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Contar já sei. Agora quero o **total vendido** de cada categoria. A Tâmia filtrou Sementes, selecionou os valores e escreveu 440 numa célula. No dia seguinte entrou uma venda nova e o 440 ficou velho.",
+    "en": "I can count now. Next I want the **total sold** for each category. Tâmia filtered Seeds, selected the amounts and typed 440 into a cell. The next day a new sale came in and the 440 went stale."
+   },
+   "quem": "tamia"
+  },
+  {
+   "texto": {
+    "pt": "**SOMASE(onde olhar; critério; o que somar)**. **=SOMASE(B2:B10;\"Sementes\";D2:D10)** olha as categorias e, em cada linha que diz Sementes, soma o valor da coluna D. Os dois intervalos têm o mesmo tamanho: andam lado a lado.",
+    "en": "**SUMIF(where to look, criterion, what to sum)**. **=SUMIF(B2:B10,\"Seeds\",D2:D10)** looks at the categories and, on each row that says Seeds, adds the amount in column D. The two ranges are the same size: they move side by side."
+   },
+   "titulo": {
+    "pt": "Olhar numa coluna, somar em outra",
+    "en": "Look in one column, sum another"
+   },
+   "formula": "=SOMASE(B2:B10;\"Sementes\";D2:D10)",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 10,
+    "celulas": {
+     "A1": {
+      "pt": "Mês",
+      "en": "Month"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "D1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "A2": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D2": 120,
+     "A3": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B3": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C3": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D3": 45,
+     "A4": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B4": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C4": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "D4": 80,
+     "A5": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "D5": 60,
+     "A6": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C6": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D6": 150,
+     "A7": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B7": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C7": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D7": 30,
+     "A8": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D8": 90,
+     "A9": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B9": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C9": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D9": 75,
+     "A10": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B10": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C10": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D10": 40
+    },
+    "modo": "ver",
+    "destaque": [
+     "B2",
+     "D2",
+     "B4",
+     "D4",
+     "B6",
+     "D6",
+     "B8",
+     "D8"
+    ],
+    "formatos": {
+     "D": "moeda"
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Se o terceiro argumento ficar de fora, SOMASE soma o próprio intervalo do critério. Serve para **=SOMASE(D2:D10;\">100\")**: soma só as vendas acima de 100.",
+    "en": "If the third argument is left out, SUMIF sums the criterion range itself. That works for **=SUMIF(D2:D10,\">100\")**: it adds only the sales above 100."
+   },
+   "titulo": {
+    "pt": "Sem o terceiro argumento",
+    "en": "Without the third argument"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Em **=SOMASE(B2:B10;F2;D2:D10)**, o que é o **D2:D10**?",
+    "en": "In **=SUMIF(B2:B10,F2,D2:D10)**, what is **D2:D10**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Os valores que serão somados",
+      "en": "The amounts that will be added"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: SOMASE olha em B, testa com F2 e soma em D.",
+      "en": "Right: SUMIF looks in B, tests against F2 and sums in D."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O lugar onde o critério é procurado",
+      "en": "Where the criterion is searched for"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esse é o primeiro argumento, B2:B10.",
+      "en": "That's the first argument, B2:B10."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O critério",
+      "en": "The criterion"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O critério é o do meio, F2.",
+      "en": "The criterion is the middle one, F2."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Leia na ordem: onde olhar; o que procurar; o que somar.",
+     "en": "Read in order: where to look; what to look for; what to sum."
+    },
+    {
+     "pt": "O terceiro é o que vira número no resultado.",
+     "en": "The third one is what becomes the number in the result."
+    },
+    {
+     "pt": "Exemplo resolvido: B2:B10 = onde olhar; F2 = o que procurar; **D2:D10 = o que somar**.",
+     "en": "Worked example: B2:B10 = where to look; F2 = what to look for; **D2:D10 = what to sum**."
+    }
+   ],
+   "explicacao": {
+    "pt": "SOMASE(onde olhar; critério; o que somar).",
+    "en": "SUMIF(where to look, criterion, what to sum)."
+   },
+   "id": "somase.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **G2**, o total vendido da categoria de **F2**, e copie até **G4**. Não digite o nome da categoria na fórmula: aponte para F2.",
+    "en": "In **G2**, the total sold for the category in **F2**, then copy down to **G4**. Don't type the category name in the formula: point to F2."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 7,
+    "linhas": 10,
+    "celulas": {
+     "A1": {
+      "pt": "Mês",
+      "en": "Month"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "D1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "A2": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D2": 120,
+     "A3": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B3": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C3": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D3": 45,
+     "A4": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B4": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C4": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "D4": 80,
+     "A5": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "D5": 60,
+     "A6": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C6": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D6": 150,
+     "A7": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B7": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C7": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D7": 30,
+     "A8": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D8": 90,
+     "A9": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B9": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C9": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D9": 75,
+     "A10": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B10": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C10": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D10": 40,
+     "F1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "F2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "F3": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "F4": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "G1": {
+      "pt": "Total",
+      "en": "Total"
+     }
+    },
+    "editaveis": [
+     "G2:G4"
+    ],
+    "solucao": {
+     "G2": "=SOMASE($B$2:$B$10;F2;$D$2:$D$10)"
+    },
+    "preencher": "G2:G4",
+    "variacoes": [
+     {
+      "D5": 600
+     },
+     {
+      "B7": {
+       "pt": "Sementes",
+       "en": "Seeds"
+      }
+     }
+    ],
+    "formatos": {
+     "D": "moeda",
+     "G": "moeda"
+    },
+    "chips": [
+     "SOMASE(",
+     "$"
+    ],
+    "exige": {
+     "funcao": "SUMIF"
+    },
+    "erros": [
+     {
+      "formula": "=SOMASE($B$2:$B$10;F2)",
+      "fb": {
+       "pt": "Sem o terceiro argumento, SOMASE tenta somar as categorias (texto) e dá 0. Acrescente o que somar: $D$2:$D$10.",
+       "en": "Without the third argument, SUMIF tries to sum the categories (text) and gets 0. Add what to sum: $D$2:$D$10."
+      }
+     },
+     {
+      "formula": "=SOMASE(B2:B10;F2;D2:D10)",
+      "fb": {
+       "pt": "A primeira linha está certa, mas copiada os intervalos descem. Prenda os dois com $.",
+       "en": "The first row is right, but when copied the ranges move down. Lock both with $."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Onde olhar: as categorias. O que somar: os valores.",
+     "en": "Where to look: the categories. What to sum: the amounts."
+    },
+    {
+     "pt": "Os dois intervalos ficam presos com $; F2 anda.",
+     "en": "Both ranges are locked with $; F2 moves."
+    },
+    {
+     "pt": "Exemplo resolvido: G2 = **=SOMASE($B$2:$B$10;F2;$D$2:$D$10)**, copiada até G4.",
+     "en": "Worked example: G2 = **=SUMIF($B$2:$B$10,F2,$D$2:$D$10)**, copied down to G4."
+    }
+   ],
+   "explicacao": {
+    "pt": "440 + 180 + 70 = 690, o total do livro. Testei mudando um valor e uma categoria.",
+    "en": "440 + 180 + 70 = 690, the book's total. I tested it by changing an amount and a category."
+   },
+   "id": "somase.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quanto dá **=SOMASE(D2:D10;\">100\")** no livro de vendas?",
+    "en": "What does **=SUMIF(D2:D10,\">100\")** give in the sales book?"
+   },
+   "valor": 270,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 2,
+     "fb": {
+      "pt": "2 é quantas vendas passam de 100 (isso seria CONT.SE). SOMASE soma os valores.",
+      "en": "2 is how many sales are above 100 (that would be COUNTIF). SUMIF adds the amounts."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Sem terceiro argumento, soma o próprio D2:D10.",
+     "en": "With no third argument, it sums D2:D10 itself."
+    },
+    {
+     "pt": "Quais vendas passam de 100? Cuidado: 100 não passa de 100.",
+     "en": "Which sales are above 100? Careful: 100 isn't above 100."
+    },
+    {
+     "pt": "Exemplo resolvido: 120 + 150 = **270**.",
+     "en": "Worked example: 120 + 150 = **270**."
+    }
+   ],
+   "explicacao": {
+    "pt": "\">100\" é estritamente maior; para incluir o 100, \">=100\".",
+    "en": "\">100\" means strictly greater; to include 100, \">=100\"."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "ver": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 10,
+    "celulas": {
+     "A1": {
+      "pt": "Mês",
+      "en": "Month"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "D1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "A2": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D2": 120,
+     "A3": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B3": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C3": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D3": 45,
+     "A4": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B4": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C4": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "D4": 80,
+     "A5": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "D5": 60,
+     "A6": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C6": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D6": 150,
+     "A7": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B7": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C7": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D7": 30,
+     "A8": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D8": 90,
+     "A9": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B9": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C9": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D9": 75,
+     "A10": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B10": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C10": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D10": 40
+    },
+    "modo": "ver",
+    "formatos": {
+     "D": "moeda"
+    }
+   },
+   "id": "somase.3"
+  }
+ ],
+ "diario": {
+  "pt": "SOMASE(onde olhar; critério; o que somar). Os dois intervalos com o mesmo tamanho e presos com $ quando a fórmula for copiada.",
+  "en": "SUMIF(where to look, criterion, what to sum). Both ranges the same size and locked with $ when the formula is copied."
+ }
+}

@@ -1,0 +1,510 @@
+{
+ "id": "desafio-conciliacao-de-vendas",
+ "mundo": "07",
+ "tipo": "desafio",
+ "minutos": 10,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Desafio: a conciliação de vendas",
+  "en": "Challenge: the sales reconciliation"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A missão do armazém. Para cada venda (linhas 2 a 7): em **I**, a categoria do código, buscada no cadastro, com **Sem cadastro** se não existir; em **J**, a receita (quantidade × preço buscado, com 0 se não houver cadastro); em **K**, VERDADEIRO se o pedido já apareceu **antes** na lista (dica: CONT.SE de $F$2 até a linha atual). Escreva na linha 2 e copie até a 7.",
+    "en": "The warehouse mission. For each sale (rows 2 to 7): in **I**, the code's category, looked up in the register, with **Not registered** if it doesn't exist; in **J**, the revenue (quantity × looked-up price, with 0 if not registered); in **K**, TRUE if the order already appeared **earlier** in the list (hint: COUNTIF from $F$2 down to the current row). Write on row 2 and copy down to row 7."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 11,
+    "linhas": 12,
+    "celulas": {
+     "A1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "B1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "C1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "D1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "A2": "N01",
+     "B2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "C2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D2": 3,
+     "A3": "A02",
+     "B3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "C3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D3": 2,
+     "A4": "M03",
+     "B4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "C4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "D4": 4,
+     "A5": "C04",
+     "B5": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "C5": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "D5": 1,
+     "A6": "P05",
+     "B6": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "C6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D6": 5,
+     "F1": {
+      "pt": "Pedido",
+      "en": "Order"
+     },
+     "G1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "H1": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "I1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "J1": {
+      "pt": "Receita",
+      "en": "Revenue"
+     },
+     "K1": {
+      "pt": "Repetido?",
+      "en": "Repeated?"
+     },
+     "F2": "P1",
+     "G2": "N01",
+     "H2": 4,
+     "F3": "P2",
+     "G3": "A02",
+     "H3": 10,
+     "F4": "P3",
+     "G4": "M03",
+     "H4": 5,
+     "F5": "P2",
+     "G5": "A02",
+     "H5": 10,
+     "F6": "P4",
+     "G6": "X99",
+     "H6": 3,
+     "F7": "P5",
+     "G7": "N01",
+     "H7": 2,
+     "F9": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "G9": {
+      "pt": "Receita",
+      "en": "Revenue"
+     },
+     "F10": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "F11": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "F12": {
+      "pt": "Raízes",
+      "en": "Roots"
+     }
+    },
+    "editaveis": [
+     "I2:I7",
+     "J2:J7",
+     "K2:K7"
+    ],
+    "solucao": {
+     "I2": {
+      "pt": "=PROCX(G2;$A$2:$A$6;$C$2:$C$6;\"Sem cadastro\")",
+      "en": "=PROCX(G2;$A$2:$A$6;$C$2:$C$6;\"Not registered\")"
+     },
+     "J2": "=H2*PROCX(G2;$A$2:$A$6;$D$2:$D$6;0)",
+     "K2": "=CONT.SE($F$2:F2;F2)>1"
+    },
+    "preencher": [
+     "I2:I7",
+     "J2:J7",
+     "K2:K7"
+    ],
+    "variacoes": [
+     {
+      "H3": 7
+     },
+     {
+      "F5": "P6"
+     }
+    ],
+    "formatos": {
+     "D": "moeda",
+     "J": "moeda",
+     "G10": "moeda"
+    },
+    "chips": [
+     "PROCX(",
+     "CONT.SE(",
+     "$"
+    ],
+    "erros": [
+     {
+      "formula": "=CONT.SE($F$2:$F$7;F2)>1",
+      "fb": {
+       "pt": "Assim as duas linhas do P2 ficam VERDADEIRO, e a gente perderia a venda inteira. Conte só até a linha atual: $F$2:F2, com o fim do intervalo andando.",
+       "en": "This way both P2 rows become TRUE, and we'd lose the sale entirely. Count only down to the current row: $F$2:F2, with the end of the range moving."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "I: PROCX devolvendo a coluna de categorias, com o 4º argumento. J: quantidade × PROCX do preço, com 0 no 4º argumento.",
+     "en": "I: XLOOKUP returning the category column, with the 4th argument. J: quantity × XLOOKUP of the price, with 0 in the 4th argument."
+    },
+    {
+     "pt": "K: um intervalo que começa preso ($F$2) e termina solto (F2) cresce quando copiado: na linha 5 vira $F$2:F5. Se o pedido aparece mais de 1 vez até ali, é repetido.",
+     "en": "K: a range that starts locked ($F$2) and ends loose (F2) grows when copied: on row 5 it becomes $F$2:F5. If the order appears more than once up to there, it's a repeat."
+    },
+    {
+     "pt": "Exemplo resolvido: I2 = **=PROCX(G2;$A$2:$A$6;$C$2:$C$6;\"Sem cadastro\")**; J2 = **=H2*PROCX(G2;$A$2:$A$6;$D$2:$D$6;0)**; K2 = **=CONT.SE($F$2:F2;F2)>1**.",
+     "en": "Worked example: I2 = **=XLOOKUP(G2,$A$2:$A$6,$C$2:$C$6,\"Not registered\")**; J2 = **=H2*XLOOKUP(G2,$A$2:$A$6,$D$2:$D$6,0)**; K2 = **=COUNTIF($F$2:F2,F2)>1**."
+    }
+   ],
+   "explicacao": {
+    "pt": "A segunda linha do P2 foi marcada como repetida, e o X99 aparece como Sem cadastro em vez de sumir.",
+    "en": "The second P2 row was flagged as a repeat, and X99 shows as Not registered instead of vanishing."
+   },
+   "id": "desafio-conciliacao-de-vendas.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Agora o resumo: em **G10**, a receita da categoria de **F10**, somando só as vendas que **não** são repetidas (coluna K = FALSO). Copie até **G12**.",
+    "en": "Now the summary: in **G10**, the revenue for the category in **F10**, adding only the sales that are **not** repeats (column K = FALSE). Copy down to **G12**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 11,
+    "linhas": 12,
+    "celulas": {
+     "A1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "B1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "C1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "D1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "A2": "N01",
+     "B2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "C2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D2": 3,
+     "A3": "A02",
+     "B3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "C3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D3": 2,
+     "A4": "M03",
+     "B4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "C4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "D4": 4,
+     "A5": "C04",
+     "B5": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "C5": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "D5": 1,
+     "A6": "P05",
+     "B6": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "C6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D6": 5,
+     "F1": {
+      "pt": "Pedido",
+      "en": "Order"
+     },
+     "G1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "H1": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "I1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "J1": {
+      "pt": "Receita",
+      "en": "Revenue"
+     },
+     "K1": {
+      "pt": "Repetido?",
+      "en": "Repeated?"
+     },
+     "F2": "P1",
+     "G2": "N01",
+     "H2": 4,
+     "F3": "P2",
+     "G3": "A02",
+     "H3": 10,
+     "F4": "P3",
+     "G4": "M03",
+     "H4": 5,
+     "F5": "P2",
+     "G5": "A02",
+     "H5": 10,
+     "F6": "P4",
+     "G6": "X99",
+     "H6": 3,
+     "F7": "P5",
+     "G7": "N01",
+     "H7": 2,
+     "F9": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "G9": {
+      "pt": "Receita",
+      "en": "Revenue"
+     },
+     "F10": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "F11": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "F12": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "I2": {
+      "pt": "=PROCX(G2;$A$2:$A$6;$C$2:$C$6;\"Sem cadastro\")",
+      "en": "=PROCX(G2;$A$2:$A$6;$C$2:$C$6;\"Not registered\")"
+     },
+     "I3": {
+      "pt": "=PROCX(G3;$A$2:$A$6;$C$2:$C$6;\"Sem cadastro\")",
+      "en": "=PROCX(G3;$A$2:$A$6;$C$2:$C$6;\"Not registered\")"
+     },
+     "I4": {
+      "pt": "=PROCX(G4;$A$2:$A$6;$C$2:$C$6;\"Sem cadastro\")",
+      "en": "=PROCX(G4;$A$2:$A$6;$C$2:$C$6;\"Not registered\")"
+     },
+     "I5": {
+      "pt": "=PROCX(G5;$A$2:$A$6;$C$2:$C$6;\"Sem cadastro\")",
+      "en": "=PROCX(G5;$A$2:$A$6;$C$2:$C$6;\"Not registered\")"
+     },
+     "I6": {
+      "pt": "=PROCX(G6;$A$2:$A$6;$C$2:$C$6;\"Sem cadastro\")",
+      "en": "=PROCX(G6;$A$2:$A$6;$C$2:$C$6;\"Not registered\")"
+     },
+     "I7": {
+      "pt": "=PROCX(G7;$A$2:$A$6;$C$2:$C$6;\"Sem cadastro\")",
+      "en": "=PROCX(G7;$A$2:$A$6;$C$2:$C$6;\"Not registered\")"
+     },
+     "J2": "=H2*PROCX(G2;$A$2:$A$6;$D$2:$D$6;0)",
+     "J3": "=H3*PROCX(G3;$A$2:$A$6;$D$2:$D$6;0)",
+     "J4": "=H4*PROCX(G4;$A$2:$A$6;$D$2:$D$6;0)",
+     "J5": "=H5*PROCX(G5;$A$2:$A$6;$D$2:$D$6;0)",
+     "J6": "=H6*PROCX(G6;$A$2:$A$6;$D$2:$D$6;0)",
+     "J7": "=H7*PROCX(G7;$A$2:$A$6;$D$2:$D$6;0)",
+     "K2": "=CONT.SE($F$2:F2;F2)>1",
+     "K3": "=CONT.SE($F$2:F3;F3)>1",
+     "K4": "=CONT.SE($F$2:F4;F4)>1",
+     "K5": "=CONT.SE($F$2:F5;F5)>1",
+     "K6": "=CONT.SE($F$2:F6;F6)>1",
+     "K7": "=CONT.SE($F$2:F7;F7)>1"
+    },
+    "editaveis": [
+     "G10:G12"
+    ],
+    "solucao": {
+     "G10": "=SOMASES($J$2:$J$7;$I$2:$I$7;F10;$K$2:$K$7;FALSO)"
+    },
+    "preencher": "G10:G12",
+    "variacoes": [
+     {
+      "H2": 9
+     }
+    ],
+    "formatos": {
+     "D": "moeda",
+     "J": "moeda",
+     "G": "moeda"
+    },
+    "chips": [
+     "SOMASES(",
+     "FALSO",
+     "$"
+    ],
+    "erros": [
+     {
+      "formula": "=SOMASE($I$2:$I$7;F10;$J$2:$J$7)",
+      "fb": {
+       "pt": "Assim o P2 entra duas vezes: Sementes fica com 20 a mais. Acrescente o critério da coluna K igual a FALSO, com SOMASES.",
+       "en": "This way P2 counts twice: Seeds gets 20 too many. Add the criterion column K equal to FALSE, with SUMIFS."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Dois critérios: a categoria (I igual a F10) e não repetido (K igual a FALSO).",
+     "en": "Two criteria: the category (I equal to F10) and not repeated (K equal to FALSE)."
+    },
+    {
+     "pt": "SOMASES(o que somar; onde 1; critério 1; onde 2; critério 2).",
+     "en": "SUMIFS(what to sum, where 1, criterion 1, where 2, criterion 2)."
+    },
+    {
+     "pt": "Exemplo resolvido: G10 = **=SOMASES($J$2:$J$7;$I$2:$I$7;F10;$K$2:$K$7;FALSO)**, copiada até G12.",
+     "en": "Worked example: G10 = **=SUMIFS($J$2:$J$7,$I$2:$I$7,F10,$K$2:$K$7,FALSE)**, copied down to G12."
+    }
+   ],
+   "explicacao": {
+    "pt": "Receita por categoria sem duplicidade, e o código sem cadastro aparece em vez de sumir. É a missão demonstrativa do GDD, feita por você.",
+    "en": "Revenue by category with no duplicates, and the unregistered code shows up instead of vanishing. It's the GDD's demonstration mission, done by you."
+   },
+   "id": "desafio-conciliacao-de-vendas.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual é uma **limitação** dessa conciliação que vale anotar para quem for usar a planilha?",
+    "en": "What is a **limitation** of this reconciliation worth noting for whoever uses the spreadsheet?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A venda X99 ficou com receita 0 até alguém cadastrar o código: o total está subestimado",
+      "en": "Sale X99 has 0 revenue until someone registers the code: the total is underestimated"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a planilha avisa (Sem cadastro), mas o número do resumo ainda não conta essa venda. Explicar a limitação faz parte da entrega.",
+      "en": "Right: the spreadsheet warns (Not registered), but the summary figure still doesn't include that sale. Explaining the limitation is part of the delivery."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nenhuma: a planilha está perfeita",
+      "en": "None: the spreadsheet is perfect"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Toda solução tem limites; dizer quais são é o que torna a planilha confiável.",
+      "en": "Every solution has limits; saying which is what makes the spreadsheet trustworthy."
+     }
+    },
+    {
+     "texto": {
+      "pt": "PROCX só funciona com 6 linhas",
+      "en": "XLOOKUP only works with 6 rows"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não há esse limite.",
+      "en": "There's no such limit."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que acontece com a receita de um código sem cadastro?",
+     "en": "What happens to the revenue of an unregistered code?"
+    },
+    {
+     "pt": "Ela entra no resumo?",
+     "en": "Does it go into the summary?"
+    },
+    {
+     "pt": "Exemplo resolvido: a X99 vale **0** no resumo até ser cadastrada, então o total é menor do que o real.",
+     "en": "Worked example: X99 is worth **0** in the summary until it's registered, so the total is lower than the real one."
+    }
+   ],
+   "explicacao": {
+    "pt": "Entregar uma planilha é também dizer o que ela não cobre.",
+    "en": "Delivering a spreadsheet also means saying what it doesn't cover."
+   },
+   "id": "desafio-conciliacao-de-vendas.3"
+  }
+ ]
+}

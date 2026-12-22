@@ -18,7 +18,7 @@ const ok = (c, m) => { if (c) oks++; else { falhas++; console.log('  FALHOU:', m
   ok((await p.textContent('#ementa-tit')).includes('Catorze mundos'), 'título da ementa em português');
   ok(await p.locator('a[href="../"]').count() >= 1, 'a ementa não leva ao jogo (../)');
   ok(await p.locator('.mundo').count() === 14, 'a ementa não lista os 14 mundos');
-  ok(await p.locator('a[href^="../aulas/"]').count() === 16, 'a ementa não lista as 16 aulas abertas');
+  ok(await p.locator('a[href^="../aulas/"]').count() >= 28, "a ementa não lista as aulas abertas");
   // demonstração: sem $ o reajuste foge ao copiar; com $B$1 todas as linhas acompanham
   await p.click('#demo-copiar');
   ok(/B5\*\(1\+B2\)/.test(await p.textContent('#demo-msg')), 'a demonstração não mostrou a fórmula quebrada');

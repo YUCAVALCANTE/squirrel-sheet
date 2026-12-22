@@ -1,0 +1,351 @@
+{
+ "id": "recortar-textos",
+ "mundo": "05",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Recortar textos",
+  "en": "Cutting text"
+ },
+ "seo": {
+  "slug": "esquerda-direita-ext-texto-excel",
+  "titulo": {
+   "pt": "ESQUERDA, DIREITA e EXT.TEXTO no Excel: recortar textos (aula grátis)",
+   "en": "LEFT, RIGHT and MID in Excel: cutting text (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a separar partes de um código no Excel com ESQUERDA, DIREITA e EXT.TEXTO, com exercícios grátis numa planilha de verdade.",
+   "en": "Learn to split parts of a code in Excel with LEFT, RIGHT and MID, with free exercises in a real spreadsheet."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Agora o contrário: o sistema do fornecedor manda tudo grudado, **ROB-0042-SP**. Eu preciso da sigla, do número e do estado em colunas separadas para poder somar e filtrar.",
+    "en": "Now the opposite: the supplier's system sends everything stuck together, **ROB-0042-SP**. I need the abbreviation, the number and the state in separate columns so I can sum and filter."
+   },
+   "quem": "hazel",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 5,
+    "celulas": {
+     "A1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "B1": {
+      "pt": "Sigla",
+      "en": "Abbrev."
+     },
+     "C1": {
+      "pt": "Estado",
+      "en": "State"
+     },
+     "D1": {
+      "pt": "Número",
+      "en": "Number"
+     },
+     "A2": "ROB-0042-SP",
+     "A3": "CAR-0007-MG",
+     "A4": "PIC-0130-RS",
+     "A5": "ROB-0058-SP"
+    },
+    "modo": "ver",
+    "destaque": [
+     "A2"
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "**ESQUERDA(A2;3)** pega os 3 primeiros caracteres: ROB. **DIREITA(A2;2)** pega os 2 últimos: SP. **EXT.TEXTO(A2;5;4)** começa no 5º caractere e pega 4: 0042. Conte os caracteres a partir do 1, incluindo os traços.",
+    "en": "**LEFT(A2,3)** takes the first 3 characters: ROB. **RIGHT(A2,2)** takes the last 2: SP. **MID(A2,5,4)** starts at the 5th character and takes 4: 0042. Count the characters from 1, dashes included."
+   },
+   "titulo": {
+    "pt": "Três tesouras",
+    "en": "Three pairs of scissors"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Caractere",
+     "en": "Character"
+    },
+    "def": {
+     "pt": "Cada letra, número, espaço ou sinal de um texto. ROB-0042-SP tem 11.",
+     "en": "Each letter, digit, space or symbol in a text. ROB-0042-SP has 11."
+    }
+   },
+   "formula": "=EXT.TEXTO(A2;5;4)"
+  },
+  {
+   "texto": {
+    "pt": "Um detalhe que engana: o que essas funções devolvem é **texto**, mesmo quando parece número. 0042 recortado fica \"0042\", com os zeros. Para fazer conta, **VALOR(EXT.TEXTO(A2;5;4))** transforma em 42.",
+    "en": "A catch: what these functions return is **text**, even when it looks like a number. 0042 cut out stays \"0042\", zeros included. To do maths, **VALUE(MID(A2,5,4))** turns it into 42."
+   },
+   "titulo": {
+    "pt": "Recorte é texto",
+    "en": "A cut-out is text"
+   },
+   "quem": "tamia"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Em A2 está **CAR-0007-MG**. O que **=EXT.TEXTO(A2;5;4)** mostra?",
+    "en": "A2 holds **CAR-0007-MG**. What does **=MID(A2,5,4)** show?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "0007",
+      "en": "0007"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a partir do 5º caractere (depois de CAR-), quatro caracteres.",
+      "en": "Right: from the 5th character (after CAR-), four characters."
+     }
+    },
+    {
+     "texto": {
+      "pt": "-000",
+      "en": "-000"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esse começaria no 4º caractere. Conte: C(1) A(2) R(3) -(4) 0(5).",
+      "en": "That would start at the 4th character. Count: C(1) A(2) R(3) -(4) 0(5)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "7",
+      "en": "7"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Recorte é texto: os zeros da frente ficam.",
+      "en": "A cut-out is text: the leading zeros stay."
+     }
+    },
+    {
+     "texto": {
+      "pt": "0007-",
+      "en": "0007-"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "São só 4 caracteres a partir do 5º.",
+      "en": "It's only 4 characters from the 5th."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Conte os caracteres de A2 a partir do 1, incluindo o traço.",
+     "en": "Count A2's characters from 1, including the dash."
+    },
+    {
+     "pt": "O 5º caractere é o primeiro zero.",
+     "en": "The 5th character is the first zero."
+    },
+    {
+     "pt": "Exemplo resolvido: C-A-R-(-) são 1 a 4; do 5º, quatro caracteres → **0007**.",
+     "en": "Worked example: C-A-R-(-) are 1 to 4; from the 5th, four characters → **0007**."
+    }
+   ],
+   "explicacao": {
+    "pt": "EXT.TEXTO(texto; início; quantos): o início conta do 1.",
+    "en": "MID(text, start, how many): the start counts from 1."
+   },
+   "id": "recortar-textos.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Separe o código: em **B2**, a sigla (3 primeiros caracteres); em **C2**, o estado (2 últimos). Copie as duas até a linha 5.",
+    "en": "Split the code: in **B2**, the abbreviation (first 3 characters); in **C2**, the state (last 2). Copy both down to row 5."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 5,
+    "celulas": {
+     "A1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "B1": {
+      "pt": "Sigla",
+      "en": "Abbrev."
+     },
+     "C1": {
+      "pt": "Estado",
+      "en": "State"
+     },
+     "D1": {
+      "pt": "Número",
+      "en": "Number"
+     },
+     "A2": "ROB-0042-SP",
+     "A3": "CAR-0007-MG",
+     "A4": "PIC-0130-RS",
+     "A5": "ROB-0058-SP"
+    },
+    "editaveis": [
+     "B2:B5",
+     "C2:C5"
+    ],
+    "solucao": {
+     "B2": "=ESQUERDA(A2;3)",
+     "C2": "=DIREITA(A2;2)"
+    },
+    "preencher": [
+     "B2:B5",
+     "C2:C5"
+    ],
+    "variacoes": [
+     {
+      "A3": "NOZ-0011-BA"
+     }
+    ],
+    "chips": [
+     "ESQUERDA(",
+     "DIREITA(",
+     "EXT.TEXTO("
+    ],
+    "erros": [
+     {
+      "formula": "=ESQUERDA(A2;2)",
+      "fb": {
+       "pt": "A sigla tem 3 letras: ESQUERDA(A2;3).",
+       "en": "The abbreviation has 3 letters: LEFT(A2,3)."
+      }
+     },
+     {
+      "formula": "=DIREITA(A2;3)",
+      "fb": {
+       "pt": "Com 3, vem o traço junto (-SP). O estado são os 2 últimos.",
+       "en": "With 3, the dash comes along (-SP). The state is the last 2."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "A sigla está no começo do texto (esquerda); o estado, no fim (direita).",
+     "en": "The abbreviation is at the start of the text (left); the state, at the end (right)."
+    },
+    {
+     "pt": "ESQUERDA(texto; quantos) e DIREITA(texto; quantos).",
+     "en": "LEFT(text, how many) and RIGHT(text, how many)."
+    },
+    {
+     "pt": "Exemplo resolvido: B2 = **=ESQUERDA(A2;3)**, C2 = **=DIREITA(A2;2)**, as duas copiadas até a linha 5.",
+     "en": "Worked example: B2 = **=LEFT(A2,3)**, C2 = **=RIGHT(A2,2)**, both copied down to row 5."
+    }
+   ],
+   "explicacao": {
+    "pt": "Agora dá para filtrar por estado e por fornecedor. Testei com um código novo (NOZ-0011-BA).",
+    "en": "Now you can filter by state and by supplier. I tested it with a new code (NOZ-0011-BA)."
+   },
+   "id": "recortar-textos.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **D2**, o número do pedido como **número** de verdade (42, sem os zeros), e copie até **D5**. Use EXT.TEXTO para recortar e VALOR para transformar.",
+    "en": "In **D2**, the order number as a real **number** (42, without the zeros), and copy down to **D5**. Use MID to cut and VALUE to convert."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 5,
+    "celulas": {
+     "A1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "B1": {
+      "pt": "Sigla",
+      "en": "Abbrev."
+     },
+     "C1": {
+      "pt": "Estado",
+      "en": "State"
+     },
+     "D1": {
+      "pt": "Número",
+      "en": "Number"
+     },
+     "A2": "ROB-0042-SP",
+     "A3": "CAR-0007-MG",
+     "A4": "PIC-0130-RS",
+     "A5": "ROB-0058-SP",
+     "B2": "=ESQUERDA(A2;3)",
+     "C2": "=DIREITA(A2;2)",
+     "B3": "=ESQUERDA(A3;3)",
+     "C3": "=DIREITA(A3;2)",
+     "B4": "=ESQUERDA(A4;3)",
+     "C4": "=DIREITA(A4;2)",
+     "B5": "=ESQUERDA(A5;3)",
+     "C5": "=DIREITA(A5;2)"
+    },
+    "editaveis": [
+     "D2:D5"
+    ],
+    "solucao": {
+     "D2": "=VALOR(EXT.TEXTO(A2;5;4))"
+    },
+    "preencher": "D2:D5",
+    "variacoes": [
+     {
+      "A2": "ROB-0099-SP"
+     }
+    ],
+    "chips": [
+     "VALOR(",
+     "EXT.TEXTO("
+    ],
+    "erros": [
+     {
+      "formula": "=EXT.TEXTO(A2;5;4)",
+      "fb": {
+       "pt": "O recorte está certo, mas ficou texto (0042). Envolva com VALOR(...) para virar o número 42.",
+       "en": "The cut is right, but it stayed text (0042). Wrap it in VALUE(...) to become the number 42."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro recorte: o número começa no 5º caractere e tem 4.",
+     "en": "First cut: the number starts at the 5th character and has 4."
+    },
+    {
+     "pt": "Depois transforme: VALOR(recorte).",
+     "en": "Then convert: VALUE(cut)."
+    },
+    {
+     "pt": "Exemplo resolvido: D2 = **=VALOR(EXT.TEXTO(A2;5;4))**, copiada até D5.",
+     "en": "Worked example: D2 = **=VALUE(MID(A2,5,4))**, copied down to D5."
+    }
+   ],
+   "explicacao": {
+    "pt": "Número de verdade fica à direita da célula e entra em SOMA e MÉDIA.",
+    "en": "A real number sits on the right of the cell and works in SUM and AVERAGE."
+   },
+   "id": "recortar-textos.3"
+  }
+ ],
+ "diario": {
+  "pt": "ESQUERDA(t;n) os n primeiros; DIREITA(t;n) os n últimos; EXT.TEXTO(t;início;n) do meio. O resultado é texto: VALOR(...) transforma em número.",
+  "en": "LEFT(t,n) the first n; RIGHT(t,n) the last n; MID(t,start,n) from the middle. The result is text: VALUE(...) turns it into a number."
+ }
+}

@@ -1,0 +1,330 @@
+{
+ "id": "datas-sao-numeros",
+ "mundo": "05",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Datas são números",
+  "en": "Dates are numbers"
+ },
+ "seo": {
+  "slug": "calcular-dias-entre-datas-excel",
+  "titulo": {
+   "pt": "Como calcular dias entre duas datas no Excel (aula grátis)",
+   "en": "How to calculate days between two dates in Excel (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda por que datas são números no Excel, como subtrair datas para contar dias e usar DATA, ANO e MÊS, com exercícios grátis numa planilha de verdade.",
+   "en": "Understand why dates are numbers in Excel, how to subtract dates to count days and use DATE, YEAR and MONTH, with free exercises in a real spreadsheet."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Quero saber quantos dias cada pedido levou para chegar. Fazer na mão, contando no calendário, é pedir para errar. A boa notícia: a planilha sabe fazer conta com datas.",
+    "en": "I want to know how many days each order took to arrive. Doing it by hand, counting on the calendar, is asking for mistakes. The good news: the spreadsheet knows how to do maths with dates."
+   },
+   "quem": "hazel",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 5,
+    "celulas": {
+     "A1": {
+      "pt": "Pedido",
+      "en": "Order"
+     },
+     "B1": {
+      "pt": "Pedido em",
+      "en": "Ordered on"
+     },
+     "C1": {
+      "pt": "Chegou em",
+      "en": "Arrived on"
+     },
+     "D1": {
+      "pt": "Dias",
+      "en": "Days"
+     },
+     "A2": "ROB-42",
+     "B2": "2026-03-02",
+     "C2": "2026-03-09",
+     "A3": "CAR-7",
+     "B3": "2026-03-05",
+     "C3": "2026-03-20",
+     "A4": "PIC-130",
+     "B4": "2026-03-10",
+     "C4": "2026-03-12",
+     "A5": "ROB-58",
+     "B5": "2026-03-25",
+     "C5": "2026-04-06"
+    },
+    "modo": "ver",
+    "formatos": {
+     "B": "data",
+     "C": "data"
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Por trás do formato, toda data é um **número de série**: quantos dias se passaram desde 31/12/1899. 02/03/2026 é 46083; 09/03/2026 é 46090. Então **=C2-B2** dá **7**: sete dias.",
+    "en": "Behind the format, every date is a **serial number**: how many days have passed since 31/12/1899. 2 Mar 2026 is 46083; 9 Mar 2026 is 46090. So **=C2-B2** gives **7**: seven days."
+   },
+   "titulo": {
+    "pt": "Uma data é um dia contado",
+    "en": "A date is a counted day"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Número de série",
+     "en": "Serial number"
+    },
+    "def": {
+     "pt": "O número que a planilha guarda por trás de uma data: dias desde 31/12/1899. O formato só muda a aparência.",
+     "en": "The number the spreadsheet keeps behind a date: days since 31/12/1899. The format only changes how it looks."
+    }
+   },
+   "formula": "=C2-B2"
+  },
+  {
+   "texto": {
+    "pt": "Como é número, dá para somar: **=B2+30** é a data 30 dias depois. E dá para desmontar: **ANO(B2)** dá 2026, **MÊS(B2)** dá 3, **DIA(B2)** dá 2. Para montar uma data a partir das partes: **DATA(2026;3;2)**.",
+    "en": "Since it's a number, you can add to it: **=B2+30** is the date 30 days later. And you can take it apart: **YEAR(B2)** gives 2026, **MONTH(B2)** gives 3, **DAY(B2)** gives 2. To build a date from its parts: **DATE(2026,3,2)**."
+   },
+   "titulo": {
+    "pt": "Somar, desmontar, montar",
+    "en": "Add, take apart, build"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A célula B2 mostra **05/03/2026**. O que **=B2+30** mostra, com formato de data?",
+    "en": "Cell B2 shows **5 Mar 2026**. What does **=B2+30** show, formatted as a date?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "04/04/2026",
+      "en": "Apr 4, 2026"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: março tem 31 dias, então 30 dias depois de 5 de março é 4 de abril.",
+      "en": "Right: March has 31 days, so 30 days after 5 March is 4 April."
+     }
+    },
+    {
+     "texto": {
+      "pt": "05/04/2026",
+      "en": "Apr 5, 2026"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Somar 30 dias não é o mesmo que somar um mês: março tem 31 dias.",
+      "en": "Adding 30 days isn't the same as adding a month: March has 31 days."
+     }
+    },
+    {
+     "texto": {
+      "pt": "35/03/2026",
+      "en": "Mar 35, 2026"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A planilha conta dias de verdade e vira o mês sozinha.",
+      "en": "The spreadsheet counts real days and rolls the month over by itself."
+     }
+    },
+    {
+     "texto": {
+      "pt": "#VALOR!",
+      "en": "#VALUE!"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Data é número, então dá para somar sem erro.",
+      "en": "A date is a number, so you can add to it without an error."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A data é um número de dias. Somar 30 é andar 30 dias.",
+     "en": "The date is a number of days. Adding 30 means moving 30 days."
+    },
+    {
+     "pt": "Março tem 31 dias: do dia 5 ao 31 são 26; faltam 4.",
+     "en": "March has 31 days: from the 5th to the 31st is 26; 4 to go."
+    },
+    {
+     "pt": "Exemplo resolvido: 5/3 + 26 = 31/3; mais 4 = **04/04/2026**.",
+     "en": "Worked example: 5 Mar + 26 = 31 Mar; plus 4 = **4 Apr 2026**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Data + número = outra data. Data − data = dias.",
+    "en": "Date + number = another date. Date − date = days."
+   },
+   "id": "datas-sao-numeros.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **D2**, quantos dias o pedido levou para chegar (chegada menos pedido). Copie até **D5**.",
+    "en": "In **D2**, how many days the order took to arrive (arrival minus order). Copy down to **D5**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 5,
+    "celulas": {
+     "A1": {
+      "pt": "Pedido",
+      "en": "Order"
+     },
+     "B1": {
+      "pt": "Pedido em",
+      "en": "Ordered on"
+     },
+     "C1": {
+      "pt": "Chegou em",
+      "en": "Arrived on"
+     },
+     "D1": {
+      "pt": "Dias",
+      "en": "Days"
+     },
+     "A2": "ROB-42",
+     "B2": "2026-03-02",
+     "C2": "2026-03-09",
+     "A3": "CAR-7",
+     "B3": "2026-03-05",
+     "C3": "2026-03-20",
+     "A4": "PIC-130",
+     "B4": "2026-03-10",
+     "C4": "2026-03-12",
+     "A5": "ROB-58",
+     "B5": "2026-03-25",
+     "C5": "2026-04-06"
+    },
+    "editaveis": [
+     "D2:D5"
+    ],
+    "solucao": {
+     "D2": "=C2-B2"
+    },
+    "preencher": "D2:D5",
+    "variacoes": [
+     {
+      "C3": "2026-03-31"
+     }
+    ],
+    "formatos": {
+     "B": "data",
+     "C": "data"
+    },
+    "erros": [
+     {
+      "formula": "=B2-C2",
+      "fb": {
+       "pt": "A conta saiu negativa: é a chegada (mais tarde) menos o pedido (mais cedo), =C2-B2.",
+       "en": "The result came out negative: it's the arrival (later) minus the order (earlier), =C2-B2."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Datas se subtraem como números.",
+     "en": "Dates subtract like numbers."
+    },
+    {
+     "pt": "A data mais tarde vem primeiro na conta.",
+     "en": "The later date comes first in the sum."
+    },
+    {
+     "pt": "Exemplo resolvido: D2 = **=C2-B2** (7 dias), copiada até D5.",
+     "en": "Worked example: D2 = **=C2-B2** (7 days), copied down to D5."
+    }
+   ],
+   "explicacao": {
+    "pt": "O CAR-7 levou 15 dias: dá para cobrar o fornecedor com o número na mão.",
+    "en": "CAR-7 took 15 days: now you can chase the supplier with the number in hand."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Quantos dias o pedido **PIC-130** levou (10/03 a 12/03)?",
+     "en": "How many days did order **PIC-130** take (10 Mar to 12 Mar)?"
+    },
+    "opcoes": [
+     {
+      "pt": "2",
+      "en": "2"
+     },
+     {
+      "pt": "3",
+      "en": "3"
+     },
+     {
+      "pt": "12",
+      "en": "12"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "12 − 10 = 2: conta-se a diferença, não os dois dias das pontas.",
+     "en": "12 − 10 = 2: you count the difference, not both end days."
+    }
+   },
+   "id": "datas-sao-numeros.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Qual é o **MÊS** de 25/03/2026 + 10 dias? (responda com o número do mês)",
+    "en": "What is the **MONTH** of 25 Mar 2026 + 10 days? (answer with the month's number)"
+   },
+   "valor": 4,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 3,
+     "fb": {
+      "pt": "Março acaba no dia 31: 25 + 10 passa para abril.",
+      "en": "March ends on the 31st: 25 + 10 rolls into April."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Some 10 dias primeiro; depois veja o mês.",
+     "en": "Add 10 days first; then look at the month."
+    },
+    {
+     "pt": "De 25/03 até 31/03 são 6 dias; sobram 4.",
+     "en": "From 25 Mar to 31 Mar is 6 days; 4 left over."
+    },
+    {
+     "pt": "Exemplo resolvido: 25/03 + 10 = 04/04/2026; MÊS(...) = **4**.",
+     "en": "Worked example: 25 Mar + 10 = 4 Apr 2026; MONTH(...) = **4**."
+    }
+   ],
+   "explicacao": {
+    "pt": "MÊS(data) devolve o número do mês, de 1 a 12.",
+    "en": "MONTH(date) returns the month's number, from 1 to 12."
+   },
+   "formula": "=MÊS(DATA(2026;3;25)+10)",
+   "id": "datas-sao-numeros.3"
+  }
+ ],
+ "diario": {
+  "pt": "Data é número de série (dias desde 31/12/1899). Data − data = dias; data + n = n dias depois. ANO, MÊS, DIA desmontam; DATA(a;m;d) monta.",
+  "en": "A date is a serial number (days since 31/12/1899). Date − date = days; date + n = n days later. YEAR, MONTH, DAY take it apart; DATE(y,m,d) builds it."
+ }
+}
