@@ -1,0 +1,303 @@
+{
+ "id": "arrumar-espacos",
+ "mundo": "09",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "ARRUMAR e espaços invisíveis",
+  "en": "TRIM and invisible spaces"
+ },
+ "seo": {
+  "slug": "arrumar-excel-tirar-espacos",
+  "titulo": {
+   "pt": "Como tirar espaços extras no Excel com ARRUMAR (aula grátis)",
+   "en": "How to remove extra spaces in Excel with TRIM (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a limpar espaços sobrando no começo, no fim e no meio de textos com ARRUMAR, e a padronizar nomes com PRI.MAIÚSCULA. Aula grátis de Excel com exercícios.",
+   "en": "Learn to clean extra spaces at the start, end and middle of text with TRIM, and to standardise names with PROPER. Free Excel lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Contei os pedidos do cliente **Bosque Alto** com CONT.SE e deu 0. Mas ele está ali, duas vezes! O problema não aparece na tela: são **espaços** sobrando no começo, no fim ou dobrados no meio.",
+    "en": "I counted the orders from customer **Bosque Alto** with COUNTIF and got 0. But it's right there, twice! The problem doesn't show on screen: it's extra **spaces** at the start, the end or doubled in the middle."
+   },
+   "quem": "hazel",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 2,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Cliente",
+      "en": "Customer"
+     },
+     "B1": {
+      "pt": "Cliente limpo",
+      "en": "Clean customer"
+     },
+     "A2": "  Bosque Alto",
+     "A3": "Bosque  Alto ",
+     "A4": "Vila Musgo",
+     "A5": " vila musgo",
+     "A6": "Toca da Lebre  ",
+     "D1": {
+      "pt": "Pedidos do Bosque Alto",
+      "en": "Bosque Alto orders"
+     }
+    },
+    "modo": "ver"
+   }
+  },
+  {
+   "texto": {
+    "pt": "**ARRUMAR(texto)** tira os espaços do começo e do fim e deixa um espaço só entre as palavras. **=ARRUMAR(A2)** transforma \"  Bosque Alto\" em \"Bosque Alto\". Para descobrir um espaço escondido, **NÚM.CARACT(A2)** conta os caracteres: \"Bosque Alto\" tem 11.",
+    "en": "**TRIM(text)** removes spaces at the start and end and leaves a single space between words. **=TRIM(A2)** turns \"  Bosque Alto\" into \"Bosque Alto\". To find a hidden space, **LEN(A2)** counts the characters: \"Bosque Alto\" has 11."
+   },
+   "titulo": {
+    "pt": "ARRUMAR põe ordem",
+    "en": "TRIM tidies up"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Limpeza de dados",
+     "en": "Data cleaning"
+    },
+    "def": {
+     "pt": "Corrigir o formato dos dados (espaços, maiúsculas, tipos, repetidos) antes de calcular, para as fórmulas não errarem caladas.",
+     "en": "Fixing the format of the data (spaces, capitals, types, repeats) before calculating, so formulas don't fail silently."
+    }
+   },
+   "formula": "=ARRUMAR(A2)"
+  },
+  {
+   "texto": {
+    "pt": "Às vezes o problema é maiúscula: \"vila musgo\" e \"Vila Musgo\". CONT.SE não liga para maiúsculas, mas um relatório fica feio. **PRI.MAIÚSCULA(ARRUMAR(A2))** limpa e ainda põe a primeira letra de cada palavra em maiúscula.",
+    "en": "Sometimes the problem is capitals: \"vila musgo\" and \"Vila Musgo\". COUNTIF ignores case, but a report looks messy. **PROPER(TRIM(A2))** cleans up and capitalises the first letter of each word too."
+   },
+   "titulo": {
+    "pt": "E as maiúsculas",
+    "en": "And the capitals"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quantos caracteres tem **\"  Bosque Alto\"** (dois espaços antes)?",
+    "en": "How many characters does **\"  Bosque Alto\"** have (two spaces before)?"
+   },
+   "valor": 13,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 11,
+     "fb": {
+      "pt": "11 é sem os dois espaços da frente. Eles contam.",
+      "en": "11 is without the two leading spaces. They count."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "\"Bosque Alto\" tem 11 caracteres, contando o espaço do meio.",
+     "en": "\"Bosque Alto\" has 11 characters, counting the space in the middle."
+    },
+    {
+     "pt": "Some os espaços do começo.",
+     "en": "Add the spaces at the start."
+    },
+    {
+     "pt": "Exemplo resolvido: 11 + 2 = **13**. É assim que NÚM.CARACT denuncia o espaço invisível.",
+     "en": "Worked example: 11 + 2 = **13**. That's how LEN gives away the invisible space."
+    }
+   ],
+   "explicacao": {
+    "pt": "Se NÚM.CARACT der mais do que você conta na tela, tem espaço escondido.",
+    "en": "If LEN gives more than you count on screen, there's a hidden space."
+   },
+   "formula": "=NÚM.CARACT(\"  Bosque Alto\")",
+   "id": "arrumar-espacos.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **B2**, o nome do cliente limpo: sem espaços sobrando e com a primeira letra de cada palavra maiúscula. Copie até **B6**. Depois, em **D2**, conte quantos pedidos tem o **Bosque Alto** usando a coluna limpa.",
+    "en": "In **B2**, the clean customer name: no extra spaces and each word starting with a capital. Copy down to **B6**. Then, in **D2**, count how many orders **Bosque Alto** has using the clean column."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Cliente",
+      "en": "Customer"
+     },
+     "B1": {
+      "pt": "Cliente limpo",
+      "en": "Clean customer"
+     },
+     "A2": "  Bosque Alto",
+     "A3": "Bosque  Alto ",
+     "A4": "Vila Musgo",
+     "A5": " vila musgo",
+     "A6": "Toca da Lebre  ",
+     "D1": {
+      "pt": "Pedidos do Bosque Alto",
+      "en": "Bosque Alto orders"
+     }
+    },
+    "editaveis": [
+     "B2:B6",
+     "D2"
+    ],
+    "solucao": {
+     "B2": "=PRI.MAIÚSCULA(ARRUMAR(A2))",
+     "D2": "=CONT.SE(B2:B6;\"Bosque Alto\")"
+    },
+    "preencher": "B2:B6",
+    "variacoes": [
+     {
+      "A4": " bosque   alto"
+     }
+    ],
+    "chips": [
+     "PRI.MAIÚSCULA(",
+     "ARRUMAR(",
+     "CONT.SE("
+    ],
+    "erros": [
+     {
+      "formula": "=ARRUMAR(A2)",
+      "fb": {
+       "pt": "Os espaços saíram. Falta a maiúscula: envolva com PRI.MAIÚSCULA(...).",
+       "en": "The spaces are gone. The capitals are missing: wrap it in PROPER(...)."
+      }
+     },
+     {
+      "formula": "=CONT.SE(A2:A6;\"Bosque Alto\")",
+      "fb": {
+       "pt": "Na coluna original os espaços atrapalham e dá 0. Conte na coluna limpa, B2:B6.",
+       "en": "In the original column the spaces get in the way and you get 0. Count in the clean column, B2:B6."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro ARRUMAR, depois PRI.MAIÚSCULA por fora.",
+     "en": "First TRIM, then PROPER around it."
+    },
+    {
+     "pt": "Para contar, CONT.SE na coluna B com o nome certinho.",
+     "en": "To count, COUNTIF on column B with the exact name."
+    },
+    {
+     "pt": "Exemplo resolvido: B2 = **=PRI.MAIÚSCULA(ARRUMAR(A2))** até B6; D2 = **=CONT.SE(B2:B6;\"Bosque Alto\")**.",
+     "en": "Worked example: B2 = **=PROPER(TRIM(A2))** down to B6; D2 = **=COUNTIF(B2:B6,\"Bosque Alto\")**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Agora dá 2 (e 3 quando testei com um \" bosque   alto\" a mais). O dado sujo fica guardado em A; a conta usa B.",
+    "en": "Now it's 2 (and 3 when I tested with an extra \" bosque   alto\"). The dirty data stays in A; the sum uses B."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Antes de limpar, quanto dá **=CONT.SE(A2:A6;\"Bosque Alto\")**?",
+     "en": "Before cleaning, what does **=COUNTIF(A2:A6,\"Bosque Alto\")** give?"
+    },
+    "opcoes": [
+     {
+      "pt": "0",
+      "en": "0"
+     },
+     {
+      "pt": "1",
+      "en": "1"
+     },
+     {
+      "pt": "2",
+      "en": "2"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "As duas linhas do Bosque Alto têm espaços a mais, então nenhuma bate.",
+     "en": "Both Bosque Alto rows have extra spaces, so neither matches."
+    }
+   },
+   "id": "arrumar-espacos.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Por que é melhor limpar numa **coluna nova** com fórmula, em vez de corrigir à mão a coluna original?",
+    "en": "Why is it better to clean in a **new column** with a formula, instead of fixing the original column by hand?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Porque o original fica guardado para conferir, e o próximo arquivo é limpo do mesmo jeito sozinho",
+      "en": "Because the original is kept for checking, and the next file gets cleaned the same way by itself"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a limpeza vira uma regra, não um trabalho que se repete.",
+      "en": "Right: cleaning becomes a rule, not a chore that repeats."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque ARRUMAR não funciona na coluna original",
+      "en": "Because TRIM doesn't work on the original column"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Funciona: ela lê a original e escreve o resultado ao lado.",
+      "en": "It works: it reads the original and writes the result next to it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque a coluna nova ocupa menos espaço",
+      "en": "Because the new column takes less space"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ocupa mais, e vale a pena.",
+      "en": "It takes more, and it's worth it."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que acontece com o arquivo do mês que vem?",
+     "en": "What happens with next month's file?"
+    },
+    {
+     "pt": "E se a limpeza errar, dá para comparar com o quê?",
+     "en": "And if the cleaning goes wrong, what can you compare it with?"
+    },
+    {
+     "pt": "Exemplo resolvido: a fórmula **repete a limpeza** e o **original fica** para conferência.",
+     "en": "Worked example: the formula **repeats the cleaning** and the **original stays** for checking."
+    }
+   ],
+   "explicacao": {
+    "pt": "Limpeza com fórmula é repetível e auditável.",
+    "en": "Cleaning with formulas is repeatable and auditable."
+   },
+   "id": "arrumar-espacos.3"
+  }
+ ],
+ "diario": {
+  "pt": "ARRUMAR tira espaços do começo, do fim e dobrados. NÚM.CARACT denuncia espaço escondido. PRI.MAIÚSCULA padroniza. Limpe em coluna nova, com fórmula.",
+  "en": "TRIM removes leading, trailing and doubled spaces. LEN gives away hidden spaces. PROPER standardises. Clean in a new column, with a formula."
+ }
+}

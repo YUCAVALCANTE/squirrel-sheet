@@ -1,0 +1,427 @@
+{
+ "id": "despejar-e-como-resolver",
+ "mundo": "08",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "tamia",
+ "titulo": {
+  "pt": "#DESPEJAR! e como resolver",
+  "en": "#SPILL! and how to fix it"
+ },
+ "seo": {
+  "slug": "erro-despejar-spill-excel",
+  "titulo": {
+   "pt": "Erro #DESPEJAR! (#SPILL!) no Excel: o que é e como resolver (aula grátis)",
+   "en": "#SPILL! error in Excel: what it is and how to fix it (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda o erro #DESPEJAR! das matrizes dinâmicas, encontre a célula que bloqueia o resultado e resolva sem perder dados. Aula grátis de Excel com exercícios.",
+   "en": "Understand the dynamic-array #SPILL! error, find the cell blocking the result and fix it without losing data. Free Excel lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Deixei um lembrete \"ver depois\" na coluna F e, no dia seguinte, a lista de reposição tinha virado **#DESPEJAR!**. A fórmula estava certa!",
+    "en": "I left a \"check later\" note in column F and, the next day, the restock list had turned into **#SPILL!**. The formula was right!"
+   },
+   "quem": "tamia",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 6,
+    "linhas": 9,
+    "celulas": {
+     "A1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Estoque",
+      "en": "Stock"
+     },
+     "D1": {
+      "pt": "Mínimo",
+      "en": "Minimum"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": 12,
+     "D2": 20,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C3": 30,
+     "D3": 25,
+     "A4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "B4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C4": 8,
+     "D4": 15,
+     "A5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": 40,
+     "D5": 10,
+     "A6": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "B6": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C6": 5,
+     "D6": 10,
+     "A7": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B7": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C7": 15,
+     "D7": 15,
+     "A8": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": 3,
+     "D8": 20,
+     "A9": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B9": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C9": 40,
+     "D9": 10,
+     "F1": {
+      "pt": "Repor",
+      "en": "Restock"
+     },
+     "F2": "=FILTRO(A2:A9;C2:C9<D2:D9)",
+     "F4": {
+      "pt": "ver depois",
+      "en": "check later"
+     }
+    },
+    "modo": "ver",
+    "destaque": [
+     "F2"
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "O #DESPEJAR! quer dizer: **o resultado não cabe**. A fórmula em F2 precisa de 4 células (F2 a F5) e F4 está ocupada. Três saídas: apagar ou mudar de lugar o que está no caminho, mover a fórmula para um espaço livre, ou mudar a fórmula para devolver menos.",
+    "en": "#SPILL! means: **the result doesn't fit**. The formula in F2 needs 4 cells (F2 to F5) and F4 is taken. Three ways out: delete or move what's in the way, move the formula to free space, or change the formula to return less."
+   },
+   "titulo": {
+    "pt": "O resultado não cabe",
+    "en": "The result doesn't fit"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Área de despejo",
+     "en": "Spill range"
+    },
+    "def": {
+     "pt": "As células que o resultado de uma matriz dinâmica precisa ocupar. Têm que estar vazias.",
+     "en": "The cells a dynamic array's result needs to fill. They must be empty."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A lista em **F2** mostra #DESPEJAR!. Selecione a célula que está **bloqueando** o despejo.",
+    "en": "The list in **F2** shows #SPILL!. Select the cell that's **blocking** the spill."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 6,
+    "linhas": 9,
+    "celulas": {
+     "A1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Estoque",
+      "en": "Stock"
+     },
+     "D1": {
+      "pt": "Mínimo",
+      "en": "Minimum"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": 12,
+     "D2": 20,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C3": 30,
+     "D3": 25,
+     "A4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "B4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C4": 8,
+     "D4": 15,
+     "A5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": 40,
+     "D5": 10,
+     "A6": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "B6": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C6": 5,
+     "D6": 10,
+     "A7": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B7": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C7": 15,
+     "D7": 15,
+     "A8": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": 3,
+     "D8": 20,
+     "A9": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B9": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C9": 40,
+     "D9": 10,
+     "F1": {
+      "pt": "Repor",
+      "en": "Restock"
+     },
+     "F2": "=FILTRO(A2:A9;C2:C9<D2:D9)",
+     "F4": {
+      "pt": "ver depois",
+      "en": "check later"
+     }
+    },
+    "modo": "apontar",
+    "resposta": "F4",
+    "inicio": "F2",
+    "fbCerto": {
+     "pt": "F4 tem o lembrete \"ver depois\". Apague ou mude de lugar e a lista volta.",
+     "en": "F4 holds the \"check later\" note. Delete it or move it and the list comes back."
+    },
+    "fbApontar": {
+     "F2": {
+      "pt": "F2 é onde mora a fórmula (a âncora). O bloqueio está mais abaixo, no caminho do despejo.",
+      "en": "F2 is where the formula lives (the anchor). The block is further down, in the spill's path."
+     },
+     "F3": {
+      "pt": "F3 está vazia. Desça mais um pouco.",
+      "en": "F3 is empty. Go a little further down."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "O despejo vai de F2 para baixo.",
+     "en": "The spill goes from F2 downwards."
+    },
+    {
+     "pt": "Procure a primeira célula com conteúdo no caminho.",
+     "en": "Look for the first cell with content in the way."
+    },
+    {
+     "pt": "Exemplo resolvido: F3 vazia, **F4** com \"ver depois\".",
+     "en": "Worked example: F3 empty, **F4** with \"check later\"."
+    }
+   ],
+   "explicacao": {
+    "pt": "Achar o bloqueio é o primeiro passo; nunca é preciso mudar a fórmula para isso.",
+    "en": "Finding the block is the first step; you never need to change the formula for that."
+   },
+   "quem": "tamia",
+   "id": "despejar-e-como-resolver.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual destas **não** resolve o #DESPEJAR! sem perder nada?",
+    "en": "Which of these does **not** fix #SPILL! without losing anything?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Trocar a fórmula pelos valores, digitados à mão",
+      "en": "Replacing the formula with the values, typed by hand"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso some com o erro, mas a lista para de se atualizar: é trocar um aviso por um problema.",
+      "en": "That makes the error go away, but the list stops updating: it swaps a warning for a problem."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Mover o lembrete de F4 para outra coluna",
+      "en": "Moving the note from F4 to another column"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Resolve: o caminho fica livre e nada se perde.",
+      "en": "That fixes it: the path is clear and nothing is lost."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Escrever a fórmula numa coluna vazia",
+      "en": "Writing the formula in an empty column"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Resolve: o despejo cabe lá.",
+      "en": "That fixes it: the spill fits there."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Duas opções mantêm a fórmula viva; uma não.",
+     "en": "Two options keep the formula alive; one doesn't."
+    },
+    {
+     "pt": "O que acontece com a lista amanhã, se o estoque mudar?",
+     "en": "What happens to the list tomorrow, if the stock changes?"
+    },
+    {
+     "pt": "Exemplo resolvido: digitar os valores mata a atualização. **Não** resolve de verdade.",
+     "en": "Worked example: typing the values kills the updating. It **doesn't** really fix it."
+    }
+   ],
+   "explicacao": {
+    "pt": "Abra espaço para o despejo; não desmonte a fórmula.",
+    "en": "Make room for the spill; don't dismantle the formula."
+   },
+   "id": "despejar-e-como-resolver.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "A lista de reposição tem **4** produtos e começa em **F2**. Até que linha vai o despejo?",
+    "en": "The restock list has **4** products and starts at **F2**. Down to which row does the spill go?"
+   },
+   "valor": 5,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 6,
+     "fb": {
+      "pt": "Com a âncora em F2, 4 resultados vão até F5.",
+      "en": "With the anchor in F2, 4 results go down to F5."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "F2 é o primeiro.",
+     "en": "F2 is the first."
+    },
+    {
+     "pt": "Mais três abaixo.",
+     "en": "Three more below."
+    },
+    {
+     "pt": "Exemplo resolvido: F2, F3, F4, F5 → linha **5**.",
+     "en": "Worked example: F2, F3, F4, F5 → row **5**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Para saber se cabe, conte a partir da âncora.",
+    "en": "To know whether it fits, count from the anchor."
+   },
+   "id": "despejar-e-como-resolver.3"
+  }
+ ],
+ "diario": {
+  "pt": "#DESPEJAR! = o resultado não cabe: algo ocupa a área de despejo. Libere o caminho ou mova a fórmula; não troque por valores digitados.",
+  "en": "#SPILL! = the result doesn't fit: something occupies the spill range. Clear the way or move the formula; don't swap it for typed values."
+ }
+}

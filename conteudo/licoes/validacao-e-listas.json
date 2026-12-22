@@ -1,0 +1,292 @@
+{
+ "id": "validacao-e-listas",
+ "mundo": "09",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Validação e listas suspensas",
+  "en": "Validation and drop-down lists"
+ },
+ "seo": {
+  "slug": "validacao-de-dados-lista-suspensa-excel",
+  "titulo": {
+   "pt": "Validação de dados e lista suspensa no Excel: impedir erros de digitação (aula grátis)",
+   "en": "Data validation and drop-down lists in Excel: preventing typing errors (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a criar regras de validação de dados e listas suspensas no Excel e no Google Planilhas para os erros não entrarem na planilha. Aula grátis com exercícios.",
+   "en": "Learn to create data validation rules and drop-down lists in Excel and Google Sheets so errors don't get into the spreadsheet. Free lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Limpar dá trabalho. Melhor é **não deixar sujar**. A **validação de dados** (no Excel, Dados › Validação de Dados; no Google Planilhas, Dados › Validação de dados) põe uma regra na célula: o que não obedece é recusado na hora da digitação.",
+    "en": "Cleaning is hard work. Better to **not let it get dirty**. **Data validation** (in Excel, Data › Data Validation; in Google Sheets, Data › Data validation) puts a rule on the cell: whatever doesn't follow it is rejected as it's typed."
+   },
+   "quem": "hazel",
+   "termo": {
+    "termo": {
+     "pt": "Validação de dados",
+     "en": "Data validation"
+    },
+    "def": {
+     "pt": "Regra presa a uma célula ou intervalo que define o que pode ser digitado: número inteiro, data num período, item de uma lista…",
+     "en": "A rule attached to a cell or range that defines what can be typed: whole number, date in a period, item from a list…"
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "A regra mais útil é a **lista suspensa**: a célula só aceita um item de uma lista (Sementes, Frutas, Raízes) e mostra uma setinha para escolher. Ninguém mais digita \"Semente\", \"sementes \" ou \"Smentes\", e o CONT.SE nunca mais perde linha.",
+    "en": "The most useful rule is the **drop-down list**: the cell only accepts an item from a list (Seeds, Fruit, Roots) and shows a little arrow to choose from. Nobody types \"Seed\", \"seeds \" or \"Sedes\" anymore, and COUNTIF never loses a row again."
+   },
+   "titulo": {
+    "pt": "A lista suspensa",
+    "en": "The drop-down list"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Validação não conserta o que já estava lá: ela só barra o que vem depois. Por isso a ordem é: **limpar** os dados antigos (lições anteriores) e **validar** a entrada dos novos.",
+    "en": "Validation doesn't fix what was already there: it only blocks what comes next. So the order is: **clean** the old data (previous lessons) and **validate** the input of new data."
+   },
+   "titulo": {
+    "pt": "Limpar o velho, validar o novo",
+    "en": "Clean the old, validate the new"
+   },
+   "quem": "tamia"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A coluna de categoria só pode ter Sementes, Frutas ou Raízes. Qual regra de validação usar?",
+    "en": "The category column can only hold Seeds, Fruit or Roots. Which validation rule should you use?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Lista, com os três itens",
+      "en": "List, with the three items"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: lista suspensa com as opções permitidas.",
+      "en": "Right: a drop-down list with the allowed options."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Comprimento do texto até 8 caracteres",
+      "en": "Text length up to 8 characters"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Deixaria passar \"Smentes\" e barraria nada de útil.",
+      "en": "It would let \"Sedes\" through and block nothing useful."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Número inteiro",
+      "en": "Whole number"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Categoria é texto, não número.",
+      "en": "Category is text, not a number."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Os valores permitidos são poucos e conhecidos.",
+     "en": "The allowed values are few and known."
+    },
+    {
+     "pt": "Qual regra mostra as opções para escolher?",
+     "en": "Which rule shows the options to choose from?"
+    },
+    {
+     "pt": "Exemplo resolvido: **Lista** (Sementes; Frutas; Raízes).",
+     "en": "Worked example: **List** (Seeds; Fruit; Roots)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Valores conhecidos e poucos: lista suspensa.",
+    "en": "Few known values: drop-down list."
+   },
+   "id": "validacao-e-listas.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A coluna **Quantidade** tem a regra **número inteiro maior ou igual a 0**. Para cada tentativa de digitação, diga se a regra aceita ou recusa.",
+    "en": "The **Quantity** column has the rule **whole number greater than or equal to 0**. For each typing attempt, say whether the rule accepts or rejects it."
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "aceita",
+      "texto": {
+       "pt": "A regra aceita",
+       "en": "The rule accepts"
+      }
+     },
+     {
+      "id": "recusa",
+      "texto": {
+       "pt": "A regra recusa",
+       "en": "The rule rejects"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "**12**",
+       "en": "**12**"
+      },
+      "certa": "aceita",
+      "fb": {
+       "pt": "12 é inteiro e não é negativo.",
+       "en": "12 is whole and not negative."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**-3**",
+       "en": "**-3**"
+      },
+      "certa": "recusa",
+      "fb": {
+       "pt": "Negativo: menor que 0.",
+       "en": "Negative: less than 0."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**2,5**",
+       "en": "**2.5**"
+      },
+      "certa": "recusa",
+      "fb": {
+       "pt": "Não é inteiro.",
+       "en": "It isn't whole."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**doze**",
+       "en": "**twelve**"
+      },
+      "certa": "recusa",
+      "fb": {
+       "pt": "Texto não é número.",
+       "en": "Text isn't a number."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**0**",
+       "en": "**0**"
+      },
+      "certa": "aceita",
+      "fb": {
+       "pt": "0 entra: a regra é maior **ou igual** a 0.",
+       "en": "0 is allowed: the rule is greater **or equal** to 0."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Duas condições: ser inteiro e não ser negativo.",
+     "en": "Two conditions: being whole and not negative."
+    },
+    {
+     "pt": "O zero é o caso de borda.",
+     "en": "Zero is the edge case."
+    },
+    {
+     "pt": "Exemplo resolvido: aceita 12 e 0; recusa -3, 2,5 e doze.",
+     "en": "Worked example: accepts 12 and 0; rejects -3, 2.5 and twelve."
+    }
+   ],
+   "explicacao": {
+    "pt": "Testar os casos de borda (0, negativo, decimal, texto) é como se confere uma regra.",
+    "en": "Testing the edge cases (0, negative, decimal, text) is how you check a rule."
+   },
+   "id": "validacao-e-listas.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A planilha já tem 200 linhas com \"semente\", \"Sementes \" e \"Sementes\". Você criou a lista suspensa agora. O que acontece com as linhas antigas?",
+    "en": "The sheet already has 200 rows with \"seed\", \"Seeds \" and \"Seeds\". You created the drop-down list just now. What happens to the old rows?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Continuam como estavam: é preciso limpar à parte",
+      "en": "They stay as they were: they need cleaning separately"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a validação vale para o que for digitado daqui em diante. No Excel, \"Circular dados inválidos\" ajuda a achar as antigas.",
+      "en": "Right: validation applies to what's typed from now on. In Excel, \"Circle Invalid Data\" helps find the old ones."
+     }
+    },
+    {
+     "texto": {
+      "pt": "São corrigidas sozinhas",
+      "en": "They get fixed by themselves"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A validação não reescreve dados existentes.",
+      "en": "Validation doesn't rewrite existing data."
+     }
+    },
+    {
+     "texto": {
+      "pt": "São apagadas",
+      "en": "They get deleted"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nada é apagado.",
+      "en": "Nothing is deleted."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A regra age na hora da digitação.",
+     "en": "The rule acts at the moment of typing."
+    },
+    {
+     "pt": "As 200 linhas já foram digitadas.",
+     "en": "The 200 rows were already typed."
+    },
+    {
+     "pt": "Exemplo resolvido: elas **continuam sujas**; limpe com as fórmulas das lições anteriores.",
+     "en": "Worked example: they **stay dirty**; clean them with the formulas from the previous lessons."
+    }
+   ],
+   "explicacao": {
+    "pt": "Validação previne; limpeza corrige. Uma não substitui a outra.",
+    "en": "Validation prevents; cleaning corrects. One doesn't replace the other."
+   },
+   "id": "validacao-e-listas.3"
+  }
+ ],
+ "diario": {
+  "pt": "Validação de dados barra a entrada errada (lista suspensa para valores conhecidos; número inteiro, data, comprimento). Não corrige o que já estava lá: limpe antes.",
+  "en": "Data validation blocks wrong input (drop-down list for known values; whole number, date, length). It doesn't fix what was already there: clean first."
+ }
+}

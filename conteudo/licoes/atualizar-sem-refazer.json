@@ -1,0 +1,489 @@
+{
+ "id": "atualizar-sem-refazer",
+ "mundo": "10",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "tamia",
+ "titulo": {
+  "pt": "Atualizar sem refazer",
+  "en": "Refreshing without redoing"
+ },
+ "seo": {
+  "slug": "atualizar-tabela-dinamica-excel",
+  "titulo": {
+   "pt": "Por que a tabela dinâmica não atualiza sozinha e como atualizar (aula grátis)",
+   "en": "Why the pivot table doesn't refresh by itself and how to refresh it (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda o cache da tabela dinâmica no Excel, por que ela mostra números velhos depois de novos dados e como atualizar sem refazer. Aula grátis com exercícios.",
+   "en": "Understand the pivot table cache in Excel, why it shows old numbers after new data arrives and how to refresh without redoing it. Free lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Lancei duas vendas novas e a tabela dinâmica continuou com o total antigo. Achei que tinha quebrado e quase montei tudo de novo.",
+    "en": "I entered two new sales and the pivot table kept the old total. I thought it was broken and nearly rebuilt it all."
+   },
+   "quem": "tamia"
+  },
+  {
+   "texto": {
+    "pt": "No Excel, a tabela dinâmica guarda uma **cópia** dos dados (o cache). Fórmula se recalcula sozinha; tabela dinâmica, não: é preciso **Atualizar** (Dados › Atualizar Tudo, ou botão direito › Atualizar). No Google Planilhas ela atualiza sozinha, mas no Excel não, e é aí que o relatório sai velho.",
+    "en": "In Excel, the pivot table keeps a **copy** of the data (the cache). A formula recalculates by itself; a pivot table doesn't: you need to **Refresh** (Data › Refresh All, or right-click › Refresh). In Google Sheets it refreshes by itself, but not in Excel, and that's when the report goes out stale."
+   },
+   "titulo": {
+    "pt": "A cópia que precisa de Atualizar",
+    "en": "The copy that needs Refresh"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Cache",
+     "en": "Cache"
+    },
+    "def": {
+     "pt": "A cópia dos dados que a tabela dinâmica guarda. Só muda quando você atualiza.",
+     "en": "The copy of the data the pivot table keeps. It only changes when you refresh."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Outra armadilha: se as linhas novas entram **fora** do intervalo de origem, nem o Atualizar as vê. Transforme os dados em **Tabela** (Ctrl+T, ou Inserir › Tabela): ela cresce sozinha com as linhas novas, e a tabela dinâmica acompanha ao atualizar.",
+    "en": "Another trap: if the new rows land **outside** the source range, not even Refresh sees them. Turn the data into a **Table** (Ctrl+T, or Insert › Table): it grows by itself with new rows, and the pivot table follows when refreshed."
+   },
+   "titulo": {
+    "pt": "Fonte que cresce sozinha",
+    "en": "A source that grows by itself"
+   },
+   "quem": "hazel"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Você mudou um valor nos dados de origem. O que acontece com a tabela dinâmica no **Excel**?",
+    "en": "You changed an amount in the source data. What happens to the pivot table in **Excel**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Continua com o número antigo até alguém clicar em Atualizar",
+      "en": "It keeps the old number until someone clicks Refresh"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: ela lê o cache, não os dados ao vivo.",
+      "en": "Right: it reads the cache, not the live data."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Muda na hora, como uma fórmula",
+      "en": "It changes instantly, like a formula"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Fórmulas sim; a tabela dinâmica do Excel não.",
+      "en": "Formulas do; Excel's pivot table doesn't."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Dá erro",
+      "en": "It shows an error"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não dá erro: mostra o número velho sem avisar, que é pior.",
+      "en": "No error: it shows the old number without warning, which is worse."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A tabela dinâmica lê uma cópia.",
+     "en": "The pivot table reads a copy."
+    },
+    {
+     "pt": "Quando a cópia é refeita?",
+     "en": "When is the copy redone?"
+    },
+    {
+     "pt": "Exemplo resolvido: só ao **Atualizar**.",
+     "en": "Worked example: only on **Refresh**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Antes de enviar um relatório com tabela dinâmica: Atualizar Tudo.",
+    "en": "Before sending a report with a pivot table: Refresh All."
+   },
+   "id": "atualizar-sem-refazer.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Já está montada a tabela de vendas por categoria. Registre as **2 vendas novas** e faça a tabela dinâmica mostrar os números certos.",
+    "en": "The sales-by-category table is already built. Record the **2 new sales** and make the pivot table show the right numbers."
+   },
+   "bancada": {
+    "tipo": "dinamica",
+    "colunas": [
+     {
+      "pt": "Data",
+      "en": "Date"
+     },
+     {
+      "pt": "Canal",
+      "en": "Channel"
+     },
+     {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     {
+      "pt": "Valor",
+      "en": "Amount"
+     }
+    ],
+    "linhas": [
+     [
+      "2026-01-05",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      10,
+      30
+     ],
+     [
+      "2026-01-12",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Amoras",
+       "en": "Blackberries"
+      },
+      5,
+      20
+     ],
+     [
+      "2026-01-20",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Avelãs",
+       "en": "Hazelnuts"
+      },
+      15,
+      30
+     ],
+     [
+      "2026-02-03",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      20,
+      60
+     ],
+     [
+      "2026-02-10",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Raízes",
+       "en": "Roots"
+      },
+      {
+       "pt": "Cenouras",
+       "en": "Carrots"
+      },
+      30,
+      30
+     ],
+     [
+      "2026-02-18",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Maçãs",
+       "en": "Apples"
+      },
+      12,
+      24
+     ],
+     [
+      "2026-03-02",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Pinhões",
+       "en": "Pine nuts"
+      },
+      4,
+      20
+     ],
+     [
+      "2026-03-09",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Amoras",
+       "en": "Blackberries"
+      },
+      8,
+      32
+     ],
+     [
+      "2026-03-16",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Raízes",
+       "en": "Roots"
+      },
+      {
+       "pt": "Cenouras",
+       "en": "Carrots"
+      },
+      25,
+      25
+     ],
+     [
+      "2026-03-23",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      12,
+      36
+     ]
+    ],
+    "datas": [
+     0
+    ],
+    "formato": "moeda",
+    "meta": {
+     "linhas": 2,
+     "colunas": null,
+     "valores": 5,
+     "resumo": "soma",
+     "atualizada": true
+    },
+    "novas": [
+     [
+      "2026-03-27",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Maçãs",
+       "en": "Apples"
+      },
+      10,
+      20
+     ],
+     [
+      "2026-03-30",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Avelãs",
+       "en": "Hazelnuts"
+      },
+      10,
+      20
+     ]
+    ],
+    "inicial": {
+     "linhas": 2,
+     "valores": 5
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro, o botão que registra as vendas novas.",
+     "en": "First, the button that records the new sales."
+    },
+    {
+     "pt": "Os dados mudaram; a tabela dinâmica ainda não.",
+     "en": "The data changed; the pivot table hasn't yet."
+    },
+    {
+     "pt": "Exemplo resolvido: **Registrar 2 vendas novas** e depois **Atualizar**.",
+     "en": "Worked example: **Record 2 new sales** and then **Refresh**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Total geral de 307 para 347: agora o relatório pode sair.",
+    "en": "Grand total from 307 to 347: now the report can go out."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Logo depois de registrar as vendas novas, **antes** de atualizar, o total geral mostra…",
+     "en": "Right after recording the new sales, **before** refreshing, the grand total shows…"
+    },
+    "opcoes": [
+     {
+      "pt": "307, o antigo",
+      "en": "307, the old one"
+     },
+     {
+      "pt": "347, o novo",
+      "en": "347, the new one"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "O cache ainda é o antigo: 307 até o Atualizar.",
+     "en": "The cache is still the old one: 307 until Refresh."
+    }
+   },
+   "id": "atualizar-sem-refazer.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Por que transformar os dados em **Tabela** (Ctrl+T) antes de criar a tabela dinâmica?",
+    "en": "Why turn the data into a **Table** (Ctrl+T) before creating the pivot table?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Porque a Tabela cresce com as linhas novas, e a tabela dinâmica as inclui ao atualizar",
+      "en": "Because the Table grows with new rows, and the pivot table includes them on refresh"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: com um intervalo fixo (A1:F11), a linha 12 ficaria de fora para sempre.",
+      "en": "Right: with a fixed range (A1:F11), row 12 would be left out forever."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque fica colorida",
+      "en": "Because it gets coloured"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A cor é o de menos.",
+      "en": "The colour is the least of it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque dispensa o Atualizar",
+      "en": "Because it removes the need to Refresh"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ainda é preciso atualizar; a Tabela só garante que as linhas novas entram.",
+      "en": "You still need to refresh; the Table only makes sure new rows are included."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que acontece com uma linha nova abaixo de um intervalo fixo?",
+     "en": "What happens to a new row below a fixed range?"
+    },
+    {
+     "pt": "A Tabela estende o próprio tamanho.",
+     "en": "The Table extends its own size."
+    },
+    {
+     "pt": "Exemplo resolvido: Tabela = **fonte que cresce**; Atualizar = **cópia refeita**.",
+     "en": "Worked example: Table = **a source that grows**; Refresh = **copy redone**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Fonte em Tabela + Atualizar antes de enviar.",
+    "en": "Source as a Table + Refresh before sending."
+   },
+   "id": "atualizar-sem-refazer.3"
+  }
+ ],
+ "diario": {
+  "pt": "A tabela dinâmica do Excel lê um cache: mudou os dados, Atualizar. Fonte como Tabela (Ctrl+T) para as linhas novas entrarem.",
+  "en": "Excel's pivot table reads a cache: data changed, Refresh. Source as a Table (Ctrl+T) so new rows get in."
+ }
+}

@@ -1,0 +1,652 @@
+{
+ "id": "unico-e-classificar",
+ "mundo": "08",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "ÚNICO e CLASSIFICAR",
+  "en": "UNIQUE and SORT"
+ },
+ "seo": {
+  "slug": "unico-classificar-excel",
+  "titulo": {
+   "pt": "ÚNICO e CLASSIFICAR no Excel: lista sem repetição e em ordem (aula grátis)",
+   "en": "UNIQUE and SORT in Excel: a list without repeats and in order (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a tirar valores repetidos com ÚNICO e a ordenar com CLASSIFICAR, numa fórmula que se atualiza sozinha. Aula grátis de Excel com exercícios.",
+   "en": "Learn to remove repeated values with UNIQUE and to sort with SORT, in a formula that updates itself. Free Excel lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Quero a lista das categorias do estoque, sem repetir. A Tâmia copiou a coluna e apagou as repetidas à mão. Quando entrar um produto de categoria nova, a lista dela fica velha.",
+    "en": "I want the list of stock categories, without repeats. Tâmia copied the column and deleted the repeats by hand. When a product from a new category comes in, her list goes stale."
+   },
+   "quem": "hazel",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 9,
+    "celulas": {
+     "A1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Estoque",
+      "en": "Stock"
+     },
+     "D1": {
+      "pt": "Mínimo",
+      "en": "Minimum"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": 12,
+     "D2": 20,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C3": 30,
+     "D3": 25,
+     "A4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "B4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C4": 8,
+     "D4": 15,
+     "A5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": 40,
+     "D5": 10,
+     "A6": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "B6": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C6": 5,
+     "D6": 10,
+     "A7": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B7": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C7": 15,
+     "D7": 15,
+     "A8": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": 3,
+     "D8": 20,
+     "A9": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B9": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C9": 40,
+     "D9": 10
+    },
+    "modo": "ver"
+   }
+  },
+  {
+   "texto": {
+    "pt": "**=ÚNICO(B2:B9)** devolve cada categoria uma vez só, na ordem em que aparecem: Sementes, Frutas, Raízes. **=CLASSIFICAR(ÚNICO(B2:B9))** põe em ordem alfabética. Uma função dentro da outra: primeiro tira as repetidas, depois ordena.",
+    "en": "**=UNIQUE(B2:B9)** returns each category once, in the order they appear: Seeds, Fruit, Roots. **=SORT(UNIQUE(B2:B9))** puts them in alphabetical order. One function inside the other: first remove the repeats, then sort."
+   },
+   "titulo": {
+    "pt": "Sem repetir, em ordem",
+    "en": "No repeats, in order"
+   },
+   "formula": "=CLASSIFICAR(ÚNICO(B2:B9))"
+  },
+  {
+   "texto": {
+    "pt": "CLASSIFICAR também ordena uma tabela inteira: **=CLASSIFICAR(A2:C9;3;-1)** ordena as linhas pela **3ª coluna** (estoque), do maior para o menor (**-1**). Com 1, seria do menor para o maior. Os dados originais não mudam de lugar.",
+    "en": "SORT also sorts a whole table: **=SORT(A2:C9,3,-1)** sorts the rows by the **3rd column** (stock), largest to smallest (**-1**). With 1, smallest to largest. The original data doesn't move."
+   },
+   "titulo": {
+    "pt": "Ordenar a tabela sem bagunçar a original",
+    "en": "Sorting the table without messing up the original"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quantos resultados **=ÚNICO(B2:B9)** devolve no estoque?",
+    "en": "How many results does **=UNIQUE(B2:B9)** return in the stock table?"
+   },
+   "valor": 3,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 8,
+     "fb": {
+      "pt": "8 são todas as linhas. ÚNICO tira as repetidas.",
+      "en": "8 is every row. UNIQUE removes the repeats."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Liste as categorias sem repetir.",
+     "en": "List the categories without repeats."
+    },
+    {
+     "pt": "Sementes aparece 5 vezes, mas conta uma.",
+     "en": "Seeds appears 5 times, but counts once."
+    },
+    {
+     "pt": "Exemplo resolvido: Sementes, Frutas, Raízes → **3**.",
+     "en": "Worked example: Seeds, Fruit, Roots → **3**."
+    }
+   ],
+   "explicacao": {
+    "pt": "ÚNICO devolve uma linha por valor diferente.",
+    "en": "UNIQUE returns one row per different value."
+   },
+   "ver": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 9,
+    "celulas": {
+     "A1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Estoque",
+      "en": "Stock"
+     },
+     "D1": {
+      "pt": "Mínimo",
+      "en": "Minimum"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": 12,
+     "D2": 20,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C3": 30,
+     "D3": 25,
+     "A4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "B4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C4": 8,
+     "D4": 15,
+     "A5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": 40,
+     "D5": 10,
+     "A6": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "B6": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C6": 5,
+     "D6": 10,
+     "A7": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B7": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C7": 15,
+     "D7": 15,
+     "A8": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": 3,
+     "D8": 20,
+     "A9": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B9": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C9": 40,
+     "D9": 10
+    },
+    "modo": "ver"
+   },
+   "id": "unico-e-classificar.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **F2**, a lista das categorias sem repetição e em ordem alfabética, com uma fórmula só.",
+    "en": "In **F2**, the list of categories without repeats and in alphabetical order, with a single formula."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 6,
+    "linhas": 9,
+    "celulas": {
+     "A1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Estoque",
+      "en": "Stock"
+     },
+     "D1": {
+      "pt": "Mínimo",
+      "en": "Minimum"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": 12,
+     "D2": 20,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C3": 30,
+     "D3": 25,
+     "A4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "B4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C4": 8,
+     "D4": 15,
+     "A5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": 40,
+     "D5": 10,
+     "A6": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "B6": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C6": 5,
+     "D6": 10,
+     "A7": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B7": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C7": 15,
+     "D7": 15,
+     "A8": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": 3,
+     "D8": 20,
+     "A9": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B9": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C9": 40,
+     "D9": 10,
+     "F1": {
+      "pt": "Categoria",
+      "en": "Category"
+     }
+    },
+    "editaveis": [
+     "F2"
+    ],
+    "solucao": {
+     "F2": "=CLASSIFICAR(ÚNICO(B2:B9))"
+    },
+    "confere": [
+     "F3:F4"
+    ],
+    "variacoes": [
+     {
+      "B5": {
+       "pt": "Cogumelos",
+       "en": "Mushrooms"
+      }
+     }
+    ],
+    "chips": [
+     "CLASSIFICAR(",
+     "ÚNICO("
+    ],
+    "erros": [
+     {
+      "formula": "=ÚNICO(B2:B9)",
+      "fb": {
+       "pt": "Sem repetição já está. Falta a ordem: envolva com CLASSIFICAR(...).",
+       "en": "No repeats is done. Order is missing: wrap it in SORT(...)."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro ÚNICO(B2:B9).",
+     "en": "First UNIQUE(B2:B9)."
+    },
+    {
+     "pt": "Depois, CLASSIFICAR em volta.",
+     "en": "Then SORT around it."
+    },
+    {
+     "pt": "Exemplo resolvido: F2 = **=CLASSIFICAR(ÚNICO(B2:B9))**.",
+     "en": "Worked example: F2 = **=SORT(UNIQUE(B2:B9))**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Troquei a categoria das maçãs por Cogumelos e a lista ganhou uma linha sozinha.",
+    "en": "I changed the apples' category to Mushrooms and the list gained a row by itself."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Se uma maçã virar **Cogumelos**, quantas linhas a lista terá?",
+     "en": "If an apple becomes **Mushrooms**, how many rows will the list have?"
+    },
+    "opcoes": [
+     {
+      "pt": "3",
+      "en": "3"
+     },
+     {
+      "pt": "4",
+      "en": "4"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Frutas continua (as amoras), e Cogumelos entra: 4.",
+     "en": "Fruit stays (the blackberries), and Mushrooms comes in: 4."
+    }
+   },
+   "id": "unico-e-classificar.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **F2**, a tabela de produto, categoria e estoque (A2:C9) ordenada pelo **estoque, do maior para o menor**.",
+    "en": "In **F2**, the product, category and stock table (A2:C9) sorted by **stock, largest to smallest**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 8,
+    "linhas": 9,
+    "celulas": {
+     "A1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Estoque",
+      "en": "Stock"
+     },
+     "D1": {
+      "pt": "Mínimo",
+      "en": "Minimum"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": 12,
+     "D2": 20,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C3": 30,
+     "D3": 25,
+     "A4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "B4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C4": 8,
+     "D4": 15,
+     "A5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": 40,
+     "D5": 10,
+     "A6": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "B6": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C6": 5,
+     "D6": 10,
+     "A7": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B7": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C7": 15,
+     "D7": 15,
+     "A8": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": 3,
+     "D8": 20,
+     "A9": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B9": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C9": 40,
+     "D9": 10
+    },
+    "editaveis": [
+     "F2"
+    ],
+    "solucao": {
+     "F2": "=CLASSIFICAR(A2:C9;3;-1)"
+    },
+    "confere": [
+     "F3:H9"
+    ],
+    "variacoes": [
+     {
+      "C3": 1
+     }
+    ],
+    "chips": [
+     "CLASSIFICAR(",
+     "-1"
+    ],
+    "erros": [
+     {
+      "formula": "=CLASSIFICAR(A2:C9;3)",
+      "fb": {
+       "pt": "Ordenou do menor para o maior. Para o maior primeiro, o 3º argumento é -1.",
+       "en": "It sorted smallest to largest. For the largest first, the 3rd argument is -1."
+      }
+     },
+     {
+      "formula": "=CLASSIFICAR(A2:C9)",
+      "fb": {
+       "pt": "Sem dizer a coluna, ordena pela primeira (o nome). O estoque é a coluna 3.",
+       "en": "Without saying the column, it sorts by the first (the name). Stock is column 3."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "CLASSIFICAR(tabela; nº da coluna; ordem).",
+     "en": "SORT(table, column no., order)."
+    },
+    {
+     "pt": "Estoque é a 3ª coluna de A2:C9; maior primeiro é -1.",
+     "en": "Stock is the 3rd column of A2:C9; largest first is -1."
+    },
+    {
+     "pt": "Exemplo resolvido: F2 = **=CLASSIFICAR(A2:C9;3;-1)**.",
+     "en": "Worked example: F2 = **=SORT(A2:C9,3,-1)**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Maçãs e castanhas no topo, bolotas no fim. A tabela original ficou como estava.",
+    "en": "Apples and chestnuts at the top, acorns at the bottom. The original table stayed as it was."
+   },
+   "id": "unico-e-classificar.3"
+  }
+ ],
+ "diario": {
+  "pt": "ÚNICO(intervalo) tira repetidos; CLASSIFICAR(intervalo; coluna; 1 ou -1) ordena. Juntos: CLASSIFICAR(ÚNICO(...)). Os originais não mudam.",
+  "en": "UNIQUE(range) removes repeats; SORT(range, column, 1 or -1) sorts. Together: SORT(UNIQUE(...)). The originals don't change."
+ }
+}

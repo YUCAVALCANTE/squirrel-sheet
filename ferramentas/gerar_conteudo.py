@@ -919,9 +919,9 @@ d_logic = {
 # ===================================================================================================
 # MUNDOS: os 14 da ementa; 01 a 04 jogáveis, 05 a 14 aparecem travados com as aulas previstas
 # ===================================================================================================
-import m05, m06, m07  # noqa: E402  (mundos novos, um arquivo por mundo)
+import m05, m06, m07, m08, m09, m10  # noqa: E402  (mundos novos, um arquivo por mundo)
 
-NOVOS = {"05": m05, "06": m06, "07": m07}
+NOVOS = {"05": m05, "06": m06, "07": m07, "08": m08, "09": m09, "10": m10}
 CORES = {"01": "#3E7D5A", "02": "#C98B2B", "03": "#3F6E8C", "04": "#A0523D", **{k: m.COR for k, m in NOVOS.items()}}
 TEMAS = {
     "01": (P("Células", "Cells"), P("O caderno de estoque da Hazel virou uma bagunça de rabiscos. Antes de qualquer conta, você aprende a ler a grade, os tipos de dado e a escrever a primeira fórmula, do jeito que se atualiza sozinha.",
@@ -980,6 +980,10 @@ def conferir_conteudo():
                     assert b.get("solucao"), ex["id"]
                 if b["modo"] == "apontar":
                     assert b.get("resposta"), ex["id"]
+            if ex["tipo"] == "bancada" and b["tipo"] == "dinamica":
+                m = b["meta"]
+                assert m["linhas"] is not None and m["valores"] is not None and m["resumo"] in ("soma", "contagem", "media"), ex["id"]
+                assert all(len(l) == len(b["colunas"]) for l in b["linhas"] + b.get("novas", [])), ex["id"]
             if ex.get("previsao"):
                 assert 0 <= ex["previsao"]["certa"] < len(ex["previsao"]["opcoes"])
         if u["tipo"] == "licao":

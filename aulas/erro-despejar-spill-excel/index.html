@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Erro #DESPEJAR! (#SPILL!) no Excel: o que é e como resolver (aula grátis) · Squirrel.sheet</title>
+<meta name="description" content="Entenda o erro #DESPEJAR! das matrizes dinâmicas, encontre a célula que bloqueia o resultado e resolva sem perder dados. Aula grátis de Excel com exercícios.">
+<link rel="canonical" href="https://yucavalcante.com/squirrel-sheet/aulas/erro-despejar-spill-excel/">
+<meta name="theme-color" content="#2F5D46">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Erro #DESPEJAR! (#SPILL!) no Excel: o que é e como resolver (aula grátis)">
+<meta property="og:description" content="Entenda o erro #DESPEJAR! das matrizes dinâmicas, encontre a célula que bloqueia o resultado e resolva sem perder dados. Aula grátis de Excel com exercícios.">
+<meta property="og:url" content="https://yucavalcante.com/squirrel-sheet/aulas/erro-despejar-spill-excel/">
+<meta property="og:image" content="https://yucavalcante.com/squirrel-sheet/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Erro #DESPEJAR! (#SPILL!) no Excel: o que é e como resolver (aula grátis)",
+  "description": "Entenda o erro #DESPEJAR! das matrizes dinâmicas, encontre a célula que bloqueia o resultado e resolva sem perder dados. Aula grátis de Excel com exercícios.",
+  "url": "https://yucavalcante.com/squirrel-sheet/aulas/erro-despejar-spill-excel/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Área de despejo"
+  ],
+  "image": "https://yucavalcante.com/squirrel-sheet/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de Excel grátis do zero · Squirrel.sheet",
+   "url": "https://yucavalcante.com/squirrel-sheet/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Squirrel.sheet",
+    "item": "https://yucavalcante.com/squirrel-sheet/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Erro #DESPEJAR! (#SPILL!) no Excel",
+    "item": "https://yucavalcante.com/squirrel-sheet/aulas/erro-despejar-spill-excel/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Squirrel<em>.sheet</em></span></a>
+    <a class="b-jogar" href="../../#/licao/despejar-e-como-resolver">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Squirrel.sheet</a> › <a href="../../ementa/#ementa">Mundo 08 · <span lang="en">Arrays</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 08 · Matrizes</p>
+    <h1>Erro #DESPEJAR! (#SPILL!) no Excel: o que é e como resolver (aula grátis)</h1>
+    <p class="lead">Entenda o erro #DESPEJAR! das matrizes dinâmicas, encontre a célula que bloqueia o resultado e resolva sem perder dados. Aula grátis de Excel com exercícios.</p>
+    <p><a class="cta" href="../../#/licao/despejar-e-como-resolver">Praticar esta aula jogando: “#DESPEJAR! e como resolver”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Deixei um lembrete &quot;ver depois&quot; na coluna F e, no dia seguinte, a lista de reposição tinha virado <strong>#DESPEJAR!</strong>. A fórmula estava certa!</p>
+      <div class="grade-rol" tabindex="0" role="region" aria-label="Planilha de exemplo"><table class="grade"><thead><tr><th><span class="visualmente-oculto">Linha</span></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead><tbody><tr><th scope="row">1</th><td>Produto</td><td>Categoria</td><td>Estoque</td><td>Mínimo</td><td></td><td>Repor</td></tr><tr><th scope="row">2</th><td>Nozes</td><td>Sementes</td><td class="num">12</td><td class="num">20</td><td></td><td class="f">=FILTRO(A2:A9;C2:C9&lt;D2:D9)</td></tr><tr><th scope="row">3</th><td>Avelãs</td><td>Sementes</td><td class="num">30</td><td class="num">25</td><td></td><td></td></tr><tr><th scope="row">4</th><td>Amoras</td><td>Frutas</td><td class="num">8</td><td class="num">15</td><td></td><td>ver depois</td></tr><tr><th scope="row">5</th><td>Maçãs</td><td>Frutas</td><td class="num">40</td><td class="num">10</td><td></td><td></td></tr><tr><th scope="row">6</th><td>Cenouras</td><td>Raízes</td><td class="num">5</td><td class="num">10</td><td></td><td></td></tr><tr><th scope="row">7</th><td>Pinhões</td><td>Sementes</td><td class="num">15</td><td class="num">15</td><td></td><td></td></tr><tr><th scope="row">8</th><td>Bolotas</td><td>Sementes</td><td class="num">3</td><td class="num">20</td><td></td><td></td></tr><tr><th scope="row">9</th><td>Castanhas</td><td>Sementes</td><td class="num">40</td><td class="num">10</td><td></td><td></td></tr></tbody></table></div>
+      <h3>O resultado não cabe</h3>
+      <p>O #DESPEJAR! quer dizer: <strong>o resultado não cabe</strong>. A fórmula em F2 precisa de 4 células (F2 a F5) e F4 está ocupada. Três saídas: apagar ou mudar de lugar o que está no caminho, mover a fórmula para um espaço livre, ou mudar a fórmula para devolver menos.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Área de despejo</dt><dd><p>As células que o resultado de uma matriz dinâmica precisa ocupar. Têm que estar vazias.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A lista em <strong>F2</strong> mostra #DESPEJAR!. Selecione a célula que está <strong>bloqueando</strong> o despejo.</p>
+      <p>Exemplo resolvido: F3 vazia, <strong>F4</strong> com &quot;ver depois&quot;.</p>
+      <p class="conclusao">Achar o bloqueio é o primeiro passo; nunca é preciso mudar a fórmula para isso.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">#DESPEJAR! = o resultado não cabe: algo ocupa a área de despejo. Libere o caminho ou mova a fórmula; não troque por valores digitados.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática numa planilha de verdade: você escreve a fórmula, copia para baixo, prevê o resultado antes de ver e o jogo testa a sua fórmula com outros números, com pistas em três degraus e a Hazel reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/despejar-e-como-resolver">Jogar “#DESPEJAR! e como resolver”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: #SPILL! error in Excel: what it is and how to fix it (free lesson)</summary>
+      <div>
+        <p>Understand the dynamic-array #SPILL! error, find the cell blocking the result and fix it without losing data. Free Excel lesson with exercises.</p>
+        <p>I left a &quot;check later&quot; note in column F and, the next day, the restock list had turned into <strong>#SPILL!</strong>. The formula was right!</p>
+        <p>#SPILL! means: <strong>the result doesn&#x27;t fit</strong>. The formula in F2 needs 4 cells (F2 to F5) and F4 is taken. Three ways out: delete or move what&#x27;s in the way, move the formula to free space, or change the formula to return less.</p>
+        <p class="regra">#SPILL! = the result doesn&#x27;t fit: something occupies the spill range. Clear the way or move the formula; don&#x27;t swap it for typed values.</p>
+        <p><a href="../../?lang=en#/licao/despejar-e-como-resolver">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Squirrel.sheet</h2>
+      <ol>
+        <li><a href="../o-que-e-celula-excel/">Mundo 01 · O que é célula no Excel</a></li>
+        <li><a href="../tipos-de-dados-excel/">Mundo 01 · Tipos de dados no Excel</a></li>
+        <li><a href="../como-fazer-formula-excel/">Mundo 01 · Como fazer fórmula no Excel</a></li>
+        <li><a href="../formula-que-atualiza-sozinha-excel/">Mundo 01 · Fórmula que atualiza sozinha</a></li>
+        <li><a href="../referencia-relativa-excel/">Mundo 02 · Referência relativa no Excel</a></li>
+        <li><a href="../referencia-absoluta-excel-cifrao/">Mundo 02 · Referência absoluta no Excel</a></li>
+        <li><a href="../referencia-mista-excel/">Mundo 02 · Referência mista no Excel</a></li>
+        <li><a href="../intervalo-de-celulas-excel/">Mundo 02 · Intervalo de células no Excel</a></li>
+        <li><a href="../ordem-das-operacoes-excel/">Mundo 03 · Ordem das operações no Excel</a></li>
+        <li><a href="../funcao-soma-e-media-excel/">Mundo 03 · Função SOMA e MÉDIA no Excel</a></li>
+        <li><a href="../maximo-minimo-cont-num-excel/">Mundo 03 · MÁXIMO, MÍNIMO, CONT.NÚM e CONT.VALORES no Excel (grátis)</a></li>
+        <li><a href="../porcentagem-no-excel/">Mundo 03 · Como calcular porcentagem no Excel e arredondar (aula grátis)</a></li>
+        <li><a href="../operadores-de-comparacao-excel/">Mundo 04 · Comparações no Excel</a></li>
+        <li><a href="../funcao-se-excel/">Mundo 04 · Função SE no Excel</a></li>
+        <li><a href="../funcao-e-ou-excel/">Mundo 04 · Funções E e OU no Excel com SE</a></li>
+        <li><a href="../erros-excel-div0-nome-ref-seerro/">Mundo 04 · Erros do Excel</a></li>
+        <li><a href="../concatenar-excel-e-comercial/">Mundo 05 · Como juntar textos no Excel com &amp; e CONCAT (aula grátis)</a></li>
+        <li><a href="../esquerda-direita-ext-texto-excel/">Mundo 05 · ESQUERDA, DIREITA e EXT.TEXTO no Excel</a></li>
+        <li><a href="../calcular-dias-entre-datas-excel/">Mundo 05 · Como calcular dias entre duas datas no Excel (aula grátis)</a></li>
+        <li><a href="../dias-uteis-excel-diatrabalho/">Mundo 05 · Dias úteis no Excel</a></li>
+        <li><a href="../cont-se-excel/">Mundo 06 · CONT.SE no Excel</a></li>
+        <li><a href="../somase-excel/">Mundo 06 · SOMASE no Excel</a></li>
+        <li><a href="../somases-cont-ses-excel/">Mundo 06 · SOMASES e CONT.SES no Excel</a></li>
+        <li><a href="../criterios-curingas-excel-cont-se/">Mundo 06 · Critérios no CONT.SE e SOMASE</a></li>
+        <li><a href="../procx-excel/">Mundo 07 · PROCX no Excel</a></li>
+        <li><a href="../procv-excel-falso/">Mundo 07 · PROCV no Excel</a></li>
+        <li><a href="../erro-nd-procx-excel/">Mundo 07 · Erro #N/D no PROCX e no PROCV</a></li>
+        <li><a href="../indice-corresp-excel/">Mundo 07 · ÍNDICE e CORRESP no Excel</a></li>
+        <li><a href="../matriz-dinamica-excel/">Mundo 08 · Matrizes dinâmicas no Excel</a></li>
+        <li><a href="../unico-classificar-excel/">Mundo 08 · ÚNICO e CLASSIFICAR no Excel</a></li>
+        <li><a href="../funcao-filtro-excel/">Mundo 08 · Função FILTRO no Excel</a></li>
+        <li aria-current="page"><span>Mundo 08 · Erro #DESPEJAR! (#SPILL!) no Excel</span></li>
+        <li><a href="../arrumar-excel-tirar-espacos/">Mundo 09 · Como tirar espaços extras no Excel com ARRUMAR (aula grátis)</a></li>
+        <li><a href="../encontrar-duplicados-excel/">Mundo 09 · Como encontrar e remover duplicados no Excel com fórmula (aula grátis)</a></li>
+        <li><a href="../numero-como-texto-excel-valor/">Mundo 09 · Número armazenado como texto no Excel</a></li>
+        <li><a href="../validacao-de-dados-lista-suspensa-excel/">Mundo 09 · Validação de dados e lista suspensa no Excel</a></li>
+        <li><a href="../o-que-e-tabela-dinamica-excel/">Mundo 10 · O que é tabela dinâmica no Excel e como fazer a primeira (aula grátis)</a></li>
+        <li><a href="../tabela-dinamica-linhas-colunas-valores/">Mundo 10 · Tabela dinâmica</a></li>
+        <li><a href="../tabela-dinamica-agrupar-por-mes-filtro/">Mundo 10 · Tabela dinâmica</a></li>
+        <li><a href="../atualizar-tabela-dinamica-excel/">Mundo 10 · Por que a tabela dinâmica não atualiza sozinha e como atualizar (aula grátis)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Squirrel.sheet faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

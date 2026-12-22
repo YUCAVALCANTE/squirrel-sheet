@@ -33,6 +33,9 @@ for (const arq of readdirSync(pasta)) {
         const sol = solucaoExpandida(b, b.cols, b.linhas);
         const alvos = [].concat(b.alvos || b.editaveis).flatMap(x => (x.includes(':') ? F.celulasDoIntervalo(x) : [x]));
         for (const k of alvos) if (sol[k] == null) falha(ex.id, `alvo ${k} sem solução`);
+        // células conferidas só pelo valor (despejo de matriz dinâmica): precisam ter valor com a solução
+        const conf = [].concat(b.confere || []).flatMap(x => (x.includes(':') ? F.celulasDoIntervalo(x) : [x]));
+        { const v = F.calcular({ ...base, ...sol }, opts); for (const k of conf) if (F.ehErro(v[k]) || v[k] === '' || v[k] == null) falha(ex.id, l, `${k} (conferida pelo despejo) dá ${F.mostrar(v[k], l)}`); }
         for (const varia of [{}, ...(b.variacoes || [])]) {
           const v = F.calcular({ ...base, ...Object.fromEntries(Object.entries(varia).map(([k, x]) => [k, tx(x, l)])), ...sol }, opts);
           for (const k of alvos) if (F.ehErro(v[k]) || v[k] === '' || v[k] == null) falha(ex.id, l, `solução de ${k} dá ${F.mostrar(v[k], l)} com`, JSON.stringify(varia));
@@ -54,7 +57,7 @@ for (const arq of readdirSync(pasta)) {
         // as variações precisam mudar algum alvo (senão não provam nada)
         for (const varia of b.variacoes || []) {
           const a = F.calcular({ ...base, ...sol }, opts), s = F.calcular({ ...base, ...varia, ...sol }, opts);
-          if (!alvos.some(k => String(a[k]) !== String(s[k]))) falha(ex.id, 'variação não muda nenhum alvo', JSON.stringify(varia));
+          if (![...alvos, ...conf].some(k => String(a[k]) !== String(s[k]))) falha(ex.id, 'variação não muda nenhum alvo', JSON.stringify(varia));
         }
       }
     }

@@ -67,6 +67,17 @@ async function resolverBancada(ex) {
     }
     await area.getByRole('button', { name: /Conferir a ordem/ }).click();
     await esperar(1800);
+  } else if (d.tipo === 'dinamica') {
+    const m = d.meta;
+    if (d.novas) await area.locator('.dn-chegar').click();
+    if (m.atualizada) await area.locator('.dn-atualizar').click();
+    await area.locator('.dn-linhas').selectOption(String(m.linhas));
+    await area.locator('.dn-colunas').selectOption(m.colunas == null ? '' : String(m.colunas));
+    await area.locator('.dn-valores').selectOption(String(m.valores));
+    await area.locator('.dn-resumo').selectOption(m.resumo);
+    if (m.agrupar) await area.locator('.dn-agrupar').check();
+    if (m.filtro) { await area.locator('.dn-filtro').selectOption(String(m.filtro.campo)); await area.locator('.dn-filtro-valor').selectOption(pt(m.filtro.valor)); }
+    await area.locator('.dn-conferir').click();
   } else if (d.tipo === 'classificar') {
     const fs_ = area.locator('.cl-item');
     for (let i = 0; i < d.itens.length; i++) await fs_.nth(i).locator(`input[value="${d.itens[i].certa}"]`).check();

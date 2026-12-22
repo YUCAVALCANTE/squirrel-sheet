@@ -1,0 +1,429 @@
+{
+ "id": "agrupar-por-mes-e-filtrar",
+ "mundo": "10",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Agrupar por mês e filtrar",
+  "en": "Grouping by month and filtering"
+ },
+ "seo": {
+  "slug": "tabela-dinamica-agrupar-por-mes-filtro",
+  "titulo": {
+   "pt": "Tabela dinâmica: agrupar datas por mês e usar filtro (aula grátis)",
+   "en": "Pivot table: grouping dates by month and using a filter (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a agrupar datas por mês numa tabela dinâmica e a filtrar só uma categoria, para ver a evolução das vendas. Aula grátis de Excel com exercícios.",
+   "en": "Learn to group dates by month in a pivot table and to filter just one category, to see how sales evolve. Free Excel lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Se eu ponho a **Data** nas Linhas, aparece uma linha por dia: dez linhas para dez vendas, nenhum resumo. O que eu quero ver é **o mês**. A tabela dinâmica sabe **agrupar** as datas por mês (no Excel: clique com o botão direito numa data › Agrupar).",
+    "en": "If I put **Date** in Rows, I get one row per day: ten rows for ten sales, no summary. What I want to see is **the month**. The pivot table can **group** dates by month (in Excel: right-click a date › Group)."
+   },
+   "quem": "hazel",
+   "termo": {
+    "termo": {
+     "pt": "Agrupar",
+     "en": "Group"
+    },
+    "def": {
+     "pt": "Juntar valores de um campo em faixas, como datas em meses ou idades em faixas etárias, para resumir.",
+     "en": "Combining a field's values into bands, such as dates into months or ages into age ranges, to summarise."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "O **filtro** responde \"só de\": quanto vendeu **só Sementes**, mês a mês? Escolha o campo Categoria no filtro e mostre só Sementes. A tabela continua com os mesmos campos, mas olha para menos linhas.",
+    "en": "The **filter** answers \"only for\": how much did **only Seeds** sell, month by month? Pick the Category field in the filter and show only Seeds. The table keeps the same fields, but looks at fewer rows."
+   },
+   "titulo": {
+    "pt": "O filtro: \"só de\"",
+    "en": "The filter: \"only for\""
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Com a **Data** nas Linhas e **sem** agrupar, quantas linhas a tabela dinâmica mostra (fora o total)?",
+    "en": "With **Date** in Rows and **without** grouping, how many rows does the pivot table show (apart from the total)?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "10, uma por dia de venda",
+      "en": "10, one per sale day"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: cada data diferente vira uma linha, e o resumo não resume nada.",
+      "en": "Right: each different date becomes a row, and the summary summarises nothing."
+     }
+    },
+    {
+     "texto": {
+      "pt": "3, uma por mês",
+      "en": "3, one per month"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Só depois de agrupar por mês.",
+      "en": "Only after grouping by month."
+     }
+    },
+    {
+     "texto": {
+      "pt": "1, o total",
+      "en": "1, the total"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O total vem a mais; as datas viram linhas.",
+      "en": "The total is extra; the dates become rows."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quantas datas diferentes há nos dados?",
+     "en": "How many different dates are in the data?"
+    },
+    {
+     "pt": "Cada venda foi num dia diferente.",
+     "en": "Each sale was on a different day."
+    },
+    {
+     "pt": "Exemplo resolvido: 10 datas diferentes → **10 linhas**.",
+     "en": "Worked example: 10 different dates → **10 rows**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Datas soltas nas linhas raramente resumem: agrupe.",
+    "en": "Loose dates in rows rarely summarise anything: group them."
+   },
+   "id": "agrupar-por-mes-e-filtrar.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte a tabela de **quanto vendeu, mês a mês, só a categoria Sementes**.",
+    "en": "Build the table of **how much was sold, month by month, for the Seeds category only**."
+   },
+   "bancada": {
+    "tipo": "dinamica",
+    "colunas": [
+     {
+      "pt": "Data",
+      "en": "Date"
+     },
+     {
+      "pt": "Canal",
+      "en": "Channel"
+     },
+     {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     {
+      "pt": "Valor",
+      "en": "Amount"
+     }
+    ],
+    "linhas": [
+     [
+      "2026-01-05",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      10,
+      30
+     ],
+     [
+      "2026-01-12",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Amoras",
+       "en": "Blackberries"
+      },
+      5,
+      20
+     ],
+     [
+      "2026-01-20",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Avelãs",
+       "en": "Hazelnuts"
+      },
+      15,
+      30
+     ],
+     [
+      "2026-02-03",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      20,
+      60
+     ],
+     [
+      "2026-02-10",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Raízes",
+       "en": "Roots"
+      },
+      {
+       "pt": "Cenouras",
+       "en": "Carrots"
+      },
+      30,
+      30
+     ],
+     [
+      "2026-02-18",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Maçãs",
+       "en": "Apples"
+      },
+      12,
+      24
+     ],
+     [
+      "2026-03-02",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Pinhões",
+       "en": "Pine nuts"
+      },
+      4,
+      20
+     ],
+     [
+      "2026-03-09",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Amoras",
+       "en": "Blackberries"
+      },
+      8,
+      32
+     ],
+     [
+      "2026-03-16",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Raízes",
+       "en": "Roots"
+      },
+      {
+       "pt": "Cenouras",
+       "en": "Carrots"
+      },
+      25,
+      25
+     ],
+     [
+      "2026-03-23",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      12,
+      36
+     ]
+    ],
+    "datas": [
+     0
+    ],
+    "formato": "moeda",
+    "meta": {
+     "linhas": 0,
+     "colunas": null,
+     "valores": 5,
+     "resumo": "soma",
+     "agrupar": true,
+     "filtro": {
+      "campo": 2,
+      "valor": {
+       "pt": "Sementes",
+       "en": "Seeds"
+      }
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Linhas: a Data, agrupada por mês.",
+     "en": "Rows: the Date, grouped by month."
+    },
+    {
+     "pt": "Filtro: Categoria, mostrando só Sementes.",
+     "en": "Filter: Category, showing only Seeds."
+    },
+    {
+     "pt": "Exemplo resolvido: **Linhas = Data** + **Agrupar por mês**, **Valores = Valor (Soma)**, **Filtro = Categoria: Sementes**.",
+     "en": "Worked example: **Rows = Date** + **Group by month**, **Values = Amount (Sum)**, **Filter = Category: Seeds**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Jan 60, fev 60, mar 56: sementes estáveis no trimestre.",
+    "en": "Jan 60, Feb 60, Mar 56: seeds steady over the quarter."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Sem o filtro, qual mês vendeu mais no total?",
+     "en": "Without the filter, which month sold the most in total?"
+    },
+    "opcoes": [
+     {
+      "pt": "Janeiro",
+      "en": "January"
+     },
+     {
+      "pt": "Fevereiro",
+      "en": "February"
+     },
+     {
+      "pt": "Março",
+      "en": "March"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Jan 80, fev 114, mar 113: fevereiro por pouco.",
+     "en": "Jan 80, Feb 114, Mar 113: February, just."
+    }
+   },
+   "id": "agrupar-por-mes-e-filtrar.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "No resultado (Sementes por mês), quanto foi vendido em **março**?",
+    "en": "In the result (Seeds by month), how much was sold in **March**?"
+   },
+   "valor": 56,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 113,
+     "fb": {
+      "pt": "113 é o total de março, todas as categorias. O filtro pede só Sementes.",
+      "en": "113 is March's total, all categories. The filter asks for Seeds only."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Vendas de Sementes em março: pinhões e nozes.",
+     "en": "Seeds sales in March: pine nuts and walnuts."
+    },
+    {
+     "pt": "Pinhões 20, nozes 36.",
+     "en": "Pine nuts 20, walnuts 36."
+    },
+    {
+     "pt": "Exemplo resolvido: 20 + 36 = **56**.",
+     "en": "Worked example: 20 + 36 = **56**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Agrupar + filtrar responde \"quanto de X, por mês\" sem fórmula.",
+    "en": "Group + filter answers \"how much of X, by month\" without a formula."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "id": "agrupar-por-mes-e-filtrar.3"
+  }
+ ],
+ "diario": {
+  "pt": "Datas nas linhas: agrupe por mês. Filtro = \"só de\": o mesmo resumo olhando menos linhas.",
+  "en": "Dates in rows: group by month. Filter = \"only for\": the same summary looking at fewer rows."
+ }
+}

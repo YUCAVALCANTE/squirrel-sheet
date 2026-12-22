@@ -1,0 +1,692 @@
+{
+ "id": "filtro-com-condicao",
+ "mundo": "08",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "FILTRO com condição",
+  "en": "FILTER with a condition"
+ },
+ "seo": {
+  "slug": "funcao-filtro-excel",
+  "titulo": {
+   "pt": "Função FILTRO no Excel: filtrar com fórmula, com uma ou mais condições (aula grátis)",
+   "en": "FILTER function in Excel: filtering with a formula, with one or more conditions (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a usar FILTRO para listar só as linhas que atendem a uma condição, juntar condições com * e tratar o resultado vazio. Aula grátis de Excel com exercícios.",
+   "en": "Learn to use FILTER to list only the rows that meet a condition, combine conditions with * and handle an empty result. Free Excel lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Toda segunda, a Tâmia aplica o filtro do Excel na mão para ver o que repor e copia a lista para o pedido. Esquece um dia e o pedido sai incompleto.",
+    "en": "Every Monday, Tâmia applies Excel's filter by hand to see what to restock and copies the list into the order. One day she forgets and the order goes out incomplete."
+   },
+   "quem": "tamia",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 9,
+    "celulas": {
+     "A1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Estoque",
+      "en": "Stock"
+     },
+     "D1": {
+      "pt": "Mínimo",
+      "en": "Minimum"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": 12,
+     "D2": 20,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C3": 30,
+     "D3": 25,
+     "A4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "B4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C4": 8,
+     "D4": 15,
+     "A5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": 40,
+     "D5": 10,
+     "A6": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "B6": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C6": 5,
+     "D6": 10,
+     "A7": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B7": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C7": 15,
+     "D7": 15,
+     "A8": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": 3,
+     "D8": 20,
+     "A9": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B9": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C9": 40,
+     "D9": 10
+    },
+    "modo": "ver"
+   }
+  },
+  {
+   "texto": {
+    "pt": "**FILTRO(o que mostrar; condição)**. **=FILTRO(A2:A9;C2:C9<D2:D9)** compara estoque e mínimo linha a linha e devolve só os produtos em que a comparação dá VERDADEIRO. A lista despeja e muda sozinha quando o estoque muda.",
+    "en": "**FILTER(what to show, condition)**. **=FILTER(A2:A9,C2:C9<D2:D9)** compares stock and minimum row by row and returns only the products where the comparison is TRUE. The list spills and changes by itself when the stock changes."
+   },
+   "titulo": {
+    "pt": "Um filtro que não esquece",
+    "en": "A filter that doesn't forget"
+   },
+   "formula": "=FILTRO(A2:A9;C2:C9<D2:D9)"
+  },
+  {
+   "texto": {
+    "pt": "Duas condições ao mesmo tempo: multiplique. **(C2:C9<D2:D9)*(B2:B9=G1)** vale 1 só onde as duas são verdadeiras. E se nada passar, FILTRO mostra **#CALC!**: o 3º argumento diz o que mostrar no lugar, como **\"Nada a repor\"**.",
+    "en": "Two conditions at once: multiply. **(C2:C9<D2:D9)*(B2:B9=G1)** is 1 only where both are true. And if nothing passes, FILTER shows **#CALC!**: the 3rd argument says what to show instead, such as **\"Nothing to restock\"**."
+   },
+   "titulo": {
+    "pt": "E ao mesmo tempo, e quando vem vazio",
+    "en": "AND at once, and when it comes back empty"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Quais produtos **=FILTRO(A2:A9;C2:C9<D2:D9)** devolve?",
+    "en": "Which products does **=FILTER(A2:A9,C2:C9<D2:D9)** return?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Nozes, Amoras, Cenouras e Bolotas",
+      "en": "Walnuts, Blackberries, Carrots and Acorns"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: os quatro com estoque abaixo do mínimo. Pinhões está igual ao mínimo, não abaixo.",
+      "en": "Right: the four with stock below the minimum. Pine nuts is equal to the minimum, not below."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nozes, Amoras, Cenouras, Pinhões e Bolotas",
+      "en": "Walnuts, Blackberries, Carrots, Pine nuts and Acorns"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pinhões tem 15 de 15: igual não é menor.",
+      "en": "Pine nuts has 15 of 15: equal isn't less."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Avelãs, Maçãs e Castanhas",
+      "en": "Hazelnuts, Apples and Chestnuts"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esses estão acima do mínimo: seria a condição ao contrário.",
+      "en": "Those are above the minimum: that would be the opposite condition."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Compare C com D em cada linha.",
+     "en": "Compare C with D on each row."
+    },
+    {
+     "pt": "Só entra quem tem estoque **menor** que o mínimo.",
+     "en": "Only those with stock **less** than the minimum count."
+    },
+    {
+     "pt": "Exemplo resolvido: 12<20 ✓, 30<25 ✗, 8<15 ✓, 40<10 ✗, 5<10 ✓, 15<15 ✗, 3<20 ✓, 40<10 ✗ → **Nozes, Amoras, Cenouras, Bolotas**.",
+     "en": "Worked example: 12<20 ✓, 30<25 ✗, 8<15 ✓, 40<10 ✗, 5<10 ✓, 15<15 ✗, 3<20 ✓, 40<10 ✗ → **Walnuts, Blackberries, Carrots, Acorns**."
+    }
+   ],
+   "explicacao": {
+    "pt": "A condição é calculada linha a linha; FILTRO fica com as VERDADEIRO.",
+    "en": "The condition is worked out row by row; FILTER keeps the TRUE ones."
+   },
+   "ver": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 9,
+    "celulas": {
+     "A1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Estoque",
+      "en": "Stock"
+     },
+     "D1": {
+      "pt": "Mínimo",
+      "en": "Minimum"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": 12,
+     "D2": 20,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C3": 30,
+     "D3": 25,
+     "A4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "B4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C4": 8,
+     "D4": 15,
+     "A5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": 40,
+     "D5": 10,
+     "A6": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "B6": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C6": 5,
+     "D6": 10,
+     "A7": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B7": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C7": 15,
+     "D7": 15,
+     "A8": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": 3,
+     "D8": 20,
+     "A9": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B9": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C9": 40,
+     "D9": 10
+    },
+    "modo": "ver"
+   },
+   "id": "filtro-com-condicao.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **F2**, a lista dos produtos com estoque **abaixo** do mínimo, mostrando **Nada a repor** se a lista vier vazia.",
+    "en": "In **F2**, the list of products with stock **below** the minimum, showing **Nothing to restock** if the list comes back empty."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 6,
+    "linhas": 9,
+    "celulas": {
+     "A1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Estoque",
+      "en": "Stock"
+     },
+     "D1": {
+      "pt": "Mínimo",
+      "en": "Minimum"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": 12,
+     "D2": 20,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C3": 30,
+     "D3": 25,
+     "A4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "B4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C4": 8,
+     "D4": 15,
+     "A5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": 40,
+     "D5": 10,
+     "A6": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "B6": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C6": 5,
+     "D6": 10,
+     "A7": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B7": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C7": 15,
+     "D7": 15,
+     "A8": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": 3,
+     "D8": 20,
+     "A9": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B9": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C9": 40,
+     "D9": 10,
+     "F1": {
+      "pt": "Repor",
+      "en": "Restock"
+     }
+    },
+    "editaveis": [
+     "F2"
+    ],
+    "solucao": {
+     "F2": {
+      "pt": "=FILTRO(A2:A9;C2:C9<D2:D9;\"Nada a repor\")",
+      "en": "=FILTRO(A2:A9;C2:C9<D2:D9;\"Nothing to restock\")"
+     }
+    },
+    "confere": [
+     "F3:F5"
+    ],
+    "variacoes": [
+     {
+      "C3": 2
+     },
+     {
+      "C2": 99,
+      "C4": 99,
+      "C6": 99,
+      "C8": 99
+     }
+    ],
+    "chips": [
+     "FILTRO(",
+     "<",
+     "\""
+    ],
+    "erros": [
+     {
+      "formula": "=FILTRO(A2:A9;C2:C9<D2:D9)",
+      "fb": {
+       "pt": "A lista está certa hoje. Mas, se nada precisar de reposição, aparece #CALC!. Acrescente o 3º argumento com \"Nada a repor\".",
+       "en": "The list is right today. But if nothing needs restocking, #CALC! appears. Add the 3rd argument with \"Nothing to restock\"."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "O que mostrar: os nomes (A2:A9). A condição: estoque < mínimo.",
+     "en": "What to show: the names (A2:A9). The condition: stock < minimum."
+    },
+    {
+     "pt": "3º argumento: o texto entre aspas.",
+     "en": "3rd argument: the text in quotes."
+    },
+    {
+     "pt": "Exemplo resolvido: F2 = **=FILTRO(A2:A9;C2:C9<D2:D9;\"Nada a repor\")**.",
+     "en": "Worked example: F2 = **=FILTER(A2:A9,C2:C9<D2:D9,\"Nothing to restock\")**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Testei com tudo abastecido: aparece Nada a repor em vez de erro.",
+    "en": "I tested it with everything stocked: Nothing to restock appears instead of an error."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Se as avelãs caírem para **2** de estoque, a lista ganha quantas linhas?",
+     "en": "If hazelnuts drop to **2** in stock, how many rows does the list gain?"
+    },
+    "opcoes": [
+     {
+      "pt": "Nenhuma",
+      "en": "None"
+     },
+     {
+      "pt": "Uma",
+      "en": "One"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "2 < 25: as avelãs entram, e a lista cresce sozinha.",
+     "en": "2 < 25: hazelnuts come in, and the list grows by itself."
+    }
+   },
+   "id": "filtro-com-condicao.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **F2**, só os produtos abaixo do mínimo **e** da categoria escrita em **H1**.",
+    "en": "In **F2**, only the products below the minimum **and** in the category written in **H1**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 8,
+    "linhas": 9,
+    "celulas": {
+     "A1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Estoque",
+      "en": "Stock"
+     },
+     "D1": {
+      "pt": "Mínimo",
+      "en": "Minimum"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": 12,
+     "D2": 20,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C3": 30,
+     "D3": 25,
+     "A4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "B4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C4": 8,
+     "D4": 15,
+     "A5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": 40,
+     "D5": 10,
+     "A6": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "B6": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C6": 5,
+     "D6": 10,
+     "A7": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B7": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C7": 15,
+     "D7": 15,
+     "A8": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": 3,
+     "D8": 20,
+     "A9": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B9": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C9": 40,
+     "D9": 10,
+     "F1": {
+      "pt": "Repor",
+      "en": "Restock"
+     },
+     "G1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "H1": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     }
+    },
+    "editaveis": [
+     "F2"
+    ],
+    "solucao": {
+     "F2": "=FILTRO(A2:A9;(C2:C9<D2:D9)*(B2:B9=H1))"
+    },
+    "confere": [
+     "F3"
+    ],
+    "variacoes": [
+     {
+      "H1": {
+       "pt": "Frutas",
+       "en": "Fruit"
+      }
+     }
+    ],
+    "chips": [
+     "FILTRO(",
+     "*",
+     "="
+    ],
+    "erros": [
+     {
+      "formula": "=FILTRO(A2:A9;C2:C9<D2:D9)",
+      "fb": {
+       "pt": "Falta a segunda condição: a categoria igual a H1. Junte as duas com *.",
+       "en": "The second condition is missing: category equal to H1. Join the two with *."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Condição 1: C2:C9<D2:D9. Condição 2: B2:B9=H1.",
+     "en": "Condition 1: C2:C9<D2:D9. Condition 2: B2:B9=H1."
+    },
+    {
+     "pt": "Cada condição entre parênteses, multiplicadas.",
+     "en": "Each condition in brackets, multiplied."
+    },
+    {
+     "pt": "Exemplo resolvido: F2 = **=FILTRO(A2:A9;(C2:C9<D2:D9)*(B2:B9=H1))**.",
+     "en": "Worked example: F2 = **=FILTER(A2:A9,(C2:C9<D2:D9)*(B2:B9=H1))**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Nozes e bolotas. Troquei H1 para Frutas e virou Amoras: o filtro lê a célula.",
+    "en": "Walnuts and acorns. I changed H1 to Fruit and it became Blackberries: the filter reads the cell."
+   },
+   "id": "filtro-com-condicao.3"
+  }
+ ],
+ "diario": {
+  "pt": "FILTRO(o que mostrar; condição; se vazio). Duas condições ao mesmo tempo: (cond1)*(cond2). Sem o 3º argumento, lista vazia dá #CALC!.",
+  "en": "FILTER(what to show, condition, if empty). Two conditions at once: (cond1)*(cond2). Without the 3rd argument, an empty list gives #CALC!."
+ }
+}

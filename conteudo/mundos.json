@@ -215,25 +215,23 @@
     "pt": "Gerar a lista de produtos sem repetição, ordenada, e filtrar só os que precisam de reposição.",
     "en": "Produce the product list without repeats, sorted, and filter only those that need restocking."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "Uma fórmula, vários resultados",
-     "en": "One formula, many results"
-    },
-    {
-     "pt": "ÚNICO e CLASSIFICAR",
-     "en": "UNIQUE and SORT"
-    },
-    {
-     "pt": "FILTRO com condição",
-     "en": "FILTER with a condition"
-    },
-    {
-     "pt": "#DESPEJAR! e como resolver",
-     "en": "#SPILL! and how to fix it"
-    }
-   ]
+   "jogavel": true,
+   "titulo": {
+    "pt": "Matrizes",
+    "en": "Arrays"
+   },
+   "abertura": {
+    "pt": "Uma fórmula só, muitos resultados: a planilha despeja a resposta nas células vizinhas. Você monta a lista de produtos sem repetição, em ordem, e filtra sozinho o que precisa de reposição.",
+    "en": "One formula, many results: the spreadsheet spills the answer into the neighbouring cells. You build the product list without repeats, in order, and filter out what needs restocking by itself."
+   },
+   "cor": "#3D6FB0",
+   "licoes": [
+    "uma-formula-varios-resultados",
+    "unico-e-classificar",
+    "filtro-com-condicao",
+    "despejar-e-como-resolver"
+   ],
+   "desafio": "desafio-lista-de-reposicao"
   },
   {
    "numero": "09",
@@ -246,25 +244,23 @@
     "pt": "Limpar a planilha de vendas que veio do sistema antigo e impedir novos erros de digitação.",
     "en": "Clean the sales sheet that came from the old system and prevent new typing errors."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "ARRUMAR e espaços invisíveis",
-     "en": "TRIM and invisible spaces"
-    },
-    {
-     "pt": "Duplicatas: achar e remover",
-     "en": "Duplicates: finding and removing"
-    },
-    {
-     "pt": "Texto que parece número",
-     "en": "Text that looks like a number"
-    },
-    {
-     "pt": "Validação e listas suspensas",
-     "en": "Validation and drop-down lists"
-    }
-   ]
+   "jogavel": true,
+   "titulo": {
+    "pt": "Limpeza",
+    "en": "Cleaning"
+   },
+   "abertura": {
+    "pt": "A planilha de vendas veio do sistema antigo cheia de espaços invisíveis, linhas repetidas e números que são texto. Antes de confiar em qualquer total, você limpa os dados e põe regras para os erros não voltarem.",
+    "en": "The sales sheet came from the old system full of invisible spaces, repeated rows and numbers that are text. Before trusting any total, you clean the data and set rules so the errors don't come back."
+   },
+   "cor": "#4A7F3C",
+   "licoes": [
+    "arrumar-espacos",
+    "duplicatas",
+    "texto-que-parece-numero",
+    "validacao-e-listas"
+   ],
+   "desafio": "desafio-planilha-do-sistema-antigo"
   },
   {
    "numero": "10",
@@ -277,25 +273,23 @@
     "pt": "Resumir um ano de vendas por categoria e mês em poucos cliques.",
     "en": "Summarise a year of sales by category and month in a few clicks."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "O que é uma tabela dinâmica",
-     "en": "What a pivot table is"
-    },
-    {
-     "pt": "Linhas, colunas e valores",
-     "en": "Rows, columns and values"
-    },
-    {
-     "pt": "Agrupar por mês e filtrar",
-     "en": "Grouping by month and filtering"
-    },
-    {
-     "pt": "Atualizar sem refazer",
-     "en": "Refreshing without redoing"
-    }
-   ]
+   "jogavel": true,
+   "titulo": {
+    "pt": "Tabela dinâmica",
+    "en": "Pivot table"
+   },
+   "abertura": {
+    "pt": "Um trimestre de vendas, e a Hazel quer ver por categoria, por canal e por mês. Em vez de uma fórmula por pergunta, você monta tabelas dinâmicas: escolhe os campos e o resumo aparece, e aprende a atualizar quando os dados mudam.",
+    "en": "A quarter of sales, and Hazel wants to see it by category, by channel and by month. Instead of one formula per question, you build pivot tables: choose the fields and the summary appears, and you learn to refresh when the data changes."
+   },
+   "cor": "#B0573A",
+   "licoes": [
+    "o-que-e-tabela-dinamica",
+    "linhas-colunas-e-valores",
+    "agrupar-por-mes-e-filtrar",
+    "atualizar-sem-refazer"
+   ],
+   "desafio": "desafio-resumo-do-trimestre"
   },
   {
    "numero": "11",

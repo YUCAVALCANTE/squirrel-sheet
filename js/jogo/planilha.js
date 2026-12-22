@@ -305,7 +305,7 @@ export function planilha(def, ctx = {}) {
     // a prova dos dados novos: a fórmula continua certa se as entradas mudarem?
     for (const varia of def.variacoes || []) {
       const u = valores({ ...celulas, ...varia }), s = valores({ ...inicial, ...varia, ...solucaoExpandida(def, cols, linhas) });
-      const k = alvos.find(x => !igual(u[x], s[x]));
+      const k = [...alvos, ...expandir(def.confere)].find(x => !igual(u[x], s[x]));
       if (k) {
         tds[k].classList.add('errado');
         const mud = Object.entries(varia).map(([c, x]) => `${c} = ${F.mostrar(F.lerLiteral(x), lang)}`).join(', ');

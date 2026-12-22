@@ -6,6 +6,7 @@ import { t, tx, L, getLang } from './i18n.js';
 import { h, s, anunciar, limpar, rico, tabelaDados } from './ui.js';
 import { som } from './audio.js';
 import { planilha } from './planilha.js';
+import { dinamica } from './dinamica.js';
 
 let serial = 0;
 const espera = ms => new Promise(r => setTimeout(r, document.documentElement.classList.contains('sem-movimento') ? 0 : ms));
@@ -141,7 +142,7 @@ function ordenar(def, ctx) {
     lista, h('div', { class: 'acoes esq' }, conferir), ret), pronta: () => feita };
 }
 
-const TIPOS = { tabela, classificar, ordenar, planilha };
+const TIPOS = { tabela, classificar, ordenar, planilha, dinamica };
 export const tiposBancada = Object.keys(TIPOS);
 
 export function criarBancada(def, ctx = {}) {

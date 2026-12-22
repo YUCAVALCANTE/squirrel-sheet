@@ -1,0 +1,200 @@
+{
+ "id": "desafio-planilha-do-sistema-antigo",
+ "mundo": "09",
+ "tipo": "desafio",
+ "minutos": 9,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Desafio: a planilha do sistema antigo",
+  "en": "Challenge: the old system's sheet"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Limpe a exportação, linha 2 a 7: em **D**, o cliente sem espaços sobrando e com iniciais maiúsculas; em **E**, o valor como número; em **F**, VERDADEIRO se o pedido já apareceu acima. Depois, em **H2**, a receita real (sem as cópias) e, em **I3**, quanto o cliente de **H3** comprou, sem as cópias.",
+    "en": "Clean the export, rows 2 to 7: in **D**, the customer with no extra spaces and initial capitals; in **E**, the amount as a number; in **F**, TRUE if the order already appeared above. Then, in **H2**, the real revenue (without copies) and, in **I3**, how much the customer in **H3** bought, without copies."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 9,
+    "linhas": 7,
+    "celulas": {
+     "A1": {
+      "pt": "Pedido",
+      "en": "Order"
+     },
+     "B1": {
+      "pt": "Cliente",
+      "en": "Customer"
+     },
+     "C1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "D1": {
+      "pt": "Cliente limpo",
+      "en": "Clean customer"
+     },
+     "E1": {
+      "pt": "Valor limpo",
+      "en": "Clean amount"
+     },
+     "F1": {
+      "pt": "Repetido?",
+      "en": "Repeated?"
+     },
+     "A2": "P201",
+     "B2": " bosque alto",
+     "A3": "P202",
+     "B3": "Vila  Musgo",
+     "A4": "P203",
+     "B4": "toca da lebre ",
+     "A5": "P202",
+     "B5": "Vila  Musgo",
+     "A6": "P204",
+     "B6": "Bosque Alto  ",
+     "A7": "P205",
+     "B7": "VILA MUSGO",
+     "C2": "'150",
+     "C3": 70,
+     "C4": "'40",
+     "C5": 70,
+     "C6": 90,
+     "C7": "'25",
+     "H1": {
+      "pt": "Receita real",
+      "en": "Real revenue"
+     },
+     "H3": {
+      "pt": "Bosque Alto",
+      "en": "Bosque Alto"
+     }
+    },
+    "editaveis": [
+     "D2:D7",
+     "E2:E7",
+     "F2:F7",
+     "H2",
+     "I3"
+    ],
+    "solucao": {
+     "D2": "=PRI.MAIÚSCULA(ARRUMAR(B2))",
+     "E2": "=VALOR(C2)",
+     "F2": "=CONT.SE($A$2:A2;A2)>1",
+     "H2": "=SOMASE(F2:F7;FALSO;E2:E7)",
+     "I3": "=SOMASES(E2:E7;D2:D7;H3;F2:F7;FALSO)"
+    },
+    "preencher": [
+     "D2:D7",
+     "E2:E7",
+     "F2:F7"
+    ],
+    "variacoes": [
+     {
+      "C6": "'95"
+     },
+     {
+      "A7": "P201"
+     }
+    ],
+    "formatos": {
+     "E": "moeda",
+     "H2": "moeda",
+     "I3": "moeda"
+    },
+    "chips": [
+     "PRI.MAIÚSCULA(",
+     "ARRUMAR(",
+     "VALOR(",
+     "CONT.SE(",
+     "SOMASE(",
+     "SOMASES(",
+     "FALSO",
+     "$"
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "D, E e F são as fórmulas das três primeiras lições, cada uma copiada até a linha 7.",
+     "en": "D, E and F are the formulas from the first three lessons, each copied down to row 7."
+    },
+    {
+     "pt": "H2: SOMASE com FALSO na coluna F. I3: SOMASES com dois critérios, cliente limpo igual a H3 e F igual a FALSO.",
+     "en": "H2: SUMIF with FALSE on column F. I3: SUMIFS with two criteria, clean customer equal to H3 and F equal to FALSE."
+    },
+    {
+     "pt": "Exemplo resolvido: D2 = **=PRI.MAIÚSCULA(ARRUMAR(B2))**; E2 = **=VALOR(C2)**; F2 = **=CONT.SE($A$2:A2;A2)>1**; H2 = **=SOMASE(F2:F7;FALSO;E2:E7)**; I3 = **=SOMASES(E2:E7;D2:D7;H3;F2:F7;FALSO)**.",
+     "en": "Worked example: D2 = **=PROPER(TRIM(B2))**; E2 = **=VALUE(C2)**; F2 = **=COUNTIF($A$2:A2,A2)>1**; H2 = **=SUMIF(F2:F7,FALSE,E2:E7)**; I3 = **=SUMIFS(E2:E7,D2:D7,H3,F2:F7,FALSE)**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Dados limpos, sem cópias e com totais que fecham. E o arquivo do mês que vem passa pelas mesmas fórmulas.",
+    "en": "Clean data, no copies and totals that add up. And next month's file goes through the same formulas."
+   },
+   "id": "desafio-planilha-do-sistema-antigo.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Para o próximo mês, qual combinação evita a maior parte desse trabalho?",
+    "en": "For next month, which combination avoids most of this work?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Lista suspensa para clientes e validação de número na coluna de valor, na planilha onde os pedidos são digitados",
+      "en": "A drop-down list for customers and number validation on the amount column, in the sheet where orders are typed"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a sujeira é barrada na entrada, e as fórmulas de limpeza ficam como segunda linha de defesa.",
+      "en": "Right: the dirt is blocked at the input, and the cleaning formulas stay as a second line of defence."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Limpar tudo à mão no fim do mês",
+      "en": "Clean everything by hand at the end of the month"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É o trabalho que acabamos de transformar em fórmula, e ainda depende de alguém lembrar.",
+      "en": "That's the work we just turned into formulas, and it still depends on someone remembering."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Apagar as linhas suspeitas",
+      "en": "Delete the suspicious rows"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Apagar perde vendas de verdade.",
+      "en": "Deleting loses real sales."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Onde a sujeira entra?",
+     "en": "Where does the dirt get in?"
+    },
+    {
+     "pt": "Qual ferramenta barra na entrada?",
+     "en": "Which tool blocks it at the input?"
+    },
+    {
+     "pt": "Exemplo resolvido: **validação** onde se digita + **fórmulas de limpeza** como reforço.",
+     "en": "Worked example: **validation** where it's typed + **cleaning formulas** as backup."
+    }
+   ],
+   "explicacao": {
+    "pt": "Prevenir na entrada, limpar o que escapar.",
+    "en": "Prevent at the input, clean whatever slips through."
+   },
+   "id": "desafio-planilha-do-sistema-antigo.2"
+  }
+ ]
+}
