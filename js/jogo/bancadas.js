@@ -7,6 +7,8 @@ import { h, s, anunciar, limpar, rico, tabelaDados } from './ui.js';
 import { som } from './audio.js';
 import { planilha } from './planilha.js';
 import { dinamica } from './dinamica.js';
+import { grafico } from './grafico.js';
+import { consulta } from './consulta.js';
 
 let serial = 0;
 const espera = ms => new Promise(r => setTimeout(r, document.documentElement.classList.contains('sem-movimento') ? 0 : ms));
@@ -142,7 +144,60 @@ function ordenar(def, ctx) {
     lista, h('div', { class: 'acoes esq' }, conferir), ret), pronta: () => feita };
 }
 
-const TIPOS = { tabela, classificar, ordenar, planilha, dinamica };
+// =====================================================================
+// 5. Avaliar fórmula (mundo 13): como o "Avaliar Fórmula" do Excel. A parte sublinhada é a próxima a ser calculada;
+//    cada clique em Avaliar troca essa parte pelo resultado. def.etapas: [texto com **parte**] (já em ordem).
+// =====================================================================
+function avaliar(def, ctx) {
+  let k = 0, feita = false;
+  const caixa = h('div', { class: 'av-expr', 'aria-live': 'polite' });
+  const cont = h('p', { class: 'small av-cont' });
+  const btn = h('button', { type: 'button', class: 'btn alt mini av-avancar', onclick: () => {
+    if (k < def.etapas.length - 1) { k++; som('clique'); } else { k = 0; }
+    desenhar();
+    if (k === def.etapas.length - 1 && !feita) { feita = true; ctx.aoMeta(); }
+  } });
+  function desenhar() {
+    limpar(caixa).append(rico(def.etapas[k], 'code', { class: 'av-codigo' }));
+    cont.textContent = L(`Etapa ${k + 1} de ${def.etapas.length}`, `Step ${k + 1} of ${def.etapas.length}`);
+    btn.textContent = k < def.etapas.length - 1 ? L('Avaliar', 'Evaluate') : L('Recomeçar', 'Restart');
+  }
+  desenhar();
+  return { el: h('div', { class: 'bancada-avaliar' }, def.celula ? h('p', { class: 'mini-tit' }, L(`Avaliando ${def.celula}`, `Evaluating ${def.celula}`)) : null,
+    caixa, cont, h('p', { class: 'small' }, L('A parte sublinhada é a próxima a ser calculada.', 'The underlined part is the next to be calculated.')), h('div', { class: 'acoes esq' }, btn)), pronta: () => feita };
+}
+
+// =====================================================================
+// 6. Código (mundo 14): uma macro ou script para ler. No modo apontar, a pessoa escolhe a linha com o problema.
+//    def: { linguagem, linhas: [texto], modo: 'ver' | 'apontar', resposta: índice, fbCerto, fbLinhas?: { índice: texto } }
+// =====================================================================
+function codigo(def, ctx) {
+  const id = `cd${++serial}`;
+  let feita = def.modo !== 'apontar';
+  const ret = h('div', { class: 'retorno-area', 'aria-live': 'polite' });
+  const apontar = def.modo === 'apontar';
+  const linhas = def.linhas.map((l, i) => {
+    const txt = tx(l);
+    const recuo = txt.match(/^ */)[0].length;
+    const conteudo = h('code', { style: null }, txt.trimStart() || ' ');
+    conteudo.style.setProperty('padding-left', `${recuo / 2}em`);
+    return h('li', { class: 'cd-linha' }, apontar
+      ? h('label', { class: 'cd-op' }, h('input', { type: 'radio', name: id, value: String(i), onchange: () => som('clique') }), h('span', { class: 'cd-n', 'aria-hidden': 'true' }, i + 1), conteudo)
+      : [h('span', { class: 'cd-n', 'aria-hidden': 'true' }, i + 1), conteudo]);
+  });
+  const lista = h('ol', { class: 'cd-lista', 'aria-label': L(`Código ${def.linguagem || ''}`.trim(), `${def.linguagem || ''} code`.trim()) }, linhas);
+  const corpo = [h('p', { class: 'mini-tit' }, def.linguagem || L('Código', 'Code')), h('div', { class: 'cd-caixa', role: apontar ? 'radiogroup' : null, 'aria-label': apontar ? L('Escolha a linha', 'Choose the line') : null }, lista)];
+  if (apontar) corpo.push(h('div', { class: 'acoes esq' }, h('button', { type: 'button', class: 'btn alt mini cd-apontar', onclick: () => {
+    const v = lista.querySelector(`input[name="${id}"]:checked`)?.value;
+    if (v == null) { limpar(ret).append(h('p', {}, L('Escolha uma linha primeiro.', 'Choose a line first.'))); return; }
+    if (Number(v) === def.resposta) { limpar(ret).append(rico(def.fbCerto, 'p', { class: 'ok' })); if (!feita) { feita = true; ctx.aoMeta(); } return; }
+    som('erro'); limpar(ret).append(rico(def.fbLinhas?.[v] || L('Essa linha faz o que promete. Leia de novo o que o pedido diz e procure a linha que faz outra coisa.', 'That line does what it promises. Reread what the request says and look for the line that does something else.'), 'p'));
+    ctx.aoErro?.(`codigo:${v}`);
+  } }, L('É esta linha', 'This is the line'))), ret);
+  return { el: h('div', { class: 'bancada-codigo' }, ...corpo), pronta: () => feita };
+}
+
+const TIPOS = { tabela, classificar, ordenar, planilha, dinamica, grafico, consulta, avaliar, codigo };
 export const tiposBancada = Object.keys(TIPOS);
 
 export function criarBancada(def, ctx = {}) {

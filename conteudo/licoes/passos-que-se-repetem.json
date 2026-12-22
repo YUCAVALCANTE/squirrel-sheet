@@ -1,0 +1,449 @@
+{
+ "id": "passos-que-se-repetem",
+ "mundo": "12",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "tamia",
+ "titulo": {
+  "pt": "Passos que se repetem sozinhos",
+  "en": "Steps that repeat themselves"
+ },
+ "seo": {
+  "slug": "atualizar-consulta-power-query",
+  "titulo": {
+   "pt": "Atualizar consulta do Power Query: o arquivo novo arrumado em um clique (aula grátis)",
+   "en": "Refreshing a Power Query query: the new file tidied in one click (free lesson)"
+  },
+  "descricao": {
+   "pt": "Veja como os passos gravados no Power Query se repetem sozinhos quando chega o arquivo do mês seguinte, e o que pode quebrar uma consulta. Aula grátis de Excel.",
+   "en": "See how the steps recorded in Power Query repeat themselves when next month's file arrives, and what can break a query. Free Excel lesson."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Chegou o arquivo de abril, tão bagunçado quanto o de março. Vou ter que fazer tudo de novo?",
+    "en": "April's file arrived, as messy as March's. Do I have to do everything again?"
+   },
+   "quem": "tamia"
+  },
+  {
+   "texto": {
+    "pt": "Não: os passos estão gravados. Salve o arquivo novo no mesmo lugar e com o mesmo nome e clique em **Atualizar** (Dados › Atualizar Tudo). Cada passo roda de novo, na ordem, nos dados novos.",
+    "en": "No: the steps are recorded. Save the new file in the same place with the same name and click **Refresh** (Data › Refresh All). Each step runs again, in order, on the new data."
+   },
+   "titulo": {
+    "pt": "Grave uma vez, atualize sempre",
+    "en": "Record once, refresh always"
+   },
+   "quem": "hazel"
+  },
+  {
+   "texto": {
+    "pt": "O que quebra uma consulta: o fornecedor **renomear uma coluna** (o passo procura \"Qtd\" e não acha) ou **mudar o formato** (ponto no lugar de vírgula). Quando o Atualizar der erro, o primeiro lugar para olhar é o passo que ficou com alerta.",
+    "en": "What breaks a query: the supplier **renaming a column** (the step looks for \"Qty\" and can't find it) or **changing the format** (a dot instead of a comma). When Refresh errors, the first place to look is the step with the warning."
+   },
+   "titulo": {
+    "pt": "O que quebra a receita",
+    "en": "What breaks the recipe"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Atualizar consulta",
+     "en": "Refresh query"
+    },
+    "def": {
+     "pt": "Rodar de novo todos os passos gravados sobre os dados de origem atuais.",
+     "en": "Running all the recorded steps again on the current source data."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O arquivo de abril chegou com o mesmo formato. O que fazer para ter a tabela limpa?",
+    "en": "April's file arrived in the same format. What do you do to get the clean table?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Salvar no mesmo lugar e Atualizar",
+      "en": "Save it in the same place and Refresh"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a receita roda sozinha nos dados novos.",
+      "en": "Right: the recipe runs by itself on the new data."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Refazer os passos um por um",
+      "en": "Redo the steps one by one"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É exatamente o trabalho que a consulta evita.",
+      "en": "That's exactly the work the query avoids."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Copiar e colar os valores de abril em cima da tabela limpa",
+      "en": "Copy and paste April's values over the clean table"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Os dados viriam bagunçados, sem passar pelos passos.",
+      "en": "The data would come in messy, without going through the steps."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Onde estão guardados os passos?",
+     "en": "Where are the steps saved?"
+    },
+    {
+     "pt": "Os passos leem o arquivo de origem.",
+     "en": "The steps read the source file."
+    },
+    {
+     "pt": "Exemplo resolvido: **mesmo lugar + Atualizar**.",
+     "en": "Worked example: **same place + Refresh**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Mesmo caminho, mesmo nome, Atualizar.",
+    "en": "Same path, same name, Refresh."
+   },
+   "id": "passos-que-se-repetem.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A consulta de março já está pronta. Chegou o arquivo de abril: faça a tabela mostrar os dados **de abril**, limpos.",
+    "en": "March's query is ready. April's file arrived: make the table show **April's** data, clean."
+   },
+   "bancada": {
+    "tipo": "consulta",
+    "linhas": [
+     [
+      {
+       "pt": "Código e produto",
+       "en": "Code and product"
+      },
+      {
+       "pt": "Qtd",
+       "en": "Qty"
+      },
+      {
+       "pt": "Preço",
+       "en": "Price"
+      }
+     ],
+     [
+      {
+       "pt": "N01 - Nozes",
+       "en": "N01 - Walnuts"
+      },
+      "120",
+      "3,50"
+     ],
+     [
+      {
+       "pt": "A02 - Avelãs  ",
+       "en": "A02 - Hazelnuts  "
+      },
+      "80",
+      "4,00"
+     ],
+     [
+      {
+       "pt": "B03 - Bolotas",
+       "en": "B03 - Acorns"
+      },
+      "1.200",
+      "0,25"
+     ],
+     [
+      {
+       "pt": "P04 -  Pinhões",
+       "en": "P04 -  Pine nuts"
+      },
+      "40",
+      "12,00"
+     ]
+    ],
+    "passos": [
+     {
+      "id": "cabecalho",
+      "rotulo": {
+       "pt": "Usar a primeira linha como cabeçalho",
+       "en": "Use first row as headers"
+      },
+      "acao": {
+       "op": "cabecalho"
+      },
+      "fbOrdem": {
+       "pt": "O cabeçalho vem primeiro: antes dele, as colunas se chamam Coluna1, Coluna2…, e os outros passos não acham a coluna pelo nome.",
+       "en": "Headers come first: before that, the columns are called Column1, Column2…, and the other steps can't find the column by name."
+      }
+     },
+     {
+      "id": "dividir",
+      "rotulo": {
+       "pt": "Dividir \"Código e produto\" pelo delimitador \" - \"",
+       "en": "Split \"Code and product\" by delimiter \" - \""
+      },
+      "acao": {
+       "op": "dividir",
+       "col": "Código e produto",
+       "sep": " - ",
+       "nomes": [
+        {
+         "pt": "Código",
+         "en": "Code"
+        },
+        {
+         "pt": "Produto",
+         "en": "Product"
+        }
+       ]
+      },
+      "fbOrdem": {
+       "pt": "Dividir só funciona depois do cabeçalho, quando a coluna já se chama \"Código e produto\".",
+       "en": "Split only works after the headers, when the column is already called \"Code and product\"."
+      }
+     },
+     {
+      "id": "aparar",
+      "rotulo": {
+       "pt": "Aparar espaços em Produto",
+       "en": "Trim spaces in Product"
+      },
+      "acao": {
+       "op": "arrumar",
+       "col": "Produto"
+      },
+      "fbOrdem": {
+       "pt": "Aparar Produto só depois de dividir: antes disso a coluna Produto nem existe.",
+       "en": "Trim Product only after splitting: before that the Product column doesn't even exist."
+      }
+     },
+     {
+      "id": "tipo-qtd",
+      "rotulo": {
+       "pt": "Mudar o tipo de Qtd para número inteiro",
+       "en": "Change Qty type to whole number"
+      },
+      "acao": {
+       "op": "tipo",
+       "col": "Qtd",
+       "tipo": "numero",
+       "local": "pt"
+      }
+     },
+     {
+      "id": "tipo-preco",
+      "rotulo": {
+       "pt": "Mudar o tipo de Preço para número decimal",
+       "en": "Change Price type to decimal number"
+      },
+      "acao": {
+       "op": "tipo",
+       "col": "Preço",
+       "tipo": "numero",
+       "local": "pt"
+      }
+     },
+     {
+      "id": "tipo-qtd-en",
+      "rotulo": {
+       "pt": "Mudar o tipo de Qtd para número (localidade: Inglês, EUA)",
+       "en": "Change Qty type to number (locale: English, US)"
+      },
+      "acao": {
+       "op": "tipo",
+       "col": "Qtd",
+       "tipo": "numero",
+       "local": "en"
+      },
+      "fb": {
+       "pt": "Este arquivo é brasileiro: 1.200 é mil e duzentos. Com a localidade dos EUA ele vira 1,2.",
+       "en": "This file is Brazilian: 1.200 is one thousand two hundred. With the US locale it becomes 1.2."
+      }
+     }
+    ],
+    "meta": [
+     "cabecalho",
+     "dividir",
+     "aparar",
+     "tipo-qtd",
+     "tipo-preco"
+    ],
+    "inicial": [
+     "cabecalho",
+     "dividir",
+     "aparar",
+     "tipo-qtd",
+     "tipo-preco"
+    ],
+    "novos": [
+     [
+      {
+       "pt": "Código e produto",
+       "en": "Code and product"
+      },
+      {
+       "pt": "Qtd",
+       "en": "Qty"
+      },
+      {
+       "pt": "Preço",
+       "en": "Price"
+      }
+     ],
+     [
+      {
+       "pt": "N01 - Nozes ",
+       "en": "N01 - Walnuts "
+      },
+      "95",
+      "3,60"
+     ],
+     [
+      {
+       "pt": "A02 - Avelãs",
+       "en": "A02 - Hazelnuts"
+      },
+      "1.050",
+      "4,10"
+     ],
+     [
+      {
+       "pt": "B03 -   Bolotas",
+       "en": "B03 -   Acorns"
+      },
+      "300",
+      "0,25"
+     ],
+     [
+      {
+       "pt": "P04 - Pinhões",
+       "en": "P04 - Pine nuts"
+      },
+      "35",
+      "12,50"
+     ],
+     [
+      {
+       "pt": "C05 - Castanhas",
+       "en": "C05 - Chestnuts"
+      },
+      "60",
+      "6,00"
+     ]
+    ],
+    "legenda": {
+     "pt": "Consulta Fornecedor, com 5 passos gravados",
+     "en": "Supplier query, with 5 recorded steps"
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro, registre a chegada do arquivo novo.",
+     "en": "First, record the new file's arrival."
+    },
+    {
+     "pt": "A prévia ainda mostra março; os passos esperam o Atualizar.",
+     "en": "The preview still shows March; the steps wait for Refresh."
+    },
+    {
+     "pt": "Exemplo resolvido: **Chegou o arquivo do mês seguinte** e depois **Atualizar**.",
+     "en": "Worked example: **Next month's file arrived** and then **Refresh**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Cinco linhas de abril limpas, inclusive o produto novo (castanhas), sem refazer nada.",
+    "en": "Five clean April rows, including the new product (chestnuts), without redoing anything."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Abril tem um produto a mais (castanhas). A consulta vai…",
+     "en": "April has one more product (chestnuts). The query will…"
+    },
+    "opcoes": [
+     {
+      "pt": "ignorar a linha nova",
+      "en": "ignore the new row"
+     },
+     {
+      "pt": "arrumar a linha nova também",
+      "en": "tidy the new row too"
+     },
+     {
+      "pt": "dar erro",
+      "en": "error"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Os passos valem para todas as linhas, quantas vierem.",
+     "en": "The steps apply to every row, however many come."
+    }
+   },
+   "id": "passos-que-se-repetem.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Depois de atualizar, qual é a **Qtd de avelãs** em abril?",
+    "en": "After refreshing, what is the **hazelnut Qty** in April?"
+   },
+   "valor": 1050,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 80,
+     "fb": {
+      "pt": "80 era março. Atualize para ver abril.",
+      "en": "80 was March. Refresh to see April."
+     }
+    },
+    {
+     "valor": 1.05,
+     "fb": {
+      "pt": "Seria com a localidade dos EUA; o arquivo é brasileiro.",
+      "en": "That would be with the US locale; the file is Brazilian."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Ache a linha A02 na prévia de abril.",
+     "en": "Find row A02 in April's preview."
+    },
+    {
+     "pt": "O arquivo trazia \"1.050\" como texto.",
+     "en": "The file had \"1.050\" as text."
+    },
+    {
+     "pt": "Exemplo resolvido: o passo de tipo leu **1050**.",
+     "en": "Worked example: the type step read **1050**."
+    }
+   ],
+   "explicacao": {
+    "pt": "O passo de tipo, gravado em março, leu certo o número de abril.",
+    "en": "The type step, recorded in March, read April's number correctly."
+   },
+   "id": "passos-que-se-repetem.3"
+  }
+ ],
+ "diario": {
+  "pt": "Passos gravados + arquivo novo no mesmo lugar = Atualizar e pronto. Coluna renomeada ou formato novo quebram a receita.",
+  "en": "Recorded steps + new file in the same place = Refresh and done. A renamed column or a new format breaks the recipe."
+ }
+}

@@ -919,9 +919,9 @@ d_logic = {
 # ===================================================================================================
 # MUNDOS: os 14 da ementa; 01 a 04 jogáveis, 05 a 14 aparecem travados com as aulas previstas
 # ===================================================================================================
-import m05, m06, m07, m08, m09, m10  # noqa: E402  (mundos novos, um arquivo por mundo)
+import m05, m06, m07, m08, m09, m10, m11, m12, m13, m14  # noqa: E402  (mundos novos, um arquivo por mundo)
 
-NOVOS = {"05": m05, "06": m06, "07": m07, "08": m08, "09": m09, "10": m10}
+NOVOS = {"05": m05, "06": m06, "07": m07, "08": m08, "09": m09, "10": m10, "11": m11, "12": m12, "13": m13, "14": m14}
 CORES = {"01": "#3E7D5A", "02": "#C98B2B", "03": "#3F6E8C", "04": "#A0523D", **{k: m.COR for k, m in NOVOS.items()}}
 TEMAS = {
     "01": (P("Células", "Cells"), P("O caderno de estoque da Hazel virou uma bagunça de rabiscos. Antes de qualquer conta, você aprende a ler a grade, os tipos de dado e a escrever a primeira fórmula, do jeito que se atualiza sozinha.",
@@ -984,6 +984,16 @@ def conferir_conteudo():
                 m = b["meta"]
                 assert m["linhas"] is not None and m["valores"] is not None and m["resumo"] in ("soma", "contagem", "media"), ex["id"]
                 assert all(len(l) == len(b["colunas"]) for l in b["linhas"] + b.get("novas", [])), ex["id"]
+            for g in [x for x in (b, ex.get("ver")) if x and x.get("tipo") == "grafico"]:
+                assert g.get("series") or g.get("pontos"), ex["id"]
+                if g.get("meta"):
+                    assert g["meta"]["tipo"] in g.get("tipos", ["colunas", "linhas", "dispersao", "pizza"]), ex["id"]
+                    assert g["meta"]["tipo"] != (g.get("inicial") or {}).get("tipo") or g["meta"].get("zero") != (g.get("inicial") or {}).get("zero"), f"{ex['id']}: o gráfico já começa certo"
+            if ex["tipo"] == "bancada" and b["tipo"] == "consulta":
+                ids_p = {p["id"] for p in b["passos"]}
+                assert set(b["meta"]) <= ids_p and set(b.get("inicial", [])) <= ids_p, ex["id"]
+            if ex["tipo"] == "bancada" and b["tipo"] == "codigo" and b["modo"] == "apontar":
+                assert 0 <= b["resposta"] < len(b["linhas"]) and b.get("fbCerto"), ex["id"]
             if ex.get("previsao"):
                 assert 0 <= ex["previsao"]["certa"] < len(ex["previsao"]["opcoes"])
         if u["tipo"] == "licao":

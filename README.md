@@ -9,7 +9,7 @@ Jogo educacional gratuito e open source da [Code Fauna](https://yucavalcante.com
 
 O armazém da Hazel perdeu o controle do estoque e do orçamento. Com a esquilo Hazel e a aprendiz Tâmia, você monta planilhas que respondem a problemas reais, numa planilha de verdade: digita fórmulas, clica nas células para inserir o endereço, copia para baixo e confere.
 
-No ar: **mundos 01 a 10**, com 40 lições e 10 desafios.
+No ar: **os 14 mundos**, com 56 lições e 14 desafios; o desafio do mundo 14 é o projeto final do GDD.
 
 | Mundo | Tema | O que se aprende |
 | --- | --- | --- |
@@ -23,8 +23,14 @@ No ar: **mundos 01 a 10**, com 40 lições e 10 desafios.
 | 08 Arrays | Matrizes | uma fórmula que despeja vários resultados, ÚNICO, CLASSIFICAR, FILTRO e #DESPEJAR! |
 | 09 Clean | Limpeza | ARRUMAR, duplicatas com a contagem que cresce, número como texto e VALOR, validação e listas suspensas |
 | 10 Pivot | Tabela dinâmica | linhas, colunas, valores e filtros, agrupar datas por mês, atualizar o cache (bancada `js/jogo/dinamica.js`) |
+| 11 Charts | Gráficos | escolher o gráfico pela pergunta, colunas, linhas e dispersão, eixo no zero, painel e texto alternativo (bancada `js/jogo/grafico.js`) |
+| 12 Query | Consulta | importar CSV com a localidade certa, dividir e tipar colunas, mesclar e acrescentar, atualizar os passos (bancada `js/jogo/consulta.js`, no jeito do Power Query) |
+| 13 Audit | Auditoria | rastrear precedentes, avaliar a fórmula passo a passo, testes de sanidade, premissas documentadas |
+| 14 Automation | Automação | ler macro gravada (VBA) e Office Script, revisar fórmula sugerida por IA, quando não automatizar |
 
-Os mundos 11 a 14 (gráficos, Power Query, auditoria e automação) e o projeto final aparecem no mapa como "em breve" e entram aos poucos. A escolha dos quatro primeiros mundos está registrada na decisão 0022 do hub.
+**Projeto final** (desafio do mundo 14): a planilha de orçamento e acompanhamento de vendas da feira, com diferença e % usado protegidos por SEERRO, resumo por mês com SOMASE, teste de sanidade, gráfico honesto e uma limitação da solução explicada.
+
+A escolha dos quatro primeiros mundos está registrada na decisão 0022 do hub.
 
 **Como é jogar:** como no Coral.py e no Silk.web, o endereço abre o jogo. Cada lição vem em tela focada, um passo por vez: cartões com a ideia, exercícios de escolha e de número e a planilha interativa. A planilha tem um motor de fórmulas próprio (`js/jogo/formulas.js`) que aceita os nomes em português e em inglês (SOMA e SUM, SE e IF) e mostra os mesmos erros do Excel. Ele também entende textos (ESQUERDA, ARRUMAR), datas como números de série (DIATRABALHO), critérios com curingas (SOMASES), buscas (PROCX, PROCV, ÍNDICE e CORRESP) e matrizes dinâmicas que despejam nas células vizinhas (ÚNICO, FILTRO, #DESPEJAR!). Ao conferir, o jogo também troca os números por baixo dos panos: assim percebe quem digitou o resultado no lugar da fórmula ou esqueceu o $ antes de copiar. Há pistas em três degraus, XP e níveis (da Semente à Lenda da floresta), sequência de dias, revisão espaçada, diagnóstico "Já sei um pouco", caderno de conceitos, conquistas, sons e certificado com código de validação.
 

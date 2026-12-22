@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Fórmula do Excel sugerida por IA: como conferir antes de confiar (aula grátis) · Squirrel.sheet</title>
+<meta name="description" content="Aprenda a testar uma fórmula do Excel sugerida por IA (Copilot, ChatGPT ou outra) com casos de borda, antes de usar na planilha de verdade. Aula grátis com exercícios.">
+<link rel="canonical" href="https://yucavalcante.com/squirrel-sheet/aulas/formula-excel-com-ia-como-conferir/">
+<meta name="theme-color" content="#2F5D46">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fórmula do Excel sugerida por IA: como conferir antes de confiar (aula grátis)">
+<meta property="og:description" content="Aprenda a testar uma fórmula do Excel sugerida por IA (Copilot, ChatGPT ou outra) com casos de borda, antes de usar na planilha de verdade. Aula grátis com exercícios.">
+<meta property="og:url" content="https://yucavalcante.com/squirrel-sheet/aulas/formula-excel-com-ia-como-conferir/">
+<meta property="og:image" content="https://yucavalcante.com/squirrel-sheet/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Fórmula do Excel sugerida por IA: como conferir antes de confiar (aula grátis)",
+  "description": "Aprenda a testar uma fórmula do Excel sugerida por IA (Copilot, ChatGPT ou outra) com casos de borda, antes de usar na planilha de verdade. Aula grátis com exercícios.",
+  "url": "https://yucavalcante.com/squirrel-sheet/aulas/formula-excel-com-ia-como-conferir/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Caso de borda"
+  ],
+  "image": "https://yucavalcante.com/squirrel-sheet/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de Excel grátis do zero · Squirrel.sheet",
+   "url": "https://yucavalcante.com/squirrel-sheet/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Squirrel.sheet",
+    "item": "https://yucavalcante.com/squirrel-sheet/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Fórmula do Excel sugerida por IA",
+    "item": "https://yucavalcante.com/squirrel-sheet/aulas/formula-excel-com-ia-como-conferir/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Squirrel<em>.sheet</em></span></a>
+    <a class="b-jogar" href="../../#/licao/ia-sugere-voce-confere">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Squirrel.sheet</a> › <a href="../../ementa/#ementa">Mundo 14 · <span lang="en">Automation</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 14 · Automação</p>
+    <h1>Fórmula do Excel sugerida por IA: como conferir antes de confiar (aula grátis)</h1>
+    <p class="lead">Aprenda a testar uma fórmula do Excel sugerida por IA (Copilot, ChatGPT ou outra) com casos de borda, antes de usar na planilha de verdade. Aula grátis com exercícios.</p>
+    <p><a class="cta" href="../../#/licao/ia-sugere-voce-confere">Praticar esta aula jogando: “IA sugere, você confere”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Pedi para uma IA: &quot;fórmula que dá 10% de desconto para pedidos <strong>a partir de</strong> 100&quot;. Ela respondeu na hora: <strong>=SE(B2&gt;100;B2*0,9;B2)</strong>. Colei e pronto, né?</p>
+      <h3>Quem assina é você</h3>
+      <p>Fórmula de IA é como fórmula de colega novo: pode estar certa, mas <strong>você</strong> assina. Teste os <strong>casos de borda</strong>: exatamente 100, 99,90, zero, célula vazia, texto. &quot;A partir de 100&quot; inclui o 100, e <strong>&gt;</strong> não inclui: o P3 ficou sem desconto.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Caso de borda</dt><dd><p>Um valor no limite da regra (exatamente 100, zero, vazio), onde as fórmulas costumam errar.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Qual pedido é o <strong>caso de borda</strong> que derruba a fórmula da IA?</p>
+      <p>Exemplo resolvido: <strong>P3 = 100</strong>.</p>
+      <p class="conclusao">Teste sempre o valor exato do limite.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Fórmula de IA: você assina. Teste os casos de borda (o valor exato do limite, zero, vazio) e peça explicação e casos de teste junto.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática numa planilha de verdade: você escreve a fórmula, copia para baixo, prevê o resultado antes de ver e o jogo testa a sua fórmula com outros números, com pistas em três degraus e a Hazel reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/ia-sugere-voce-confere">Jogar “IA sugere, você confere”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Excel formula suggested by AI: how to check it before trusting it (free lesson)</summary>
+      <div>
+        <p>Learn to test an Excel formula suggested by AI (Copilot, ChatGPT or another) with edge cases, before using it on the real sheet. Free lesson with exercises.</p>
+        <p>I asked an AI: &quot;a formula that gives a 10% discount for orders <strong>from</strong> 100&quot;. It answered instantly: <strong>=IF(B2&gt;100,B2*0.9,B2)</strong>. Pasted it and done, right?</p>
+        <p>An AI formula is like a new colleague&#x27;s formula: it may be right, but <strong>you</strong> sign it. Test the <strong>edge cases</strong>: exactly 100, 99.90, zero, an empty cell, text. &quot;From 100&quot; includes 100, and <strong>&gt;</strong> doesn&#x27;t: P3 got no discount.</p>
+        <p class="regra">AI formula: you sign it. Test the edge cases (the exact limit value, zero, empty) and ask for an explanation and test cases along with it.</p>
+        <p><a href="../../?lang=en#/licao/ia-sugere-voce-confere">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Squirrel.sheet</h2>
+      <ol>
+        <li><a href="../o-que-e-celula-excel/">Mundo 01 · O que é célula no Excel</a></li>
+        <li><a href="../tipos-de-dados-excel/">Mundo 01 · Tipos de dados no Excel</a></li>
+        <li><a href="../como-fazer-formula-excel/">Mundo 01 · Como fazer fórmula no Excel</a></li>
+        <li><a href="../formula-que-atualiza-sozinha-excel/">Mundo 01 · Fórmula que atualiza sozinha</a></li>
+        <li><a href="../referencia-relativa-excel/">Mundo 02 · Referência relativa no Excel</a></li>
+        <li><a href="../referencia-absoluta-excel-cifrao/">Mundo 02 · Referência absoluta no Excel</a></li>
+        <li><a href="../referencia-mista-excel/">Mundo 02 · Referência mista no Excel</a></li>
+        <li><a href="../intervalo-de-celulas-excel/">Mundo 02 · Intervalo de células no Excel</a></li>
+        <li><a href="../ordem-das-operacoes-excel/">Mundo 03 · Ordem das operações no Excel</a></li>
+        <li><a href="../funcao-soma-e-media-excel/">Mundo 03 · Função SOMA e MÉDIA no Excel</a></li>
+        <li><a href="../maximo-minimo-cont-num-excel/">Mundo 03 · MÁXIMO, MÍNIMO, CONT.NÚM e CONT.VALORES no Excel (grátis)</a></li>
+        <li><a href="../porcentagem-no-excel/">Mundo 03 · Como calcular porcentagem no Excel e arredondar (aula grátis)</a></li>
+        <li><a href="../operadores-de-comparacao-excel/">Mundo 04 · Comparações no Excel</a></li>
+        <li><a href="../funcao-se-excel/">Mundo 04 · Função SE no Excel</a></li>
+        <li><a href="../funcao-e-ou-excel/">Mundo 04 · Funções E e OU no Excel com SE</a></li>
+        <li><a href="../erros-excel-div0-nome-ref-seerro/">Mundo 04 · Erros do Excel</a></li>
+        <li><a href="../concatenar-excel-e-comercial/">Mundo 05 · Como juntar textos no Excel com &amp; e CONCAT (aula grátis)</a></li>
+        <li><a href="../esquerda-direita-ext-texto-excel/">Mundo 05 · ESQUERDA, DIREITA e EXT.TEXTO no Excel</a></li>
+        <li><a href="../calcular-dias-entre-datas-excel/">Mundo 05 · Como calcular dias entre duas datas no Excel (aula grátis)</a></li>
+        <li><a href="../dias-uteis-excel-diatrabalho/">Mundo 05 · Dias úteis no Excel</a></li>
+        <li><a href="../cont-se-excel/">Mundo 06 · CONT.SE no Excel</a></li>
+        <li><a href="../somase-excel/">Mundo 06 · SOMASE no Excel</a></li>
+        <li><a href="../somases-cont-ses-excel/">Mundo 06 · SOMASES e CONT.SES no Excel</a></li>
+        <li><a href="../criterios-curingas-excel-cont-se/">Mundo 06 · Critérios no CONT.SE e SOMASE</a></li>
+        <li><a href="../procx-excel/">Mundo 07 · PROCX no Excel</a></li>
+        <li><a href="../procv-excel-falso/">Mundo 07 · PROCV no Excel</a></li>
+        <li><a href="../erro-nd-procx-excel/">Mundo 07 · Erro #N/D no PROCX e no PROCV</a></li>
+        <li><a href="../indice-corresp-excel/">Mundo 07 · ÍNDICE e CORRESP no Excel</a></li>
+        <li><a href="../matriz-dinamica-excel/">Mundo 08 · Matrizes dinâmicas no Excel</a></li>
+        <li><a href="../unico-classificar-excel/">Mundo 08 · ÚNICO e CLASSIFICAR no Excel</a></li>
+        <li><a href="../funcao-filtro-excel/">Mundo 08 · Função FILTRO no Excel</a></li>
+        <li><a href="../erro-despejar-spill-excel/">Mundo 08 · Erro #DESPEJAR! (#SPILL!) no Excel</a></li>
+        <li><a href="../arrumar-excel-tirar-espacos/">Mundo 09 · Como tirar espaços extras no Excel com ARRUMAR (aula grátis)</a></li>
+        <li><a href="../encontrar-duplicados-excel/">Mundo 09 · Como encontrar e remover duplicados no Excel com fórmula (aula grátis)</a></li>
+        <li><a href="../numero-como-texto-excel-valor/">Mundo 09 · Número armazenado como texto no Excel</a></li>
+        <li><a href="../validacao-de-dados-lista-suspensa-excel/">Mundo 09 · Validação de dados e lista suspensa no Excel</a></li>
+        <li><a href="../o-que-e-tabela-dinamica-excel/">Mundo 10 · O que é tabela dinâmica no Excel e como fazer a primeira (aula grátis)</a></li>
+        <li><a href="../tabela-dinamica-linhas-colunas-valores/">Mundo 10 · Tabela dinâmica</a></li>
+        <li><a href="../tabela-dinamica-agrupar-por-mes-filtro/">Mundo 10 · Tabela dinâmica</a></li>
+        <li><a href="../atualizar-tabela-dinamica-excel/">Mundo 10 · Por que a tabela dinâmica não atualiza sozinha e como atualizar (aula grátis)</a></li>
+        <li><a href="../qual-grafico-usar-excel/">Mundo 11 · Qual gráfico usar no Excel</a></li>
+        <li><a href="../grafico-de-linhas-e-dispersao-excel/">Mundo 11 · Gráfico de linhas e de dispersão no Excel</a></li>
+        <li><a href="../grafico-eixo-comeca-no-zero/">Mundo 11 · Gráfico enganoso</a></li>
+        <li><a href="../painel-dashboard-excel-texto-alternativo/">Mundo 11 · Painel (dashboard) simples no Excel e texto alternativo do gráfico (aula grátis)</a></li>
+        <li><a href="../importar-csv-excel-power-query/">Mundo 12 · Como importar CSV no Excel sem estragar números e datas (Power Query, aula grátis)</a></li>
+        <li><a href="../dividir-coluna-power-query-excel/">Mundo 12 · Dividir coluna por delimitador e mudar o tipo de dados no Power Query (aula grátis)</a></li>
+        <li><a href="../mesclar-acrescentar-consultas-power-query/">Mundo 12 · Mesclar e acrescentar consultas no Power Query</a></li>
+        <li><a href="../atualizar-consulta-power-query/">Mundo 12 · Atualizar consulta do Power Query</a></li>
+        <li><a href="../rastrear-precedentes-excel/">Mundo 13 · Rastrear precedentes e dependentes no Excel</a></li>
+        <li><a href="../avaliar-formula-excel-passo-a-passo/">Mundo 13 · Avaliar Fórmula no Excel</a></li>
+        <li><a href="../testes-de-sanidade-planilha-excel/">Mundo 13 · Testes de sanidade na planilha</a></li>
+        <li><a href="../premissas-planilha-orcamento-excel/">Mundo 13 · Premissas na planilha</a></li>
+        <li><a href="../gravar-macro-excel-vba/">Mundo 14 · Como gravar uma macro no Excel e ler o código VBA gerado (aula grátis)</a></li>
+        <li><a href="../office-scripts-excel-revisar-codigo/">Mundo 14 · Office Scripts no Excel</a></li>
+        <li aria-current="page"><span>Mundo 14 · Fórmula do Excel sugerida por IA</span></li>
+        <li><a href="../quando-automatizar-planilha-excel/">Mundo 14 · Quando vale a pena automatizar uma planilha (e quando não vale)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Squirrel.sheet faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -18,7 +18,7 @@ const ler = c => JSON.parse(readFileSync(new URL('conteudo/' + c, RAIZ), 'utf8')
 const MUNDOS = ler('mundos.json').mundos.filter(m => m.jogavel);
 const IDS = MUNDOS.flatMap(m => [...m.licoes, m.desafio]);
 const DEF = Object.fromEntries(IDS.map(id => [id, ler(`licoes/${id}.json`)]));
-const TIPOS_BANCADA = ['planilha-editar', 'planilha-apontar', 'classificar', 'dinamica'];
+const TIPOS_BANCADA = ['planilha-editar', 'planilha-apontar', 'classificar', 'dinamica', 'grafico', 'consulta', 'avaliar', 'codigo'];
 
 // Estado com as lições antes de "ate" concluídas, e a lição "id" aberta no passo "passo"
 function estado({ ate = 0, id = null, passo = 0, xp = 0 } = {}) {
@@ -32,7 +32,7 @@ function estado({ ate = 0, id = null, passo = 0, xp = 0 } = {}) {
 function achar(tipo) {
   for (const [k, id] of IDS.entries()) {
     const d = DEF[id];
-    const j = d.exercicios.findIndex(e => (e.tipo === 'bancada' ? (e.bancada.tipo === 'planilha' ? `planilha-${e.bancada.modo}` : e.bancada.tipo) : e.tipo) === tipo);
+    const j = d.exercicios.findIndex(e => (e.tipo === 'bancada' ? (e.bancada.tipo === 'planilha' ? `planilha-${e.bancada.modo}` : e.bancada.tipo) : e.tipo) === tipo || (tipo === 'avaliar' && e.ver?.tipo === tipo));
     if (j >= 0) return { ate: k, id, passo: (d.cartoes || []).length + j, ex: d.exercicios[j] };
   }
   throw new Error('sem exercício do tipo ' + tipo);
@@ -105,6 +105,20 @@ for (const [modo, opts] of [['computador', { viewport: { width: 1280, height: 90
       await auditar(p, 'planilha: fórmula com erro');
       await area.getByRole('button', { name: /Mostrar fórmulas/ }).click(); await auditar(p, 'planilha: fórmulas à mostra');
       await area.locator('.btn-conferir').click(); await auditar(p, 'planilha: conferência com faltas');
+    }
+    const area = () => p.locator('.bancada').last();
+    if (tipo === 'grafico') {
+      await area().locator('.gr-tipos input').nth(1).check(); await area().locator('.gr-zero').click();
+      await area().locator('.gr-dados summary').click(); await auditar(p, 'gráfico: outro tipo, eixo cortado, dados abertos');
+      await area().locator('.gr-conferir').click(); await auditar(p, 'gráfico: conferência errada');
+    }
+    if (tipo === 'consulta') {
+      await area().locator('.cq-add').last().click(); await area().locator('.cq-add').first().click(); await auditar(p, 'consulta: passos aplicados');
+      await area().locator('.cq-conferir').click(); await auditar(p, 'consulta: conferência errada');
+    }
+    if (tipo === 'avaliar') { await p.locator('.av-avancar').last().click(); await p.locator('.av-avancar').last().click(); await auditar(p, 'avaliar fórmula: no meio'); }
+    if (tipo === 'codigo') {
+      await area().locator('.cd-op input').first().check(); await area().locator('.cd-apontar').click(); await auditar(p, 'código: linha errada');
     }
     if (tipo === 'dinamica') {
       // campos escolhidos, dados de origem abertos e uma conferência errada

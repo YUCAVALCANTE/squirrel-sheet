@@ -1,0 +1,261 @@
+{
+ "id": "quando-nao-automatizar",
+ "mundo": "14",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Quando não automatizar",
+  "en": "When not to automate"
+ },
+ "seo": {
+  "slug": "quando-automatizar-planilha-excel",
+  "titulo": {
+   "pt": "Quando vale a pena automatizar uma planilha (e quando não vale): aula grátis",
+   "en": "When it's worth automating a spreadsheet (and when it isn't): free lesson"
+  },
+  "descricao": {
+   "pt": "Aprenda a decidir se uma tarefa de planilha vale uma macro ou script: frequência, tempo, regras estáveis e risco de automatizar um processo errado. Aula grátis.",
+   "en": "Learn to decide whether a spreadsheet task is worth a macro or script: frequency, time, stable rules and the risk of automating a wrong process. Free lesson."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Automatizar custa: escrever, testar, documentar e consertar quando o arquivo muda. Vale quando a tarefa é **frequente**, **demorada**, tem **regras estáveis** e alguém consegue **conferir** o resultado. Automatizar um processo errado só erra mais rápido.",
+    "en": "Automating has a cost: writing, testing, documenting and fixing when the file changes. It's worth it when the task is **frequent**, **time-consuming**, has **stable rules** and someone can **check** the result. Automating a wrong process just gets it wrong faster."
+   },
+   "quem": "hazel",
+   "termo": {
+    "termo": {
+     "pt": "Retorno da automação",
+     "en": "Automation payback"
+    },
+    "def": {
+     "pt": "Quanto tempo leva para o tempo economizado pagar o tempo gasto para automatizar.",
+     "en": "How long it takes for the time saved to pay back the time spent automating."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Às vezes a resposta não é macro: uma **fórmula**, uma **Tabela** ou uma **consulta** do Power Query resolvem sem código e são mais fáceis de auditar. Pense nelas primeiro.",
+    "en": "Sometimes the answer isn't a macro: a **formula**, a **Table** or a Power Query **query** solve it without code and are easier to audit. Think of them first."
+   },
+   "titulo": {
+    "pt": "Primeiro, sem código",
+    "en": "First, without code"
+   },
+   "quem": "tamia"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "O relatório leva **20 minutos** toda semana. Automatizar leva **6 horas** (com testes). Em quantas **semanas** a automação se paga?",
+    "en": "The report takes **20 minutes** every week. Automating takes **6 hours** (with tests). In how many **weeks** does the automation pay for itself?"
+   },
+   "valor": 18,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 0.3,
+     "fb": {
+      "pt": "Converta as horas em minutos antes de dividir.",
+      "en": "Convert the hours to minutes before dividing."
+     }
+    },
+    {
+     "valor": 3,
+     "fb": {
+      "pt": "6 ÷ 20 × 10? Faça 360 minutos ÷ 20 minutos.",
+      "en": "6 ÷ 20 × 10? Do 360 minutes ÷ 20 minutes."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Passe tudo para minutos.",
+     "en": "Convert everything to minutes."
+    },
+    {
+     "pt": "6 horas = 360 minutos; cada semana economiza 20.",
+     "en": "6 hours = 360 minutes; each week saves 20."
+    },
+    {
+     "pt": "Exemplo resolvido: 360 ÷ 20 = **18** semanas.",
+     "en": "Worked example: 360 ÷ 20 = **18** weeks."
+    }
+   ],
+   "explicacao": {
+    "pt": "Uns 4 meses. Se o relatório vai existir por anos, vale; se muda todo mês, talvez não.",
+    "en": "About 4 months. If the report will exist for years, it's worth it; if it changes every month, maybe not."
+   },
+   "unidade": {
+    "pt": "semanas",
+    "en": "weeks"
+   },
+   "id": "quando-nao-automatizar.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Classifique cada tarefa: vale automatizar ou não vale (ainda)?",
+    "en": "Classify each task: worth automating or not (yet)?"
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "sim",
+      "texto": {
+       "pt": "Vale automatizar",
+       "en": "Worth automating"
+      }
+     },
+     {
+      "id": "nao",
+      "texto": {
+       "pt": "Não vale (ainda)",
+       "en": "Not worth it (yet)"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Juntar o arquivo do fornecedor todo mês, sempre no mesmo formato",
+       "en": "Combining the supplier's file every month, always in the same format"
+      },
+      "certa": "sim"
+     },
+     {
+      "texto": {
+       "pt": "Um relatório que a chefia muda de formato toda semana",
+       "en": "A report whose format the boss changes every week"
+      },
+      "certa": "nao",
+      "fb": {
+       "pt": "Regra instável: você consertaria a automação toda semana.",
+       "en": "Unstable rules: you'd be fixing the automation every week."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Uma conta que você faz uma vez por ano e leva 5 minutos",
+       "en": "A calculation you do once a year that takes 5 minutes"
+      },
+      "certa": "nao",
+      "fb": {
+       "pt": "O retorno nunca chega: 5 minutos por ano não pagam horas de código.",
+       "en": "The payback never comes: 5 minutes a year doesn't pay for hours of code."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Marcar itens para repor em 300 linhas toda segunda",
+       "en": "Marking items to restock across 300 rows every Monday"
+      },
+      "certa": "sim"
+     },
+     {
+      "texto": {
+       "pt": "Um processo que ninguém sabe explicar direito e cada um faz de um jeito",
+       "en": "A process nobody can explain properly and everyone does differently"
+      },
+      "certa": "nao",
+      "fb": {
+       "pt": "Primeiro acerte e documente o processo; automatizar o caos só erra mais rápido.",
+       "en": "First get the process right and documented; automating chaos just gets it wrong faster."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Frequente? Demorada? Regras estáveis?",
+     "en": "Frequent? Time-consuming? Stable rules?"
+    },
+    {
+     "pt": "Se falta uma dessas, espere.",
+     "en": "If one of those is missing, wait."
+    },
+    {
+     "pt": "Exemplo resolvido: **vale** o arquivo mensal e a marcação semanal; **não vale** o relatório que muda, a conta anual e o processo confuso.",
+     "en": "Worked example: **worth it** for the monthly file and the weekly marking; **not worth it** for the changing report, the yearly calculation and the confused process."
+    }
+   ],
+   "explicacao": {
+    "pt": "Automação boa nasce de processo bom.",
+    "en": "Good automation comes from a good process."
+   },
+   "id": "quando-nao-automatizar.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Antes de escrever uma macro para somar vendas por mês, o que a Hazel deveria tentar?",
+    "en": "Before writing a macro to add up sales by month, what should Hazel try?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Uma tabela dinâmica ou SOMASES: resolvem sem código e são fáceis de conferir",
+      "en": "A pivot table or SUMIFS: they solve it without code and are easy to check"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a ferramenta mais simples que resolve é a melhor.",
+      "en": "Right: the simplest tool that solves it is the best one."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma macro, porque é mais profissional",
+      "en": "A macro, because it's more professional"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Código a mais é mais coisa para manter e auditar.",
+      "en": "More code is more to maintain and audit."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Somar à mão para ter certeza",
+      "en": "Adding by hand to be sure"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "À mão é o que mais erra numa tarefa repetida.",
+      "en": "By hand is what errs most on a repeated task."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Você já viu ferramentas que somam por mês.",
+     "en": "You've already seen tools that sum by month."
+    },
+    {
+     "pt": "Qual delas não tem código?",
+     "en": "Which of them has no code?"
+    },
+    {
+     "pt": "Exemplo resolvido: **tabela dinâmica** ou **SOMASES**.",
+     "en": "Worked example: **pivot table** or **SUMIFS**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Fórmula, Tabela, consulta; macro só quando elas não bastam.",
+    "en": "Formula, Table, query; a macro only when they're not enough."
+   },
+   "id": "quando-nao-automatizar.3"
+  }
+ ],
+ "diario": {
+  "pt": "Automatize o que é frequente, demorado, estável e conferível. Antes do código: fórmula, Tabela ou consulta. Processo errado automatizado erra mais rápido.",
+  "en": "Automate what's frequent, time-consuming, stable and checkable. Before code: formula, Table or query. A wrong process automated errs faster."
+ }
+}

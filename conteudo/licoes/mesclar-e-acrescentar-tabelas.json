@@ -1,0 +1,366 @@
+{
+ "id": "mesclar-e-acrescentar-tabelas",
+ "mundo": "12",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Mesclar e acrescentar tabelas",
+  "en": "Merging and appending tables"
+ },
+ "seo": {
+  "slug": "mesclar-acrescentar-consultas-power-query",
+  "titulo": {
+   "pt": "Mesclar e acrescentar consultas no Power Query: juntar tabelas no Excel (aula grátis)",
+   "en": "Merging and appending queries in Power Query: combining tables in Excel (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda a diferença entre acrescentar (empilhar linhas de meses diferentes) e mesclar (trazer colunas de outra tabela por uma chave, como o PROCX) no Power Query. Aula grátis.",
+   "en": "Understand the difference between appending (stacking rows from different months) and merging (bringing columns from another table by a key, like XLOOKUP) in Power Query. Free lesson."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Dois verbos parecidos, duas coisas diferentes. **Acrescentar** empilha: março embaixo, abril em cima, mesmas colunas, mais **linhas**. **Mesclar** encosta: para cada código, busca o nome na tabela Produtos e traz mais **colunas**, como o PROCX faz.",
+    "en": "Two similar verbs, two different things. **Append** stacks: March below, April on top, same columns, more **rows**. **Merge** joins side by side: for each code, it looks up the name in the Products table and brings more **columns**, as XLOOKUP does."
+   },
+   "quem": "hazel",
+   "termo": {
+    "termo": {
+     "pt": "Mesclar consultas",
+     "en": "Merge queries"
+    },
+    "def": {
+     "pt": "Juntar duas tabelas lado a lado por uma coluna em comum (a chave), trazendo colunas de uma para a outra.",
+     "en": "Joining two tables side by side on a shared column (the key), bringing columns from one into the other."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Quando a chave não acha par, o Power Query escreve **null**: é o #N/D dele. Um null numa mesclagem quer dizer código novo, digitado errado ou chave errada.",
+    "en": "When the key finds no match, Power Query writes **null**: it's its #N/A. A null in a merge means a new code, a typo or the wrong key."
+   },
+   "titulo": {
+    "pt": "null é o #N/D da consulta",
+    "en": "null is the query's #N/A"
+   },
+   "quem": "tamia"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Você tem as vendas de março e as de abril, com as mesmas colunas, e quer uma tabela só. Qual operação?",
+    "en": "You have March's and April's sales, with the same columns, and want a single table. Which operation?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Acrescentar",
+      "en": "Append"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: mesmas colunas, uma embaixo da outra.",
+      "en": "Right: same columns, one below the other."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Mesclar",
+      "en": "Merge"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Mesclar encosta colunas pela chave; aqui são linhas novas.",
+      "en": "Merge joins columns by a key; here they're new rows."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Dividir coluna",
+      "en": "Split column"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Dividir separa uma coluna em duas.",
+      "en": "Split separates one column into two."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Vão ficar mais linhas ou mais colunas?",
+     "en": "Will there be more rows or more columns?"
+    },
+    {
+     "pt": "Mais linhas = empilhar.",
+     "en": "More rows = stack."
+    },
+    {
+     "pt": "Exemplo resolvido: **Acrescentar**.",
+     "en": "Worked example: **Append**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Acrescentar = mais linhas. Mesclar = mais colunas.",
+    "en": "Append = more rows. Merge = more columns."
+   },
+   "id": "mesclar-e-acrescentar-tabelas.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Junte março e abril numa tabela só e traga o **nome do produto** de cada código.",
+    "en": "Combine March and April into one table and bring in the **product name** for each code."
+   },
+   "bancada": {
+    "tipo": "consulta",
+    "linhas": [
+     [
+      "N01",
+      120
+     ],
+     [
+      "A02",
+      80
+     ],
+     [
+      "B03",
+      200
+     ]
+    ],
+    "passos": [
+     {
+      "id": "acrescentar",
+      "rotulo": {
+       "pt": "Acrescentar a consulta Abril (mesmas colunas)",
+       "en": "Append the April query (same columns)"
+      },
+      "acao": {
+       "op": "acrescentar",
+       "linhas": [
+        [
+         "N01",
+         90
+        ],
+        [
+         "P04",
+         30
+        ],
+        [
+         "B03",
+         150
+        ]
+       ]
+      },
+      "fbOrdem": {
+       "pt": "Acrescente abril **antes** de mesclar: assim as linhas de abril também ganham o nome do produto.",
+       "en": "Append April **before** merging: that way April's rows also get the product name."
+      }
+     },
+     {
+      "id": "mesclar",
+      "rotulo": {
+       "pt": "Mesclar com a tabela Produtos pela coluna Código",
+       "en": "Merge with the Products table on the Code column"
+      },
+      "acao": {
+       "op": "mesclar",
+       "col": "Código",
+       "tabela": [
+        [
+         "N01",
+         {
+          "pt": "Nozes",
+          "en": "Walnuts"
+         }
+        ],
+        [
+         "A02",
+         {
+          "pt": "Avelãs",
+          "en": "Hazelnuts"
+         }
+        ],
+        [
+         "B03",
+         {
+          "pt": "Bolotas",
+          "en": "Acorns"
+         }
+        ],
+        [
+         "P04",
+         {
+          "pt": "Pinhões",
+          "en": "Pine nuts"
+         }
+        ]
+       ],
+       "nome": {
+        "pt": "Produto",
+        "en": "Product"
+       }
+      }
+     },
+     {
+      "id": "mesclar-qtd",
+      "rotulo": {
+       "pt": "Mesclar com a tabela Produtos pela coluna Qtd",
+       "en": "Merge with the Products table on the Qty column"
+      },
+      "acao": {
+       "op": "mesclar",
+       "col": "Qtd",
+       "tabela": [
+        [
+         "N01",
+         {
+          "pt": "Nozes",
+          "en": "Walnuts"
+         }
+        ],
+        [
+         "A02",
+         {
+          "pt": "Avelãs",
+          "en": "Hazelnuts"
+         }
+        ],
+        [
+         "B03",
+         {
+          "pt": "Bolotas",
+          "en": "Acorns"
+         }
+        ],
+        [
+         "P04",
+         {
+          "pt": "Pinhões",
+          "en": "Pine nuts"
+         }
+        ]
+       ],
+       "nome": {
+        "pt": "Produto (Qtd)",
+        "en": "Product (Qty)"
+       }
+      },
+      "fb": {
+       "pt": "Qtd não é a chave: nenhuma quantidade bate com um código, e a coluna nova vem toda **null**. A chave é a coluna que as duas tabelas têm em comum: Código.",
+       "en": "Qty isn't the key: no quantity matches a code, and the new column comes back all **null**. The key is the column both tables share: Code."
+      }
+     }
+    ],
+    "meta": [
+     "acrescentar",
+     "mesclar"
+    ],
+    "colunas": [
+     {
+      "pt": "Código",
+      "en": "Code"
+     },
+     {
+      "pt": "Qtd",
+      "en": "Qty"
+     }
+    ],
+    "legenda": {
+     "pt": "Consulta Março (já limpa). A tabela Produtos tem Código e Produto.",
+     "en": "March query (already clean). The Products table has Code and Product."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Primeiro as linhas de abril.",
+     "en": "First April's rows."
+    },
+    {
+     "pt": "Depois a mesclagem, pela coluna que as duas tabelas têm em comum.",
+     "en": "Then the merge, on the column both tables share."
+    },
+    {
+     "pt": "Exemplo resolvido: **Acrescentar Abril** e **Mesclar com Produtos pela coluna Código**.",
+     "en": "Worked example: **Append April** and **Merge with Products on the Code column**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Seis linhas, cada uma com o nome do produto. Nenhum null.",
+    "en": "Six rows, each with the product name. No nulls."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Depois de acrescentar abril, quantas linhas a tabela terá?",
+     "en": "After appending April, how many rows will the table have?"
+    },
+    "opcoes": [
+     {
+      "pt": "3",
+      "en": "3"
+     },
+     {
+      "pt": "6",
+      "en": "6"
+     },
+     {
+      "pt": "9",
+      "en": "9"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "3 de março + 3 de abril.",
+     "en": "3 from March + 3 from April."
+    }
+   },
+   "id": "mesclar-e-acrescentar-tabelas.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Na tabela junta, quantas unidades de **bolotas** (B03) há somando março e abril?",
+    "en": "In the combined table, how many units of **acorns** (B03) are there adding March and April?"
+   },
+   "valor": 350,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 200,
+     "fb": {
+      "pt": "Só março. Abril também tem bolotas.",
+      "en": "Only March. April has acorns too."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Ache as linhas com B03.",
+     "en": "Find the rows with B03."
+    },
+    {
+     "pt": "200 em março, 150 em abril.",
+     "en": "200 in March, 150 in April."
+    },
+    {
+     "pt": "Exemplo resolvido: 200 + 150 = **350**.",
+     "en": "Worked example: 200 + 150 = **350**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Depois de acrescentar, um SOMASE ou uma tabela dinâmica soma tudo de uma vez.",
+    "en": "After appending, a SUMIF or a pivot table adds it all up at once."
+   },
+   "id": "mesclar-e-acrescentar-tabelas.3"
+  }
+ ],
+ "diario": {
+  "pt": "Acrescentar empilha linhas (mesmas colunas). Mesclar traz colunas por uma chave, como PROCX; null = sem par.",
+  "en": "Append stacks rows (same columns). Merge brings columns by a key, like XLOOKUP; null = no match."
+ }
+}

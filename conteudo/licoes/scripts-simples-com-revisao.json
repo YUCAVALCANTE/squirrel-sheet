@@ -1,0 +1,272 @@
+{
+ "id": "scripts-simples-com-revisao",
+ "mundo": "14",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Scripts simples com revisão",
+  "en": "Simple scripts with review"
+ },
+ "seo": {
+  "slug": "office-scripts-excel-revisar-codigo",
+  "titulo": {
+   "pt": "Office Scripts no Excel: ler e revisar um script antes de rodar (aula grátis)",
+   "en": "Office Scripts in Excel: reading and reviewing a script before running it (free lesson)"
+  },
+  "descricao": {
+   "pt": "Veja como ler um Office Script do Excel, achar o erro clássico de laço que pula a última linha e testar numa cópia antes de rodar na planilha de verdade. Aula grátis.",
+   "en": "See how to read an Excel Office Script, find the classic loop error that skips the last row and test on a copy before running it on the real sheet. Free lesson."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "No Excel na web, a aba **Automatizar** grava e roda **Office Scripts** (em TypeScript). A Tâmia escreveu um script que marca \"Repor\" nos itens abaixo do mínimo. Antes de rodar na planilha de verdade, a gente **lê**.",
+    "en": "In Excel on the web, the **Automate** tab records and runs **Office Scripts** (in TypeScript). Tâmia wrote a script that marks \"Restock\" on items below the minimum. Before running it on the real sheet, we **read** it."
+   },
+   "quem": "hazel",
+   "termo": {
+    "termo": {
+     "pt": "Script",
+     "en": "Script"
+    },
+    "def": {
+     "pt": "Um pequeno programa que automatiza passos numa planilha; no Excel, VBA (área de trabalho) ou Office Scripts (web).",
+     "en": "A small program that automates steps in a spreadsheet; in Excel, VBA (desktop) or Office Scripts (web)."
+    }
+   },
+   "bancada": {
+    "tipo": "codigo",
+    "linguagem": "Office Script",
+    "linhas": [
+     "function main(planilha: ExcelScript.Workbook) {",
+     "  const aba = planilha.getWorksheet(\"Estoque\");",
+     "  const valores = aba.getUsedRange().getValues();",
+     {
+      "pt": "  // linha 0 é o cabeçalho; marca \"Repor\" quando o estoque está abaixo do mínimo",
+      "en": "  // row 0 is the header; mark \"Restock\" when stock is below the minimum"
+     },
+     "  for (let i = 1; i < valores.length - 1; i++) {",
+     "    const estoque = valores[i][1] as number;",
+     "    const minimo = valores[i][2] as number;",
+     {
+      "pt": "    aba.getCell(i, 3).setValue(estoque < minimo ? \"Repor\" : \"OK\");",
+      "en": "    aba.getCell(i, 3).setValue(estoque < minimo ? \"Restock\" : \"OK\");"
+     },
+     "  }",
+     "}"
+    ],
+    "modo": "ver"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Revisão de script tem três perguntas: **onde começa e onde termina** (primeira e última linha entram?), **o que muda** (ele escreve por cima de quê?) e **como desfazer** (rode antes numa **cópia** do arquivo: script não tem Ctrl+Z).",
+    "en": "Reviewing a script comes down to three questions: **where it starts and ends** (are the first and last rows included?), **what it changes** (what does it overwrite?) and **how to undo** (run it on a **copy** of the file first: scripts have no Ctrl+Z)."
+   },
+   "titulo": {
+    "pt": "Começo, fim, o que muda, como desfazer",
+    "en": "Start, end, what changes, how to undo"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O estoque tem o cabeçalho e **6 itens** (valores.length = 7). Para quais linhas o laço roda?",
+    "en": "The stock has the header and **6 items** (values.length = 7). Which rows does the loop run for?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "1 a 5: o último item fica sem marcação",
+      "en": "1 to 5: the last item gets no mark"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: i < 7 − 1 para em 5. O item da linha 6 nunca é visto.",
+      "en": "Right: i < 7 − 1 stops at 5. The item on row 6 is never seen."
+     }
+    },
+    {
+     "texto": {
+      "pt": "1 a 6: todos os itens",
+      "en": "1 to 6: every item"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Seria com i < valores.length. O − 1 corta o último.",
+      "en": "That would be with i < values.length. The − 1 cuts the last one."
+     }
+    },
+    {
+     "texto": {
+      "pt": "0 a 6: inclusive o cabeçalho",
+      "en": "0 to 6: including the header"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Começa em 1, pulando o cabeçalho; isso está certo.",
+      "en": "It starts at 1, skipping the header; that part is right."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "i começa em 1 e vai enquanto i < 7 − 1.",
+     "en": "i starts at 1 and goes while i < 7 − 1."
+    },
+    {
+     "pt": "7 − 1 = 6, e \"menor que 6\" para em…",
+     "en": "7 − 1 = 6, and \"less than 6\" stops at…"
+    },
+    {
+     "pt": "Exemplo resolvido: **1 a 5**; o item 6 fica de fora.",
+     "en": "Worked example: **1 to 5**; item 6 is left out."
+    }
+   ],
+   "explicacao": {
+    "pt": "\"Um a menos\" no fim do laço é o erro mais comum em scripts.",
+    "en": "\"One too few\" at the end of a loop is the most common script error."
+   },
+   "ver": {
+    "tipo": "codigo",
+    "linguagem": "Office Script",
+    "linhas": [
+     "function main(planilha: ExcelScript.Workbook) {",
+     "  const aba = planilha.getWorksheet(\"Estoque\");",
+     "  const valores = aba.getUsedRange().getValues();",
+     {
+      "pt": "  // linha 0 é o cabeçalho; marca \"Repor\" quando o estoque está abaixo do mínimo",
+      "en": "  // row 0 is the header; mark \"Restock\" when stock is below the minimum"
+     },
+     "  for (let i = 1; i < valores.length - 1; i++) {",
+     "    const estoque = valores[i][1] as number;",
+     "    const minimo = valores[i][2] as number;",
+     {
+      "pt": "    aba.getCell(i, 3).setValue(estoque < minimo ? \"Repor\" : \"OK\");",
+      "en": "    aba.getCell(i, 3).setValue(estoque < minimo ? \"Restock\" : \"OK\");"
+     },
+     "  }",
+     "}"
+    ],
+    "modo": "ver"
+   },
+   "id": "scripts-simples-com-revisao.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Aponte a linha que faz o script **pular o último item**.",
+    "en": "Point to the line that makes the script **skip the last item**."
+   },
+   "bancada": {
+    "tipo": "codigo",
+    "linguagem": "Office Script",
+    "linhas": [
+     "function main(planilha: ExcelScript.Workbook) {",
+     "  const aba = planilha.getWorksheet(\"Estoque\");",
+     "  const valores = aba.getUsedRange().getValues();",
+     {
+      "pt": "  // linha 0 é o cabeçalho; marca \"Repor\" quando o estoque está abaixo do mínimo",
+      "en": "  // row 0 is the header; mark \"Restock\" when stock is below the minimum"
+     },
+     "  for (let i = 1; i < valores.length - 1; i++) {",
+     "    const estoque = valores[i][1] as number;",
+     "    const minimo = valores[i][2] as number;",
+     {
+      "pt": "    aba.getCell(i, 3).setValue(estoque < minimo ? \"Repor\" : \"OK\");",
+      "en": "    aba.getCell(i, 3).setValue(estoque < minimo ? \"Restock\" : \"OK\");"
+     },
+     "  }",
+     "}"
+    ],
+    "modo": "apontar",
+    "resposta": 4,
+    "fbCerto": {
+     "pt": "Linha 5: **valores.length − 1** corta o último item. O certo é **i < valores.length**.",
+     "en": "Line 5: **values.length − 1** cuts the last item. The right one is **i < values.length**."
+    },
+    "fbLinhas": {
+     "2": {
+      "pt": "Essa pega os dados usados da aba: está certa.",
+      "en": "That gets the sheet's used data: it's right."
+     },
+     "7": {
+      "pt": "Essa escreve \"Repor\" ou \"OK\": a lógica está certa, o problema é quais linhas chegam até ela.",
+      "en": "That writes \"Restock\" or \"OK\": the logic is right, the problem is which rows reach it."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "O problema é onde o laço termina.",
+     "en": "The problem is where the loop ends."
+    },
+    {
+     "pt": "Procure o for.",
+     "en": "Look for the for."
+    },
+    {
+     "pt": "Exemplo resolvido: a linha 5, **i < valores.length - 1**.",
+     "en": "Worked example: line 5, **i < values.length - 1**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Achado na leitura, sem rodar nada na planilha de verdade.",
+    "en": "Found by reading, without running anything on the real sheet."
+   },
+   "id": "scripts-simples-com-revisao.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Se o laço for corrigido para **i < valores.length**, quantas linhas ele marca (com 6 itens)?",
+    "en": "If the loop is fixed to **i < values.length**, how many rows does it mark (with 6 items)?"
+   },
+   "valor": 6,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 5,
+     "fb": {
+      "pt": "Esse é o resultado com o erro.",
+      "en": "That's the result with the error."
+     }
+    },
+    {
+     "valor": 7,
+     "fb": {
+      "pt": "Aí entraria o cabeçalho (linha 0), mas o laço começa em 1.",
+      "en": "That would include the header (row 0), but the loop starts at 1."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "i vai de 1 até valores.length − 1.",
+     "en": "i goes from 1 to values.length − 1."
+    },
+    {
+     "pt": "valores.length = 7.",
+     "en": "values.length = 7."
+    },
+    {
+     "pt": "Exemplo resolvido: 1 a 6 → **6** linhas.",
+     "en": "Worked example: 1 to 6 → **6** rows."
+    }
+   ],
+   "explicacao": {
+    "pt": "Todos os itens, nenhum cabeçalho.",
+    "en": "Every item, no header."
+   },
+   "id": "scripts-simples-com-revisao.3"
+  }
+ ],
+ "diario": {
+  "pt": "Revisar script: onde começa e termina (cuidado com o − 1), o que ele muda e como desfazer. Rode numa cópia primeiro.",
+  "en": "Reviewing a script: where it starts and ends (watch the − 1), what it changes and how to undo. Run it on a copy first."
+ }
+}

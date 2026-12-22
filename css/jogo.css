@@ -845,3 +845,76 @@ html.sem-movimento .painel-folha.entra, html.sem-movimento .bf-txt::after { anim
 .bancada-dinamica > *, .dn-grade > *, .dn-campo { min-width: 0; }
 .dn-sel { width: 100%; }
 .dn-resultado .tab-rolagem, .dn-origem .tab-rolagem { overflow-x: auto; }
+
+/* gráfico (mundo 11): controles em cima, gráfico SVG no meio, dados em texto embaixo */
+.bancada-grafico { display: grid; gap: .8rem; }
+.bancada-grafico > * { min-width: 0; }
+.gr-controles { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; }
+.gr-tipos { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; min-width: 0; }
+.gr-tipos legend { font-size: .85rem; font-weight: 700; color: var(--tinta-2); padding: 0; margin-bottom: .3rem; }
+.gr-op { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: 0 .75rem; border: 2px solid var(--linha); border-radius: 8px; background: var(--branco); cursor: pointer; }
+.gr-op:has(input:checked) { border-color: #217346; background: #E8F3EC; font-weight: 700; }
+.gr-op input, .gr-check input { width: 20px; height: 20px; accent-color: #217346; }
+.gr-check { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; margin: 0; }
+.gr-area { background: var(--branco); border: 1px solid #DDD6C4; border-radius: 6px; padding: .6rem .6rem .3rem; }
+.gr-titulo { font: 700 1rem var(--titulo); margin: 0 0 .2rem .3rem; }
+.gr-svg { display: block; width: 100%; height: auto; }
+.gr-svg .gr-grade { stroke: #E6E0D0; stroke-width: 1; }
+.gr-svg .gr-eixo { stroke: #6B746E; stroke-width: 1.5; }
+.gr-svg .gr-rot { font: 13px var(--texto); fill: #3E4A43; }
+.gr-svg .gr-aviso { font: italic 12px var(--texto); fill: #A24A1E; }
+.gr-legenda { list-style: none; display: flex; gap: 1rem; padding: 0 .3rem; margin: .2rem 0 .3rem; font-size: .9rem; }
+.gr-legenda li { display: inline-flex; align-items: center; gap: .35rem; }
+.gr-cor { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.gr-dados summary, .cq-legenda + * summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.gr-dados .tab-rolagem { max-height: 240px; overflow: auto; }
+
+/* consulta (mundo 12): etapas aplicadas à esquerda, prévia à direita, como o Power Query */
+.bancada-consulta { display: grid; gap: .8rem; }
+.bancada-consulta > *, .cq-grade > * { min-width: 0; }
+.cq-grade { display: grid; grid-template-columns: minmax(220px, 280px) 1fr; gap: 1rem; align-items: start; }
+.cq-lado { border: 2px solid var(--linha); border-radius: 12px; padding: .6rem .8rem .8rem; background: #FAF7EE; }
+.cq-lado .mini-tit { margin: .2rem 0 .4rem; }
+.cq-passos { list-style: none; margin: 0 0 .6rem; padding: 0; display: grid; gap: .25rem; counter-reset: passo; }
+.cq-passo { display: flex; align-items: center; justify-content: space-between; gap: .4rem; min-height: 36px; padding: .15rem .25rem .15rem .5rem; border-left: 3px solid #217346; background: var(--branco); border-radius: 4px; font-size: .9rem; }
+.cq-passo.fonte { border-left-color: #9AA59E; color: var(--tinta-2); }
+.cq-remover { min-width: 32px; min-height: 32px; border: 1px solid var(--linha); border-radius: 6px; background: var(--branco); color: var(--nao); font-size: 1.1rem; cursor: pointer; }
+.cq-remover:hover { background: var(--nao-claro); }
+.cq-menu { display: grid; gap: .35rem; }
+.cq-menu .btn { justify-content: flex-start; text-align: left; white-space: normal; width: 100%; }
+.cq-menu .btn:disabled { opacity: .45; cursor: default; }
+.cq-previa { max-height: 320px; overflow: auto; border: 1px solid #DDD6C4; border-radius: 6px; background: var(--branco); }
+.cq-tabela { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.cq-tabela th, .cq-tabela td { border: 1px solid #E3DCCB; padding: .35rem .55rem; text-align: left; white-space: nowrap; }
+.cq-tabela thead th { background: #E8F3EC; color: #1C4F33; position: sticky; top: 0; }
+.cq-tipo { font: 700 .7rem var(--mono); color: #1C4F33; border: 1px solid #9CC3AC; border-radius: 3px; padding: 0 .2rem; }
+.cq-tabela td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.cq-tabela td.cq-erro { color: var(--nao); background: var(--nao-claro); font-weight: 700; }
+.cq-tabela td.cq-nulo { color: var(--tinta-2); font-style: italic; }
+.cq-resumo { margin: .35rem 0 0; color: var(--tinta-2); }
+@media (max-width: 640px) { .cq-grade { grid-template-columns: 1fr; } }
+
+/* avaliar fórmula (mundo 13) */
+.bancada-avaliar { display: grid; gap: .5rem; }
+.av-expr { background: var(--branco); border: 1px solid #DDD6C4; border-radius: 6px; padding: .9rem 1rem; overflow-x: auto; }
+.av-codigo { font: 600 1.05rem var(--mono); white-space: pre-wrap; word-break: break-word; }
+.av-codigo strong { text-decoration: underline 3px #C98B2B; text-underline-offset: 4px; font-weight: 800; }
+.av-cont { margin: 0; color: var(--tinta-2); }
+
+/* código de macro e script (mundo 14) */
+.bancada-codigo { display: grid; gap: .5rem; }
+.cd-caixa { background: #1E2A23; color: #EAF2EC; border-radius: 8px; padding: .5rem 0; overflow-x: auto; }
+.cd-lista { list-style: none; margin: 0; padding: 0; font: .92rem/1.5 var(--mono); }
+.cd-linha > span.cd-n, .cd-op .cd-n { display: inline-block; width: 2.2em; text-align: right; padding-right: .7em; color: #93A89B; user-select: none; }
+.cd-linha { display: flex; align-items: center; min-height: 28px; padding: 0 .6rem 0 0; }
+.cd-linha code { font: inherit; white-space: pre; }
+.cd-op { display: flex; align-items: center; width: 100%; min-height: 32px; cursor: pointer; border-radius: 4px; }
+.cd-op input { width: 18px; height: 18px; margin: 0 .2rem 0 .5rem; accent-color: #E0B04A; flex: none; }
+.cd-op:hover, .cd-op:has(input:checked) { background: rgba(224,176,74,.18); }
+.cd-op:has(input:focus-visible) { outline: 3px solid #E0B04A; outline-offset: -3px; }
+@media (max-width: 640px) { .cq-centro { order: -1; } }
+.gr-dados summary { gap: .4rem; list-style: none; }
+.gr-dados summary::-webkit-details-marker { display: none; }
+.gr-dados summary::before { content: '▸'; color: var(--rosa-tx); }
+.gr-dados[open] summary::before { content: '▾'; }
+.av-codigo, .cd-lista, .pl-campo { font-variant-ligatures: none; }

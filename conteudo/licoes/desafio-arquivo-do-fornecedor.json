@@ -1,0 +1,305 @@
+{
+ "id": "desafio-arquivo-do-fornecedor",
+ "mundo": "12",
+ "tipo": "desafio",
+ "minutos": 8,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Desafio: o arquivo do fornecedor",
+  "en": "Challenge: the supplier's file"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "O arquivo de maio veio com tudo de ruim: linha em branco, linha de TOTAL, uma linha repetida, código e produto juntos, espaços e números como texto. Monte a consulta que deixa **só os 3 produtos**, limpos e com números.",
+    "en": "May's file came with everything bad: a blank row, a TOTAL row, a repeated row, code and product together, spaces and numbers as text. Build the query that leaves **only the 3 products**, clean and with numbers."
+   },
+   "bancada": {
+    "tipo": "consulta",
+    "linhas": [
+     [
+      {
+       "pt": "Código e produto",
+       "en": "Code and product"
+      },
+      {
+       "pt": "Qtd",
+       "en": "Qty"
+      },
+      {
+       "pt": "Preço",
+       "en": "Price"
+      }
+     ],
+     [
+      {
+       "pt": "N01 - Nozes",
+       "en": "N01 - Walnuts"
+      },
+      "120",
+      "3,50"
+     ],
+     [
+      "",
+      "",
+      ""
+     ],
+     [
+      {
+       "pt": "A02 - Avelãs ",
+       "en": "A02 - Hazelnuts "
+      },
+      "80",
+      "4,00"
+     ],
+     [
+      {
+       "pt": "A02 - Avelãs ",
+       "en": "A02 - Hazelnuts "
+      },
+      "80",
+      "4,00"
+     ],
+     [
+      {
+       "pt": "B03 - Bolotas",
+       "en": "B03 - Acorns"
+      },
+      "1.200",
+      "0,25"
+     ],
+     [
+      "TOTAL",
+      "1.400",
+      ""
+     ]
+    ],
+    "passos": [
+     {
+      "id": "cabecalho",
+      "rotulo": {
+       "pt": "Usar a primeira linha como cabeçalho",
+       "en": "Use first row as headers"
+      },
+      "acao": {
+       "op": "cabecalho"
+      },
+      "fbOrdem": {
+       "pt": "O cabeçalho vem primeiro: antes dele, as colunas se chamam Coluna1, Coluna2…, e os outros passos não acham a coluna pelo nome.",
+       "en": "Headers come first: before that, the columns are called Column1, Column2…, and the other steps can't find the column by name."
+      }
+     },
+     {
+      "id": "vazias",
+      "rotulo": {
+       "pt": "Remover linhas em branco",
+       "en": "Remove blank rows"
+      },
+      "acao": {
+       "op": "remover_vazias"
+      }
+     },
+     {
+      "id": "total",
+      "rotulo": {
+       "pt": "Remover linhas onde Código e produto = TOTAL",
+       "en": "Remove rows where Code and product = TOTAL"
+      },
+      "acao": {
+       "op": "remover_linhas",
+       "col": "Código e produto",
+       "valor": "TOTAL"
+      }
+     },
+     {
+      "id": "duplicadas",
+      "rotulo": {
+       "pt": "Remover duplicatas",
+       "en": "Remove duplicates"
+      },
+      "acao": {
+       "op": "duplicatas"
+      }
+     },
+     {
+      "id": "dividir",
+      "rotulo": {
+       "pt": "Dividir \"Código e produto\" pelo delimitador \" - \"",
+       "en": "Split \"Code and product\" by delimiter \" - \""
+      },
+      "acao": {
+       "op": "dividir",
+       "col": "Código e produto",
+       "sep": " - ",
+       "nomes": [
+        {
+         "pt": "Código",
+         "en": "Code"
+        },
+        {
+         "pt": "Produto",
+         "en": "Product"
+        }
+       ]
+      },
+      "fbOrdem": {
+       "pt": "Dividir só funciona depois do cabeçalho, quando a coluna já se chama \"Código e produto\".",
+       "en": "Split only works after the headers, when the column is already called \"Code and product\"."
+      }
+     },
+     {
+      "id": "aparar",
+      "rotulo": {
+       "pt": "Aparar espaços em Produto",
+       "en": "Trim spaces in Product"
+      },
+      "acao": {
+       "op": "arrumar",
+       "col": "Produto"
+      },
+      "fbOrdem": {
+       "pt": "Aparar Produto só depois de dividir: antes disso a coluna Produto nem existe.",
+       "en": "Trim Product only after splitting: before that the Product column doesn't even exist."
+      }
+     },
+     {
+      "id": "tipo-qtd",
+      "rotulo": {
+       "pt": "Mudar o tipo de Qtd para número inteiro",
+       "en": "Change Qty type to whole number"
+      },
+      "acao": {
+       "op": "tipo",
+       "col": "Qtd",
+       "tipo": "numero",
+       "local": "pt"
+      }
+     },
+     {
+      "id": "tipo-preco",
+      "rotulo": {
+       "pt": "Mudar o tipo de Preço para número decimal",
+       "en": "Change Price type to decimal number"
+      },
+      "acao": {
+       "op": "tipo",
+       "col": "Preço",
+       "tipo": "numero",
+       "local": "pt"
+      }
+     },
+     {
+      "id": "tirar-preco",
+      "rotulo": {
+       "pt": "Remover a coluna Preço",
+       "en": "Remove the Price column"
+      },
+      "acao": {
+       "op": "remover_coluna",
+       "col": "Preço"
+      },
+      "fb": {
+       "pt": "O preço é preciso para o valor do estoque: não remova a coluna.",
+       "en": "The price is needed for the stock value: don't remove the column."
+      }
+     }
+    ],
+    "meta": [
+     "cabecalho",
+     "vazias",
+     "total",
+     "duplicadas",
+     "dividir",
+     "aparar",
+     "tipo-qtd",
+     "tipo-preco"
+    ],
+    "legenda": {
+     "pt": "Arquivo fornecedor-maio.csv",
+     "en": "File supplier-may.csv"
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Comece pelo cabeçalho e tire as linhas que não são produto.",
+     "en": "Start with the headers and remove the rows that aren't products."
+    },
+    {
+     "pt": "Depois a repetida, a divisão, os espaços e os tipos.",
+     "en": "Then the repeated one, the split, the spaces and the types."
+    },
+    {
+     "pt": "Exemplo resolvido: **cabeçalho → em branco → TOTAL → duplicatas → dividir → aparar → Qtd → Preço**.",
+     "en": "Worked example: **headers → blank → TOTAL → duplicates → split → trim → Qty → Price**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Três produtos, quatro colunas, números de verdade. Em junho, é só Atualizar.",
+    "en": "Three products, four columns, real numbers. In June, just Refresh."
+   },
+   "id": "desafio-arquivo-do-fornecedor.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Por que a linha **TOTAL** do arquivo tem que sair da consulta?",
+    "en": "Why must the file's **TOTAL** row leave the query?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Porque qualquer soma ou tabela dinâmica feita depois contaria tudo duas vezes",
+      "en": "Because any sum or pivot table built afterwards would count everything twice"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: dado é uma linha por registro; total se calcula depois.",
+      "en": "Right: data is one row per record; totals are calculated afterwards."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque ocupa espaço",
+      "en": "Because it takes up space"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O problema não é espaço: é o total entrar nas contas.",
+      "en": "The problem isn't space: it's the total entering the maths."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não precisa sair",
+      "en": "It doesn't need to leave"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Com ela, a soma da Qtd daria o dobro.",
+      "en": "With it, the Qty sum would be double."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que é a linha TOTAL: um registro ou uma conta?",
+     "en": "What is the TOTAL row: a record or a calculation?"
+    },
+    {
+     "pt": "O que acontece se somar a coluna com ela dentro?",
+     "en": "What happens if you sum the column with it inside?"
+    },
+    {
+     "pt": "Exemplo resolvido: ficaria **contado duas vezes**.",
+     "en": "Worked example: it would be **counted twice**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Totais nascem das fórmulas e das tabelas dinâmicas, não do arquivo.",
+    "en": "Totals are born from formulas and pivot tables, not from the file."
+   },
+   "id": "desafio-arquivo-do-fornecedor.2"
+  }
+ ]
+}
