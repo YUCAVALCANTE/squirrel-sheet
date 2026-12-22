@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Como calcular dias entre duas datas no Excel (aula grátis) · Squirrel.sheet</title>
+<meta name="description" content="Entenda por que datas são números no Excel, como subtrair datas para contar dias e usar DATA, ANO e MÊS, com exercícios grátis numa planilha de verdade.">
+<link rel="canonical" href="https://yucavalcante.com/squirrel-sheet/aulas/calcular-dias-entre-datas-excel/">
+<meta name="theme-color" content="#2F5D46">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Como calcular dias entre duas datas no Excel (aula grátis)">
+<meta property="og:description" content="Entenda por que datas são números no Excel, como subtrair datas para contar dias e usar DATA, ANO e MÊS, com exercícios grátis numa planilha de verdade.">
+<meta property="og:url" content="https://yucavalcante.com/squirrel-sheet/aulas/calcular-dias-entre-datas-excel/">
+<meta property="og:image" content="https://yucavalcante.com/squirrel-sheet/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Como calcular dias entre duas datas no Excel (aula grátis)",
+  "description": "Entenda por que datas são números no Excel, como subtrair datas para contar dias e usar DATA, ANO e MÊS, com exercícios grátis numa planilha de verdade.",
+  "url": "https://yucavalcante.com/squirrel-sheet/aulas/calcular-dias-entre-datas-excel/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Número de série"
+  ],
+  "image": "https://yucavalcante.com/squirrel-sheet/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de Excel grátis do zero · Squirrel.sheet",
+   "url": "https://yucavalcante.com/squirrel-sheet/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Squirrel.sheet",
+    "item": "https://yucavalcante.com/squirrel-sheet/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Como calcular dias entre duas datas no Excel (aula grátis)",
+    "item": "https://yucavalcante.com/squirrel-sheet/aulas/calcular-dias-entre-datas-excel/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Squirrel<em>.sheet</em></span></a>
+    <a class="b-jogar" href="../../#/licao/datas-sao-numeros">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Squirrel.sheet</a> › <a href="../../ementa/#ementa">Mundo 05 · <span lang="en">Text</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 05 · Texto e datas</p>
+    <h1>Como calcular dias entre duas datas no Excel (aula grátis)</h1>
+    <p class="lead">Entenda por que datas são números no Excel, como subtrair datas para contar dias e usar DATA, ANO e MÊS, com exercícios grátis numa planilha de verdade.</p>
+    <p><a class="cta" href="../../#/licao/datas-sao-numeros">Praticar esta aula jogando: “Datas são números”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Quero saber quantos dias cada pedido levou para chegar. Fazer na mão, contando no calendário, é pedir para errar. A boa notícia: a planilha sabe fazer conta com datas.</p>
+      <div class="grade-rol" tabindex="0" role="region" aria-label="Planilha de exemplo"><table class="grade"><thead><tr><th><span class="visualmente-oculto">Linha</span></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row">1</th><td>Pedido</td><td>Pedido em</td><td>Chegou em</td><td>Dias</td></tr><tr><th scope="row">2</th><td>ROB-42</td><td>02/03/2026</td><td>09/03/2026</td><td></td></tr><tr><th scope="row">3</th><td>CAR-7</td><td>05/03/2026</td><td>20/03/2026</td><td></td></tr><tr><th scope="row">4</th><td>PIC-130</td><td>10/03/2026</td><td>12/03/2026</td><td></td></tr><tr><th scope="row">5</th><td>ROB-58</td><td>25/03/2026</td><td>06/04/2026</td><td></td></tr></tbody></table></div>
+      <h3>Uma data é um dia contado</h3>
+      <p>Por trás do formato, toda data é um <strong>número de série</strong>: quantos dias se passaram desde 31/12/1899. 02/03/2026 é 46083; 09/03/2026 é 46090. Então <strong>=C2-B2</strong> dá <strong>7</strong>: sete dias.</p>
+      <p class="formula"><code>=C2-B2</code></p>
+      <h3>Somar, desmontar, montar</h3>
+      <p>Como é número, dá para somar: <strong>=B2+30</strong> é a data 30 dias depois. E dá para desmontar: <strong>ANO(B2)</strong> dá 2026, <strong>MÊS(B2)</strong> dá 3, <strong>DIA(B2)</strong> dá 2. Para montar uma data a partir das partes: <strong>DATA(2026;3;2)</strong>.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Número de série</dt><dd><p>O número que a planilha guarda por trás de uma data: dias desde 31/12/1899. O formato só muda a aparência.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A célula B2 mostra <strong>05/03/2026</strong>. O que <strong>=B2+30</strong> mostra, com formato de data?</p>
+      <p>Exemplo resolvido: 5/3 + 26 = 31/3; mais 4 = <strong>04/04/2026</strong>.</p>
+      <p class="conclusao">Data + número = outra data. Data − data = dias.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Data é número de série (dias desde 31/12/1899). Data − data = dias; data + n = n dias depois. ANO, MÊS, DIA desmontam; DATA(a;m;d) monta.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática numa planilha de verdade: você escreve a fórmula, copia para baixo, prevê o resultado antes de ver e o jogo testa a sua fórmula com outros números, com pistas em três degraus e a Hazel reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/datas-sao-numeros">Jogar “Datas são números”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: How to calculate days between two dates in Excel (free lesson)</summary>
+      <div>
+        <p>Understand why dates are numbers in Excel, how to subtract dates to count days and use DATE, YEAR and MONTH, with free exercises in a real spreadsheet.</p>
+        <p>I want to know how many days each order took to arrive. Doing it by hand, counting on the calendar, is asking for mistakes. The good news: the spreadsheet knows how to do maths with dates.</p>
+        <p>Behind the format, every date is a <strong>serial number</strong>: how many days have passed since 31/12/1899. 2 Mar 2026 is 46083; 9 Mar 2026 is 46090. So <strong>=C2-B2</strong> gives <strong>7</strong>: seven days.</p>
+        <p>Since it&#x27;s a number, you can add to it: <strong>=B2+30</strong> is the date 30 days later. And you can take it apart: <strong>YEAR(B2)</strong> gives 2026, <strong>MONTH(B2)</strong> gives 3, <strong>DAY(B2)</strong> gives 2. To build a date from its parts: <strong>DATE(2026,3,2)</strong>.</p>
+        <p class="regra">A date is a serial number (days since 31/12/1899). Date − date = days; date + n = n days later. YEAR, MONTH, DAY take it apart; DATE(y,m,d) builds it.</p>
+        <p><a href="../../?lang=en#/licao/datas-sao-numeros">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Squirrel.sheet</h2>
+      <ol>
+        <li><a href="../o-que-e-celula-excel/">Mundo 01 · O que é célula no Excel</a></li>
+        <li><a href="../tipos-de-dados-excel/">Mundo 01 · Tipos de dados no Excel</a></li>
+        <li><a href="../como-fazer-formula-excel/">Mundo 01 · Como fazer fórmula no Excel</a></li>
+        <li><a href="../formula-que-atualiza-sozinha-excel/">Mundo 01 · Fórmula que atualiza sozinha</a></li>
+        <li><a href="../referencia-relativa-excel/">Mundo 02 · Referência relativa no Excel</a></li>
+        <li><a href="../referencia-absoluta-excel-cifrao/">Mundo 02 · Referência absoluta no Excel</a></li>
+        <li><a href="../referencia-mista-excel/">Mundo 02 · Referência mista no Excel</a></li>
+        <li><a href="../intervalo-de-celulas-excel/">Mundo 02 · Intervalo de células no Excel</a></li>
+        <li><a href="../ordem-das-operacoes-excel/">Mundo 03 · Ordem das operações no Excel</a></li>
+        <li><a href="../funcao-soma-e-media-excel/">Mundo 03 · Função SOMA e MÉDIA no Excel</a></li>
+        <li><a href="../maximo-minimo-cont-num-excel/">Mundo 03 · MÁXIMO, MÍNIMO, CONT.NÚM e CONT.VALORES no Excel (grátis)</a></li>
+        <li><a href="../porcentagem-no-excel/">Mundo 03 · Como calcular porcentagem no Excel e arredondar (aula grátis)</a></li>
+        <li><a href="../operadores-de-comparacao-excel/">Mundo 04 · Comparações no Excel</a></li>
+        <li><a href="../funcao-se-excel/">Mundo 04 · Função SE no Excel</a></li>
+        <li><a href="../funcao-e-ou-excel/">Mundo 04 · Funções E e OU no Excel com SE</a></li>
+        <li><a href="../erros-excel-div0-nome-ref-seerro/">Mundo 04 · Erros do Excel</a></li>
+        <li><a href="../concatenar-excel-e-comercial/">Mundo 05 · Como juntar textos no Excel com &amp; e CONCAT (aula grátis)</a></li>
+        <li><a href="../esquerda-direita-ext-texto-excel/">Mundo 05 · ESQUERDA, DIREITA e EXT.TEXTO no Excel</a></li>
+        <li aria-current="page"><span>Mundo 05 · Como calcular dias entre duas datas no Excel (aula grátis)</span></li>
+        <li><a href="../dias-uteis-excel-diatrabalho/">Mundo 05 · Dias úteis no Excel</a></li>
+        <li><a href="../cont-se-excel/">Mundo 06 · CONT.SE no Excel</a></li>
+        <li><a href="../somase-excel/">Mundo 06 · SOMASE no Excel</a></li>
+        <li><a href="../somases-cont-ses-excel/">Mundo 06 · SOMASES e CONT.SES no Excel</a></li>
+        <li><a href="../criterios-curingas-excel-cont-se/">Mundo 06 · Critérios no CONT.SE e SOMASE</a></li>
+        <li><a href="../procx-excel/">Mundo 07 · PROCX no Excel</a></li>
+        <li><a href="../procv-excel-falso/">Mundo 07 · PROCV no Excel</a></li>
+        <li><a href="../erro-nd-procx-excel/">Mundo 07 · Erro #N/D no PROCX e no PROCV</a></li>
+        <li><a href="../indice-corresp-excel/">Mundo 07 · ÍNDICE e CORRESP no Excel</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Squirrel.sheet faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

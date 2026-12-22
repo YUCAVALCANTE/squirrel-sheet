@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>SOMASE no Excel: somar com condição, passo a passo (aula grátis) · Squirrel.sheet</title>
+<meta name="description" content="Aprenda a usar SOMASE para somar valores por categoria no Excel sem filtrar à mão, com exercícios grátis numa planilha de verdade.">
+<link rel="canonical" href="https://yucavalcante.com/squirrel-sheet/aulas/somase-excel/">
+<meta name="theme-color" content="#2F5D46">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SOMASE no Excel: somar com condição, passo a passo (aula grátis)">
+<meta property="og:description" content="Aprenda a usar SOMASE para somar valores por categoria no Excel sem filtrar à mão, com exercícios grátis numa planilha de verdade.">
+<meta property="og:url" content="https://yucavalcante.com/squirrel-sheet/aulas/somase-excel/">
+<meta property="og:image" content="https://yucavalcante.com/squirrel-sheet/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "SOMASE no Excel: somar com condição, passo a passo (aula grátis)",
+  "description": "Aprenda a usar SOMASE para somar valores por categoria no Excel sem filtrar à mão, com exercícios grátis numa planilha de verdade.",
+  "url": "https://yucavalcante.com/squirrel-sheet/aulas/somase-excel/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [],
+  "image": "https://yucavalcante.com/squirrel-sheet/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de Excel grátis do zero · Squirrel.sheet",
+   "url": "https://yucavalcante.com/squirrel-sheet/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Squirrel.sheet",
+    "item": "https://yucavalcante.com/squirrel-sheet/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "SOMASE no Excel",
+    "item": "https://yucavalcante.com/squirrel-sheet/aulas/somase-excel/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Squirrel<em>.sheet</em></span></a>
+    <a class="b-jogar" href="../../#/licao/somase">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Squirrel.sheet</a> › <a href="../../ementa/#ementa">Mundo 06 · <span lang="en">Criteria</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 06 · Critérios</p>
+    <h1>SOMASE no Excel: somar com condição, passo a passo (aula grátis)</h1>
+    <p class="lead">Aprenda a usar SOMASE para somar valores por categoria no Excel sem filtrar à mão, com exercícios grátis numa planilha de verdade.</p>
+    <p><a class="cta" href="../../#/licao/somase">Praticar esta aula jogando: “SOMASE: somar com condição”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Contar já sei. Agora quero o <strong>total vendido</strong> de cada categoria. A Tâmia filtrou Sementes, selecionou os valores e escreveu 440 numa célula. No dia seguinte entrou uma venda nova e o 440 ficou velho.</p>
+      <h3>Olhar numa coluna, somar em outra</h3>
+      <p><strong>SOMASE(onde olhar; critério; o que somar)</strong>. <strong>=SOMASE(B2:B10;&quot;Sementes&quot;;D2:D10)</strong> olha as categorias e, em cada linha que diz Sementes, soma o valor da coluna D. Os dois intervalos têm o mesmo tamanho: andam lado a lado.</p>
+      <p class="formula"><code>=SOMASE(B2:B10;&quot;Sementes&quot;;D2:D10)</code></p>
+      <div class="grade-rol" tabindex="0" role="region" aria-label="Planilha de exemplo"><table class="grade"><thead><tr><th><span class="visualmente-oculto">Linha</span></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row">1</th><td>Mês</td><td>Categoria</td><td>Produto</td><td>Valor</td></tr><tr><th scope="row">2</th><td>Jan</td><td>Sementes</td><td>Nozes</td><td class="num">120</td></tr><tr><th scope="row">3</th><td>Jan</td><td>Frutas</td><td>Amoras</td><td class="num">45</td></tr><tr><th scope="row">4</th><td>Jan</td><td>Sementes</td><td>Avelãs</td><td class="num">80</td></tr><tr><th scope="row">5</th><td>Fev</td><td>Frutas</td><td>Maçãs</td><td class="num">60</td></tr><tr><th scope="row">6</th><td>Fev</td><td>Sementes</td><td>Nozes</td><td class="num">150</td></tr><tr><th scope="row">7</th><td>Fev</td><td>Raízes</td><td>Cenouras</td><td class="num">30</td></tr><tr><th scope="row">8</th><td>Mar</td><td>Sementes</td><td>Nozes</td><td class="num">90</td></tr><tr><th scope="row">9</th><td>Mar</td><td>Frutas</td><td>Amoras</td><td class="num">75</td></tr><tr><th scope="row">10</th><td>Mar</td><td>Raízes</td><td>Cenouras</td><td class="num">40</td></tr></tbody></table></div>
+      <h3>Sem o terceiro argumento</h3>
+      <p>Se o terceiro argumento ficar de fora, SOMASE soma o próprio intervalo do critério. Serve para <strong>=SOMASE(D2:D10;&quot;&gt;100&quot;)</strong>: soma só as vendas acima de 100.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Em <strong>=SOMASE(B2:B10;F2;D2:D10)</strong>, o que é o <strong>D2:D10</strong>?</p>
+      <p>Exemplo resolvido: B2:B10 = onde olhar; F2 = o que procurar; <strong>D2:D10 = o que somar</strong>.</p>
+      <p class="conclusao">SOMASE(onde olhar; critério; o que somar).</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">SOMASE(onde olhar; critério; o que somar). Os dois intervalos com o mesmo tamanho e presos com $ quando a fórmula for copiada.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática numa planilha de verdade: você escreve a fórmula, copia para baixo, prevê o resultado antes de ver e o jogo testa a sua fórmula com outros números, com pistas em três degraus e a Hazel reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/somase">Jogar “SOMASE: somar com condição”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: SUMIF in Excel: summing with a condition, step by step (free lesson)</summary>
+      <div>
+        <p>Learn to use SUMIF to total amounts by category in Excel without filtering by hand, with free exercises in a real spreadsheet.</p>
+        <p>I can count now. Next I want the <strong>total sold</strong> for each category. Tâmia filtered Seeds, selected the amounts and typed 440 into a cell. The next day a new sale came in and the 440 went stale.</p>
+        <p><strong>SUMIF(where to look, criterion, what to sum)</strong>. <strong>=SUMIF(B2:B10,&quot;Seeds&quot;,D2:D10)</strong> looks at the categories and, on each row that says Seeds, adds the amount in column D. The two ranges are the same size: they move side by side.</p>
+        <p>If the third argument is left out, SUMIF sums the criterion range itself. That works for <strong>=SUMIF(D2:D10,&quot;&gt;100&quot;)</strong>: it adds only the sales above 100.</p>
+        <p class="regra">SUMIF(where to look, criterion, what to sum). Both ranges the same size and locked with $ when the formula is copied.</p>
+        <p><a href="../../?lang=en#/licao/somase">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Squirrel.sheet</h2>
+      <ol>
+        <li><a href="../o-que-e-celula-excel/">Mundo 01 · O que é célula no Excel</a></li>
+        <li><a href="../tipos-de-dados-excel/">Mundo 01 · Tipos de dados no Excel</a></li>
+        <li><a href="../como-fazer-formula-excel/">Mundo 01 · Como fazer fórmula no Excel</a></li>
+        <li><a href="../formula-que-atualiza-sozinha-excel/">Mundo 01 · Fórmula que atualiza sozinha</a></li>
+        <li><a href="../referencia-relativa-excel/">Mundo 02 · Referência relativa no Excel</a></li>
+        <li><a href="../referencia-absoluta-excel-cifrao/">Mundo 02 · Referência absoluta no Excel</a></li>
+        <li><a href="../referencia-mista-excel/">Mundo 02 · Referência mista no Excel</a></li>
+        <li><a href="../intervalo-de-celulas-excel/">Mundo 02 · Intervalo de células no Excel</a></li>
+        <li><a href="../ordem-das-operacoes-excel/">Mundo 03 · Ordem das operações no Excel</a></li>
+        <li><a href="../funcao-soma-e-media-excel/">Mundo 03 · Função SOMA e MÉDIA no Excel</a></li>
+        <li><a href="../maximo-minimo-cont-num-excel/">Mundo 03 · MÁXIMO, MÍNIMO, CONT.NÚM e CONT.VALORES no Excel (grátis)</a></li>
+        <li><a href="../porcentagem-no-excel/">Mundo 03 · Como calcular porcentagem no Excel e arredondar (aula grátis)</a></li>
+        <li><a href="../operadores-de-comparacao-excel/">Mundo 04 · Comparações no Excel</a></li>
+        <li><a href="../funcao-se-excel/">Mundo 04 · Função SE no Excel</a></li>
+        <li><a href="../funcao-e-ou-excel/">Mundo 04 · Funções E e OU no Excel com SE</a></li>
+        <li><a href="../erros-excel-div0-nome-ref-seerro/">Mundo 04 · Erros do Excel</a></li>
+        <li><a href="../concatenar-excel-e-comercial/">Mundo 05 · Como juntar textos no Excel com &amp; e CONCAT (aula grátis)</a></li>
+        <li><a href="../esquerda-direita-ext-texto-excel/">Mundo 05 · ESQUERDA, DIREITA e EXT.TEXTO no Excel</a></li>
+        <li><a href="../calcular-dias-entre-datas-excel/">Mundo 05 · Como calcular dias entre duas datas no Excel (aula grátis)</a></li>
+        <li><a href="../dias-uteis-excel-diatrabalho/">Mundo 05 · Dias úteis no Excel</a></li>
+        <li><a href="../cont-se-excel/">Mundo 06 · CONT.SE no Excel</a></li>
+        <li aria-current="page"><span>Mundo 06 · SOMASE no Excel</span></li>
+        <li><a href="../somases-cont-ses-excel/">Mundo 06 · SOMASES e CONT.SES no Excel</a></li>
+        <li><a href="../criterios-curingas-excel-cont-se/">Mundo 06 · Critérios no CONT.SE e SOMASE</a></li>
+        <li><a href="../procx-excel/">Mundo 07 · PROCX no Excel</a></li>
+        <li><a href="../procv-excel-falso/">Mundo 07 · PROCV no Excel</a></li>
+        <li><a href="../erro-nd-procx-excel/">Mundo 07 · Erro #N/D no PROCX e no PROCV</a></li>
+        <li><a href="../indice-corresp-excel/">Mundo 07 · ÍNDICE e CORRESP no Excel</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Squirrel.sheet faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

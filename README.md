@@ -9,7 +9,7 @@ Jogo educacional gratuito e open source da [Code Fauna](https://yucavalcante.com
 
 O armazém da Hazel perdeu o controle do estoque e do orçamento. Com a esquilo Hazel e a aprendiz Tâmia, você monta planilhas que respondem a problemas reais, numa planilha de verdade: digita fórmulas, clica nas células para inserir o endereço, copia para baixo e confere.
 
-No ar: **mundos 01 a 04**, com 16 lições e 4 desafios.
+No ar: **mundos 01 a 07**, com 28 lições e 7 desafios.
 
 | Mundo | Tema | O que se aprende |
 | --- | --- | --- |
@@ -17,10 +17,13 @@ No ar: **mundos 01 a 04**, com 16 lições e 4 desafios.
 | 02 References | Referências | copiar fórmulas, o cifrão ($A$1), referências mistas, intervalos |
 | 03 Math | Contas | ordem das operações, SOMA e MÉDIA, MÍNIMO, MÁXIMO e contagens, porcentagem e ARRED |
 | 04 Logic | Lógica | comparações, SE, E e OU, erros (#DIV/0!, #NOME?, #REF!) e SEERRO |
+| 05 Text | Texto e datas | juntar textos com &, ESQUERDA, DIREITA e EXT.TEXTO, datas como números, DIATRABALHO |
+| 06 Criteria | Critérios | CONT.SE, SOMASE, SOMASES e CONT.SES numa tabela cruzada, critérios com > e curingas |
+| 07 Lookup | Busca | PROCX, PROCV e o FALSO, #N/D sem esconder, ÍNDICE e CORRESP, a conciliação de vendas do GDD |
 
-Os mundos 05 a 14 (texto, critérios, busca, matrizes, limpeza, tabela dinâmica, gráficos, Power Query, auditoria e automação) aparecem no mapa como "em breve". A escolha dos quatro primeiros mundos está registrada na decisão 0016 do hub.
+Os mundos 08 a 14 (matrizes, limpeza, tabela dinâmica, gráficos, Power Query, auditoria e automação) aparecem no mapa como "em breve" e entram aos poucos. A escolha dos quatro primeiros mundos está registrada na decisão 0022 do hub.
 
-**Como é jogar:** como no Coral.py e no Silk.web, o endereço abre o jogo. Cada lição vem em tela focada, um passo por vez: cartões com a ideia, exercícios de escolha e de número e a planilha interativa. A planilha tem um motor de fórmulas próprio (`js/jogo/formulas.js`) que aceita os nomes em português e em inglês (SOMA e SUM, SE e IF) e mostra os mesmos erros do Excel. Ao conferir, o jogo também troca os números por baixo dos panos: assim percebe quem digitou o resultado no lugar da fórmula ou esqueceu o $ antes de copiar. Há pistas em três degraus, XP e níveis (da Semente à Lenda da floresta), sequência de dias, revisão espaçada, diagnóstico "Já sei um pouco", caderno de conceitos, conquistas, sons e certificado com código de validação.
+**Como é jogar:** como no Coral.py e no Silk.web, o endereço abre o jogo. Cada lição vem em tela focada, um passo por vez: cartões com a ideia, exercícios de escolha e de número e a planilha interativa. A planilha tem um motor de fórmulas próprio (`js/jogo/formulas.js`) que aceita os nomes em português e em inglês (SOMA e SUM, SE e IF) e mostra os mesmos erros do Excel. Ele também entende textos (ESQUERDA, ARRUMAR), datas como números de série (DIATRABALHO), critérios com curingas (SOMASES), buscas (PROCX, PROCV, ÍNDICE e CORRESP) e matrizes dinâmicas que despejam nas células vizinhas (ÚNICO, FILTRO, #DESPEJAR!). Ao conferir, o jogo também troca os números por baixo dos panos: assim percebe quem digitou o resultado no lugar da fórmula ou esqueceu o $ antes de copiar. Há pistas em três degraus, XP e níveis (da Semente à Lenda da floresta), sequência de dias, revisão espaçada, diagnóstico "Já sei um pouco", caderno de conceitos, conquistas, sons e certificado com código de validação.
 
 ## Para desenvolver
 
@@ -33,7 +36,7 @@ node testes/jogo.mjs http://localhost:8765/
 node testes/acessibilidade.mjs http://localhost:8765/
 ```
 
-O conteúdo das lições mora em `ferramentas/gerar_conteudo.py`; depois de mudar, rode `python3 ferramentas/gerar_conteudo.py`, `python3 ferramentas/gerar_pagina.py` e `python3 ferramentas/gerar_aulas.py`. Veja [CONTRIBUTING.md](CONTRIBUTING.md) para saber onde fica cada coisa e [ACESSIBILIDADE.md](ACESSIBILIDADE.md) para a auditoria.
+O conteúdo das lições mora em `ferramentas/gerar_conteudo.py` (mundos 01 a 04) e em `ferramentas/m05.py`, `m06.py`… (um arquivo por mundo novo, com as peças de `ferramentas/pecas.py`); depois de mudar, rode `python3 ferramentas/gerar_conteudo.py`, `python3 ferramentas/gerar_pagina.py` e `python3 ferramentas/gerar_aulas.py`. Veja [CONTRIBUTING.md](CONTRIBUTING.md) para saber onde fica cada coisa e [ACESSIBILIDADE.md](ACESSIBILIDADE.md) para a auditoria.
 
 A referência oficial do currículo é o GDD conceitual, no hub da Code Fauna: [docs/gdd/squirrel-sheet.md](https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/squirrel-sheet.md).
 

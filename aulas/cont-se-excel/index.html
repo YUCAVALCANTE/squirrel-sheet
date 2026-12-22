@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>CONT.SE no Excel: como contar com condição (aula grátis) · Squirrel.sheet</title>
+<meta name="description" content="Aprenda a usar CONT.SE para contar quantas vezes um item aparece numa lista do Excel, com exercícios grátis numa planilha de verdade.">
+<link rel="canonical" href="https://yucavalcante.com/squirrel-sheet/aulas/cont-se-excel/">
+<meta name="theme-color" content="#2F5D46">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CONT.SE no Excel: como contar com condição (aula grátis)">
+<meta property="og:description" content="Aprenda a usar CONT.SE para contar quantas vezes um item aparece numa lista do Excel, com exercícios grátis numa planilha de verdade.">
+<meta property="og:url" content="https://yucavalcante.com/squirrel-sheet/aulas/cont-se-excel/">
+<meta property="og:image" content="https://yucavalcante.com/squirrel-sheet/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "CONT.SE no Excel: como contar com condição (aula grátis)",
+  "description": "Aprenda a usar CONT.SE para contar quantas vezes um item aparece numa lista do Excel, com exercícios grátis numa planilha de verdade.",
+  "url": "https://yucavalcante.com/squirrel-sheet/aulas/cont-se-excel/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Critério"
+  ],
+  "image": "https://yucavalcante.com/squirrel-sheet/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de Excel grátis do zero · Squirrel.sheet",
+   "url": "https://yucavalcante.com/squirrel-sheet/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Squirrel.sheet",
+    "item": "https://yucavalcante.com/squirrel-sheet/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "CONT.SE no Excel",
+    "item": "https://yucavalcante.com/squirrel-sheet/aulas/cont-se-excel/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Squirrel<em>.sheet</em></span></a>
+    <a class="b-jogar" href="../../#/licao/cont-se">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Squirrel.sheet</a> › <a href="../../ementa/#ementa">Mundo 06 · <span lang="en">Criteria</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 06 · Critérios</p>
+    <h1>CONT.SE no Excel: como contar com condição (aula grátis)</h1>
+    <p class="lead">Aprenda a usar CONT.SE para contar quantas vezes um item aparece numa lista do Excel, com exercícios grátis numa planilha de verdade.</p>
+    <p><a class="cta" href="../../#/licao/cont-se">Praticar esta aula jogando: “CONT.SE: contar com condição”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Este é o livro de vendas do primeiro trimestre. Pergunta simples: quantas vendas foram de <strong>Sementes</strong>? Contar com o dedo funciona com 9 linhas. Com 900, não.</p>
+      <div class="grade-rol" tabindex="0" role="region" aria-label="Planilha de exemplo"><table class="grade"><thead><tr><th><span class="visualmente-oculto">Linha</span></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row">1</th><td>Mês</td><td>Categoria</td><td>Produto</td><td>Valor</td></tr><tr><th scope="row">2</th><td>Jan</td><td>Sementes</td><td>Nozes</td><td class="num">120</td></tr><tr><th scope="row">3</th><td>Jan</td><td>Frutas</td><td>Amoras</td><td class="num">45</td></tr><tr><th scope="row">4</th><td>Jan</td><td>Sementes</td><td>Avelãs</td><td class="num">80</td></tr><tr><th scope="row">5</th><td>Fev</td><td>Frutas</td><td>Maçãs</td><td class="num">60</td></tr><tr><th scope="row">6</th><td>Fev</td><td>Sementes</td><td>Nozes</td><td class="num">150</td></tr><tr><th scope="row">7</th><td>Fev</td><td>Raízes</td><td>Cenouras</td><td class="num">30</td></tr><tr><th scope="row">8</th><td>Mar</td><td>Sementes</td><td>Nozes</td><td class="num">90</td></tr><tr><th scope="row">9</th><td>Mar</td><td>Frutas</td><td>Amoras</td><td class="num">75</td></tr><tr><th scope="row">10</th><td>Mar</td><td>Raízes</td><td>Cenouras</td><td class="num">40</td></tr></tbody></table></div>
+      <h3>Contar só o que interessa</h3>
+      <p><strong>CONT.SE(intervalo; critério)</strong> conta as células do intervalo que obedecem ao critério. <strong>=CONT.SE(B2:B10;&quot;Sementes&quot;)</strong> olha a coluna de categorias e conta as que dizem Sementes: <strong>4</strong>.</p>
+      <p class="formula"><code>=CONT.SE(B2:B10;&quot;Sementes&quot;)</code></p>
+      <h3>Critério numa célula</h3>
+      <p>Melhor ainda: em vez de escrever &quot;Sementes&quot; dentro da fórmula, aponte para uma célula que tem o nome. <strong>=CONT.SE($B$2:$B$10;F2)</strong> pode ser copiada para baixo e conta cada categoria da lista. O intervalo fica preso com $; o critério anda.</p>
+      <p class="formula"><code>=CONT.SE($B$2:$B$10;F2)</code></p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Critério</dt><dd><p>A regra que decide se uma célula entra na conta: um texto, um número ou uma comparação como &quot;&gt;100&quot;.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>No livro de vendas, quanto dá <strong>=CONT.SE(B2:B10;&quot;Frutas&quot;)</strong>?</p>
+      <p>Exemplo resolvido: Amoras (jan), Maçãs (fev), Amoras (mar) → <strong>3</strong>.</p>
+      <p class="conclusao">CONT.SE devolve quantas células batem, não a soma delas.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">CONT.SE(intervalo; critério) conta as células que batem. Critério numa célula + intervalo preso com $ = uma fórmula para a lista toda.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática numa planilha de verdade: você escreve a fórmula, copia para baixo, prevê o resultado antes de ver e o jogo testa a sua fórmula com outros números, com pistas em três degraus e a Hazel reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/cont-se">Jogar “CONT.SE: contar com condição”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: COUNTIF in Excel: how to count with a condition (free lesson)</summary>
+      <div>
+        <p>Learn to use COUNTIF to count how many times an item appears in an Excel list, with free exercises in a real spreadsheet.</p>
+        <p>This is the sales book for the first quarter. Simple question: how many sales were <strong>Seeds</strong>? Counting with your finger works with 9 rows. With 900, it doesn&#x27;t.</p>
+        <p><strong>COUNTIF(range, criterion)</strong> counts the cells in the range that meet the criterion. <strong>=COUNTIF(B2:B10,&quot;Seeds&quot;)</strong> looks at the category column and counts those that say Seeds: <strong>4</strong>.</p>
+        <p>Even better: instead of writing &quot;Seeds&quot; inside the formula, point to a cell that holds the name. <strong>=COUNTIF($B$2:$B$10,F2)</strong> can be copied down and counts each category in the list. The range is locked with $; the criterion moves.</p>
+        <p class="regra">COUNTIF(range, criterion) counts the matching cells. Criterion in a cell + range locked with $ = one formula for the whole list.</p>
+        <p><a href="../../?lang=en#/licao/cont-se">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Squirrel.sheet</h2>
+      <ol>
+        <li><a href="../o-que-e-celula-excel/">Mundo 01 · O que é célula no Excel</a></li>
+        <li><a href="../tipos-de-dados-excel/">Mundo 01 · Tipos de dados no Excel</a></li>
+        <li><a href="../como-fazer-formula-excel/">Mundo 01 · Como fazer fórmula no Excel</a></li>
+        <li><a href="../formula-que-atualiza-sozinha-excel/">Mundo 01 · Fórmula que atualiza sozinha</a></li>
+        <li><a href="../referencia-relativa-excel/">Mundo 02 · Referência relativa no Excel</a></li>
+        <li><a href="../referencia-absoluta-excel-cifrao/">Mundo 02 · Referência absoluta no Excel</a></li>
+        <li><a href="../referencia-mista-excel/">Mundo 02 · Referência mista no Excel</a></li>
+        <li><a href="../intervalo-de-celulas-excel/">Mundo 02 · Intervalo de células no Excel</a></li>
+        <li><a href="../ordem-das-operacoes-excel/">Mundo 03 · Ordem das operações no Excel</a></li>
+        <li><a href="../funcao-soma-e-media-excel/">Mundo 03 · Função SOMA e MÉDIA no Excel</a></li>
+        <li><a href="../maximo-minimo-cont-num-excel/">Mundo 03 · MÁXIMO, MÍNIMO, CONT.NÚM e CONT.VALORES no Excel (grátis)</a></li>
+        <li><a href="../porcentagem-no-excel/">Mundo 03 · Como calcular porcentagem no Excel e arredondar (aula grátis)</a></li>
+        <li><a href="../operadores-de-comparacao-excel/">Mundo 04 · Comparações no Excel</a></li>
+        <li><a href="../funcao-se-excel/">Mundo 04 · Função SE no Excel</a></li>
+        <li><a href="../funcao-e-ou-excel/">Mundo 04 · Funções E e OU no Excel com SE</a></li>
+        <li><a href="../erros-excel-div0-nome-ref-seerro/">Mundo 04 · Erros do Excel</a></li>
+        <li><a href="../concatenar-excel-e-comercial/">Mundo 05 · Como juntar textos no Excel com &amp; e CONCAT (aula grátis)</a></li>
+        <li><a href="../esquerda-direita-ext-texto-excel/">Mundo 05 · ESQUERDA, DIREITA e EXT.TEXTO no Excel</a></li>
+        <li><a href="../calcular-dias-entre-datas-excel/">Mundo 05 · Como calcular dias entre duas datas no Excel (aula grátis)</a></li>
+        <li><a href="../dias-uteis-excel-diatrabalho/">Mundo 05 · Dias úteis no Excel</a></li>
+        <li aria-current="page"><span>Mundo 06 · CONT.SE no Excel</span></li>
+        <li><a href="../somase-excel/">Mundo 06 · SOMASE no Excel</a></li>
+        <li><a href="../somases-cont-ses-excel/">Mundo 06 · SOMASES e CONT.SES no Excel</a></li>
+        <li><a href="../criterios-curingas-excel-cont-se/">Mundo 06 · Critérios no CONT.SE e SOMASE</a></li>
+        <li><a href="../procx-excel/">Mundo 07 · PROCX no Excel</a></li>
+        <li><a href="../procv-excel-falso/">Mundo 07 · PROCV no Excel</a></li>
+        <li><a href="../erro-nd-procx-excel/">Mundo 07 · Erro #N/D no PROCX e no PROCV</a></li>
+        <li><a href="../indice-corresp-excel/">Mundo 07 · ÍNDICE e CORRESP no Excel</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Squirrel.sheet faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

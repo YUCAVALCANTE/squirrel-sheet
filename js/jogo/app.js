@@ -60,6 +60,7 @@ const totalFeitas = () => C.ordem.filter(feita).length;
 // Uma lição abre quando a anterior foi concluída (a primeira está sempre aberta)
 const liberada = id => { const i = C.ordem.indexOf(id); return i <= 0 || feita(C.ordem[i - 1]); };
 const proxima = () => C.ordem.find(id => !feita(id)) || null;
+const ultimoJogavel = () => C.mundos.filter(m => m.jogavel).at(-1)?.numero || '01';
 const mundoDe = id => C.mundos.find(m => m.jogavel && (m.licoes.includes(id) || m.desafio === id));
 const rotuloMundo = m => `${t('mundo', { n: m.numero })} · ${tx(m.titulo)}`;
 
@@ -174,7 +175,7 @@ function faixaOpcoes(prox) {
   const comecou = feitas > 0 || Object.values(st.licoes).some(l => l.passo > 0);
   const devidas = itensDevidos(C).length;
   const jornada = grupo(L('Jornada', 'Journey'), 'cartao-jornada',
-    def ? h('p', { class: 'kicker' }, `${rotuloMundo(m)} · ${def.tipo === 'desafio' ? L('Desafio', 'Challenge') : L(`uns ${def.minutos} min`, `about ${def.minutos} min`)}`) : h('p', { class: 'kicker' }, L('Mundos 01 a 04 concluídos', 'Worlds 01 to 04 complete')),
+    def ? h('p', { class: 'kicker' }, `${rotuloMundo(m)} · ${def.tipo === 'desafio' ? L('Desafio', 'Challenge') : L(`uns ${def.minutos} min`, `about ${def.minutos} min`)}`) : h('p', { class: 'kicker' }, L(`Mundos 01 a ${ultimoJogavel()} concluídos`, `Worlds 01 to ${ultimoJogavel()} complete`)),
     h('h2', { id: 'jr-t' }, def ? tx(def.titulo) : L('Você chegou ao fim do que já está no ar!', 'You reached the end of what is live!')),
     def ? h('a', { class: 'btn primario', href: `#/licao/${prox}` }, comecou ? L('Continuar a jornada', 'Continue the journey') : L('Começar a jornada', 'Start the journey'))
       : h('a', { class: 'btn primario', href: '#/certificado' }, L('Ver o certificado', 'See the certificate')));
@@ -281,7 +282,7 @@ function folhaResumo(prox, irPara) {
         : h('span', { class: 'fc fc-trancada' }, t('emBreve'))));
   });
   return { corpo: h('div', { class: 'folha-mundo' },
-    h('p', { class: 'folha-abertura' }, L('Os 14 mundos do armazém. Os quatro primeiros já estão no ar; os outros são abas protegidas que abrem aos poucos.', 'The storehouse\'s 14 worlds. The first four are live; the others are protected sheets that open gradually.')),
+    h('p', { class: 'folha-abertura' }, C.mundos.every(m => m.jogavel) ? L('Os 14 mundos do armazém, todos no ar.', 'The storehouse\'s 14 worlds, all live.') : L(`Os 14 mundos do armazém. Do 01 ao ${ultimoJogavel()} já estão no ar; os outros são abas protegidas que abrem aos poucos.`, `The storehouse's 14 worlds. 01 to ${ultimoJogavel()} are live; the others are protected sheets that open gradually.`)),
     h('table', { class: 'tabfolha resumo' },
       h('caption', { class: 'visualmente-oculto' }, L('Resumo dos 14 mundos', 'Summary of the 14 worlds')),
       h('thead', {}, h('tr', { class: 'letras', 'aria-hidden': 'true' }, h('td', { class: 'canto' }), h('td', {}, 'A'), h('td', {}, 'B')),
@@ -342,7 +343,7 @@ function telaInicio() {
     h('h1', { class: 'visualmente-oculto', tabindex: '-1' }, L('Squirrel.sheet: curso de Excel grátis', 'Squirrel.sheet: free Excel course')),
     h('section', { class: 'pasta envelope', 'aria-label': L('Pasta de trabalho do armazém', 'Storehouse workbook') },
       faixaOpcoes(prox),
-      cursoCompleto(C) ? h('a', { class: 'faixa-cert', href: '#/certificado' }, L('Você concluiu os quatro mundos! Ver e emitir o certificado', 'You completed all four worlds! View and issue the certificate')) : null,
+      cursoCompleto(C) ? h('a', { class: 'faixa-cert', href: '#/certificado' }, L('Você concluiu todos os mundos no ar! Ver e emitir o certificado', 'You completed every live world! View and issue the certificate')) : null,
       bf,
       h('div', { class: 'area-folha' }, painel, figura),
       h('div', { class: 'abas' },

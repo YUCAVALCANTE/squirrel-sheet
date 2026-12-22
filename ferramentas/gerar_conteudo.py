@@ -27,101 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from conteudo import ATOS  # noqa: E402  (os 14 mundos e as 56 aulas da ementa)
 
 
-def P(pt, en):
-    return {"pt": pt, "en": en}
-
-
-def op(pt, en, ok=False, fb_pt="", fb_en=""):
-    o = {"texto": P(pt, en), "ok": ok}
-    if fb_pt:
-        o["fb"] = P(fb_pt, fb_en)
-    return o
-
-
-def cartao(texto, titulo=None, quem=None, termo=None, formula=None, bancada=None):
-    c = {"texto": texto}
-    if titulo:
-        c["titulo"] = titulo
-    if quem:
-        c["quem"] = quem
-    if termo:
-        c["termo"] = {"termo": termo[0], "def": termo[1]}
-    if formula:
-        c["formula"] = formula
-    if bancada:
-        c["bancada"] = bancada
-    return c
-
-
-def esc(pergunta, opcoes, pistas, explica, quem=None, formula=None, bancada=None):
-    e = {"tipo": "escolha", "pergunta": pergunta, "opcoes": opcoes, "pistas": pistas, "explicacao": explica}
-    if quem:
-        e["quem"] = quem
-    if formula:
-        e["formula"] = formula
-    if bancada:
-        e["ver"] = bancada
-    return e
-
-
-def num(pergunta, valor, pistas, explica, erros=(), tol=0, unidade=None, quem=None, formula=None, bancada=None):
-    e = {"tipo": "numero", "pergunta": pergunta, "valor": valor, "tol": tol, "erros": list(erros), "pistas": pistas, "explicacao": explica}
-    if unidade:
-        e["unidade"] = unidade
-    if quem:
-        e["quem"] = quem
-    if formula:
-        e["formula"] = formula
-    if bancada:
-        e["ver"] = bancada
-    return e
-
-
-def banc(pergunta, bancada, pistas, explica, previsao=None, quem=None):
-    e = {"tipo": "bancada", "pergunta": pergunta, "bancada": bancada, "pistas": pistas, "explicacao": explica}
-    if previsao:
-        e["previsao"] = previsao
-    if quem:
-        e["quem"] = quem
-    return e
-
-
-def prev(pergunta, opcoes, certa, explica):
-    return {"pergunta": pergunta, "opcoes": opcoes, "certa": certa, "explica": explica}
-
-
-def erro(valor, pt, en):
-    return {"valor": valor, "fb": P(pt, en)}
-
-
-def grade(celulas, cols, linhas, **kw):
-    """Planilha. celulas em português; kw: modo, editaveis, alvos, solucao, preencher, variacoes, exige, erros, chips, legenda, destaque, resposta, fbApontar, formatos, numerosOk."""
-    d = {"tipo": "planilha", "cols": cols, "linhas": linhas, "celulas": celulas}
-    d.update({k: v for k, v in kw.items() if v is not None})
-    d.setdefault("modo", "editar" if "editaveis" in kw else "ver")
-    return d
-
-
-def ver(celulas, cols, linhas, legenda=None, destaque=None, formatos=None):
-    return grade(celulas, cols, linhas, modo="ver", legenda=legenda, destaque=destaque, formatos=formatos)
-
-
-def tab(cab, *linhas_, inicio=1):
-    """Monta células a partir de linhas: tab(["Item", "Qtd"], ["Nozes", 12], ...) → {A1: 'Item', B1: 'Qtd', A2: 'Nozes', ...}."""
-    out = {}
-    for i, linha in enumerate([cab, *linhas_]):
-        for j, v in enumerate(linha):
-            if v is not None and v != "":
-                out[f"{chr(65 + j)}{inicio + i}"] = v
-    return out
-
-
-Q = {"hazel": "hazel", "tamia": "tamia"}
-
-# Nomes dos produtos do armazém (PT · EN): mesmos nos dois idiomas da planilha? Não: a planilha mostra a célula como
-# está gravada. Para a planilha ficar no idioma de quem joga, as células de texto podem ser {pt, en}.
-NOZ, AVE, BOL, PIN, GIR, CAS = P("Nozes", "Walnuts"), P("Avelãs", "Hazelnuts"), P("Bolotas", "Acorns"), P("Pinhões", "Pine nuts"), P("Girassol", "Sunflower"), P("Castanhas", "Chestnuts")
-ITEM, QTD, PRECO, TOTAL = P("Item", "Item"), P("Qtd", "Qty"), P("Preço", "Price"), P("Total", "Total")
+from pecas import *  # noqa: E402,F401,F403  (P, op, cartao, esc, num, banc, prev, erro, grade, ver, tab, nomes do armazém)
 
 # ===================================================================================================
 # MUNDO 01 · CELLS
@@ -1013,7 +919,10 @@ d_logic = {
 # ===================================================================================================
 # MUNDOS: os 14 da ementa; 01 a 04 jogáveis, 05 a 14 aparecem travados com as aulas previstas
 # ===================================================================================================
-CORES = {"01": "#3E7D5A", "02": "#C98B2B", "03": "#3F6E8C", "04": "#A0523D"}
+import m05, m06, m07  # noqa: E402  (mundos novos, um arquivo por mundo)
+
+NOVOS = {"05": m05, "06": m06, "07": m07}
+CORES = {"01": "#3E7D5A", "02": "#C98B2B", "03": "#3F6E8C", "04": "#A0523D", **{k: m.COR for k, m in NOVOS.items()}}
 TEMAS = {
     "01": (P("Células", "Cells"), P("O caderno de estoque da Hazel virou uma bagunça de rabiscos. Antes de qualquer conta, você aprende a ler a grade, os tipos de dado e a escrever a primeira fórmula, do jeito que se atualiza sozinha.",
                                     "Hazel's stock notebook turned into a mess of scribbles. Before any maths, you learn to read the grid, the data types and to write your first formula, the kind that updates itself.")),
@@ -1027,8 +936,10 @@ TEMAS = {
 LICOES = {
     "01": [l_grade, l_tipos, l_formula, l_aponte], "02": [l_copiar, l_cifrao, l_mistas, l_intervalos],
     "03": [l_ordem, l_soma, l_minmax, l_pct], "04": [l_comparar, l_se, l_eou, l_erros],
+    **{k: m.LICOES for k, m in NOVOS.items()},
 }
-DESAFIOS = {"01": d_cells, "02": d_refs, "03": d_math, "04": d_logic}
+DESAFIOS = {"01": d_cells, "02": d_refs, "03": d_math, "04": d_logic, **{k: m.DESAFIO for k, m in NOVOS.items()}}
+TEMAS.update({k: m.TEMA for k, m in NOVOS.items()})
 
 
 def mundos():

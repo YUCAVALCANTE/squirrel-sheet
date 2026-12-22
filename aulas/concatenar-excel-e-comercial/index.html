@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Como juntar textos no Excel com &amp; e CONCAT (aula grátis) · Squirrel.sheet</title>
+<meta name="description" content="Aprenda a juntar o conteúdo de células no Excel com o &amp; e com CONCAT, incluindo espaços e traços, numa planilha de verdade com exercícios grátis.">
+<link rel="canonical" href="https://yucavalcante.com/squirrel-sheet/aulas/concatenar-excel-e-comercial/">
+<meta name="theme-color" content="#2F5D46">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Como juntar textos no Excel com &amp; e CONCAT (aula grátis)">
+<meta property="og:description" content="Aprenda a juntar o conteúdo de células no Excel com o &amp; e com CONCAT, incluindo espaços e traços, numa planilha de verdade com exercícios grátis.">
+<meta property="og:url" content="https://yucavalcante.com/squirrel-sheet/aulas/concatenar-excel-e-comercial/">
+<meta property="og:image" content="https://yucavalcante.com/squirrel-sheet/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Como juntar textos no Excel com & e CONCAT (aula grátis)",
+  "description": "Aprenda a juntar o conteúdo de células no Excel com o & e com CONCAT, incluindo espaços e traços, numa planilha de verdade com exercícios grátis.",
+  "url": "https://yucavalcante.com/squirrel-sheet/aulas/concatenar-excel-e-comercial/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Concatenar"
+  ],
+  "image": "https://yucavalcante.com/squirrel-sheet/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de Excel grátis do zero · Squirrel.sheet",
+   "url": "https://yucavalcante.com/squirrel-sheet/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Squirrel.sheet",
+    "item": "https://yucavalcante.com/squirrel-sheet/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Como juntar textos no Excel com & e CONCAT (aula grátis)",
+    "item": "https://yucavalcante.com/squirrel-sheet/aulas/concatenar-excel-e-comercial/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Squirrel<em>.sheet</em></span></a>
+    <a class="b-jogar" href="../../#/licao/juntar-textos">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Squirrel.sheet</a> › <a href="../../ementa/#ementa">Mundo 05 · <span lang="en">Text</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 05 · Texto e datas</p>
+    <h1>Como juntar textos no Excel com &amp; e CONCAT (aula grátis)</h1>
+    <p class="lead">Aprenda a juntar o conteúdo de células no Excel com o &amp; e com CONCAT, incluindo espaços e traços, numa planilha de verdade com exercícios grátis.</p>
+    <p><a class="cta" href="../../#/licao/juntar-textos">Praticar esta aula jogando: “Juntar textos com &amp;”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Cada fornecedor tem uma sigla (coluna A) e cada pedido tem um número (coluna B). O código que eu uso no armazém é os dois juntos, com um traço no meio: <strong>ROB-42</strong>.</p>
+      <div class="grade-rol" tabindex="0" role="region" aria-label="Planilha de exemplo"><table class="grade"><thead><tr><th><span class="visualmente-oculto">Linha</span></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody><tr><th scope="row">1</th><td>Fornecedor</td><td>Número</td><td>Código</td></tr><tr><th scope="row">2</th><td>ROB</td><td class="num">42</td><td></td></tr><tr><th scope="row">3</th><td>CAR</td><td class="num">7</td><td></td></tr><tr><th scope="row">4</th><td>PIC</td><td class="num">130</td><td></td></tr><tr><th scope="row">5</th><td>ROB</td><td class="num">58</td><td></td></tr></tbody></table></div>
+      <h3>O &amp; cola</h3>
+      <p>O <strong>&amp;</strong> (e comercial) cola textos: <strong>=A2&amp;B2</strong> dá ROB42. O que fica entre aspas entra igualzinho, então <strong>=A2&amp;&quot;-&quot;&amp;B2</strong> dá ROB-42. Número também vira texto quando é colado.</p>
+      <p class="formula"><code>=A2&amp;&quot;-&quot;&amp;B2</code></p>
+      <h3>Aspas em volta do que é texto</h3>
+      <p>A Tâmia escreveu <strong>=A2&amp;-&amp;B2</strong> e deu erro: o traço sem aspas parece uma conta de menos. Texto digitado dentro da fórmula sempre vai entre aspas. Espaço também: <strong>=A2&amp;&quot; &quot;&amp;B2</strong>.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Concatenar</dt><dd><p>Juntar textos num só. No Excel, com &amp; ou com a função CONCAT.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Em A2 está <strong>ROB</strong> e em B2 está <strong>42</strong>. O que <strong>=A2&amp;&quot; &quot;&amp;B2</strong> mostra?</p>
+      <p>Exemplo resolvido: ROB, depois um espaço, depois 42 → <strong>ROB 42</strong>.</p>
+      <p class="conclusao">&amp; cola; aspas guardam o texto fixo, inclusive espaços.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">&amp; junta textos: =A2&amp;&quot;-&quot;&amp;B2. O que é fixo (traço, espaço, palavra) vai entre aspas. CONCAT(A2;&quot;-&quot;;B2) faz o mesmo.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática numa planilha de verdade: você escreve a fórmula, copia para baixo, prevê o resultado antes de ver e o jogo testa a sua fórmula com outros números, com pistas em três degraus e a Hazel reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/juntar-textos">Jogar “Juntar textos com &amp;”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: How to join text in Excel with &amp; and CONCAT (free lesson)</summary>
+      <div>
+        <p>Learn to join cell contents in Excel with &amp; and CONCAT, including spaces and dashes, in a real spreadsheet with free exercises.</p>
+        <p>Each supplier has an abbreviation (column A) and each order has a number (column B). The code I use in the warehouse is both together, with a dash in between: <strong>ROB-42</strong>.</p>
+        <p>The <strong>&amp;</strong> (ampersand) glues text together: <strong>=A2&amp;B2</strong> gives ROB42. Whatever is in quotes goes in exactly as written, so <strong>=A2&amp;&quot;-&quot;&amp;B2</strong> gives ROB-42. Numbers become text too when glued.</p>
+        <p>Tâmia wrote <strong>=A2&amp;-&amp;B2</strong> and got an error: a dash without quotes looks like a minus sign. Text typed inside the formula always goes in quotes. Spaces too: <strong>=A2&amp;&quot; &quot;&amp;B2</strong>.</p>
+        <p class="regra">&amp; joins text: =A2&amp;&quot;-&quot;&amp;B2. Whatever is fixed (dash, space, word) goes in quotes. CONCAT(A2,&quot;-&quot;,B2) does the same.</p>
+        <p><a href="../../?lang=en#/licao/juntar-textos">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Squirrel.sheet</h2>
+      <ol>
+        <li><a href="../o-que-e-celula-excel/">Mundo 01 · O que é célula no Excel</a></li>
+        <li><a href="../tipos-de-dados-excel/">Mundo 01 · Tipos de dados no Excel</a></li>
+        <li><a href="../como-fazer-formula-excel/">Mundo 01 · Como fazer fórmula no Excel</a></li>
+        <li><a href="../formula-que-atualiza-sozinha-excel/">Mundo 01 · Fórmula que atualiza sozinha</a></li>
+        <li><a href="../referencia-relativa-excel/">Mundo 02 · Referência relativa no Excel</a></li>
+        <li><a href="../referencia-absoluta-excel-cifrao/">Mundo 02 · Referência absoluta no Excel</a></li>
+        <li><a href="../referencia-mista-excel/">Mundo 02 · Referência mista no Excel</a></li>
+        <li><a href="../intervalo-de-celulas-excel/">Mundo 02 · Intervalo de células no Excel</a></li>
+        <li><a href="../ordem-das-operacoes-excel/">Mundo 03 · Ordem das operações no Excel</a></li>
+        <li><a href="../funcao-soma-e-media-excel/">Mundo 03 · Função SOMA e MÉDIA no Excel</a></li>
+        <li><a href="../maximo-minimo-cont-num-excel/">Mundo 03 · MÁXIMO, MÍNIMO, CONT.NÚM e CONT.VALORES no Excel (grátis)</a></li>
+        <li><a href="../porcentagem-no-excel/">Mundo 03 · Como calcular porcentagem no Excel e arredondar (aula grátis)</a></li>
+        <li><a href="../operadores-de-comparacao-excel/">Mundo 04 · Comparações no Excel</a></li>
+        <li><a href="../funcao-se-excel/">Mundo 04 · Função SE no Excel</a></li>
+        <li><a href="../funcao-e-ou-excel/">Mundo 04 · Funções E e OU no Excel com SE</a></li>
+        <li><a href="../erros-excel-div0-nome-ref-seerro/">Mundo 04 · Erros do Excel</a></li>
+        <li aria-current="page"><span>Mundo 05 · Como juntar textos no Excel com &amp; e CONCAT (aula grátis)</span></li>
+        <li><a href="../esquerda-direita-ext-texto-excel/">Mundo 05 · ESQUERDA, DIREITA e EXT.TEXTO no Excel</a></li>
+        <li><a href="../calcular-dias-entre-datas-excel/">Mundo 05 · Como calcular dias entre duas datas no Excel (aula grátis)</a></li>
+        <li><a href="../dias-uteis-excel-diatrabalho/">Mundo 05 · Dias úteis no Excel</a></li>
+        <li><a href="../cont-se-excel/">Mundo 06 · CONT.SE no Excel</a></li>
+        <li><a href="../somase-excel/">Mundo 06 · SOMASE no Excel</a></li>
+        <li><a href="../somases-cont-ses-excel/">Mundo 06 · SOMASES e CONT.SES no Excel</a></li>
+        <li><a href="../criterios-curingas-excel-cont-se/">Mundo 06 · Critérios no CONT.SE e SOMASE</a></li>
+        <li><a href="../procx-excel/">Mundo 07 · PROCX no Excel</a></li>
+        <li><a href="../procv-excel-falso/">Mundo 07 · PROCV no Excel</a></li>
+        <li><a href="../erro-nd-procx-excel/">Mundo 07 · Erro #N/D no PROCX e no PROCV</a></li>
+        <li><a href="../indice-corresp-excel/">Mundo 07 · ÍNDICE e CORRESP no Excel</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Squirrel.sheet faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

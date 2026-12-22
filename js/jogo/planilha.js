@@ -19,6 +19,8 @@ const igual = (a, b) => {
 
 function formatar(v, fmt, lang) {
   if (typeof v !== 'number' || !fmt) return F.mostrar(v, lang);
+  if (fmt === 'data') return F.mostrarData(v, lang);
+  if (fmt === 'int') return n(v, 0);
   const n = (x, d) => x.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   if (fmt === 'moeda') return `${lang === 'pt' ? 'R$' : '$'} ${n(v, 2)}`;
   if (fmt === 'pct') return `${n(v * 100, Number.isInteger(Math.round(v * 1000) / 10) ? 0 : 1)}%`;
@@ -115,6 +117,8 @@ export function planilha(def, ctx = {}) {
       td.classList.toggle('texto-cel', typeof v[nome] === 'string' && !(mostrarFormulas && ehF));
       td.classList.toggle('formula', ehF);
       td.classList.toggle('logico', typeof v[nome] === 'boolean');
+      td.classList.toggle('despejada', !!v.__despejo[nome] && bruto == null);
+      td.classList.toggle('ancora', Object.values(v.__despejo).includes(nome));
       if (!txt && editaveis.has(nome)) td.append(h('span', { class: 'pl-vazio', 'aria-hidden': 'true' }, '?'), h('span', { class: 'visualmente-oculto' }, L('vazia, editável', 'empty, editable')));
     }
     mostrarSel();
@@ -128,16 +132,28 @@ export function planilha(def, ctx = {}) {
     }
     caixaNome.textContent = sel;
     const bruto = celulas[sel];
-    campo.value = bruto == null ? '' : typeof bruto === 'string' && bruto.trim().startsWith('=') ? F.traduzir(bruto, lang) : F.mostrar(F.lerLiteral(bruto), lang);
+    const origem = bruto == null ? valores().__despejo[sel] : null; // célula preenchida pelo despejo de outra fórmula
+    campo.value = origem ? F.traduzir(celulas[origem], lang) : bruto == null ? '' : typeof bruto === 'string' && bruto.trim().startsWith('=') ? F.traduzir(bruto, lang) : F.mostrar(F.lerLiteral(bruto), lang);
+    campo.classList.toggle('pl-fantasma', !!origem);
     const pode = editaveis.has(sel);
     campo.readOnly = !pode;
     campo.setAttribute('aria-label', pode ? L(`Fórmula da célula ${sel}`, `Formula for cell ${sel}`) : L(`Conteúdo da célula ${sel} (só leitura)`, `Content of cell ${sel} (read only)`));
-    dica.textContent = modo === 'apontar' ? L('Use as setas ou clique para escolher a célula.', 'Use the arrow keys or click to choose the cell.')
+    if (rastro) marcarPrecedentes();
+    dica.textContent = origem ? L(`${sel} recebeu o resultado despejado pela fórmula de ${origem}. Para mudar, edite ${origem}.`, `${sel} holds a result spilled by the formula in ${origem}. To change it, edit ${origem}.`)
+      : modo === 'apontar' ? L('Use as setas ou clique para escolher a célula.', 'Use the arrow keys or click to choose the cell.')
       : modo === 'ver' ? L('Clique numa célula (ou use as setas) para ver o que tem dentro na barra fx.', 'Click a cell (or use the arrow keys) to see what\'s inside it in the fx bar.')
         : pode ? L(`${sel} é editável: digite e aperte Enter. Escrevendo uma fórmula, clique numa célula para inserir o endereço.`, `${sel} is editable: type and press Enter. While writing a formula, click a cell to insert its address.`)
           : L(`${sel} é só de leitura. As células com “?” e borda tracejada são as suas.`, `${sel} is read only. Cells with “?” and a dashed border are yours.`);
   }
-  function selecionar(nome) { sel = nome; mostrarSel(); }
+  function selecionar(nome) { sel = nome; mostrarSel(); rolarAte(nome); }
+  // planilha mais larga que a tela: rola na horizontal até a célula selecionada ficar visível (sem mexer na página)
+  function rolarAte(nome) {
+    const td = tds[nome];
+    if (!td || !moldura.isConnected) return;
+    const m = moldura.getBoundingClientRect(), r = td.getBoundingClientRect(), cab = tabela.querySelector('.pl-canto')?.getBoundingClientRect().width || 0;
+    if (r.right > m.right) moldura.scrollLeft += r.right - m.right + 8;
+    else if (r.left < m.left + cab) moldura.scrollLeft -= m.left + cab - r.left + 8;
+  }
 
   // ---------- editar ----------
   function editar(inicio) {
@@ -230,6 +246,22 @@ export function planilha(def, ctx = {}) {
     acoes.append(btn);
   }
   acoes.append(btnFormulas);
+  // Rastrear precedentes (auditoria): acende as células que a fórmula selecionada usa
+  let rastro = false;
+  function marcarPrecedentes() {
+    Object.values(tds).forEach(td => td.classList.remove('precedente'));
+    if (!rastro) return;
+    const info = F.inspecionar(celulas[sel]);
+    const usados = info.refs.flatMap(r => F.celulasDoIntervalo(r.replace(/\$/g, ''))).filter(k => tds[k]);
+    usados.forEach(k => tds[k].classList.add('precedente'));
+    anunciar(usados.length ? L(`${sel} usa: ${info.refs.join(', ')}.`, `${sel} uses: ${info.refs.join(', ')}.`) : L(`${sel} não usa nenhuma célula.`, `${sel} doesn't use any cell.`));
+  }
+  if (def.rastrear) {
+    const btnRastro = h('button', { class: 'btn alt mini btn-rastrear', type: 'button', 'aria-pressed': 'false', onclick: () => {
+      rastro = !rastro; btnRastro.setAttribute('aria-pressed', String(rastro)); som('clique'); marcarPrecedentes();
+    } }, L('Rastrear precedentes', 'Trace precedents'));
+    acoes.append(btnRastro);
+  }
   if (modo === 'editar') {
     acoes.append(h('button', { class: 'btn alt mini', type: 'button', onclick: () => { celulas = { ...inicial }; limparMarcas(); limpar(ret); desenhar(); som('virar'); anunciar(L('Planilha de volta ao começo.', 'Spreadsheet back to the start.')); } }, L('Recomeçar', 'Start over')),
       h('button', { class: 'btn primario mini btn-conferir', type: 'button', onclick: conferir }, L('Conferir a planilha', 'Check the spreadsheet')));
@@ -281,6 +313,9 @@ export function planilha(def, ctx = {}) {
           L('Tem número digitado dentro da fórmula, ou faltou um $ para prender uma referência?', 'Is there a number typed inside the formula, or a missing $ to lock a reference?')], `variacao:${k}`);
       }
     }
+    // células conferidas só pelo valor (por exemplo, as que recebem o despejo de uma matriz dinâmica)
+    const extra = expandir(def.confere).find(k => !igual(vu[k], vs[k]));
+    if (extra) { tds[extra].classList.add('errado'); return falhou([L(`${extra} deveria mostrar ${F.mostrar(vs[extra], lang) || L('nada', 'nothing')}, mas mostra ${F.mostrar(vu[extra], lang) || L('nada', 'nothing')}.`, `${extra} should show ${F.mostrar(vs[extra], lang) || 'nothing'}, but it shows ${F.mostrar(vu[extra], lang) || 'nothing'}.`)], `confere:${extra}`); }
     alvos.forEach(k => tds[k].classList.add('certo'));
     limpar(ret).append(h('p', { class: 'ok' }, (def.variacoes || []).length
       ? L('Tudo certo, e testei com outros dados: as fórmulas acompanham.', 'All correct, and I tested it with other data: the formulas keep up.')
@@ -297,6 +332,9 @@ export function planilha(def, ctx = {}) {
     if (e === 'div0') return L(`${k} mostra #DIV/0!: a fórmula está dividindo por zero (ou por uma célula vazia).`, `${k} shows #DIV/0!: the formula is dividing by zero (or by an empty cell).`);
     if (e === 'nome') return L(`${k} mostra ${F.ERROS.nome.pt}: a planilha não reconheceu um nome. Confira a grafia da função (por exemplo, SOMA) e se o texto está entre aspas.`, `${k} shows #NAME?: the spreadsheet didn't recognise a name. Check the function's spelling (for example, SUM) and that text is in quotes.`);
     if (e === 'valor') return L(`${k} mostra ${F.ERROS.valor.pt}: a conta misturou texto com número.`, `${k} shows #VALUE!: the maths mixed text with a number.`);
+    if (e === 'na') return L(`${k} mostra #N/D: a busca não encontrou o valor procurado. Confira a grafia e se está procurando na coluna certa.`, `${k} shows #N/A: the lookup didn't find the value. Check the spelling and that you're searching the right column.`);
+    if (e === 'despejar') return L(`${k} mostra #DESPEJAR!: o resultado tem várias células, mas alguma delas no caminho já está ocupada. Libere o espaço abaixo ou ao lado.`, `${k} shows #SPILL!: the result needs several cells, but one in the way is already taken. Clear the space below or beside it.`);
+    if (e === 'calc') return L(`${k} mostra #CALC!: o filtro não encontrou nenhuma linha. Dá para dizer o que mostrar quando vier vazio, no último argumento.`, `${k} shows #CALC!: the filter found no rows. You can say what to show when it's empty, in the last argument.`);
     if (e === 'ref') return L(`${k} mostra #REF!: a fórmula aponta para uma célula que não existe ou para ela mesma.`, `${k} shows #REF!: the formula points to a cell that doesn't exist, or to itself.`);
     return L(`${k} mostra um erro.`, `${k} shows an error.`);
   }
@@ -318,7 +356,8 @@ export function planilha(def, ctx = {}) {
   }
 
   desenhar();
-  const el = h('div', { class: `bancada-planilha pl-${modo}` },
+  requestAnimationFrame(() => requestAnimationFrame(() => rolarAte(sel)));
+  const el = h('div', { class: `bancada-planilha pl-${modo}${cols >= 8 ? ' pl-larga' : ''}` },
     def.legenda ? h('p', { class: 'pl-legenda' }, tx(def.legenda)) : null,
     barra, chips, moldura, dica, acoes, ret);
   return { el, pronta: () => feita, _celulas: () => celulas };

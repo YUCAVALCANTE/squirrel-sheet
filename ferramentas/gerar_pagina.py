@@ -15,6 +15,9 @@ import arte  # noqa: E402
 
 RAIZ = os.path.dirname(AQUI)
 URL = "https://yucavalcante.com/squirrel-sheet/"
+# último mundo jogável (lido do conteúdo gerado): os textos "mundos 01 a XX" acompanham sozinhos
+_MUNDOS = json.load(open(os.path.join(RAIZ, "conteudo", "mundos.json"), encoding="utf-8"))["mundos"]
+ULT = [m for m in _MUNDOS if m.get("jogavel")][-1]["numero"]
 TITULO = "Curso de Excel grátis do zero · Squirrel.sheet"
 DESC = ("Curso de Excel e planilhas grátis, do zero e jogando: fórmulas, referências com $, SOMA, MÉDIA, SE e erros, "
         "numa planilha de verdade. Funciona para Excel e Google Planilhas.")
@@ -86,7 +89,7 @@ def aulas_html():
             en = seo["titulo"]["en"].split(":")[0]
             itens.append(f'          <li><span class="aula-no">{m["numero"]}</span> <a href="aulas/{seo["slug"]}/">{T(pt, en)}</a></li>')
     return ('      <div class="aulas-abertas revela">\n'
-            f'        <h3>{T("Aulas abertas dos mundos 01 a 04", "Open lessons from worlds 01 to 04")}</h3>\n'
+            f'        <h3>{T(f"Aulas abertas dos mundos 01 a {ULT}", f"Open lessons from worlds 01 to {ULT}")}</h3>\n'
             f'        <p>{T("Cada aula explica a ideia com exemplos e leva direto para a lição jogável.", "Each lesson explains the idea with examples and takes you straight to the playable lesson.")}</p>\n'
             '        <ul>\n' + "\n".join(itens) + '\n        </ul>\n      </div>')
 
@@ -105,7 +108,7 @@ def mundo_html(no, nome, cont, missao, aulas, jogavel):
 
 
 def ato_html(k, ato):
-    mundos = "\n".join(mundo_html(no, nome, cont, m, aulas, int(no) <= 4) for no, nome, cont, m, aulas in ato["mundos"])
+    mundos = "\n".join(mundo_html(no, nome, cont, m, aulas, int(no) <= int(ULT)) for no, nome, cont, m, aulas in ato["mundos"])
     if ato.get("mitos"):
         itens = "".join(f"<li>{P(m)}</li>" for m in ato["mitos"])
         mitos = f'''<div class="mitos">{T("Equívocos que o ato desmonta", "Misconceptions this act takes apart", "p", "mini-tit")}<ul>{itens}</ul></div>'''
@@ -226,10 +229,10 @@ def pagina():
         <p class="lema" lang="en">Organize. Calculate. Discover.</p>
         <p class="lead" data-pt="O armazém da Hazel perdeu o controle do estoque e do orçamento. Ao lado da esquilo, você constrói planilhas que respondem problemas reais: fórmulas que se atualizam sozinhas, o cifrão que segura uma célula, SOMA, MÉDIA, SE e os erros que a planilha usa para avisar. Tudo numa planilha de verdade, que serve para o Excel e para o Google Planilhas." data-en="Hazel's warehouse has lost control of its stock and budget. Alongside the squirrel, you build spreadsheets that answer real problems: formulas that update themselves, the dollar sign that holds a cell, SUM, AVERAGE, IF and the errors a spreadsheet uses to warn you. All in a real spreadsheet, for Excel and Google Sheets alike.">O armazém da Hazel perdeu o controle do estoque e do orçamento. Ao lado da esquilo, você constrói planilhas que respondem problemas reais: fórmulas que se atualizam sozinhas, o cifrão que segura uma célula, SOMA, MÉDIA, SE e os erros que a planilha usa para avisar. Tudo numa planilha de verdade, que serve para o Excel e para o Google Planilhas.</p>
         <div class="heroi-acoes">
-          <a class="cta" href="jogar/"><span data-pt="Jogar os mundos 01 a 04" data-en="Play worlds 01 to 04">Jogar os mundos 01 a 04</span> <span aria-hidden="true">→</span></a>
+          <a class="cta" href="jogar/"><span data-pt="Jogar os mundos 01 a {ULT}" data-en="Play worlds 01 to {ULT}">Jogar os mundos 01 a {ULT}</span> <span aria-hidden="true">→</span></a>
           <a class="cta fantasma" href="#ementa"><span data-pt="Ver a ementa" data-en="See the syllabus">Ver a ementa</span> <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="selo"><span class="ponto" aria-hidden="true"></span><span data-pt="Mundos 01 a 04 jogáveis · gratuito, open source, em português e inglês" data-en="Worlds 01 to 04 playable · free, open source, in Portuguese and English">Mundos 01 a 04 jogáveis · gratuito, open source, em português e inglês</span></p>
+        <p class="selo"><span class="ponto" aria-hidden="true"></span><span data-pt="Mundos 01 a {ULT} jogáveis · gratuito, open source, em português e inglês" data-en="Worlds 01 to {ULT} playable · free, open source, in Portuguese and English">Mundos 01 a {ULT} jogáveis · gratuito, open source, em português e inglês</span></p>
       </div>
       <figure class="heroi-arte">
         <svg class="hazel-heroi" viewBox="0 0 240 240" role="img" aria-labelledby="hazel-tit">

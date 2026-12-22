@@ -1,0 +1,592 @@
+{
+ "id": "criterios-e-curingas",
+ "mundo": "06",
+ "tipo": "licao",
+ "minutos": 7,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Critérios com > e curingas",
+  "en": "Criteria with > and wildcards"
+ },
+ "seo": {
+  "slug": "criterios-curingas-excel-cont-se",
+  "titulo": {
+   "pt": "Critérios no CONT.SE e SOMASE: maior que, diferente e curinga * (aula grátis)",
+   "en": "Criteria in COUNTIF and SUMIF: greater than, not equal and the * wildcard (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a escrever critérios com >, <>, & e curingas * e ? no CONT.SE, SOMASE e SOMASES do Excel, com exercícios grátis.",
+   "en": "Learn to write criteria with >, <>, & and the * and ? wildcards in Excel's COUNTIF, SUMIF and SUMIFS, with free exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Um critério pode ser mais que um nome. **\">100\"** (maior que 100), **\"<>Frutas\"** (tudo menos Frutas), **\"Noz*\"** (começa com Noz). O * vale qualquer sequência de caracteres e o ? vale um caractere só.",
+    "en": "A criterion can be more than a name. **\">100\"** (greater than 100), **\"<>Fruit\"** (everything except Fruit), **\"Wal*\"** (starts with Wal). The * stands for any run of characters and the ? for a single character."
+   },
+   "titulo": {
+    "pt": "O critério é um pequeno texto",
+    "en": "The criterion is a little text"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Curinga",
+     "en": "Wildcard"
+    },
+    "def": {
+     "pt": "Sinal que vale por outros caracteres num critério: * qualquer quantidade, ? exatamente um.",
+     "en": "A symbol that stands for other characters in a criterion: * any number, ? exactly one."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "A armadilha: o mínimo está numa célula, a **G1**. A Tâmia escreveu **\">G1\"**, e a planilha procurou o texto G1, não o número. A comparação vai entre aspas e a célula fica de fora, colada com &: **\">=\"&G1**.",
+    "en": "The trap: the minimum is in a cell, **G1**. Tâmia wrote **\">G1\"**, and the spreadsheet looked for the text G1, not the number. The comparison goes in quotes and the cell stays outside, glued with &: **\">=\"&G1**."
+   },
+   "titulo": {
+    "pt": "Aspas no sinal, & na célula",
+    "en": "Quotes on the sign, & on the cell"
+   },
+   "quem": "tamia",
+   "formula": "=CONT.SE(D2:D10;\">=\"&G1)"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual critério conta as vendas **maiores ou iguais** ao valor de **G1**?",
+    "en": "Which criterion counts the sales **greater than or equal** to the value in **G1**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "\">=\"&G1",
+      "en": "\">=\"&G1"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o sinal é texto entre aspas e o número vem da célula.",
+      "en": "Right: the sign is text in quotes and the number comes from the cell."
+     }
+    },
+    {
+     "texto": {
+      "pt": "\">=G1\"",
+      "en": "\">=G1\""
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Tudo entre aspas vira texto: a planilha compara com as letras G1.",
+      "en": "Everything in quotes becomes text: the spreadsheet compares with the letters G1."
+     }
+    },
+    {
+     "texto": {
+      "pt": ">=G1",
+      "en": ">=G1"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem aspas, o sinal solto quebra a fórmula.",
+      "en": "Without quotes, the loose sign breaks the formula."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que é fixo (o sinal) vai entre aspas.",
+     "en": "What's fixed (the sign) goes in quotes."
+    },
+    {
+     "pt": "O que vem de uma célula é colado com &.",
+     "en": "What comes from a cell is glued with &."
+    },
+    {
+     "pt": "Exemplo resolvido: **\">=\"&G1** vira \">=80\" quando G1 tem 80.",
+     "en": "Worked example: **\">=\"&G1** becomes \">=80\" when G1 holds 80."
+    }
+   ],
+   "explicacao": {
+    "pt": "Critério com célula: \"sinal\"&célula.",
+    "en": "Criterion with a cell: \"sign\"&cell."
+   },
+   "id": "criterios-e-curingas.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Com o mínimo em **G1**: em **G2**, quantas vendas têm valor **maior ou igual** ao mínimo; em **G3**, a soma dessas vendas.",
+    "en": "With the minimum in **G1**: in **G2**, how many sales have an amount **greater than or equal** to the minimum; in **G3**, the sum of those sales."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 7,
+    "linhas": 10,
+    "celulas": {
+     "A1": {
+      "pt": "Mês",
+      "en": "Month"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "D1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "A2": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D2": 120,
+     "A3": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B3": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C3": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D3": 45,
+     "A4": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B4": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C4": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "D4": 80,
+     "A5": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "D5": 60,
+     "A6": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C6": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D6": 150,
+     "A7": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B7": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C7": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D7": 30,
+     "A8": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D8": 90,
+     "A9": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B9": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C9": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D9": 75,
+     "A10": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B10": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C10": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D10": 40,
+     "F1": {
+      "pt": "Mínimo",
+      "en": "Minimum"
+     },
+     "G1": 80,
+     "F2": {
+      "pt": "Vendas ≥ mínimo",
+      "en": "Sales ≥ minimum"
+     },
+     "F3": {
+      "pt": "Total ≥ mínimo",
+      "en": "Total ≥ minimum"
+     },
+     "F4": {
+      "pt": "Produtos com N…",
+      "en": "Products with W…"
+     }
+    },
+    "editaveis": [
+     "G2",
+     "G3"
+    ],
+    "solucao": {
+     "G2": "=CONT.SE(D2:D10;\">=\"&G1)",
+     "G3": "=SOMASE(D2:D10;\">=\"&G1)"
+    },
+    "variacoes": [
+     {
+      "G1": 100
+     },
+     {
+      "G1": 40
+     }
+    ],
+    "formatos": {
+     "D": "moeda",
+     "G3": "moeda"
+    },
+    "chips": [
+     "CONT.SE(",
+     "SOMASE(",
+     "\">=\"",
+     "&"
+    ],
+    "erros": [
+     {
+      "formula": "=CONT.SE(D2:D10;\">=G1\")",
+      "fb": {
+       "pt": "Com G1 dentro das aspas, a planilha procura o texto G1. Feche as aspas antes e cole a célula: \">=\"&G1.",
+       "en": "With G1 inside the quotes, the spreadsheet looks for the text G1. Close the quotes first and glue the cell: \">=\"&G1."
+      }
+     },
+     {
+      "formula": "=CONT.SE(D2:D10;\">=80\")",
+      "fb": {
+       "pt": "Dá certo hoje, mas o 80 está digitado. Se o mínimo mudar em G1, a conta não acompanha: use \">=\"&G1.",
+       "en": "It works today, but the 80 is typed in. If the minimum in G1 changes, the count won't follow: use \">=\"&G1."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Intervalo: os valores em D2:D10. Critério: \">=\" colado com G1.",
+     "en": "Range: the amounts in D2:D10. Criterion: \">=\" glued to G1."
+    },
+    {
+     "pt": "G3 é a mesma ideia com SOMASE, sem terceiro argumento.",
+     "en": "G3 is the same idea with SUMIF, with no third argument."
+    },
+    {
+     "pt": "Exemplo resolvido: G2 = **=CONT.SE(D2:D10;\">=\"&G1)**; G3 = **=SOMASE(D2:D10;\">=\"&G1)**.",
+     "en": "Worked example: G2 = **=COUNTIF(D2:D10,\">=\"&G1)**; G3 = **=SUMIF(D2:D10,\">=\"&G1)**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Mudei o mínimo para 100 e para 40 e as duas acompanharam.",
+    "en": "I changed the minimum to 100 and to 40 and both kept up."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Com mínimo **80**, quantas vendas entram? (valores: 120, 45, 80, 60, 150, 30, 90, 75, 40)",
+     "en": "With a minimum of **80**, how many sales count? (amounts: 120, 45, 80, 60, 150, 30, 90, 75, 40)"
+    },
+    "opcoes": [
+     {
+      "pt": "3",
+      "en": "3"
+     },
+     {
+      "pt": "4",
+      "en": "4"
+     },
+     {
+      "pt": "5",
+      "en": "5"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "120, 80, 150 e 90: o 80 entra porque é maior **ou igual**.",
+     "en": "120, 80, 150 and 90: the 80 counts because it's greater **or equal**."
+    }
+   },
+   "id": "criterios-e-curingas.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **G4**, quanto somam as vendas de produtos que **começam com N** (Nozes, e qualquer outro que comece com N no futuro). Use um curinga.",
+    "en": "In **G4**, the total of the sales of products that **start with W** (Walnuts, and any other starting with W in the future). Use a wildcard."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 7,
+    "linhas": 10,
+    "celulas": {
+     "A1": {
+      "pt": "Mês",
+      "en": "Month"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "D1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "A2": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D2": 120,
+     "A3": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B3": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C3": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D3": 45,
+     "A4": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B4": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C4": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "D4": 80,
+     "A5": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "D5": 60,
+     "A6": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C6": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D6": 150,
+     "A7": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B7": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C7": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D7": 30,
+     "A8": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D8": 90,
+     "A9": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B9": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C9": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D9": 75,
+     "A10": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B10": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C10": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D10": 40,
+     "F1": {
+      "pt": "Mínimo",
+      "en": "Minimum"
+     },
+     "G1": 80,
+     "F2": {
+      "pt": "Vendas ≥ mínimo",
+      "en": "Sales ≥ minimum"
+     },
+     "F3": {
+      "pt": "Total ≥ mínimo",
+      "en": "Total ≥ minimum"
+     },
+     "F4": {
+      "pt": "Produtos com N…",
+      "en": "Products with W…"
+     }
+    },
+    "editaveis": [
+     "G4"
+    ],
+    "solucao": {
+     "G4": {
+      "pt": "=SOMASE(C2:C10;\"N*\";D2:D10)",
+      "en": "=SOMASE(C2:C10;\"W*\";D2:D10)"
+     }
+    },
+    "variacoes": [
+     {
+      "D8": 10
+     }
+    ],
+    "formatos": {
+     "D": "moeda",
+     "G4": "moeda"
+    },
+    "chips": [
+     "SOMASE(",
+     "*"
+    ],
+    "erros": [
+     {
+      "formula": {
+       "pt": "=SOMASE(C2:C10;\"N\";D2:D10)",
+       "en": "=SOMASE(C2:C10;\"W\";D2:D10)"
+      },
+      "fb": {
+       "pt": "Sem o *, o critério procura um produto chamado só \"N\". O * diz: N e depois qualquer coisa.",
+       "en": "Without the *, the criterion looks for a product called just \"W\". The * says: W and then anything."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Onde olhar: os produtos (C). O que somar: os valores (D).",
+     "en": "Where to look: the products (C). What to sum: the amounts (D)."
+    },
+    {
+     "pt": "Começa com N: \"N*\".",
+     "en": "Starts with W: \"W*\"."
+    },
+    {
+     "pt": "Exemplo resolvido: **=SOMASE(C2:C10;\"N*\";D2:D10)** = 120 + 150 + 90 = 360.",
+     "en": "Worked example: **=SUMIF(C2:C10,\"W*\",D2:D10)** = 120 + 150 + 90 = 360."
+    }
+   ],
+   "explicacao": {
+    "pt": "Curinga não diferencia maiúsculas de minúsculas: \"n*\" daria o mesmo.",
+    "en": "Wildcards ignore case: \"w*\" would give the same."
+   },
+   "id": "criterios-e-curingas.3"
+  }
+ ],
+ "diario": {
+  "pt": "Critérios: \">100\", \"<>Frutas\", \"N*\" (* qualquer coisa, ? um caractere). Com célula: \">=\"&G1, sinal entre aspas e célula colada com &.",
+  "en": "Criteria: \">100\", \"<>Fruit\", \"W*\" (* anything, ? one character). With a cell: \">=\"&G1, sign in quotes and cell glued with &."
+ }
+}

@@ -1,0 +1,570 @@
+{
+ "id": "procx",
+ "mundo": "07",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "PROCX: buscar pelo código",
+  "en": "XLOOKUP: looking up by code"
+ },
+ "seo": {
+  "slug": "procx-excel",
+  "titulo": {
+   "pt": "PROCX no Excel: como buscar um valor em outra tabela (aula grátis)",
+   "en": "XLOOKUP in Excel: how to fetch a value from another table (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a usar o PROCX para trazer o preço de um produto pelo código, do cadastro para a tabela de vendas. Aula grátis com exercícios numa planilha de verdade.",
+   "en": "Learn to use XLOOKUP to bring a product's price by its code, from the register into the sales table. Free lesson with exercises in a real spreadsheet."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "À esquerda, o **cadastro**: cada código com o seu produto, categoria e preço. À direita, as **vendas**: só o código e a quantidade. Para saber a receita, preciso do preço de cada código. Copiar à mão é como errar em silêncio.",
+    "en": "On the left, the **register**: each code with its product, category and price. On the right, the **sales**: just the code and the quantity. To know the revenue, I need each code's price. Copying by hand is a way of making mistakes silently."
+   },
+   "quem": "hazel",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 9,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "B1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "C1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "D1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "A2": "N01",
+     "B2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "C2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D2": 3,
+     "A3": "A02",
+     "B3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "C3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D3": 2,
+     "A4": "M03",
+     "B4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "C4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "D4": 4,
+     "A5": "C04",
+     "B5": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "C5": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "D5": 1,
+     "A6": "P05",
+     "B6": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "C6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D6": 5,
+     "F1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "G1": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "H1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "I1": {
+      "pt": "Receita",
+      "en": "Revenue"
+     },
+     "F2": "A02",
+     "G2": 10,
+     "F3": "N01",
+     "G3": 4,
+     "F4": "C04",
+     "G4": 20,
+     "F5": "P05",
+     "G5": 6
+    },
+    "modo": "ver",
+    "destaque": [
+     "F2",
+     "A3",
+     "D3"
+    ],
+    "formatos": {
+     "D": "moeda",
+     "H": "moeda",
+     "I": "moeda"
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "**PROCX(o que procuro; onde procuro; o que devolvo)**. **=PROCX(F2;A2:A6;D2:D6)** procura o código de F2 na coluna de códigos e devolve o preço da mesma linha. A02 está na 3ª linha do cadastro, então volta o preço da 3ª linha: 2.",
+    "en": "**XLOOKUP(what I look for, where I look, what I return)**. **=XLOOKUP(F2,A2:A6,D2:D6)** looks for F2's code in the code column and returns the price from the same row. A02 is on the register's 3rd row, so it returns the 3rd row's price: 2."
+   },
+   "titulo": {
+    "pt": "Procure aqui, devolva dali",
+    "en": "Look here, return from there"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Chave",
+     "en": "Key"
+    },
+    "def": {
+     "pt": "O valor que identifica uma linha sem confusão, como o código do produto. As duas tabelas se ligam pela chave.",
+     "en": "The value that identifies a row unambiguously, like the product code. The two tables are linked by the key."
+    }
+   },
+   "formula": "=PROCX(F2;A2:A6;D2:D6)"
+  },
+  {
+   "texto": {
+    "pt": "Para copiar para as outras vendas, os intervalos do cadastro não podem andar: **=PROCX(F2;$A$2:$A$6;$D$2:$D$6)**. Só o F2 anda, para cada venda procurar o seu próprio código.",
+    "en": "To copy it to the other sales, the register's ranges must not move: **=XLOOKUP(F2,$A$2:$A$6,$D$2:$D$6)**. Only F2 moves, so each sale looks up its own code."
+   },
+   "titulo": {
+    "pt": "O cadastro fica preso",
+    "en": "The register stays locked"
+   },
+   "quem": "hazel"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Em **=PROCX(F2;A2:A6;C2:C6)**, o que a fórmula devolve para o código **M03**?",
+    "en": "In **=XLOOKUP(F2,A2:A6,C2:C6)**, what does the formula return for code **M03**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: C é a coluna de categorias, e M03 (Amoras) é Fruta.",
+      "en": "Right: C is the category column, and M03 (Blackberries) is Fruit."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Amoras está na coluna B. A fórmula devolve da coluna C.",
+      "en": "Blackberries is in column B. The formula returns from column C."
+     }
+    },
+    {
+     "texto": {
+      "pt": "4",
+      "en": "4"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O preço está em D. A fórmula pediu C.",
+      "en": "The price is in D. The formula asked for C."
+     }
+    },
+    {
+     "texto": {
+      "pt": "M03",
+      "en": "M03"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "M03 é o que se procura; o resultado vem da outra coluna.",
+      "en": "M03 is what's looked for; the result comes from the other column."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O terceiro argumento diz de que coluna vem a resposta.",
+     "en": "The third argument says which column the answer comes from."
+    },
+    {
+     "pt": "Coluna C = Categoria.",
+     "en": "Column C = Category."
+    },
+    {
+     "pt": "Exemplo resolvido: M03 está na linha 4; C4 = **Frutas**.",
+     "en": "Worked example: M03 is on row 4; C4 = **Fruit**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Mudar o terceiro argumento muda a informação trazida, sem mexer na busca.",
+    "en": "Changing the third argument changes the information fetched, without touching the lookup."
+   },
+   "ver": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "B1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "C1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "D1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "A2": "N01",
+     "B2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "C2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D2": 3,
+     "A3": "A02",
+     "B3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "C3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D3": 2,
+     "A4": "M03",
+     "B4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "C4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "D4": 4,
+     "A5": "C04",
+     "B5": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "C5": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "D5": 1,
+     "A6": "P05",
+     "B6": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "C6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D6": 5
+    },
+    "modo": "ver",
+    "formatos": {
+     "D": "moeda"
+    }
+   },
+   "id": "procx.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **H2**, o preço do código de **F2**, buscado no cadastro, e copie até **H5**. Depois, em **I2**, a receita (quantidade × preço), copiada até **I5**.",
+    "en": "In **H2**, the price for **F2**'s code, looked up in the register, and copy down to **H5**. Then, in **I2**, the revenue (quantity × price), copied down to **I5**."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 9,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "B1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "C1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "D1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "A2": "N01",
+     "B2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "C2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D2": 3,
+     "A3": "A02",
+     "B3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "C3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D3": 2,
+     "A4": "M03",
+     "B4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "C4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "D4": 4,
+     "A5": "C04",
+     "B5": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "C5": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "D5": 1,
+     "A6": "P05",
+     "B6": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "C6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "D6": 5,
+     "F1": {
+      "pt": "Código",
+      "en": "Code"
+     },
+     "G1": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "H1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "I1": {
+      "pt": "Receita",
+      "en": "Revenue"
+     },
+     "F2": "A02",
+     "G2": 10,
+     "F3": "N01",
+     "G3": 4,
+     "F4": "C04",
+     "G4": 20,
+     "F5": "P05",
+     "G5": 6
+    },
+    "editaveis": [
+     "H2:H5",
+     "I2:I5"
+    ],
+    "solucao": {
+     "H2": "=PROCX(F2;$A$2:$A$6;$D$2:$D$6)",
+     "I2": "=G2*H2"
+    },
+    "preencher": [
+     "H2:H5",
+     "I2:I5"
+    ],
+    "variacoes": [
+     {
+      "D2": 9
+     },
+     {
+      "F3": "M03"
+     }
+    ],
+    "formatos": {
+     "D": "moeda",
+     "H": "moeda",
+     "I": "moeda"
+    },
+    "chips": [
+     "PROCX(",
+     "$"
+    ],
+    "erros": [
+     {
+      "formula": "=PROCX(F2;A2:A6;D2:D6)",
+      "fb": {
+       "pt": "A primeira linha acerta, mas copiada o cadastro desce e o último código cai fora da busca. Prenda $A$2:$A$6 e $D$2:$D$6.",
+       "en": "The first row is right, but when copied the register moves down and the last code falls out of the search. Lock $A$2:$A$6 and $D$2:$D$6."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "O que procuro: F2. Onde: os códigos do cadastro. O que devolvo: os preços.",
+     "en": "What I look for: F2. Where: the register's codes. What I return: the prices."
+    },
+    {
+     "pt": "O cadastro é o mesmo para todas as vendas: prenda com $.",
+     "en": "The register is the same for every sale: lock it with $."
+    },
+    {
+     "pt": "Exemplo resolvido: H2 = **=PROCX(F2;$A$2:$A$6;$D$2:$D$6)** e I2 = **=G2*H2**, as duas copiadas até a linha 5.",
+     "en": "Worked example: H2 = **=XLOOKUP(F2,$A$2:$A$6,$D$2:$D$6)** and I2 = **=G2*H2**, both copied down to row 5."
+    }
+   ],
+   "explicacao": {
+    "pt": "Mudei o preço das nozes no cadastro e um código de venda: tudo acompanhou. O preço mora num lugar só.",
+    "en": "I changed the walnut price in the register and a sale's code: everything kept up. The price lives in one place only."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Se o preço das nozes mudar no cadastro (D2), o que acontece com a venda **N01**?",
+     "en": "If the walnut price changes in the register (D2), what happens to sale **N01**?"
+    },
+    "opcoes": [
+     {
+      "pt": "Nada, o preço já foi copiado",
+      "en": "Nothing, the price was already copied"
+     },
+     {
+      "pt": "O preço e a receita mudam sozinhos",
+      "en": "The price and revenue change by themselves"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "PROCX busca de novo a cada mudança: o preço não foi copiado, está ligado.",
+     "en": "XLOOKUP looks up again on every change: the price wasn't copied, it's linked."
+    }
+   },
+   "id": "procx.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Por que buscar pelo **código** (N01) e não pelo **nome** (Nozes)?",
+    "en": "Why look up by **code** (N01) and not by **name** (Walnuts)?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Porque o código é único e escrito sempre igual; nomes variam (\"Noz\", \"nozes \", \"Nozes\")",
+      "en": "Because the code is unique and always written the same; names vary (\"Walnut\", \"walnuts \", \"Walnuts\")"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a chave precisa identificar uma linha só e não ter variações de digitação.",
+      "en": "Right: the key must identify a single row and have no typing variations."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque PROCX não aceita texto",
+      "en": "Because XLOOKUP doesn't accept text"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Aceita: os códigos também são texto.",
+      "en": "It does: the codes are text too."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque é mais curto",
+      "en": "Because it's shorter"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O tamanho não importa; importa ser único e estável.",
+      "en": "Length doesn't matter; being unique and stable does."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que acontece se duas linhas tiverem o mesmo nome?",
+     "en": "What happens if two rows have the same name?"
+    },
+    {
+     "pt": "E se alguém digitar o nome com um espaço a mais?",
+     "en": "And if someone types the name with an extra space?"
+    },
+    {
+     "pt": "Exemplo resolvido: \"Nozes \" (com espaço) não acha \"Nozes\"; N01 não tem esse problema. **Código é chave.**",
+     "en": "Worked example: \"Walnuts \" (with a space) doesn't find \"Walnuts\"; N01 doesn't have that problem. **Code is the key.**"
+    }
+   ],
+   "explicacao": {
+    "pt": "Boa chave: única, estável, sem variação de escrita.",
+    "en": "A good key: unique, stable, with no spelling variations."
+   },
+   "id": "procx.3"
+  }
+ ],
+ "diario": {
+  "pt": "PROCX(o que procuro; onde procuro; o que devolvo). Prenda o cadastro com $ ao copiar. Busque pela chave (código), não pelo nome.",
+  "en": "XLOOKUP(what I look for, where I look, what I return). Lock the register with $ when copying. Look up by the key (code), not the name."
+ }
+}

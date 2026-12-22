@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>PROCV no Excel: como usar e por que ele traz o valor errado (aula grátis) · Squirrel.sheet</title>
+<meta name="description" content="Entenda o PROCV, o número da coluna, o FALSO no último argumento e as armadilhas que trazem o valor errado sem avisar. Aula grátis do Excel com exercícios.">
+<link rel="canonical" href="https://yucavalcante.com/squirrel-sheet/aulas/procv-excel-falso/">
+<meta name="theme-color" content="#2F5D46">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PROCV no Excel: como usar e por que ele traz o valor errado (aula grátis)">
+<meta property="og:description" content="Entenda o PROCV, o número da coluna, o FALSO no último argumento e as armadilhas que trazem o valor errado sem avisar. Aula grátis do Excel com exercícios.">
+<meta property="og:url" content="https://yucavalcante.com/squirrel-sheet/aulas/procv-excel-falso/">
+<meta property="og:image" content="https://yucavalcante.com/squirrel-sheet/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "PROCV no Excel: como usar e por que ele traz o valor errado (aula grátis)",
+  "description": "Entenda o PROCV, o número da coluna, o FALSO no último argumento e as armadilhas que trazem o valor errado sem avisar. Aula grátis do Excel com exercícios.",
+  "url": "https://yucavalcante.com/squirrel-sheet/aulas/procv-excel-falso/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Correspondência exata"
+  ],
+  "image": "https://yucavalcante.com/squirrel-sheet/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de Excel grátis do zero · Squirrel.sheet",
+   "url": "https://yucavalcante.com/squirrel-sheet/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Squirrel.sheet",
+    "item": "https://yucavalcante.com/squirrel-sheet/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "PROCV no Excel",
+    "item": "https://yucavalcante.com/squirrel-sheet/aulas/procv-excel-falso/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Squirrel<em>.sheet</em></span></a>
+    <a class="b-jogar" href="../../#/licao/procv-e-por-que-quebra">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Squirrel.sheet</a> › <a href="../../ementa/#ementa">Mundo 07 · <span lang="en">Lookup</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 07 · Busca</p>
+    <h1>PROCV no Excel: como usar e por que ele traz o valor errado (aula grátis)</h1>
+    <p class="lead">Entenda o PROCV, o número da coluna, o FALSO no último argumento e as armadilhas que trazem o valor errado sem avisar. Aula grátis do Excel com exercícios.</p>
+    <p><a class="cta" href="../../#/licao/procv-e-por-que-quebra">Praticar esta aula jogando: “PROCV e por que ele quebra”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Eu aprendi com PROCV, que existe em toda versão de planilha: <strong>=PROCV(F2;A2:D6;4;FALSO)</strong>. Procura F2 na <strong>primeira coluna</strong> da tabela A:D e devolve a <strong>4ª coluna</strong> dela, o preço.</p>
+      <p class="formula"><code>=PROCV(F2;A2:D6;4;FALSO)</code></p>
+      <h3>O FALSO que salva</h3>
+      <p>Primeira armadilha: sem o <strong>FALSO</strong> no fim, o PROCV faz busca <strong>aproximada</strong>. Ele supõe que a primeira coluna está em ordem e para no maior valor menor ou igual. Com códigos fora de ordem, ele devolve o preço de outro produto, ou #N/D, <strong>sem avisar que errou</strong>.</p>
+      <h3>O número da coluna é frágil</h3>
+      <p>Segunda armadilha: o <strong>4</strong> está digitado. Se alguém inserir uma coluna &quot;Fornecedor&quot; no meio do cadastro, o preço vira a 5ª coluna e o PROCV passa a trazer a categoria. O PROCX aponta para a coluna do preço em si, então não quebra. E o PROCV só busca para a direita.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Correspondência exata</dt><dd><p>Só aceita o valor idêntico ao procurado. No PROCV, é o FALSO (ou 0) no último argumento; no PROCX, é o padrão.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A Tâmia escreveu <strong>=PROCV(F2;$A$2:$D$6;4)</strong>, sem o último argumento. O que pode acontecer?</p>
+      <p>Exemplo resolvido: N01, A02, M03, C04, P05 não estão em ordem, então a busca aproximada <strong>pode errar</strong> sem avisar.</p>
+      <p class="conclusao">PROCV para códigos: sempre com FALSO no fim.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">PROCV(procuro; tabela; nº coluna; FALSO). Sem FALSO a busca é aproximada e erra calada. O nº da coluna quebra quando se insere coluna. Prefira PROCX quando existir.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática numa planilha de verdade: você escreve a fórmula, copia para baixo, prevê o resultado antes de ver e o jogo testa a sua fórmula com outros números, com pistas em três degraus e a Hazel reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/procv-e-por-que-quebra">Jogar “PROCV e por que ele quebra”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: VLOOKUP in Excel: how to use it and why it returns the wrong value (free lesson)</summary>
+      <div>
+        <p>Understand VLOOKUP, the column number, the FALSE in the last argument and the traps that return the wrong value without warning. Free Excel lesson with exercises.</p>
+        <p>I learned with VLOOKUP, which exists in every spreadsheet version: <strong>=VLOOKUP(F2,A2:D6,4,FALSE)</strong>. It looks for F2 in the table&#x27;s <strong>first column</strong> A:D and returns its <strong>4th column</strong>, the price.</p>
+        <p>First trap: without the <strong>FALSE</strong> at the end, VLOOKUP does an <strong>approximate</strong> match. It assumes the first column is sorted and stops at the largest value less than or equal. With codes out of order, it returns another product&#x27;s price, or #N/A, <strong>without warning you it got it wrong</strong>.</p>
+        <p>Second trap: the <strong>4</strong> is typed in. If someone inserts a &quot;Supplier&quot; column in the middle of the register, the price becomes the 5th column and VLOOKUP starts returning the category. XLOOKUP points at the price column itself, so it doesn&#x27;t break. And VLOOKUP only looks to the right.</p>
+        <p class="regra">VLOOKUP(look for, table, col no., FALSE). Without FALSE the match is approximate and fails silently. The col no. breaks when a column is inserted. Prefer XLOOKUP when available.</p>
+        <p><a href="../../?lang=en#/licao/procv-e-por-que-quebra">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Squirrel.sheet</h2>
+      <ol>
+        <li><a href="../o-que-e-celula-excel/">Mundo 01 · O que é célula no Excel</a></li>
+        <li><a href="../tipos-de-dados-excel/">Mundo 01 · Tipos de dados no Excel</a></li>
+        <li><a href="../como-fazer-formula-excel/">Mundo 01 · Como fazer fórmula no Excel</a></li>
+        <li><a href="../formula-que-atualiza-sozinha-excel/">Mundo 01 · Fórmula que atualiza sozinha</a></li>
+        <li><a href="../referencia-relativa-excel/">Mundo 02 · Referência relativa no Excel</a></li>
+        <li><a href="../referencia-absoluta-excel-cifrao/">Mundo 02 · Referência absoluta no Excel</a></li>
+        <li><a href="../referencia-mista-excel/">Mundo 02 · Referência mista no Excel</a></li>
+        <li><a href="../intervalo-de-celulas-excel/">Mundo 02 · Intervalo de células no Excel</a></li>
+        <li><a href="../ordem-das-operacoes-excel/">Mundo 03 · Ordem das operações no Excel</a></li>
+        <li><a href="../funcao-soma-e-media-excel/">Mundo 03 · Função SOMA e MÉDIA no Excel</a></li>
+        <li><a href="../maximo-minimo-cont-num-excel/">Mundo 03 · MÁXIMO, MÍNIMO, CONT.NÚM e CONT.VALORES no Excel (grátis)</a></li>
+        <li><a href="../porcentagem-no-excel/">Mundo 03 · Como calcular porcentagem no Excel e arredondar (aula grátis)</a></li>
+        <li><a href="../operadores-de-comparacao-excel/">Mundo 04 · Comparações no Excel</a></li>
+        <li><a href="../funcao-se-excel/">Mundo 04 · Função SE no Excel</a></li>
+        <li><a href="../funcao-e-ou-excel/">Mundo 04 · Funções E e OU no Excel com SE</a></li>
+        <li><a href="../erros-excel-div0-nome-ref-seerro/">Mundo 04 · Erros do Excel</a></li>
+        <li><a href="../concatenar-excel-e-comercial/">Mundo 05 · Como juntar textos no Excel com &amp; e CONCAT (aula grátis)</a></li>
+        <li><a href="../esquerda-direita-ext-texto-excel/">Mundo 05 · ESQUERDA, DIREITA e EXT.TEXTO no Excel</a></li>
+        <li><a href="../calcular-dias-entre-datas-excel/">Mundo 05 · Como calcular dias entre duas datas no Excel (aula grátis)</a></li>
+        <li><a href="../dias-uteis-excel-diatrabalho/">Mundo 05 · Dias úteis no Excel</a></li>
+        <li><a href="../cont-se-excel/">Mundo 06 · CONT.SE no Excel</a></li>
+        <li><a href="../somase-excel/">Mundo 06 · SOMASE no Excel</a></li>
+        <li><a href="../somases-cont-ses-excel/">Mundo 06 · SOMASES e CONT.SES no Excel</a></li>
+        <li><a href="../criterios-curingas-excel-cont-se/">Mundo 06 · Critérios no CONT.SE e SOMASE</a></li>
+        <li><a href="../procx-excel/">Mundo 07 · PROCX no Excel</a></li>
+        <li aria-current="page"><span>Mundo 07 · PROCV no Excel</span></li>
+        <li><a href="../erro-nd-procx-excel/">Mundo 07 · Erro #N/D no PROCX e no PROCV</a></li>
+        <li><a href="../indice-corresp-excel/">Mundo 07 · ÍNDICE e CORRESP no Excel</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Squirrel.sheet faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

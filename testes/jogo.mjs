@@ -1,4 +1,4 @@
-// Squirrel.sheet · ponta a ponta: um navegador joga as 16 lições e os 4 desafios até o fim, digitando as fórmulas
+// Squirrel.sheet · ponta a ponta: um navegador joga todas as lições e desafios até o fim, digitando as fórmulas
 // na planilha com as respostas tiradas do próprio conteúdo, e confere: o $ esquecido é pego, errar faz a pergunta voltar, XP e nível sobem, o mapa libera em ordem,
 // caderno, coleção, revisão, diagnóstico e certificado abrem, métricas não saem em localhost e o console fica limpo.
 // Uso: node testes/jogo.mjs http://localhost:8765/   (servidor na raiz do repositório)

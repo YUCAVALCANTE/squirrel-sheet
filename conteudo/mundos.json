@@ -128,25 +128,23 @@
     "pt": "Padronizar os códigos dos fornecedores e calcular quantos dias cada pedido levou para chegar.",
     "en": "Standardise supplier codes and work out how many days each order took to arrive."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "Juntar textos com &",
-     "en": "Joining text with &"
-    },
-    {
-     "pt": "Recortar textos: ESQUERDA, DIREITA, EXT.TEXTO",
-     "en": "Cutting text: LEFT, RIGHT, MID"
-    },
-    {
-     "pt": "Datas são números",
-     "en": "Dates are numbers"
-    },
-    {
-     "pt": "Prazos e dias úteis",
-     "en": "Deadlines and working days"
-    }
-   ]
+   "jogavel": true,
+   "titulo": {
+    "pt": "Texto e datas",
+    "en": "Text and dates"
+   },
+   "abertura": {
+    "pt": "Os fornecedores mandam códigos cada um de um jeito e as datas de entrega chegam soltas. Você aprende a juntar e recortar textos e a fazer conta com datas, que no fundo são números.",
+    "en": "Suppliers send codes each in their own way and the delivery dates arrive loose. You learn to join and cut text and to do maths with dates, which deep down are numbers."
+   },
+   "cor": "#7A5C99",
+   "licoes": [
+    "juntar-textos",
+    "recortar-textos",
+    "datas-sao-numeros",
+    "prazos-e-dias-uteis"
+   ],
+   "desafio": "desafio-codigos-e-prazos"
   },
   {
    "numero": "06",
@@ -159,25 +157,23 @@
     "pt": "Calcular a receita por categoria e por mês sem filtrar à mão.",
     "en": "Work out revenue by category and month without filtering by hand."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "CONT.SE: contar com condição",
-     "en": "COUNTIF: counting with a condition"
-    },
-    {
-     "pt": "SOMASE: somar com condição",
-     "en": "SUMIF: summing with a condition"
-    },
-    {
-     "pt": "SOMASES e CONT.SES: vários critérios",
-     "en": "SUMIFS and COUNTIFS: several criteria"
-    },
-    {
-     "pt": "Critérios com > e curingas",
-     "en": "Criteria with > and wildcards"
-    }
-   ]
+   "jogavel": true,
+   "titulo": {
+    "pt": "Critérios",
+    "en": "Criteria"
+   },
+   "abertura": {
+    "pt": "O livro de vendas do armazém cresceu e a Hazel quer saber quanto vendeu cada categoria em cada mês. Em vez de filtrar e somar à mão, você ensina a planilha a somar e contar só o que obedece a uma regra.",
+    "en": "The warehouse sales book has grown and Hazel wants to know how much each category sold each month. Instead of filtering and adding by hand, you teach the spreadsheet to sum and count only what follows a rule."
+   },
+   "cor": "#2E7D7A",
+   "licoes": [
+    "cont-se",
+    "somase",
+    "somases-e-cont-ses",
+    "criterios-e-curingas"
+   ],
+   "desafio": "desafio-receita-por-categoria"
   },
   {
    "numero": "07",
@@ -190,25 +186,23 @@
     "pt": "Conciliar vendas e cadastro de produtos, encontrar chaves ausentes e trazer o preço certo de cada código (a missão demonstrativa do GDD).",
     "en": "Reconcile sales with the product register, find missing keys and fetch the right price for each code (the GDD's demonstration mission)."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "PROCX: buscar pelo código",
-     "en": "XLOOKUP: looking up by code"
-    },
-    {
-     "pt": "PROCV e por que ele quebra",
-     "en": "VLOOKUP and why it breaks"
-    },
-    {
-     "pt": "Quando não encontra: #N/D",
-     "en": "When nothing is found: #N/A"
-    },
-    {
-     "pt": "ÍNDICE e CORRESP",
-     "en": "INDEX and MATCH"
-    }
-   ]
+   "jogavel": true,
+   "titulo": {
+    "pt": "Busca",
+    "en": "Lookup"
+   },
+   "abertura": {
+    "pt": "As vendas chegam só com o código do produto, e o preço mora no cadastro. Você aprende a buscar a informação certa em outra tabela, a desconfiar de quando a busca não acha nada e a conciliar as duas listas.",
+    "en": "Sales arrive with just the product code, and the price lives in the register. You learn to fetch the right information from another table, to be suspicious when the lookup finds nothing and to reconcile the two lists."
+   },
+   "cor": "#8C5A2B",
+   "licoes": [
+    "procx",
+    "procv-e-por-que-quebra",
+    "quando-nao-encontra",
+    "indice-e-corresp"
+   ],
+   "desafio": "desafio-conciliacao-de-vendas"
   },
   {
    "numero": "08",

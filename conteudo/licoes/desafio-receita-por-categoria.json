@@ -1,0 +1,336 @@
+{
+ "id": "desafio-receita-por-categoria",
+ "mundo": "06",
+ "tipo": "desafio",
+ "minutos": 8,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Desafio: a receita por categoria",
+  "en": "Challenge: revenue by category"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "O livro ganhou duas vendas novas. Monte o resumo para cada categoria da coluna F: em **G**, quantas vendas; em **H**, o total; em **I**, o total só do mês que está em **I6** (hoje, Mar). Escreva na linha 2 e copie até a 4.",
+    "en": "The book got two new sales. Build the summary for each category in column F: in **G**, how many sales; in **H**, the total; in **I**, the total only for the month in **I6** (today, Mar). Write on row 2 and copy down to row 4."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 9,
+    "linhas": 12,
+    "celulas": {
+     "A1": {
+      "pt": "Mês",
+      "en": "Month"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "D1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "A2": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D2": 120,
+     "A3": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B3": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C3": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D3": 45,
+     "A4": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B4": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C4": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "D4": 80,
+     "A5": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "D5": 60,
+     "A6": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B6": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C6": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D6": 150,
+     "A7": {
+      "pt": "Fev",
+      "en": "Feb"
+     },
+     "B7": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C7": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D7": 30,
+     "A8": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "D8": 90,
+     "A9": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B9": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C9": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "D9": 75,
+     "A10": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B10": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C10": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D10": 40,
+     "A11": {
+      "pt": "Mar",
+      "en": "Mar"
+     },
+     "B11": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C11": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "D11": 110,
+     "A12": {
+      "pt": "Jan",
+      "en": "Jan"
+     },
+     "B12": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C12": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "D12": 25,
+     "F1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "G1": {
+      "pt": "Vendas",
+      "en": "Sales"
+     },
+     "H1": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "I1": {
+      "pt": "Total Mar",
+      "en": "Mar total"
+     },
+     "F2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "F3": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "F4": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "I6": {
+      "pt": "Mar",
+      "en": "Mar"
+     }
+    },
+    "editaveis": [
+     "G2:G4",
+     "H2:H4",
+     "I2:I4"
+    ],
+    "solucao": {
+     "G2": "=CONT.SE($B$2:$B$12;F2)",
+     "H2": "=SOMASE($B$2:$B$12;F2;$D$2:$D$12)",
+     "I2": "=SOMASES($D$2:$D$12;$B$2:$B$12;F2;$A$2:$A$12;$I$6)"
+    },
+    "preencher": [
+     "G2:G4",
+     "H2:H4",
+     "I2:I4"
+    ],
+    "variacoes": [
+     {
+      "I6": {
+       "pt": "Jan",
+       "en": "Jan"
+      }
+     },
+     {
+      "D11": 1
+     }
+    ],
+    "formatos": {
+     "D": "moeda",
+     "H": "moeda",
+     "I": "moeda"
+    },
+    "chips": [
+     "CONT.SE(",
+     "SOMASE(",
+     "SOMASES(",
+     "$"
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "G: CONT.SE nas categorias. H: SOMASE nas categorias, somando os valores.",
+     "en": "G: COUNTIF on the categories. H: SUMIF on the categories, summing the amounts."
+    },
+    {
+     "pt": "I: SOMASES com dois critérios, a categoria (F2) e o mês ($I$6, preso). Todos os intervalos com $ e indo até a linha 12.",
+     "en": "I: SUMIFS with two criteria, the category (F2) and the month ($I$6, locked). Every range with $ and going down to row 12."
+    },
+    {
+     "pt": "Exemplo resolvido: G2 = **=CONT.SE($B$2:$B$12;F2)**; H2 = **=SOMASE($B$2:$B$12;F2;$D$2:$D$12)**; I2 = **=SOMASES($D$2:$D$12;$B$2:$B$12;F2;$A$2:$A$12;$I$6)**.",
+     "en": "Worked example: G2 = **=COUNTIF($B$2:$B$12,F2)**; H2 = **=SUMIF($B$2:$B$12,F2,$D$2:$D$12)**; I2 = **=SUMIFS($D$2:$D$12,$B$2:$B$12,F2,$A$2:$A$12,$I$6)**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Troque o mês em I6 e a coluna inteira se refaz. É o tipo de resumo que antes custava uma tarde de filtros.",
+    "en": "Change the month in I6 and the whole column redoes itself. It's the kind of summary that used to cost an afternoon of filters."
+   },
+   "id": "desafio-receita-por-categoria.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A Tâmia somou as três categorias da coluna H e o total deu **menos** que a soma da coluna D. Qual a causa mais provável?",
+    "en": "Tâmia added the three categories in column H and the total came out **less** than the sum of column D. What's the most likely cause?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Alguma venda tem uma categoria escrita diferente (\"Semente\", \"Frutas \") e não bateu com nenhum critério",
+      "en": "Some sale has a category spelt differently (\"Seed\", \"Fruit \") and didn't match any criterion"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: critério de texto precisa bater exatamente. Uma conferência simples é comparar o total do resumo com o total geral.",
+      "en": "Right: a text criterion must match exactly. A simple check is to compare the summary's total with the grand total."
+     }
+    },
+    {
+     "texto": {
+      "pt": "SOMASE arredonda os valores",
+      "en": "SUMIF rounds the amounts"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "SOMASE não arredonda.",
+      "en": "SUMIF doesn't round."
+     }
+    },
+    {
+     "texto": {
+      "pt": "SOMASE só soma até 10 linhas",
+      "en": "SUMIF only adds up to 10 rows"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não há esse limite.",
+      "en": "There's no such limit."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Se o resumo soma menos que o total, alguma linha ficou de fora.",
+     "en": "If the summary adds up to less than the total, some row was left out."
+    },
+    {
+     "pt": "O que faria uma linha não bater com nenhuma categoria?",
+     "en": "What would make a row match no category?"
+    },
+    {
+     "pt": "Exemplo resolvido: \"Frutas \" com um espaço no fim não é igual a \"Frutas\": essa venda **some** do resumo.",
+     "en": "Worked example: \"Fruit \" with a trailing space isn't equal to \"Fruit\": that sale **vanishes** from the summary."
+    }
+   ],
+   "explicacao": {
+    "pt": "Conferência de sanidade: a soma das partes tem que dar o todo. O mundo 09 ensina a limpar esses espaços.",
+    "en": "Sanity check: the parts must add up to the whole. World 09 teaches how to clean those spaces."
+   },
+   "id": "desafio-receita-por-categoria.2"
+  }
+ ]
+}
