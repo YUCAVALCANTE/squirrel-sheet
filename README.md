@@ -56,6 +56,7 @@ Excel é marca da Microsoft e Google Planilhas é marca do Google. Este é um pr
 - Código: [GNU AGPL-3.0](LICENSE).
 - Conteúdo, textos e arte: [CC BY-NC-SA 4.0](LICENSE-CONTEUDO).
 - Fontes (Fraunces, Atkinson Hyperlegible, JetBrains Mono): SIL Open Font License, em `fontes/`.
+- supabase-js 2.119.2 (só para a conta opcional): MIT, em `js/vendor/`.
 - Nomes e logos da Code Fauna seguem a [política de marca](https://github.com/YUCAVALCANTE/code-fauna/blob/main/MARCA.md).
 
 Decisões da coleção: [0009 (licenças)](https://github.com/YUCAVALCANTE/code-fauna/blob/main/decisoes/0009-licencas-da-colecao.md) e [0012 (33 jogos)](https://github.com/YUCAVALCANTE/code-fauna/blob/main/decisoes/0012-colecao-planejada-com-31-jogos.md).
