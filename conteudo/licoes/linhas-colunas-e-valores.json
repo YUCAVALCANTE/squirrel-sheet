@@ -1,0 +1,617 @@
+{
+ "id": "linhas-colunas-e-valores",
+ "mundo": "10",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Linhas, colunas e valores",
+  "en": "Rows, columns and values"
+ },
+ "seo": {
+  "slug": "tabela-dinamica-linhas-colunas-valores",
+  "titulo": {
+   "pt": "Tabela dinâmica: linhas, colunas, valores e contagem (aula grátis)",
+   "en": "Pivot table: rows, columns, values and count (free lesson)"
+  },
+  "descricao": {
+   "pt": "Aprenda a cruzar dois campos numa tabela dinâmica, colocando um nas linhas e outro nas colunas, e a trocar soma por contagem e média. Aula grátis com exercícios.",
+   "en": "Learn to cross two fields in a pivot table, putting one in rows and another in columns, and to switch sum for count and average. Free lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Agora a pergunta tem dois \"por\": quanto vendeu cada categoria **em cada canal** (feira e entrega)? Um campo vai nas **Linhas**, o outro nas **Colunas**, e a tabela vira uma grade cruzada, como a do SOMASES com $F2 e G$1, só que montada em segundos.",
+    "en": "Now the question has two \"by\"s: how much did each category sell **in each channel** (market and delivery)? One field goes in **Rows**, the other in **Columns**, and the table becomes a cross grid, like the SUMIFS one with $F2 and G$1, only built in seconds."
+   },
+   "quem": "hazel"
+  },
+  {
+   "texto": {
+    "pt": "O **resumo** muda a pergunta. **Soma de Valor**: quanto dinheiro. **Contagem de Valor**: quantas vendas (conta as linhas). **Média de Valor**: o tíquete médio. Mesmo campo, três respostas diferentes.",
+    "en": "The **summary** changes the question. **Sum of Amount**: how much money. **Count of Amount**: how many sales (it counts the rows). **Average of Amount**: the average ticket. Same field, three different answers."
+   },
+   "titulo": {
+    "pt": "Somar, contar, tirar a média",
+    "en": "Sum, count, average"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Tíquete médio",
+     "en": "Average ticket"
+    },
+    "def": {
+     "pt": "O valor médio de cada venda: total vendido dividido pelo número de vendas.",
+     "en": "The average value of each sale: total sold divided by the number of sales."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte a grade de **quanto vendeu cada categoria em cada canal**: categorias descendo, canais atravessando.",
+    "en": "Build the grid of **how much each category sold in each channel**: categories going down, channels going across."
+   },
+   "bancada": {
+    "tipo": "dinamica",
+    "colunas": [
+     {
+      "pt": "Data",
+      "en": "Date"
+     },
+     {
+      "pt": "Canal",
+      "en": "Channel"
+     },
+     {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     {
+      "pt": "Valor",
+      "en": "Amount"
+     }
+    ],
+    "linhas": [
+     [
+      "2026-01-05",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      10,
+      30
+     ],
+     [
+      "2026-01-12",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Amoras",
+       "en": "Blackberries"
+      },
+      5,
+      20
+     ],
+     [
+      "2026-01-20",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Avelãs",
+       "en": "Hazelnuts"
+      },
+      15,
+      30
+     ],
+     [
+      "2026-02-03",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      20,
+      60
+     ],
+     [
+      "2026-02-10",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Raízes",
+       "en": "Roots"
+      },
+      {
+       "pt": "Cenouras",
+       "en": "Carrots"
+      },
+      30,
+      30
+     ],
+     [
+      "2026-02-18",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Maçãs",
+       "en": "Apples"
+      },
+      12,
+      24
+     ],
+     [
+      "2026-03-02",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Pinhões",
+       "en": "Pine nuts"
+      },
+      4,
+      20
+     ],
+     [
+      "2026-03-09",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Amoras",
+       "en": "Blackberries"
+      },
+      8,
+      32
+     ],
+     [
+      "2026-03-16",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Raízes",
+       "en": "Roots"
+      },
+      {
+       "pt": "Cenouras",
+       "en": "Carrots"
+      },
+      25,
+      25
+     ],
+     [
+      "2026-03-23",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      12,
+      36
+     ]
+    ],
+    "datas": [
+     0
+    ],
+    "formato": "moeda",
+    "meta": {
+     "linhas": 2,
+     "colunas": 1,
+     "valores": 5,
+     "resumo": "soma"
+    }
+   },
+   "pistas": [
+    {
+     "pt": "\"Descendo\" é Linhas; \"atravessando\" é Colunas.",
+     "en": "\"Going down\" is Rows; \"going across\" is Columns."
+    },
+    {
+     "pt": "Valores: o dinheiro, somado.",
+     "en": "Values: the money, summed."
+    },
+    {
+     "pt": "Exemplo resolvido: **Linhas = Categoria**, **Colunas = Canal**, **Valores = Valor (Soma)**.",
+     "en": "Worked example: **Rows = Category**, **Columns = Channel**, **Values = Amount (Sum)**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Cada célula é um SOMASES de dois critérios, e os totais de linha e de coluna vêm de brinde.",
+    "en": "Each cell is a two-criteria SUMIFS, and the row and column totals come free."
+   },
+   "id": "linhas-colunas-e-valores.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A pergunta é \"**quantas vendas** teve cada canal\". Qual resumo usar?",
+    "en": "The question is \"**how many sales** did each channel have\". Which summary should you use?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Contagem",
+      "en": "Count"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: contar as linhas de cada canal.",
+      "en": "Right: count each channel's rows."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Soma",
+      "en": "Sum"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Soma de Valor diz quanto dinheiro, não quantas vendas.",
+      "en": "Sum of Amount says how much money, not how many sales."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Média",
+      "en": "Average"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Média daria o valor médio de cada venda.",
+      "en": "Average would give the average value of each sale."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "\"Quantas\" é diferente de \"quanto\".",
+     "en": "\"How many\" is different from \"how much\"."
+    },
+    {
+     "pt": "Cada venda é uma linha.",
+     "en": "Each sale is a row."
+    },
+    {
+     "pt": "Exemplo resolvido: **Contagem** de linhas por canal.",
+     "en": "Worked example: **Count** of rows per channel."
+    }
+   ],
+   "explicacao": {
+    "pt": "Quantas = Contagem; quanto = Soma; em média = Média.",
+    "en": "How many = Count; how much = Sum; on average = Average."
+   },
+   "id": "linhas-colunas-e-valores.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Agora monte a tabela que mostra **quantas vendas** teve cada **canal**.",
+    "en": "Now build the table that shows **how many sales** each **channel** had."
+   },
+   "bancada": {
+    "tipo": "dinamica",
+    "colunas": [
+     {
+      "pt": "Data",
+      "en": "Date"
+     },
+     {
+      "pt": "Canal",
+      "en": "Channel"
+     },
+     {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     {
+      "pt": "Valor",
+      "en": "Amount"
+     }
+    ],
+    "linhas": [
+     [
+      "2026-01-05",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      10,
+      30
+     ],
+     [
+      "2026-01-12",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Amoras",
+       "en": "Blackberries"
+      },
+      5,
+      20
+     ],
+     [
+      "2026-01-20",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Avelãs",
+       "en": "Hazelnuts"
+      },
+      15,
+      30
+     ],
+     [
+      "2026-02-03",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      20,
+      60
+     ],
+     [
+      "2026-02-10",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Raízes",
+       "en": "Roots"
+      },
+      {
+       "pt": "Cenouras",
+       "en": "Carrots"
+      },
+      30,
+      30
+     ],
+     [
+      "2026-02-18",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Maçãs",
+       "en": "Apples"
+      },
+      12,
+      24
+     ],
+     [
+      "2026-03-02",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Pinhões",
+       "en": "Pine nuts"
+      },
+      4,
+      20
+     ],
+     [
+      "2026-03-09",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Amoras",
+       "en": "Blackberries"
+      },
+      8,
+      32
+     ],
+     [
+      "2026-03-16",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Raízes",
+       "en": "Roots"
+      },
+      {
+       "pt": "Cenouras",
+       "en": "Carrots"
+      },
+      25,
+      25
+     ],
+     [
+      "2026-03-23",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      12,
+      36
+     ]
+    ],
+    "datas": [
+     0
+    ],
+    "formato": "moeda",
+    "meta": {
+     "linhas": 1,
+     "colunas": null,
+     "valores": 5,
+     "resumo": "contagem"
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Linhas: o canal.",
+     "en": "Rows: the channel."
+    },
+    {
+     "pt": "Valores: qualquer campo numérico serve para contar; use Valor. Resumo: Contagem.",
+     "en": "Values: any numeric field works for counting; use Amount. Summary: Count."
+    },
+    {
+     "pt": "Exemplo resolvido: **Linhas = Canal**, **Valores = Valor**, **Resumir por = Contagem**.",
+     "en": "Worked example: **Rows = Channel**, **Values = Amount**, **Summarise by = Count**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Feira 6, Entrega 4. Mesmo campo de antes, outra pergunta respondida.",
+    "en": "Market 6, Delivery 4. Same field as before, another question answered."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Quantas vendas a **Feira** teve?",
+     "en": "How many sales did the **Market** have?"
+    },
+    "opcoes": [
+     {
+      "pt": "4",
+      "en": "4"
+     },
+     {
+      "pt": "6",
+      "en": "6"
+     },
+     {
+      "pt": "10",
+      "en": "10"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "6 das 10 vendas foram na feira.",
+     "en": "6 of the 10 sales were at the market."
+    }
+   },
+   "id": "linhas-colunas-e-valores.3"
+  }
+ ],
+ "diario": {
+  "pt": "Dois \"por\": um em Linhas, outro em Colunas. O resumo muda a pergunta: Soma (quanto), Contagem (quantas), Média (em média).",
+  "en": "Two \"by\"s: one in Rows, the other in Columns. The summary changes the question: Sum (how much), Count (how many), Average (on average)."
+ }
+}

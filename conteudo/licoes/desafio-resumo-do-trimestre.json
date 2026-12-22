@@ -1,0 +1,319 @@
+{
+ "id": "desafio-resumo-do-trimestre",
+ "mundo": "10",
+ "tipo": "desafio",
+ "minutos": 7,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Desafio: o resumo do trimestre",
+  "en": "Challenge: the quarter's summary"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A reunião pede: **quantas unidades** de cada **produto** saíram **em cada mês**, só no canal **Feira**. Monte a tabela dinâmica.",
+    "en": "The meeting asks: **how many units** of each **product** went out **each month**, only in the **Market** channel. Build the pivot table."
+   },
+   "bancada": {
+    "tipo": "dinamica",
+    "colunas": [
+     {
+      "pt": "Data",
+      "en": "Date"
+     },
+     {
+      "pt": "Canal",
+      "en": "Channel"
+     },
+     {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     {
+      "pt": "Valor",
+      "en": "Amount"
+     }
+    ],
+    "linhas": [
+     [
+      "2026-01-05",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      10,
+      30
+     ],
+     [
+      "2026-01-12",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Amoras",
+       "en": "Blackberries"
+      },
+      5,
+      20
+     ],
+     [
+      "2026-01-20",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Avelãs",
+       "en": "Hazelnuts"
+      },
+      15,
+      30
+     ],
+     [
+      "2026-02-03",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      20,
+      60
+     ],
+     [
+      "2026-02-10",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Raízes",
+       "en": "Roots"
+      },
+      {
+       "pt": "Cenouras",
+       "en": "Carrots"
+      },
+      30,
+      30
+     ],
+     [
+      "2026-02-18",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Maçãs",
+       "en": "Apples"
+      },
+      12,
+      24
+     ],
+     [
+      "2026-03-02",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Pinhões",
+       "en": "Pine nuts"
+      },
+      4,
+      20
+     ],
+     [
+      "2026-03-09",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Amoras",
+       "en": "Blackberries"
+      },
+      8,
+      32
+     ],
+     [
+      "2026-03-16",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Raízes",
+       "en": "Roots"
+      },
+      {
+       "pt": "Cenouras",
+       "en": "Carrots"
+      },
+      25,
+      25
+     ],
+     [
+      "2026-03-23",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      12,
+      36
+     ]
+    ],
+    "datas": [
+     0
+    ],
+    "formato": "moeda",
+    "meta": {
+     "linhas": 3,
+     "colunas": 0,
+     "valores": 4,
+     "resumo": "soma",
+     "agrupar": true,
+     "filtro": {
+      "campo": 1,
+      "valor": {
+       "pt": "Feira",
+       "en": "Market"
+      }
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Linhas: o que é \"cada\". Colunas: a data, agrupada por mês.",
+     "en": "Rows: what \"each\" is. Columns: the date, grouped by month."
+    },
+    {
+     "pt": "Unidades é a Qtd, somada. \"Só Feira\" é filtro.",
+     "en": "Units is Qty, summed. \"Only Market\" is a filter."
+    },
+    {
+     "pt": "Exemplo resolvido: **Linhas = Produto**, **Colunas = Data + Agrupar por mês**, **Valores = Qtd (Soma)**, **Filtro = Canal: Feira**.",
+     "en": "Worked example: **Rows = Product**, **Columns = Date + Group by month**, **Values = Qty (Sum)**, **Filter = Channel: Market**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Uma grade completa, com totais, montada em segundos. A Hazel leva para a reunião.",
+    "en": "A complete grid, with totals, built in seconds. Hazel takes it to the meeting."
+   },
+   "id": "desafio-resumo-do-trimestre.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Quando é melhor usar **SOMASES** do que uma tabela dinâmica?",
+    "en": "When is it better to use **SUMIFS** than a pivot table?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Quando o número precisa ficar num lugar fixo de um relatório e se atualizar sozinho, sem ninguém clicar em Atualizar",
+      "en": "When the figure must sit in a fixed spot in a report and update itself, with nobody clicking Refresh"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: fórmula é viva e fica onde você põe; tabela dinâmica é ótima para explorar e mudar de pergunta rápido.",
+      "en": "Right: a formula is live and stays where you put it; a pivot table is great for exploring and switching questions fast."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nunca: tabela dinâmica é sempre melhor",
+      "en": "Never: a pivot table is always better"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ela precisa de Atualizar e muda de forma quando os dados mudam; num relatório fixo, isso atrapalha.",
+      "en": "It needs Refresh and changes shape when the data changes; in a fixed report, that gets in the way."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Quando os dados têm mais de 100 linhas",
+      "en": "When the data has more than 100 rows"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O tamanho não decide: as duas aguentam muito mais.",
+      "en": "Size doesn't decide it: both handle far more."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual das duas se recalcula sozinha?",
+     "en": "Which of the two recalculates by itself?"
+    },
+    {
+     "pt": "Qual muda de pergunta com dois cliques?",
+     "en": "Which switches question with two clicks?"
+    },
+    {
+     "pt": "Exemplo resolvido: **relatório fixo e vivo → SOMASES**; **explorar → tabela dinâmica**.",
+     "en": "Worked example: **fixed, live report → SUMIFS**; **exploring → pivot table**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Explorar com tabela dinâmica; fixar com fórmula.",
+    "en": "Explore with a pivot table; pin down with a formula."
+   },
+   "id": "desafio-resumo-do-trimestre.2"
+  }
+ ]
+}

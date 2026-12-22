@@ -1,0 +1,284 @@
+{
+ "id": "texto-que-parece-numero",
+ "mundo": "09",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "tamia",
+ "titulo": {
+  "pt": "Texto que parece número",
+  "en": "Text that looks like a number"
+ },
+ "seo": {
+  "slug": "numero-como-texto-excel-valor",
+  "titulo": {
+   "pt": "Número armazenado como texto no Excel: por que a SOMA não bate e como corrigir (aula grátis)",
+   "en": "Number stored as text in Excel: why SUM doesn't add up and how to fix it (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda por que números importados como texto ficam fora da SOMA, como detectar com ÉNÚM e converter com VALOR. Aula grátis de Excel com exercícios.",
+   "en": "Understand why numbers imported as text are left out of SUM, how to detect them with ISNUMBER and convert them with VALUE. Free Excel lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "A soma dos valores deu **80**, mas na tela eu vejo 120, 45, 80, 60 e 35. Repare no alinhamento: alguns ficaram **à esquerda**. O sistema exportou esses como **texto**, e a SOMA ignora texto sem avisar.",
+    "en": "The sum of the amounts came out as **80**, but on screen I see 120, 45, 80, 60 and 35. Look at the alignment: some are on the **left**. The system exported those as **text**, and SUM ignores text without warning."
+   },
+   "quem": "tamia",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 3,
+    "linhas": 7,
+    "celulas": {
+     "A1": {
+      "pt": "Pedido",
+      "en": "Order"
+     },
+     "B1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "C1": {
+      "pt": "Valor limpo",
+      "en": "Clean amount"
+     },
+     "A2": "P101",
+     "B2": "'120",
+     "A3": "P102",
+     "B3": 45,
+     "A4": "P103",
+     "B4": "'80",
+     "A5": "P104",
+     "B5": "'60",
+     "A6": "P105",
+     "B6": 35,
+     "A7": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "B7": "=SOMA(B2:B6)"
+    },
+    "modo": "ver",
+    "destaque": [
+     "B2",
+     "B4",
+     "B5",
+     "B7"
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "Para descobrir: **=ÉNÚM(B2)** dá VERDADEIRO para número e FALSO para texto. Para consertar: **=VALOR(B2)** transforma o texto \"120\" no número 120 (e deixa os números como estão). Na coluna limpa, a SOMA fecha.",
+    "en": "To find out: **=ISNUMBER(B2)** gives TRUE for a number and FALSE for text. To fix it: **=VALUE(B2)** turns the text \"120\" into the number 120 (and leaves numbers as they are). In the clean column, the SUM adds up."
+   },
+   "titulo": {
+    "pt": "Descobrir e converter",
+    "en": "Detect and convert"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Número como texto",
+     "en": "Number as text"
+    },
+    "def": {
+     "pt": "Dígitos guardados como texto: parecem número, ficam à esquerda e são ignorados por SOMA e MÉDIA.",
+     "en": "Digits stored as text: they look like a number, sit on the left and are ignored by SUM and AVERAGE."
+    }
+   },
+   "formula": "=VALOR(B2)"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Quanto dá **=SOMA(B2:B6)** se só 45 e 35 são números e 120, 80 e 60 são texto?",
+    "en": "What does **=SUM(B2:B6)** give if only 45 and 35 are numbers and 120, 80 and 60 are text?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "80",
+      "en": "80"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a SOMA de intervalo ignora texto e soma só 45 + 35.",
+      "en": "Right: SUM over a range ignores text and adds only 45 + 35."
+     }
+    },
+    {
+     "texto": {
+      "pt": "340",
+      "en": "340"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Seria se todos fossem número. Os de texto ficaram de fora.",
+      "en": "It would be if they were all numbers. The text ones were left out."
+     }
+    },
+    {
+     "texto": {
+      "pt": "#VALOR!",
+      "en": "#VALUE!"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A SOMA de intervalo não dá erro com texto: pula. Por isso o problema passa despercebido.",
+      "en": "SUM over a range doesn't error on text: it skips it. That's why the problem goes unnoticed."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "SOMA de intervalo pula texto.",
+     "en": "SUM over a range skips text."
+    },
+    {
+     "pt": "Quais são número de verdade?",
+     "en": "Which are real numbers?"
+    },
+    {
+     "pt": "Exemplo resolvido: 45 + 35 = **80**.",
+     "en": "Worked example: 45 + 35 = **80**."
+    }
+   ],
+   "explicacao": {
+    "pt": "O perigo não é o erro: é o total errado sem aviso.",
+    "en": "The danger isn't an error: it's a wrong total with no warning."
+   },
+   "id": "texto-que-parece-numero.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **C2**, o valor convertido para número, e copie até **C6**. Em **C7**, o total da coluna limpa.",
+    "en": "In **C2**, the amount converted to a number, and copy down to **C6**. In **C7**, the total of the clean column."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 3,
+    "linhas": 7,
+    "celulas": {
+     "A1": {
+      "pt": "Pedido",
+      "en": "Order"
+     },
+     "B1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "C1": {
+      "pt": "Valor limpo",
+      "en": "Clean amount"
+     },
+     "A2": "P101",
+     "B2": "'120",
+     "A3": "P102",
+     "B3": 45,
+     "A4": "P103",
+     "B4": "'80",
+     "A5": "P104",
+     "B5": "'60",
+     "A6": "P105",
+     "B6": 35,
+     "A7": {
+      "pt": "Total",
+      "en": "Total"
+     }
+    },
+    "editaveis": [
+     "C2:C6",
+     "C7"
+    ],
+    "solucao": {
+     "C2": "=VALOR(B2)",
+     "C7": "=SOMA(C2:C6)"
+    },
+    "preencher": "C2:C6",
+    "variacoes": [
+     {
+      "B3": "'50"
+     }
+    ],
+    "chips": [
+     "VALOR(",
+     "SOMA("
+    ],
+    "erros": [
+     {
+      "formula": "=B2",
+      "fb": {
+       "pt": "Copiar a célula copia o texto junto. Use VALOR(B2) para virar número.",
+       "en": "Copying the cell copies the text too. Use VALUE(B2) to turn it into a number."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "VALOR(texto) devolve o número.",
+     "en": "VALUE(text) returns the number."
+    },
+    {
+     "pt": "Depois, SOMA da coluna C.",
+     "en": "Then, SUM of column C."
+    },
+    {
+     "pt": "Exemplo resolvido: C2 = **=VALOR(B2)** até C6; C7 = **=SOMA(C2:C6)** = 340.",
+     "en": "Worked example: C2 = **=VALUE(B2)** down to C6; C7 = **=SUM(C2:C6)** = 340."
+    }
+   ],
+   "explicacao": {
+    "pt": "340, e todos alinhados à direita: agora são números. Testei com mais um valor que veio como texto.",
+    "en": "340, and all aligned right: now they're numbers. I tested with one more amount that came in as text."
+   },
+   "id": "texto-que-parece-numero.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Num total de 5 vendas, **=CONT.NÚM(B2:B6)** deu **2**. Quantos valores estão como texto?",
+    "en": "In a total of 5 sales, **=COUNT(B2:B6)** gave **2**. How many amounts are stored as text?"
+   },
+   "valor": 3,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 2,
+     "fb": {
+      "pt": "2 são os números de verdade. A pergunta é quantos são texto.",
+      "en": "2 are the real numbers. The question is how many are text."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "CONT.NÚM conta só os números.",
+     "en": "COUNT counts only numbers."
+    },
+    {
+     "pt": "O resto do intervalo é texto (ou vazio).",
+     "en": "The rest of the range is text (or empty)."
+    },
+    {
+     "pt": "Exemplo resolvido: 5 − 2 = **3**.",
+     "en": "Worked example: 5 − 2 = **3**."
+    }
+   ],
+   "explicacao": {
+    "pt": "CONT.NÚM menor que o número de linhas é um alarme de números como texto.",
+    "en": "COUNT lower than the number of rows is an alarm for numbers stored as text."
+   },
+   "id": "texto-que-parece-numero.3"
+  }
+ ],
+ "diario": {
+  "pt": "Número como texto fica à esquerda e some da SOMA sem aviso. ÉNÚM detecta, VALOR converte. CONT.NÚM < nº de linhas é alarme.",
+  "en": "A number stored as text sits on the left and drops out of SUM without warning. ISNUMBER detects, VALUE converts. COUNT < number of rows is an alarm."
+ }
+}

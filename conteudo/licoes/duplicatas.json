@@ -1,0 +1,371 @@
+{
+ "id": "duplicatas",
+ "mundo": "09",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Duplicatas: achar e remover",
+  "en": "Duplicates: finding and removing"
+ },
+ "seo": {
+  "slug": "encontrar-duplicados-excel",
+  "titulo": {
+   "pt": "Como encontrar e remover duplicados no Excel com fórmula (aula grátis)",
+   "en": "How to find and remove duplicates in Excel with a formula (free lesson)"
+  },
+  "descricao": {
+   "pt": "Marque linhas repetidas com CONT.SE, some sem contar duplicatas e entenda o risco de Remover Duplicatas. Aula grátis de Excel com exercícios numa planilha de verdade.",
+   "en": "Flag repeated rows with COUNTIF, sum without counting duplicates and understand the risk of Remove Duplicates. Free Excel lesson with exercises in a real spreadsheet."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "O sistema antigo exportou alguns pedidos **duas vezes**. Se eu somar a coluna de valores, a receita do mês sai inflada, e ninguém percebe olhando o total.",
+    "en": "The old system exported some orders **twice**. If I sum the amount column, the month's revenue comes out inflated, and nobody notices by looking at the total."
+   },
+   "quem": "hazel",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 7,
+    "celulas": {
+     "A1": {
+      "pt": "Pedido",
+      "en": "Order"
+     },
+     "B1": {
+      "pt": "Cliente",
+      "en": "Customer"
+     },
+     "C1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "D1": {
+      "pt": "Repetido?",
+      "en": "Repeated?"
+     },
+     "A2": "P101",
+     "B2": "Bosque Alto",
+     "C2": 120,
+     "A3": "P102",
+     "B3": "Vila Musgo",
+     "C3": 45,
+     "A4": "P103",
+     "B4": "Toca da Lebre",
+     "C4": 80,
+     "A5": "P102",
+     "B5": "Vila Musgo",
+     "C5": 45,
+     "A6": "P104",
+     "B6": "Bosque Alto",
+     "C6": 60,
+     "A7": "P103",
+     "B7": "Toca da Lebre",
+     "C7": 80
+    },
+    "modo": "ver",
+    "destaque": [
+     "A5",
+     "A7"
+    ],
+    "formatos": {
+     "C": "moeda"
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "O truque da contagem que cresce: **=CONT.SE($A$2:A2;A2)>1**. O início do intervalo fica preso e o fim anda ao copiar. Na linha 5 vira $A$2:A5: conta quantas vezes o pedido apareceu **até ali**. A primeira aparição dá FALSO; as repetidas, VERDADEIRO.",
+    "en": "The growing-count trick: **=COUNTIF($A$2:A2,A2)>1**. The start of the range is locked and the end moves when copied. On row 5 it becomes $A$2:A5: it counts how many times the order has appeared **up to there**. The first appearance gives FALSE; the repeats, TRUE."
+   },
+   "titulo": {
+    "pt": "A contagem que cresce",
+    "en": "The growing count"
+   },
+   "formula": "=CONT.SE($A$2:A2;A2)>1"
+  },
+  {
+   "texto": {
+    "pt": "O botão **Remover Duplicatas** do Excel apaga as linhas na hora, sem volta depois de salvar, e às vezes apaga o que não era repetido (dois pedidos iguais de verdade). Marcar com fórmula primeiro deixa você **ver** antes de decidir.",
+    "en": "Excel's **Remove Duplicates** button deletes the rows straight away, with no way back after saving, and sometimes deletes what wasn't a repeat (two genuinely identical orders). Flagging with a formula first lets you **see** before deciding."
+   },
+   "titulo": {
+    "pt": "Marcar antes de apagar",
+    "en": "Flag before deleting"
+   },
+   "quem": "hazel"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Na coluna de pedidos (P101, P102, P103, P102, P104, P103), quais linhas são **repetições**?",
+    "en": "In the order column (P101, P102, P103, P102, P104, P103), which rows are **repeats**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A 2ª aparição do P102 e a 2ª do P103",
+      "en": "The 2nd appearance of P102 and the 2nd of P103"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a primeira aparição de cada pedido fica; as seguintes são repetição.",
+      "en": "Right: each order's first appearance stays; the following ones are repeats."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Todas as linhas do P102 e do P103",
+      "en": "Every P102 and P103 row"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Se marcar todas, você perde o pedido inteiro ao remover. Só as cópias são repetição.",
+      "en": "If you flag them all, you lose the whole order when removing. Only the copies are repeats."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nenhuma: os valores são diferentes",
+      "en": "None: the amounts are different"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Os valores das cópias são iguais (45 e 80). E é o número do pedido que identifica.",
+      "en": "The copies' amounts are the same (45 and 80). And it's the order number that identifies it."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Uma repetição é uma linha cujo pedido já apareceu antes.",
+     "en": "A repeat is a row whose order already appeared earlier."
+    },
+    {
+     "pt": "A primeira aparição não é repetição.",
+     "en": "The first appearance isn't a repeat."
+    },
+    {
+     "pt": "Exemplo resolvido: linhas 5 (P102) e 7 (P103) são **as cópias**.",
+     "en": "Worked example: rows 5 (P102) and 7 (P103) are **the copies**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Marque só as cópias, para nunca perder o original.",
+    "en": "Flag only the copies, so you never lose the original."
+   },
+   "id": "duplicatas.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **D2**, VERDADEIRO se o pedido já apareceu numa linha **acima**, senão FALSO. Copie até **D7**. Em **F2**, a receita somando só as linhas **não** repetidas.",
+    "en": "In **D2**, TRUE if the order already appeared on a row **above**, otherwise FALSE. Copy down to **D7**. In **F2**, the revenue adding only the rows that are **not** repeats."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 6,
+    "linhas": 7,
+    "celulas": {
+     "A1": {
+      "pt": "Pedido",
+      "en": "Order"
+     },
+     "B1": {
+      "pt": "Cliente",
+      "en": "Customer"
+     },
+     "C1": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "D1": {
+      "pt": "Repetido?",
+      "en": "Repeated?"
+     },
+     "A2": "P101",
+     "B2": "Bosque Alto",
+     "C2": 120,
+     "A3": "P102",
+     "B3": "Vila Musgo",
+     "C3": 45,
+     "A4": "P103",
+     "B4": "Toca da Lebre",
+     "C4": 80,
+     "A5": "P102",
+     "B5": "Vila Musgo",
+     "C5": 45,
+     "A6": "P104",
+     "B6": "Bosque Alto",
+     "C6": 60,
+     "A7": "P103",
+     "B7": "Toca da Lebre",
+     "C7": 80,
+     "F1": {
+      "pt": "Receita real",
+      "en": "Real revenue"
+     }
+    },
+    "editaveis": [
+     "D2:D7",
+     "F2"
+    ],
+    "solucao": {
+     "D2": "=CONT.SE($A$2:A2;A2)>1",
+     "F2": "=SOMASE(D2:D7;FALSO;C2:C7)"
+    },
+    "preencher": "D2:D7",
+    "variacoes": [
+     {
+      "A6": "P101"
+     },
+     {
+      "C3": 50,
+      "C5": 50
+     }
+    ],
+    "formatos": {
+     "C": "moeda",
+     "F2": "moeda"
+    },
+    "chips": [
+     "CONT.SE(",
+     "SOMASE(",
+     "FALSO",
+     "$"
+    ],
+    "erros": [
+     {
+      "formula": "=CONT.SE($A$2:$A$7;A2)>1",
+      "fb": {
+       "pt": "Assim a primeira aparição também fica VERDADEIRO, e você somaria zero para esses pedidos. Deixe o fim do intervalo andar: $A$2:A2.",
+       "en": "This way the first appearance also becomes TRUE, and you'd sum zero for those orders. Let the end of the range move: $A$2:A2."
+      }
+     },
+     {
+      "formula": "=SOMA(C2:C7)",
+      "fb": {
+       "pt": "Essa é a soma inflada, com as cópias. Some só onde D é FALSO: SOMASE(D2:D7;FALSO;C2:C7).",
+       "en": "That's the inflated sum, with the copies. Add only where D is FALSE: SUMIF(D2:D7,FALSE,C2:C7)."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "D2: CONT.SE de $A$2 até a linha atual, maior que 1.",
+     "en": "D2: COUNTIF from $A$2 to the current row, greater than 1."
+    },
+    {
+     "pt": "F2: SOMASE com critério FALSO na coluna D, somando a coluna C.",
+     "en": "F2: SUMIF with FALSE as the criterion on column D, summing column C."
+    },
+    {
+     "pt": "Exemplo resolvido: D2 = **=CONT.SE($A$2:A2;A2)>1** até D7; F2 = **=SOMASE(D2:D7;FALSO;C2:C7)**.",
+     "en": "Worked example: D2 = **=COUNTIF($A$2:A2,A2)>1** down to D7; F2 = **=SUMIF(D2:D7,FALSE,C2:C7)**."
+    }
+   ],
+   "explicacao": {
+    "pt": "305 em vez de 430: a soma ingênua contaria 125 a mais. Testei com outra cópia.",
+    "en": "305 instead of 430: the naive sum would count 125 too much. I tested with another copy."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Quanto é a soma **ingênua** de C2:C7, com as cópias?",
+     "en": "What's the **naive** sum of C2:C7, with the copies?"
+    },
+    "opcoes": [
+     {
+      "pt": "305",
+      "en": "305"
+     },
+     {
+      "pt": "430",
+      "en": "430"
+     },
+     {
+      "pt": "125",
+      "en": "125"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "120 + 45 + 80 + 45 + 60 + 80 = 430. Sem as cópias, 305.",
+     "en": "120 + 45 + 80 + 45 + 60 + 80 = 430. Without the copies, 305."
+    }
+   },
+   "id": "duplicatas.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Dois pedidos **diferentes** do mesmo cliente, no mesmo valor e no mesmo dia. O que a coluna \"Repetido?\" deveria comparar?",
+    "en": "Two **different** orders from the same customer, for the same amount on the same day. What should the \"Repeated?\" column compare?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O número do pedido, que identifica cada um",
+      "en": "The order number, which identifies each one"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: comparando cliente e valor, você apagaria uma venda de verdade.",
+      "en": "Right: comparing customer and amount, you'd delete a real sale."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O cliente e o valor",
+      "en": "The customer and the amount"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esses dois podem coincidir em vendas diferentes.",
+      "en": "Those two can coincide in different sales."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Só o valor",
+      "en": "Just the amount"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Muitas vendas têm o mesmo valor.",
+      "en": "Many sales have the same amount."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que torna cada linha única?",
+     "en": "What makes each row unique?"
+    },
+    {
+     "pt": "Lembre da chave do mundo 07.",
+     "en": "Remember the key from world 07."
+    },
+    {
+     "pt": "Exemplo resolvido: compare a **chave**, o número do pedido.",
+     "en": "Worked example: compare the **key**, the order number."
+    }
+   ],
+   "explicacao": {
+    "pt": "Duplicata se define pela chave, não pela aparência.",
+    "en": "A duplicate is defined by the key, not by how it looks."
+   },
+   "id": "duplicatas.3"
+  }
+ ],
+ "diario": {
+  "pt": "=CONT.SE($A$2:A2;A2)>1 marca só as cópias. Some com SOMASE(marca;FALSO;valores). Compare pela chave. Marque antes de apagar.",
+  "en": "=COUNTIF($A$2:A2,A2)>1 flags only the copies. Sum with SUMIF(flag,FALSE,amounts). Compare by the key. Flag before deleting."
+ }
+}

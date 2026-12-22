@@ -814,3 +814,34 @@ html.sem-movimento .painel-folha.entra, html.sem-movimento .bf-txt::after { anim
 .foco .fala .retrato { border-radius: 6px; }
 /* números das linhas fixos ao rolar uma planilha larga para o lado */
 .pl-grade th.pl-lin, .pl-grade th.pl-canto { position: sticky; left: 0; z-index: 2; }
+
+/* tabela dinâmica (mundo 10): painel de campos à esquerda, resumo à direita */
+.bancada-dinamica { display: grid; gap: .9rem; }
+.dn-origem summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; gap: .4rem; list-style: none; }
+.dn-origem summary::-webkit-details-marker { display: none; }
+.dn-origem summary::before { content: '▸'; color: var(--rosa-tx); }
+.dn-origem[open] summary::before { content: '▾'; }
+.dn-origem .tab-rolagem { max-height: 260px; overflow: auto; }
+.dn-origem tr.dn-nova td { background: var(--ambar-claro); }
+.dn-grade { display: grid; grid-template-columns: minmax(220px, 280px) 1fr; gap: 1rem; align-items: start; }
+.dn-painel { border: 2px solid var(--linha); border-radius: 12px; padding: .6rem .9rem .9rem; background: #FAF7EE; margin: 0; min-width: 0; }
+.dn-painel legend { font: 700 .95rem var(--titulo); padding: 0 .3rem; }
+.dn-campo { display: grid; gap: .2rem; margin: .5rem 0 0; }
+.dn-campo label { font-size: .85rem; font-weight: 700; color: var(--tinta-2); }
+.dn-sel { min-height: 44px; border: 2px solid var(--linha); border-radius: 8px; padding: 0 .5rem; font: inherit; background: var(--branco); color: var(--tinta); max-width: 100%; }
+.dn-check { grid-template-columns: auto 1fr; align-items: center; gap: .5rem; }
+.dn-check input { width: 22px; height: 22px; accent-color: var(--rosa-tx); }
+.dn-resultado { min-width: 0; }
+.dn-vazia { border: 2px dashed var(--linha); border-radius: 12px; padding: 1.2rem; color: var(--tinta-2); margin: 0; }
+.dn-tabela { border-collapse: collapse; width: 100%; font-size: .95rem; background: var(--branco); }
+.dn-tabela th, .dn-tabela td { border: 1px solid #DDD6C4; padding: .45rem .6rem; text-align: left; }
+.dn-tabela thead th { background: #DDEBF7; color: #1F3F5C; }
+.dn-tabela .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dn-tabela tbody th { font-weight: 600; background: #F4F8FC; }
+.dn-tabela .dn-total th, .dn-tabela .dn-total td, .dn-tabela td.total { font-weight: 700; }
+.dn-tabela .dn-total th, .dn-tabela .dn-total td { border-top: 2px solid #4F7DA6; background: #DDEBF7; }
+.dn-status { color: var(--tinta-2); min-height: 1.2em; }
+@media (max-width: 640px) { .dn-grade { grid-template-columns: 1fr; } }
+.bancada-dinamica > *, .dn-grade > *, .dn-campo { min-width: 0; }
+.dn-sel { width: 100%; }
+.dn-resultado .tab-rolagem, .dn-origem .tab-rolagem { overflow-x: auto; }

@@ -18,7 +18,7 @@ const ler = c => JSON.parse(readFileSync(new URL('conteudo/' + c, RAIZ), 'utf8')
 const MUNDOS = ler('mundos.json').mundos.filter(m => m.jogavel);
 const IDS = MUNDOS.flatMap(m => [...m.licoes, m.desafio]);
 const DEF = Object.fromEntries(IDS.map(id => [id, ler(`licoes/${id}.json`)]));
-const TIPOS_BANCADA = ['planilha-editar', 'planilha-apontar', 'classificar'];
+const TIPOS_BANCADA = ['planilha-editar', 'planilha-apontar', 'classificar', 'dinamica'];
 
 // Estado com as lições antes de "ate" concluídas, e a lição "id" aberta no passo "passo"
 function estado({ ate = 0, id = null, passo = 0, xp = 0 } = {}) {
@@ -105,6 +105,13 @@ for (const [modo, opts] of [['computador', { viewport: { width: 1280, height: 90
       await auditar(p, 'planilha: fórmula com erro');
       await area.getByRole('button', { name: /Mostrar fórmulas/ }).click(); await auditar(p, 'planilha: fórmulas à mostra');
       await area.locator('.btn-conferir').click(); await auditar(p, 'planilha: conferência com faltas');
+    }
+    if (tipo === 'dinamica') {
+      // campos escolhidos, dados de origem abertos e uma conferência errada
+      const area = p.locator('.bancada').last();
+      await area.locator('.dn-linhas').selectOption({ index: 1 }); await area.locator('.dn-valores').selectOption({ index: 1 });
+      await area.locator('.dn-origem summary').click(); await auditar(p, 'tabela dinâmica: montada');
+      await area.locator('.dn-conferir').click(); await auditar(p, 'tabela dinâmica: conferência errada');
     }
   }
 

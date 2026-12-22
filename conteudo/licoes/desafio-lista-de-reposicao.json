@@ -1,0 +1,255 @@
+{
+ "id": "desafio-lista-de-reposicao",
+ "mundo": "08",
+ "tipo": "desafio",
+ "minutos": 8,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Desafio: a lista de reposição",
+  "en": "Challenge: the restock list"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "O painel de segunda-feira, só com fórmulas que despejam. Em **F2**, as categorias sem repetição em ordem alfabética. Em **H2**, os produtos da categoria escrita em **J1** que estão **abaixo** do mínimo, em ordem alfabética, mostrando **Nada a repor** se não houver nenhum.",
+    "en": "Monday's dashboard, only with formulas that spill. In **F2**, the categories without repeats in alphabetical order. In **H2**, the products in the category written in **J1** that are **below** the minimum, in alphabetical order, showing **Nothing to restock** if there are none."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 10,
+    "linhas": 9,
+    "celulas": {
+     "A1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "B1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "C1": {
+      "pt": "Estoque",
+      "en": "Stock"
+     },
+     "D1": {
+      "pt": "Mínimo",
+      "en": "Minimum"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C2": 12,
+     "D2": 20,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C3": 30,
+     "D3": 25,
+     "A4": {
+      "pt": "Amoras",
+      "en": "Blackberries"
+     },
+     "B4": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C4": 8,
+     "D4": 15,
+     "A5": {
+      "pt": "Maçãs",
+      "en": "Apples"
+     },
+     "B5": {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     "C5": 40,
+     "D5": 10,
+     "A6": {
+      "pt": "Cenouras",
+      "en": "Carrots"
+     },
+     "B6": {
+      "pt": "Raízes",
+      "en": "Roots"
+     },
+     "C6": 5,
+     "D6": 10,
+     "A7": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B7": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C7": 15,
+     "D7": 15,
+     "A8": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B8": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C8": 3,
+     "D8": 20,
+     "A9": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B9": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     "C9": 40,
+     "D9": 10,
+     "F1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "H1": {
+      "pt": "Repor",
+      "en": "Restock"
+     },
+     "I1": {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     "J1": {
+      "pt": "Sementes",
+      "en": "Seeds"
+     }
+    },
+    "editaveis": [
+     "F2",
+     "H2"
+    ],
+    "solucao": {
+     "F2": "=CLASSIFICAR(ÚNICO(B2:B9))",
+     "H2": {
+      "pt": "=CLASSIFICAR(FILTRO(A2:A9;(C2:C9<D2:D9)*(B2:B9=J1);\"Nada a repor\"))",
+      "en": "=CLASSIFICAR(FILTRO(A2:A9;(C2:C9<D2:D9)*(B2:B9=J1);\"Nothing to restock\"))"
+     }
+    },
+    "confere": [
+     "F3:F4",
+     "H3"
+    ],
+    "variacoes": [
+     {
+      "J1": {
+       "pt": "Raízes",
+       "en": "Roots"
+      }
+     },
+     {
+      "J1": {
+       "pt": "Cogumelos",
+       "en": "Mushrooms"
+      }
+     }
+    ],
+    "chips": [
+     "CLASSIFICAR(",
+     "ÚNICO(",
+     "FILTRO(",
+     "*"
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "F2 é a fórmula da lição de ÚNICO. H2 é um FILTRO com duas condições e o 3º argumento, por dentro de um CLASSIFICAR.",
+     "en": "F2 is the formula from the UNIQUE lesson. H2 is a FILTER with two conditions and the 3rd argument, inside a SORT."
+    },
+    {
+     "pt": "Condições: (C2:C9<D2:D9) e (B2:B9=J1), multiplicadas.",
+     "en": "Conditions: (C2:C9<D2:D9) and (B2:B9=J1), multiplied."
+    },
+    {
+     "pt": "Exemplo resolvido: F2 = **=CLASSIFICAR(ÚNICO(B2:B9))**; H2 = **=CLASSIFICAR(FILTRO(A2:A9;(C2:C9<D2:D9)*(B2:B9=J1);\"Nada a repor\"))**.",
+     "en": "Worked example: F2 = **=SORT(UNIQUE(B2:B9))**; H2 = **=SORT(FILTER(A2:A9,(C2:C9<D2:D9)*(B2:B9=J1),\"Nothing to restock\"))**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Mudei a categoria em J1 para Raízes e para uma que não existe: a lista acompanhou e, no vazio, avisou com Nada a repor.",
+    "en": "I changed the category in J1 to Roots and to one that doesn't exist: the list kept up and, when empty, said Nothing to restock."
+   },
+   "id": "desafio-lista-de-reposicao.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Por que essa lista é melhor do que o filtro que a Tâmia aplicava toda segunda?",
+    "en": "Why is this list better than the filter Tâmia applied every Monday?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Porque se refaz sozinha quando o estoque muda, e ninguém precisa lembrar de filtrar",
+      "en": "Because it redoes itself when the stock changes, and nobody needs to remember to filter"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a regra fica escrita na fórmula, e a lista nunca fica velha.",
+      "en": "Right: the rule is written in the formula, and the list never goes stale."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque é mais bonita",
+      "en": "Because it's prettier"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A aparência é a mesma; o ganho é que não depende de ninguém lembrar.",
+      "en": "It looks the same; the gain is that it doesn't depend on anyone remembering."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque apaga as linhas que não precisam de reposição",
+      "en": "Because it deletes the rows that don't need restocking"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "FILTRO não apaga nada dos dados originais.",
+      "en": "FILTER deletes nothing from the original data."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que acontece se o estoque mudar na terça?",
+     "en": "What happens if the stock changes on Tuesday?"
+    },
+    {
+     "pt": "Quem precisa fazer alguma coisa para a lista atualizar?",
+     "en": "Who needs to do anything for the list to update?"
+    },
+    {
+     "pt": "Exemplo resolvido: ninguém. A fórmula **se refaz sozinha**.",
+     "en": "Worked example: nobody. The formula **redoes itself**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Regra escrita em fórmula não esquece.",
+    "en": "A rule written in a formula doesn't forget."
+   },
+   "id": "desafio-lista-de-reposicao.2"
+  }
+ ]
+}

@@ -1,0 +1,638 @@
+{
+ "id": "o-que-e-tabela-dinamica",
+ "mundo": "10",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "O que é uma tabela dinâmica",
+  "en": "What a pivot table is"
+ },
+ "seo": {
+  "slug": "o-que-e-tabela-dinamica-excel",
+  "titulo": {
+   "pt": "O que é tabela dinâmica no Excel e como fazer a primeira (aula grátis)",
+   "en": "What a pivot table is in Excel and how to make your first one (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda para que serve a tabela dinâmica do Excel e do Google Planilhas e monte a primeira, somando vendas por categoria sem escrever fórmula. Aula grátis com exercícios.",
+   "en": "Understand what Excel and Google Sheets pivot tables are for and build your first, totalling sales by category without writing a formula. Free lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Este é o livro de vendas do trimestre: uma linha por venda. Toda semana alguém me pergunta uma coisa diferente: por categoria, por canal, por mês. Escrever um SOMASES para cada pergunta cansa.",
+    "en": "This is the quarter's sales book: one row per sale. Every week someone asks me something different: by category, by channel, by month. Writing a SUMIFS for each question gets tiring."
+   },
+   "quem": "hazel",
+   "bancada": {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "pt": "Data",
+      "en": "Date"
+     },
+     {
+      "pt": "Canal",
+      "en": "Channel"
+     },
+     {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     {
+      "pt": "Valor",
+      "en": "Amount"
+     }
+    ],
+    "linhas": [
+     [
+      "05/01/2026",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      10,
+      30
+     ],
+     [
+      "12/01/2026",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Amoras",
+       "en": "Blackberries"
+      },
+      5,
+      20
+     ],
+     [
+      "20/01/2026",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Avelãs",
+       "en": "Hazelnuts"
+      },
+      15,
+      30
+     ],
+     [
+      "03/02/2026",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      20,
+      60
+     ],
+     [
+      "10/02/2026",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Raízes",
+       "en": "Roots"
+      },
+      {
+       "pt": "Cenouras",
+       "en": "Carrots"
+      },
+      30,
+      30
+     ],
+     [
+      "18/02/2026",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Maçãs",
+       "en": "Apples"
+      },
+      12,
+      24
+     ],
+     [
+      "02/03/2026",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Pinhões",
+       "en": "Pine nuts"
+      },
+      4,
+      20
+     ],
+     [
+      "09/03/2026",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Amoras",
+       "en": "Blackberries"
+      },
+      8,
+      32
+     ],
+     [
+      "16/03/2026",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Raízes",
+       "en": "Roots"
+      },
+      {
+       "pt": "Cenouras",
+       "en": "Carrots"
+      },
+      25,
+      25
+     ],
+     [
+      "23/03/2026",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      12,
+      36
+     ]
+    ],
+    "legenda": {
+     "pt": "Vendas do trimestre (uma linha por venda)",
+     "en": "Quarter's sales (one row per sale)"
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "A **tabela dinâmica** resume uma tabela grande escolhendo campos: o que vira **linha** (cada categoria), o que vira **valor** (a soma das vendas) e como resumir (somar, contar, tirar a média). Ela não muda os dados: monta um resumo ao lado. No Excel: Inserir › Tabela Dinâmica.",
+    "en": "A **pivot table** summarises a big table by choosing fields: what becomes a **row** (each category), what becomes a **value** (the sum of sales) and how to summarise (sum, count, average). It doesn't change the data: it builds a summary alongside. In Excel: Insert › PivotTable."
+   },
+   "titulo": {
+    "pt": "Um resumo que se monta escolhendo",
+    "en": "A summary you build by choosing"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Tabela dinâmica",
+     "en": "Pivot table"
+    },
+    "def": {
+     "pt": "Resumo de uma tabela de dados montado escolhendo campos para linhas, colunas, valores e filtros, sem fórmulas.",
+     "en": "A summary of a data table built by choosing fields for rows, columns, values and filters, without formulas."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Para funcionar, os dados precisam estar **em formato de tabela**: uma linha por venda, um cabeçalho por coluna, sem linhas de total no meio e sem células mescladas. É o que os mundos anteriores deixaram arrumado.",
+    "en": "To work, the data must be **in table form**: one row per sale, one header per column, no total rows in the middle and no merged cells. That's what the previous worlds left tidy."
+   },
+   "titulo": {
+    "pt": "Dados arrumados primeiro",
+    "en": "Tidy data first"
+   },
+   "quem": "tamia"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Para saber **quanto** vendeu **cada categoria**, o que vai em Linhas e o que vai em Valores?",
+    "en": "To know **how much** **each category** sold, what goes in Rows and what goes in Values?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Linhas: Categoria. Valores: Valor (soma)",
+      "en": "Rows: Category. Values: Amount (sum)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: uma linha por categoria, somando o valor das vendas.",
+      "en": "Right: one row per category, summing the sales amount."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Linhas: Valor. Valores: Categoria",
+      "en": "Rows: Amount. Values: Category"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ao contrário: valores soltos virariam linhas, e categoria não se soma.",
+      "en": "The other way round: loose amounts would become rows, and you can't sum a category."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Linhas: Data. Valores: Qtd",
+      "en": "Rows: Date. Values: Qty"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso responderia \"quantas unidades por dia\", outra pergunta.",
+      "en": "That would answer \"how many units per day\", a different question."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "\"Cada categoria\" diz o que vira linha.",
+     "en": "\"Each category\" says what becomes a row."
+    },
+    {
+     "pt": "\"Quanto vendeu\" diz o que é somado.",
+     "en": "\"How much it sold\" says what's summed."
+    },
+    {
+     "pt": "Exemplo resolvido: **Linhas = Categoria**; **Valores = soma de Valor**.",
+     "en": "Worked example: **Rows = Category**; **Values = sum of Amount**."
+    }
+   ],
+   "explicacao": {
+    "pt": "\"Por\" algo = Linhas. \"Quanto\" = Valores.",
+    "en": "\"By\" something = Rows. \"How much\" = Values."
+   },
+   "id": "o-que-e-tabela-dinamica.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte a tabela dinâmica que mostra **quanto vendeu cada categoria** no trimestre.",
+    "en": "Build the pivot table that shows **how much each category sold** in the quarter."
+   },
+   "bancada": {
+    "tipo": "dinamica",
+    "colunas": [
+     {
+      "pt": "Data",
+      "en": "Date"
+     },
+     {
+      "pt": "Canal",
+      "en": "Channel"
+     },
+     {
+      "pt": "Categoria",
+      "en": "Category"
+     },
+     {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     {
+      "pt": "Valor",
+      "en": "Amount"
+     }
+    ],
+    "linhas": [
+     [
+      "2026-01-05",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      10,
+      30
+     ],
+     [
+      "2026-01-12",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Amoras",
+       "en": "Blackberries"
+      },
+      5,
+      20
+     ],
+     [
+      "2026-01-20",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Avelãs",
+       "en": "Hazelnuts"
+      },
+      15,
+      30
+     ],
+     [
+      "2026-02-03",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      20,
+      60
+     ],
+     [
+      "2026-02-10",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Raízes",
+       "en": "Roots"
+      },
+      {
+       "pt": "Cenouras",
+       "en": "Carrots"
+      },
+      30,
+      30
+     ],
+     [
+      "2026-02-18",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Maçãs",
+       "en": "Apples"
+      },
+      12,
+      24
+     ],
+     [
+      "2026-03-02",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Pinhões",
+       "en": "Pine nuts"
+      },
+      4,
+      20
+     ],
+     [
+      "2026-03-09",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Frutas",
+       "en": "Fruit"
+      },
+      {
+       "pt": "Amoras",
+       "en": "Blackberries"
+      },
+      8,
+      32
+     ],
+     [
+      "2026-03-16",
+      {
+       "pt": "Entrega",
+       "en": "Delivery"
+      },
+      {
+       "pt": "Raízes",
+       "en": "Roots"
+      },
+      {
+       "pt": "Cenouras",
+       "en": "Carrots"
+      },
+      25,
+      25
+     ],
+     [
+      "2026-03-23",
+      {
+       "pt": "Feira",
+       "en": "Market"
+      },
+      {
+       "pt": "Sementes",
+       "en": "Seeds"
+      },
+      {
+       "pt": "Nozes",
+       "en": "Walnuts"
+      },
+      12,
+      36
+     ]
+    ],
+    "datas": [
+     0
+    ],
+    "formato": "moeda",
+    "meta": {
+     "linhas": 2,
+     "colunas": null,
+     "valores": 5,
+     "resumo": "soma"
+    },
+    "abrirOrigem": true
+   },
+   "pistas": [
+    {
+     "pt": "Escolha o campo das Linhas pela palavra \"cada\".",
+     "en": "Choose the Rows field by the word \"each\"."
+    },
+    {
+     "pt": "Nos Valores, o campo com o dinheiro; resumo, Soma.",
+     "en": "In Values, the money field; summary, Sum."
+    },
+    {
+     "pt": "Exemplo resolvido: **Linhas = Categoria**, **Valores = Valor**, **Resumir por = Soma**.",
+     "en": "Worked example: **Rows = Category**, **Values = Amount**, **Summarise by = Sum**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Três campos e o resumo saiu, com total geral. Nenhuma fórmula escrita.",
+    "en": "Three fields and the summary appeared, with a grand total. No formula written."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Qual categoria vai aparecer com o **maior** total?",
+     "en": "Which category will show the **largest** total?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sementes",
+      "en": "Seeds"
+     },
+     {
+      "pt": "Frutas",
+      "en": "Fruit"
+     },
+     {
+      "pt": "Raízes",
+      "en": "Roots"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "Sementes tem 5 das 10 vendas, incluindo a maior (60).",
+     "en": "Seeds has 5 of the 10 sales, including the biggest (60)."
+    }
+   },
+   "id": "o-que-e-tabela-dinamica.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Na tabela dinâmica que você montou, quanto vendeu a categoria **Sementes**?",
+    "en": "In the pivot table you built, how much did the **Seeds** category sell?"
+   },
+   "valor": 176,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 5,
+     "fb": {
+      "pt": "5 é o número de vendas (seria Contagem). A pergunta é quanto vendeu.",
+      "en": "5 is the number of sales (that would be Count). The question is how much was sold."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Some as vendas de Sementes.",
+     "en": "Add up the Seeds sales."
+    },
+    {
+     "pt": "São 30, 30, 60, 20 e 36.",
+     "en": "They're 30, 30, 60, 20 and 36."
+    },
+    {
+     "pt": "Exemplo resolvido: 30 + 30 + 60 + 20 + 36 = **176**.",
+     "en": "Worked example: 30 + 30 + 60 + 20 + 36 = **176**."
+    }
+   ],
+   "explicacao": {
+    "pt": "A tabela dinâmica faz o mesmo que SOMASE por categoria, de uma vez.",
+    "en": "The pivot table does the same as SUMIF per category, all at once."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "id": "o-que-e-tabela-dinamica.3"
+  }
+ ],
+ "diario": {
+  "pt": "Tabela dinâmica: escolha Linhas (\"por\" o quê), Valores (\"quanto\") e o resumo (soma, contagem, média). Os dados precisam ser uma tabela: uma linha por registro, sem totais no meio.",
+  "en": "Pivot table: choose Rows (\"by\" what), Values (\"how much\") and the summary (sum, count, average). The data must be a table: one row per record, no totals in the middle."
+ }
+}

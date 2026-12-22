@@ -1,0 +1,386 @@
+{
+ "id": "uma-formula-varios-resultados",
+ "mundo": "08",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "hazel",
+ "titulo": {
+  "pt": "Uma fórmula, vários resultados",
+  "en": "One formula, many results"
+ },
+ "seo": {
+  "slug": "matriz-dinamica-excel",
+  "titulo": {
+   "pt": "Matrizes dinâmicas no Excel: uma fórmula que despeja vários resultados (aula grátis)",
+   "en": "Dynamic arrays in Excel: one formula that spills many results (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda as matrizes dinâmicas do Excel 365 e do Google Planilhas: como uma fórmula com intervalos devolve vários resultados de uma vez. Aula grátis com exercícios.",
+   "en": "Understand dynamic arrays in Excel 365 and Google Sheets: how a formula with ranges returns many results at once. Free lesson with exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Até agora, para calcular o total de cada produto, a gente escrevia **=B2*C2** e copiava para baixo: cinco fórmulas iguais. Nas planilhas de hoje dá para escrever **uma** fórmula que faz as cinco contas.",
+    "en": "Until now, to work out each product's total, we wrote **=B2*C2** and copied it down: five identical formulas. In today's spreadsheets you can write **one** formula that does all five sums."
+   },
+   "quem": "hazel"
+  },
+  {
+   "texto": {
+    "pt": "**=B2:B6*C2:C6** multiplica as duas colunas linha a linha e devolve **cinco** resultados. Eles não cabem numa célula, então **despejam** para baixo: D2 recebe a fórmula e D3 a D6 recebem só os valores. A moldura azul mostra até onde vai o despejo.",
+    "en": "**=B2:B6*C2:C6** multiplies the two columns row by row and returns **five** results. They don't fit in one cell, so they **spill** downwards: D2 gets the formula and D3 to D6 get just the values. The blue border shows how far the spill goes."
+   },
+   "titulo": {
+    "pt": "O despejo",
+    "en": "The spill"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Matriz dinâmica",
+     "en": "Dynamic array"
+    },
+    "def": {
+     "pt": "Resultado com várias células que sai de uma fórmula só e se ajusta sozinho quando os dados mudam de tamanho. No Excel 365 e no Google Planilhas.",
+     "en": "A multi-cell result from a single formula that adjusts itself when the data changes size. In Excel 365 and Google Sheets."
+    }
+   },
+   "formula": "=B2:B6*C2:C6",
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "B1": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "C1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "D1": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": 12,
+     "C2": 3,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": 20,
+     "C3": 2,
+     "A4": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B4": 35,
+     "C4": 1,
+     "A5": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B5": 8,
+     "C5": 5,
+     "A6": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B6": 10,
+     "C6": 4,
+     "D2": "=B2:B6*C2:C6"
+    },
+    "modo": "ver",
+    "formatos": {
+     "C": "moeda",
+     "D": "moeda"
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Clique em D4: a barra fx mostra a fórmula em cinza, porque ela mora em D2. Para mudar, edita-se a âncora. E se alguém digitar algo em D4, o despejo não tem para onde ir e D2 mostra **#DESPEJAR!**.",
+    "en": "Click D4: the fx bar shows the formula in grey, because it lives in D2. To change it, you edit the anchor. And if someone types something in D4, the spill has nowhere to go and D2 shows **#SPILL!**."
+   },
+   "titulo": {
+    "pt": "A âncora manda",
+    "en": "The anchor rules"
+   },
+   "quem": "tamia"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Quantas células a fórmula **=B2:B6*C2:C6** ocupa?",
+    "en": "How many cells does the formula **=B2:B6*C2:C6** occupy?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Cinco: a âncora e mais quatro abaixo",
+      "en": "Five: the anchor plus four below"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: B2:B6 tem cinco linhas, então o resultado tem cinco.",
+      "en": "Right: B2:B6 has five rows, so the result has five."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma: só a célula onde foi escrita",
+      "en": "One: just the cell where it was written"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nas planilhas antigas seria assim. Com matrizes dinâmicas, o resultado despeja.",
+      "en": "In old spreadsheets it would be. With dynamic arrays, the result spills."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Dez: duas colunas de cinco",
+      "en": "Ten: two columns of five"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "As duas colunas são multiplicadas uma pela outra, linha a linha: viram uma coluna só.",
+      "en": "The two columns are multiplied together row by row: they become a single column."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Conte as linhas de B2:B6.",
+     "en": "Count the rows of B2:B6."
+    },
+    {
+     "pt": "Cada linha dá um resultado.",
+     "en": "Each row gives one result."
+    },
+    {
+     "pt": "Exemplo resolvido: 2, 3, 4, 5, 6 → **cinco** resultados, de D2 a D6.",
+     "en": "Worked example: 2, 3, 4, 5, 6 → **five** results, from D2 to D6."
+    }
+   ],
+   "explicacao": {
+    "pt": "O tamanho do resultado vem do tamanho dos intervalos.",
+    "en": "The size of the result comes from the size of the ranges."
+   },
+   "id": "uma-formula-varios-resultados.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Em **D2**, escreva **uma** fórmula que calcula o total (qtd × preço) dos cinco produtos de uma vez. Não copie: deixe despejar.",
+    "en": "In **D2**, write **one** formula that works out the total (qty × price) for all five products at once. Don't copy: let it spill."
+   },
+   "bancada": {
+    "tipo": "planilha",
+    "cols": 4,
+    "linhas": 6,
+    "celulas": {
+     "A1": {
+      "pt": "Produto",
+      "en": "Product"
+     },
+     "B1": {
+      "pt": "Qtd",
+      "en": "Qty"
+     },
+     "C1": {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     "D1": {
+      "pt": "Total",
+      "en": "Total"
+     },
+     "A2": {
+      "pt": "Nozes",
+      "en": "Walnuts"
+     },
+     "B2": 12,
+     "C2": 3,
+     "A3": {
+      "pt": "Avelãs",
+      "en": "Hazelnuts"
+     },
+     "B3": 20,
+     "C3": 2,
+     "A4": {
+      "pt": "Bolotas",
+      "en": "Acorns"
+     },
+     "B4": 35,
+     "C4": 1,
+     "A5": {
+      "pt": "Pinhões",
+      "en": "Pine nuts"
+     },
+     "B5": 8,
+     "C5": 5,
+     "A6": {
+      "pt": "Castanhas",
+      "en": "Chestnuts"
+     },
+     "B6": 10,
+     "C6": 4
+    },
+    "editaveis": [
+     "D2"
+    ],
+    "solucao": {
+     "D2": "=B2:B6*C2:C6"
+    },
+    "confere": [
+     "D3:D6"
+    ],
+    "variacoes": [
+     {
+      "B4": 50
+     }
+    ],
+    "formatos": {
+     "C": "moeda",
+     "D": "moeda"
+    },
+    "chips": [
+     ":",
+     "*"
+    ],
+    "erros": [
+     {
+      "formula": "=B2*C2",
+      "fb": {
+       "pt": "Assim só D2 fica pronta, e você não pode copiar aqui. Use os intervalos inteiros: B2:B6 vezes C2:C6.",
+       "en": "That only fills D2, and you can't copy here. Use the whole ranges: B2:B6 times C2:C6."
+      }
+     }
+    ],
+    "modo": "editar"
+   },
+   "pistas": [
+    {
+     "pt": "Em vez de B2, use a coluna toda das quantidades: B2:B6.",
+     "en": "Instead of B2, use the whole quantity column: B2:B6."
+    },
+    {
+     "pt": "O mesmo para os preços: C2:C6.",
+     "en": "The same for the prices: C2:C6."
+    },
+    {
+     "pt": "Exemplo resolvido: D2 = **=B2:B6*C2:C6**.",
+     "en": "Worked example: D2 = **=B2:B6*C2:C6**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Uma fórmula, cinco resultados. Se a quantidade mudar, a coluna inteira acompanha (testei com as bolotas).",
+    "en": "One formula, five results. If a quantity changes, the whole column follows (I tested it with the acorns)."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Depois de escrever em D2, o que aparece em **D4**?",
+     "en": "After writing in D2, what appears in **D4**?"
+    },
+    "opcoes": [
+     {
+      "pt": "Nada, só D2 é calculada",
+      "en": "Nothing, only D2 is calculated"
+     },
+     {
+      "pt": "35, o total das bolotas",
+      "en": "35, the acorns' total"
+     },
+     {
+      "pt": "A fórmula repetida",
+      "en": "The formula repeated"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O despejo leva o 3º resultado (35 × 1) para D4.",
+     "en": "The spill carries the 3rd result (35 × 1) into D4."
+    }
+   },
+   "id": "uma-formula-varios-resultados.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A Tâmia digitou **ok** em **D5**, dentro da área do despejo. O que acontece?",
+    "en": "Tâmia typed **ok** in **D5**, inside the spill area. What happens?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "D2 mostra #DESPEJAR! e os cinco totais somem",
+      "en": "D2 shows #SPILL! and all five totals vanish"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o resultado precisa de todas as células livres. Apagando o ok, ele volta.",
+      "en": "Right: the result needs every cell free. Delete the ok and it comes back."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Só o total de D5 some",
+      "en": "Only D5's total vanishes"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O despejo é tudo ou nada: se não cabe inteiro, não aparece.",
+      "en": "The spill is all or nothing: if it doesn't fit whole, it doesn't show."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O ok é apagado sozinho",
+      "en": "The ok is deleted by itself"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A planilha não apaga o que você digitou: ela avisa com #DESPEJAR!.",
+      "en": "The spreadsheet doesn't delete what you typed: it warns with #SPILL!."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O despejo precisa de cinco células vazias.",
+     "en": "The spill needs five empty cells."
+    },
+    {
+     "pt": "Uma delas agora está ocupada.",
+     "en": "One of them is now taken."
+    },
+    {
+     "pt": "Exemplo resolvido: D5 ocupada → **#DESPEJAR!** em D2.",
+     "en": "Worked example: D5 taken → **#SPILL!** in D2."
+    }
+   ],
+   "explicacao": {
+    "pt": "Despejo é tudo ou nada.",
+    "en": "A spill is all or nothing."
+   },
+   "id": "uma-formula-varios-resultados.3"
+  }
+ ],
+ "diario": {
+  "pt": "Fórmula com intervalos devolve vários resultados e despeja nas células vizinhas. Só a âncora tem a fórmula. Célula ocupada no caminho = #DESPEJAR!.",
+  "en": "A formula with ranges returns many results and spills into the neighbouring cells. Only the anchor holds the formula. A taken cell in the way = #SPILL!."
+ }
+}
