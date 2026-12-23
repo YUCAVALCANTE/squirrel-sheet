@@ -247,8 +247,8 @@
     },
     {
      "texto": {
-      "pt": "Não há diferença",
-      "en": "There's no difference"
+      "pt": "Não há diferença: nas duas o intervalo a somar vem logo no começo",
+      "en": "There's no difference: in both, the range to sum comes first"
      },
      "ok": false,
      "fb": {

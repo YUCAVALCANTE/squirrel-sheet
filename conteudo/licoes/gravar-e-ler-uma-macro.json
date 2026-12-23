@@ -265,8 +265,8 @@
     },
     {
      "texto": {
-      "pt": "Trocar 20 por 1000 na macro",
-      "en": "Change 20 to 1000 in the macro"
+      "pt": "Trocar 20 por 1000 na macro e apagar à mão o que sobrar de cada execução",
+      "en": "Change 20 to 1000 in the macro and delete by hand whatever is left over each time"
      },
      "ok": false,
      "fb": {

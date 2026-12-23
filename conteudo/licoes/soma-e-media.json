@@ -236,8 +236,8 @@
     },
     {
      "texto": {
-      "pt": "Nenhuma, as duas somam tudo",
-      "en": "None, both add everything"
+      "pt": "Nenhuma: as duas somam todas as células de B2 até B6",
+      "en": "None: both of them add up every cell from B2 through B6"
      },
      "ok": false,
      "fb": {

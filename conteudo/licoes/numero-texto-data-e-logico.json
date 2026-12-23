@@ -252,8 +252,8 @@
     },
     {
      "texto": {
-      "pt": "Porque a planilha só soma números pares",
-      "en": "Because the spreadsheet only adds even numbers"
+      "pt": "Porque a planilha só soma células que têm a mesma unidade",
+      "en": "Because the spreadsheet only adds cells that share the same unit"
      },
      "ok": false,
      "fb": {

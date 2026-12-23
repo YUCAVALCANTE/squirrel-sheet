@@ -222,7 +222,7 @@ d_arrays = {
         esc(P("Por que essa lista é melhor do que o filtro que a Tâmia aplicava toda segunda?", "Why is this list better than the filter Tâmia applied every Monday?"), [
             op("Porque se refaz sozinha quando o estoque muda, e ninguém precisa lembrar de filtrar", "Because it redoes itself when the stock changes, and nobody needs to remember to filter", True, "Isso: a regra fica escrita na fórmula, e a lista nunca fica velha.", "Right: the rule is written in the formula, and the list never goes stale."),
             op("Porque é mais bonita", "Because it's prettier", False, "A aparência é a mesma; o ganho é que não depende de ninguém lembrar.", "It looks the same; the gain is that it doesn't depend on anyone remembering."),
-            op("Porque apaga as linhas que não precisam de reposição", "Because it deletes the rows that don't need restocking", False, "FILTRO não apaga nada dos dados originais.", "FILTER deletes nothing from the original data.")],
+            op("Porque apaga da planilha as linhas que não precisam de reposição, e o arquivo fica menor", "Because it deletes the rows that don't need restocking from the sheet, making the file smaller", False, "FILTRO não apaga nada dos dados originais.", "FILTER deletes nothing from the original data.")],
             [P("O que acontece se o estoque mudar na terça?", "What happens if the stock changes on Tuesday?"),
              P("Quem precisa fazer alguma coisa para a lista atualizar?", "Who needs to do anything for the list to update?"),
              P("Exemplo resolvido: ninguém. A fórmula **se refaz sozinha**.", "Worked example: nobody. The formula **redoes itself**.")],

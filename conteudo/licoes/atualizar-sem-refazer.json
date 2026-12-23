@@ -80,8 +80,8 @@
     },
     {
      "texto": {
-      "pt": "Muda na hora, como uma fórmula",
-      "en": "It changes instantly, like a formula"
+      "pt": "Muda na hora, como uma fórmula, porque a tabela dinâmica lê os dados",
+      "en": "It changes instantly, like a formula, because the pivot table reads the data"
      },
      "ok": false,
      "fb": {
@@ -451,8 +451,8 @@
     },
     {
      "texto": {
-      "pt": "Porque dispensa o Atualizar",
-      "en": "Because it removes the need to Refresh"
+      "pt": "Porque a Tabela dispensa o Atualizar: a tabela dinâmica passa a mudar assim que você digita",
+      "en": "Because the Table removes the need to Refresh: the pivot table then changes as soon as you type"
      },
      "ok": false,
      "fb": {

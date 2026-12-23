@@ -155,8 +155,8 @@
     },
     {
      "texto": {
-      "pt": "Limpar tudo à mão no fim do mês",
-      "en": "Clean everything by hand at the end of the month"
+      "pt": "Limpar tudo à mão no fim do mês, com uma pessoa para os clientes e outra para os valores, e guardar uma cópia do arquivo",
+      "en": "Clean everything by hand at month end, with one person on customers and another on amounts, and keep a backup of the file"
      },
      "ok": false,
      "fb": {

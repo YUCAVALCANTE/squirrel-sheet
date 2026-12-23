@@ -90,8 +90,8 @@
     },
     {
      "texto": {
-      "pt": "Imagem colorida com uma linha verde bonita",
-      "en": "Colourful image with a nice green line"
+      "pt": "Imagem colorida do painel, com uma linha verde bonita que sobe e desce sobre um fundo claro, feita pela Hazel",
+      "en": "Colourful image of the dashboard, with a nice green line going up and down on a light background, by Hazel"
      },
      "ok": false,
      "fb": {
@@ -252,8 +252,8 @@
     },
     {
      "texto": {
-      "pt": "Vendas_semestre_v3_final",
-      "en": "Sales_halfyear_v3_final"
+      "pt": "Vendas_por_item_semestre_v3_final_ok",
+      "en": "Sales_by_item_halfyear_v3_final_ok"
      },
      "ok": false,
      "fb": {

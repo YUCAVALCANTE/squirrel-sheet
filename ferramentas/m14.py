@@ -61,7 +61,7 @@ l_macro = {
         esc(P("Qual é o jeito mais simples de a macro acompanhar a lista que cresce?", "What's the simplest way for the macro to follow a growing list?"), [
             op("Transformar a lista em Tabela (Ctrl+T) e a macro usar o nome da Tabela", "Turn the list into a Table (Ctrl+T) and have the macro use the Table's name", True, "Isso: a Tabela cresce sozinha, e a macro aponta para ela, não para um endereço.", "Right: the Table grows by itself, and the macro points to it, not to an address."),
             op("Gravar a macro de novo toda semana", "Record the macro again every week", False, "Aí a macro não economiza nada.", "Then the macro saves nothing."),
-            op("Trocar 20 por 1000 na macro", "Change 20 to 1000 in the macro", False, "Funciona até a linha 1000, e o negrito e a soma passam a pegar linhas vazias. É um remendo.", "It works until row 1000, and the bold and sum start picking up empty rows. It's a patch.")],
+            op("Trocar 20 por 1000 na macro e apagar à mão o que sobrar de cada execução", "Change 20 to 1000 in the macro and delete by hand whatever is left over each time", False, "Funciona até a linha 1000, e o negrito e a soma passam a pegar linhas vazias. É um remendo.", "It works until row 1000, and the bold and sum start picking up empty rows. It's a patch.")],
             [P("O que cresce sozinho no Excel?", "What grows by itself in Excel?"),
              P("Você viu isso na tabela dinâmica.", "You saw this with the pivot table."),
              P("Exemplo resolvido: **Tabela (Ctrl+T)**.", "Worked example: **Table (Ctrl+T)**.")],
@@ -210,7 +210,7 @@ l_quando = {
              P("Automação boa nasce de processo bom.", "Good automation comes from a good process.")),
         esc(P("Antes de escrever uma macro para somar vendas por mês, o que a Hazel deveria tentar?", "Before writing a macro to add up sales by month, what should Hazel try?"), [
             op("Uma tabela dinâmica ou SOMASES: resolvem sem código e são fáceis de conferir", "A pivot table or SUMIFS: they solve it without code and are easy to check", True, "Isso: a ferramenta mais simples que resolve é a melhor.", "Right: the simplest tool that solves it is the best one."),
-            op("Uma macro, porque é mais profissional", "A macro, because it's more professional", False, "Código a mais é mais coisa para manter e auditar.", "More code is more to maintain and audit."),
+            op("Uma macro mais simples, gravada na hora, porque automatizar é sempre mais profissional", "A simpler macro, recorded on the spot, because automating is always more professional", False, "Código a mais é mais coisa para manter e auditar.", "More code is more to maintain and audit."),
             op("Somar à mão para ter certeza", "Adding by hand to be sure", False, "À mão é o que mais erra numa tarefa repetida.", "By hand is what errs most on a repeated task.")],
             [P("Você já viu ferramentas que somam por mês.", "You've already seen tools that sum by month."),
              P("Qual delas não tem código?", "Which of them has no code?"),
@@ -267,7 +267,7 @@ d_final = {
              P("Linha subindo de 500 para 850. O título já conta a conclusão.", "A line rising from 500 to 850. The title already tells the conclusion.")),
         esc(P("**Parte 5 · Limitação.** Toda solução tem limites. Qual é uma limitação **real** desta planilha que você deveria escrever para quem vai usá-la?", "**Part 5 · Limitation.** Every solution has limits. Which is a **real** limitation of this spreadsheet that you should write down for whoever uses it?"), [
             op("O resumo só tem jan, fev e mar: vendas de um mês novo ficam fora até alguém acrescentar a linha (o teste de sanidade avisa)", "The summary only has Jan, Feb and Mar: a new month's sales stay out until someone adds the row (the sanity check warns)", True, "Isso: é um limite concreto, com o que fazer e o que avisa quando acontece.", "Right: it's a concrete limit, with what to do and what warns when it happens."),
-            op("Nenhuma: com testes, a planilha está perfeita", "None: with checks, the spreadsheet is perfect", False, "Testes reduzem o risco; não eliminam limites. Dizer \"nenhuma\" é o que mais preocupa um auditor.", "Checks reduce risk; they don't eliminate limits. Saying \"none\" is what worries an auditor most."),
+            op("Nenhuma: com testes de sanidade, a planilha está perfeita e continua certa em qualquer mês, mesmo que os dados mudem de formato", "None: with sanity checks, the spreadsheet is perfect and stays right in any month, even if the data changes format", False, "Testes reduzem o risco; não eliminam limites. Dizer \"nenhuma\" é o que mais preocupa um auditor.", "Checks reduce risk; they don't eliminate limits. Saying \"none\" is what worries an auditor most."),
             op("Excel é ruim", "Excel is bad", False, "Não é uma limitação desta solução, nem ajuda quem vai usar.", "That's not a limitation of this solution, nor does it help the user.")],
             [P("O que acontece em abril?", "What happens in April?"),
              P("Uma boa limitação diz o limite e o que fazer.", "A good limitation states the limit and what to do."),

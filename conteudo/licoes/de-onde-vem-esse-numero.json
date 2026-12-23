@@ -69,8 +69,8 @@
     },
     {
      "texto": {
-      "pt": "Nada: SOMA ignora subtotais",
-      "en": "Nothing: SUM ignores subtotals"
+      "pt": "Nada: SOMA percebe que B5 é um subtotal e deixa essa célula fora da conta",
+      "en": "Nothing: SUM notices that B5 is a subtotal and leaves that cell out of the sum"
      },
      "ok": false,
      "fb": {

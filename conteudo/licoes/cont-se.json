@@ -664,8 +664,8 @@
     },
     {
      "texto": {
-      "pt": "Contar quantas vendas passam de 1 real",
-      "en": "Count how many sales are above 1"
+      "pt": "Contar quantas vendas da coluna C passam de 1 real de valor",
+      "en": "Count how many of the sales in column C are above 1 in value"
      },
      "ok": false,
      "fb": {

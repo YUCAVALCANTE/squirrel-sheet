@@ -70,8 +70,8 @@
     },
     {
      "texto": {
-      "pt": "A conta está errada",
-      "en": "The maths is wrong"
+      "pt": "A conta está errada: a multiplicação por 1,08 deveria vir antes dos convidados",
+      "en": "The maths is wrong: multiplying by 1.08 should come before the number of guests"
      },
      "ok": false,
      "fb": {

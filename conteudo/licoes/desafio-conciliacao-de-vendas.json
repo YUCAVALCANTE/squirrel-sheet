@@ -465,8 +465,8 @@
     },
     {
      "texto": {
-      "pt": "Nenhuma: a planilha está perfeita",
-      "en": "None: the spreadsheet is perfect"
+      "pt": "Nenhuma: a planilha está perfeita, porque toda venda tem um valor e nenhuma célula mostra erro",
+      "en": "None: the spreadsheet is perfect, because every sale has an amount and no cell is showing any error"
      },
      "ok": false,
      "fb": {

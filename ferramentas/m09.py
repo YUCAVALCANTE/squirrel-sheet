@@ -50,7 +50,7 @@ l_arrumar = {
         esc(P("Por que é melhor limpar numa **coluna nova** com fórmula, em vez de corrigir à mão a coluna original?", "Why is it better to clean in a **new column** with a formula, instead of fixing the original column by hand?"), [
             op("Porque o original fica guardado para conferir, e o próximo arquivo é limpo do mesmo jeito sozinho", "Because the original is kept for checking, and the next file gets cleaned the same way by itself", True, "Isso: a limpeza vira uma regra, não um trabalho que se repete.", "Right: cleaning becomes a rule, not a chore that repeats."),
             op("Porque ARRUMAR não funciona na coluna original", "Because TRIM doesn't work on the original column", False, "Funciona: ela lê a original e escreve o resultado ao lado.", "It works: it reads the original and writes the result next to it."),
-            op("Porque a coluna nova ocupa menos espaço", "Because the new column takes less space", False, "Ocupa mais, e vale a pena.", "It takes more, and it's worth it.")],
+            op("Porque a coluna nova ocupa menos espaço, e a planilha abre bem mais rápido quando não há correções", "Because the new column takes less space, and the spreadsheet opens much faster with no corrections", False, "Ocupa mais, e vale a pena.", "It takes more, and it's worth it.")],
             [P("O que acontece com o arquivo do mês que vem?", "What happens with next month's file?"),
              P("E se a limpeza errar, dá para comparar com o quê?", "And if the cleaning goes wrong, what can you compare it with?"),
              P("Exemplo resolvido: a fórmula **repete a limpeza** e o **original fica** para conferência.", "Worked example: the formula **repeats the cleaning** and the **original stays** for checking.")],
@@ -82,7 +82,7 @@ l_dup = {
     "exercicios": [
         esc(P("Na coluna de pedidos (P101, P102, P103, P102, P104, P103), quais linhas são **repetições**?", "In the order column (P101, P102, P103, P102, P104, P103), which rows are **repeats**?"), [
             op("A 2ª aparição do P102 e a 2ª do P103", "The 2nd appearance of P102 and the 2nd of P103", True, "Isso: a primeira aparição de cada pedido fica; as seguintes são repetição.", "Right: each order's first appearance stays; the following ones are repeats."),
-            op("Todas as linhas do P102 e do P103", "Every P102 and P103 row", False, "Se marcar todas, você perde o pedido inteiro ao remover. Só as cópias são repetição.", "If you flag them all, you lose the whole order when removing. Only the copies are repeats."),
+            op("Todas as linhas do P102 e do P103, até a primeira", "Every P102 and P103 row, even the first ones", False, "Se marcar todas, você perde o pedido inteiro ao remover. Só as cópias são repetição.", "If you flag them all, you lose the whole order when removing. Only the copies are repeats."),
             op("Nenhuma: os valores são diferentes", "None: the amounts are different", False, "Os valores das cópias são iguais (45 e 80). E é o número do pedido que identifica.", "The copies' amounts are the same (45 and 80). And it's the order number that identifies it.")],
             [P("Uma repetição é uma linha cujo pedido já apareceu antes.", "A repeat is a row whose order already appeared earlier."),
              P("A primeira aparição não é repetição.", "The first appearance isn't a repeat."),
@@ -101,7 +101,7 @@ l_dup = {
                            [P("305", "305"), P("430", "430"), P("125", "125")], 1, P("120 + 45 + 80 + 45 + 60 + 80 = 430. Sem as cópias, 305.", "120 + 45 + 80 + 45 + 60 + 80 = 430. Without the copies, 305."))),
         esc(P("Dois pedidos **diferentes** do mesmo cliente, no mesmo valor e no mesmo dia. O que a coluna \"Repetido?\" deveria comparar?", "Two **different** orders from the same customer, for the same amount on the same day. What should the \"Repeated?\" column compare?"), [
             op("O número do pedido, que identifica cada um", "The order number, which identifies each one", True, "Isso: comparando cliente e valor, você apagaria uma venda de verdade.", "Right: comparing customer and amount, you'd delete a real sale."),
-            op("O cliente e o valor", "The customer and the amount", False, "Esses dois podem coincidir em vendas diferentes.", "Those two can coincide in different sales."),
+            op("O cliente, o valor e o dia, que juntos bastam", "The customer, the amount and the day, which are enough", False, "Os três podem coincidir em vendas diferentes.", "All three can coincide in different sales."),
             op("Só o valor", "Just the amount", False, "Muitas vendas têm o mesmo valor.", "Many sales have the same amount.")],
             [P("O que torna cada linha única?", "What makes each row unique?"),
              P("Lembre da chave do mundo 07.", "Remember the key from world 07."),
@@ -195,7 +195,7 @@ l_validacao = {
              P("Testar os casos de borda (0, negativo, decimal, texto) é como se confere uma regra.", "Testing the edge cases (0, negative, decimal, text) is how you check a rule.")),
         esc(P("A planilha já tem 200 linhas com \"semente\", \"Sementes \" e \"Sementes\". Você criou a lista suspensa agora. O que acontece com as linhas antigas?", "The sheet already has 200 rows with \"seed\", \"Seeds \" and \"Seeds\". You created the drop-down list just now. What happens to the old rows?"), [
             op("Continuam como estavam: é preciso limpar à parte", "They stay as they were: they need cleaning separately", True, "Isso: a validação vale para o que for digitado daqui em diante. No Excel, \"Circular dados inválidos\" ajuda a achar as antigas.", "Right: validation applies to what's typed from now on. In Excel, \"Circle Invalid Data\" helps find the old ones."),
-            op("São corrigidas sozinhas", "They get fixed by themselves", False, "A validação não reescreve dados existentes.", "Validation doesn't rewrite existing data."),
+            op("São corrigidas sozinhas para o item mais parecido da lista", "They get fixed by themselves, to the closest item in the list", False, "A validação não reescreve dados existentes.", "Validation doesn't rewrite existing data."),
             op("São apagadas", "They get deleted", False, "Nada é apagado.", "Nothing is deleted.")],
             [P("A regra age na hora da digitação.", "The rule acts at the moment of typing."),
              P("As 200 linhas já foram digitadas.", "The 200 rows were already typed."),
@@ -225,7 +225,7 @@ d_clean = {
              P("Dados limpos, sem cópias e com totais que fecham. E o arquivo do mês que vem passa pelas mesmas fórmulas.", "Clean data, no copies and totals that add up. And next month's file goes through the same formulas.")),
         esc(P("Para o próximo mês, qual combinação evita a maior parte desse trabalho?", "For next month, which combination avoids most of this work?"), [
             op("Lista suspensa para clientes e validação de número na coluna de valor, na planilha onde os pedidos são digitados", "A drop-down list for customers and number validation on the amount column, in the sheet where orders are typed", True, "Isso: a sujeira é barrada na entrada, e as fórmulas de limpeza ficam como segunda linha de defesa.", "Right: the dirt is blocked at the input, and the cleaning formulas stay as a second line of defence."),
-            op("Limpar tudo à mão no fim do mês", "Clean everything by hand at the end of the month", False, "É o trabalho que acabamos de transformar em fórmula, e ainda depende de alguém lembrar.", "That's the work we just turned into formulas, and it still depends on someone remembering."),
+            op("Limpar tudo à mão no fim do mês, com uma pessoa para os clientes e outra para os valores, e guardar uma cópia do arquivo", "Clean everything by hand at month end, with one person on customers and another on amounts, and keep a backup of the file", False, "É o trabalho que acabamos de transformar em fórmula, e ainda depende de alguém lembrar.", "That's the work we just turned into formulas, and it still depends on someone remembering."),
             op("Apagar as linhas suspeitas", "Delete the suspicious rows", False, "Apagar perde vendas de verdade.", "Deleting loses real sales.")],
             [P("Onde a sujeira entra?", "Where does the dirt get in?"),
              P("Qual ferramenta barra na entrada?", "Which tool blocks it at the input?"),

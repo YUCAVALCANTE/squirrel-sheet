@@ -291,8 +291,8 @@
     },
     {
      "texto": {
-      "pt": "SOMASE arredonda os valores",
-      "en": "SUMIF rounds the amounts"
+      "pt": "SOMASE arredonda os valores antes de somar, e os centavos de cada venda vão se perdendo no caminho",
+      "en": "SUMIF rounds the amounts before adding, and the cents of each sale get lost along the way"
      },
      "ok": false,
      "fb": {

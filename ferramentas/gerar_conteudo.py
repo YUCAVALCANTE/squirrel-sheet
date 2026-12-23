@@ -120,7 +120,7 @@ l_tipos = {
              P("Saber o tipo evita a surpresa de uma soma que ignora células.", "Knowing the type avoids the surprise of a sum that skips cells.")),
         esc(P("A Tâmia digitou **12 kg** numa célula e a soma da coluna ignorou esse valor. Por quê?", "Tâmia typed **12 kg** in a cell and the column total ignored it. Why?"), [
             op("Porque “12 kg” é texto, e texto não entra na soma", "Because “12 kg” is text, and text isn't added up", True, "Isso: a unidade transformou o número em texto.", "Right: the unit turned the number into text."),
-            op("Porque a planilha só soma números pares", "Because the spreadsheet only adds even numbers", False, "Não existe essa regra: 12 é número, “12 kg” não.", "There's no such rule: 12 is a number, “12 kg” isn't."),
+            op("Porque a planilha só soma células que têm a mesma unidade", "Because the spreadsheet only adds cells that share the same unit", False, "Não existe essa regra: 12 é número, “12 kg” não.", "There's no such rule: 12 is a number, “12 kg” isn't."),
             op("Porque faltou negrito", "Because it wasn't bold", False, "Formatação não muda o tipo do dado.", "Formatting doesn't change the data type.")],
             [P("O que a unidade “kg” faz com o conteúdo?", "What does the unit “kg” do to the content?"),
              P("Texto fica alinhado à esquerda e não entra em conta.", "Text is aligned left and doesn't go into maths."),
@@ -333,7 +333,7 @@ l_cifrao = {
     "exercicios": [
         esc(P("Por que o preço das avelãs não mudou depois de copiar **=B4*(1+B1)**?", "Why didn't the hazelnuts' price change after copying **=B4*(1+B1)**?"), [
             op("Porque o B1 andou para B2, que está vazia, e 1 + vazio = 1", "Because B1 moved to B2, which is empty, and 1 + empty = 1", True, "Isso: o reajuste ficou para trás e a fórmula multiplicou por 1.", "Right: the rise was left behind and the formula multiplied by 1."),
-            op("Porque o reajuste só vale para a primeira linha", "Because the rise only applies to the first row", False, "O reajuste vale para todas; a fórmula é que deixou de apontar para ele.", "The rise applies to all; it's the formula that stopped pointing to it."),
+            op("Porque o reajuste só vale para a primeira linha da coluna", "Because the rise only applies to the first row in the column", False, "O reajuste vale para todas; a fórmula é que deixou de apontar para ele.", "The rise applies to all; it's the formula that stopped pointing to it."),
             op("Porque faltou apertar Enter", "Because Enter wasn't pressed", False, "A fórmula foi gravada, só que apontando para a célula errada.", "The formula was saved, just pointing to the wrong cell.")],
             [P("Olhe a fórmula de C5: para onde ela aponta no lugar de B1?", "Look at the C5 formula: where does it point instead of B1?"),
              P("Célula vazia vale zero na conta.", "An empty cell counts as zero in maths."),
@@ -472,7 +472,7 @@ d_refs = {
              P("Você decidiu, em cada fórmula, o que anda e o que fica. É isso que separa planilha frágil de planilha confiável.", "You decided, in each formula, what moves and what stays. That's what separates a fragile spreadsheet from a reliable one.")),
         esc(P("A Tâmia vai copiar **=B4/B$9** de C4 até C8 para calcular a fatia de cada item no total (que está em B9). Funciona?", "Tâmia will copy **=B4/B$9** from C4 down to C8 to work out each item's share of the total (in B9). Does it work?"), [
             op("Sim: para baixo só a linha andaria, e a do total está presa", "Yes: going down only the row would move, and the total's row is locked", True, "Copiando só para baixo, B$9 basta. $B$9 também funcionaria, e é mais seguro se um dia copiar para os lados.", "Copying only down, B$9 is enough. $B$9 would also work, and it's safer if you ever copy sideways."),
-            op("Não: precisa ser $B$9", "No: it has to be $B$9", False, "$B$9 também funciona, mas para baixo só a linha muda, e ela já está presa.", "$B$9 works too, but going down only the row changes, and it's already locked."),
+            op("Não: precisa ser $B$9, senão a coluna também andaria ao copiar para baixo", "No: it has to be $B$9, otherwise the column would also move when copying down", False, "$B$9 também funciona, mas para baixo só a linha muda, e ela já está presa.", "$B$9 works too, but going down only the row changes, and it's already locked."),
             op("Não: B4 também precisa de $", "No: B4 needs a $ too", False, "B4 tem que andar, para cada linha pegar o próprio item.", "B4 has to move, so each row takes its own item.")],
             [P("Copiando para baixo, que pedaço do endereço muda?", "Copying down, which part of the address changes?"),
              P("Esse pedaço está preso no B$9?", "Is that part locked in B$9?"),
@@ -565,7 +565,7 @@ l_soma = {
             erros=[erro(15, "15 trataria a vazia como zero (60 ÷ 4). A MÉDIA ignora vazias: divide por 3.", "15 treats the empty cell as zero (60 ÷ 4). AVERAGE ignores empty cells: divide by 3.")]),
         esc(P("Qual a diferença entre **=SOMA(B2:B6)** e **=SOMA(B2;B6)**?", "What's the difference between **=SUM(B2:B6)** and **=SUM(B2;B6)**?"), [
             op("A primeira soma B2 até B6; a segunda soma só B2 e B6", "The first adds B2 through B6; the second adds only B2 and B6", True, "Dois-pontos é “até”; ponto e vírgula (no Excel em inglês, vírgula) separa argumentos.", "A colon means “through”; a semicolon (or comma) separates arguments."),
-            op("Nenhuma, as duas somam tudo", "None, both add everything", False, "O separador muda tudo: a segunda pula B3, B4 e B5.", "The separator changes everything: the second skips B3, B4 and B5."),
+            op("Nenhuma: as duas somam todas as células de B2 até B6", "None: both of them add up every cell from B2 through B6", False, "O separador muda tudo: a segunda pula B3, B4 e B5.", "The separator changes everything: the second skips B3, B4 and B5."),
             op("A segunda dá erro", "The second gives an error", False, "Não dá erro: soma só as duas células citadas.", "It's not an error: it adds just the two cells named.")],
             [P("O que significa o dois-pontos?", "What does the colon mean?"),
              P("E o ponto e vírgula?", "And the semicolon?"),
@@ -880,7 +880,7 @@ l_erros = {
         esc(P("A Tâmia pôs **SEERRO(…;0)** em todas as fórmulas “para nunca mais ver erro”. Qual o risco?", "Tâmia put **IFERROR(…, 0)** on every formula “so she never sees an error again”. What's the risk?"), [
             op("Erros de verdade (nome errado, referência quebrada) viram 0 e ninguém percebe", "Real errors (wrong name, broken reference) become 0 and nobody notices", True, "SEERRO esconde todo tipo de erro. Use só onde o erro é esperado.", "IFERROR hides every kind of error. Use it only where the error is expected."),
             op("Nenhum, a planilha fica mais bonita", "None, the spreadsheet looks nicer", False, "Bonita e errada: um #NOME? escondido vira um 0 que parece certo.", "Nice and wrong: a hidden #NAME? becomes a 0 that looks right."),
-            op("A planilha fica mais lenta", "The spreadsheet gets slower", False, "O problema não é velocidade: é esconder erros.", "The problem isn't speed: it's hiding errors.")],
+            op("A planilha fica mais lenta, porque o SEERRO calcula cada fórmula duas vezes", "The spreadsheet gets slower, because IFERROR calculates every formula twice", False, "O problema não é velocidade: é esconder erros.", "The problem isn't speed: it's hiding errors.")],
             [P("O que acontece com um #NOME? dentro do SEERRO?", "What happens to a #NAME? inside IFERROR?"),
              P("Um zero falso parece um resultado de verdade.", "A false zero looks like a real result."),
              P("Exemplo resolvido: =SEERRO(SOME(B2:B6);0) mostra 0, e a soma nunca aconteceu.", "Worked example: =IFERROR(SUMM(B2:B6),0) shows 0, and the sum never happened.")],
