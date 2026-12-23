@@ -29,7 +29,7 @@ l_origem = {
     "exercicios": [
         esc(P("B7 tem **=SOMA(B2:B6)** e B5 tem **=SOMA(B2:B4)**. O que está acontecendo com decoração, comida e música?", "B7 has **=SUM(B2:B6)** and B5 has **=SUM(B2:B4)**. What's happening to decorations, food and music?"), [
             op("Estão sendo contadas duas vezes: uma direto e outra dentro do subtotal", "They're being counted twice: once directly and again inside the subtotal", True, "Isso: o intervalo B2:B6 inclui o subtotal B5, que já soma B2:B4.", "Right: the range B2:B6 includes subtotal B5, which already adds B2:B4."),
-            op("Nada: SOMA ignora subtotais", "Nothing: SUM ignores subtotals", False, "SOMA não ignora; quem ignora é o SUBTOTAL, outra função.", "SUM doesn't ignore them; SUBTOTAL, a different function, does."),
+            op("Nada: SOMA percebe que B5 é um subtotal e deixa essa célula fora da conta", "Nothing: SUM notices that B5 is a subtotal and leaves that cell out of the sum", False, "SOMA não ignora; quem ignora é o SUBTOTAL, outra função.", "SUM doesn't ignore them; SUBTOTAL, a different function, does."),
             op("Estão faltando no total", "They're missing from the total", False, "É o contrário: entram em dobro.", "It's the opposite: they come in double.")],
             [P("Que células B2:B6 inclui?", "Which cells does B2:B6 include?"),
              P("B5 é uma soma de quê?", "B5 is a sum of what?"),
@@ -82,7 +82,7 @@ l_avaliar = {
     "exercicios": [
         esc(P("Na avaliação de D2, o teste **108>=100** virou o quê?", "In D2's evaluation, what did the test **108>=100** become?"), [
             op("VERDADEIRO, então o SE seguiu o caminho do desconto", "TRUE, so the IF took the discount path", True, "Isso: 108 é maior que 100, e o SE usa o segundo argumento.", "Right: 108 is greater than 100, and the IF uses the second argument."),
-            op("FALSO, então não houve desconto", "FALSE, so there was no discount", False, "108 ≥ 100 é verdadeiro.", "108 ≥ 100 is true."),
+            op("FALSO, então o SE pulou direto para o preço cheio", "FALSE, so the IF jumped straight to the full price", False, "108 ≥ 100 é verdadeiro.", "108 ≥ 100 is true."),
             op("108", "108", False, "108 é o pedido; a comparação dá VERDADEIRO ou FALSO.", "108 is the order; the comparison gives TRUE or FALSE.")],
             [P("Compare 108 e 100.", "Compare 108 and 100."),
              P("Comparação sempre dá VERDADEIRO ou FALSO.", "A comparison always gives TRUE or FALSE."),
@@ -97,7 +97,7 @@ l_avaliar = {
             tol=0.01, erros=[erro(97.2, "Esse é com 10%. Troque F1 por 20%.", "That's with 10%. Change F1 to 20%."), erro(21.6, "Isso é só o desconto (108 × 20%); a pergunta é o valor final.", "That's just the discount (108 × 20%); the question is the final amount.")], unidade=P("R$", "$")),
         esc(P("Numa fórmula enorme, você seleciona só o trecho **B2*C2** na barra de fórmulas e aperta **F9**. O que acontece?", "In a huge formula, you select just the snippet **B2*C2** in the formula bar and press **F9**. What happens?"), [
             op("O trecho mostra o resultado (108); depois aperte Esc para não gravar a troca", "The snippet shows its result (108); then press Esc so the change isn't saved", True, "Isso: F9 avalia o trecho na hora. Com Enter, o 108 ficaria digitado no lugar da conta.", "Right: F9 evaluates the snippet on the spot. With Enter, the 108 would be typed in place of the calculation."),
-            op("A planilha recalcula tudo e nada muda na fórmula", "The spreadsheet recalculates everything and nothing changes in the formula", False, "Fora da edição, F9 recalcula; com um trecho selecionado na edição, ele avalia o trecho.", "Outside editing, F9 recalculates; with a snippet selected while editing, it evaluates the snippet."),
+            op("A planilha recalcula tudo, atualiza as outras abas e nada muda na fórmula", "The spreadsheet recalculates everything, updates the other sheets and nothing changes in the formula", False, "Fora da edição, F9 recalcula; com um trecho selecionado na edição, ele avalia o trecho.", "Outside editing, F9 recalculates; with a snippet selected while editing, it evaluates the snippet."),
             op("Apaga o trecho", "It deletes the snippet", False, "Não apaga: troca pelo valor (e o Esc desfaz).", "It doesn't delete: it replaces it with the value (and Esc undoes it).")],
             [P("F9 é \"calcular\".", "F9 is \"calculate\"."),
              P("E se você confirmar com Enter depois?", "And if you confirm with Enter afterwards?"),
@@ -137,7 +137,7 @@ l_sanidade = {
         esc(P("Numa tabela de **fatias do orçamento** (comida 45%, música 25%, decoração 20%, lanternas 15%), qual teste de sanidade faz sentido?", "In a table of **budget shares** (food 45%, music 25%, decorations 20%, lanterns 15%), which sanity check makes sense?"), [
             op("=SOMA(das fatias)=100%, que aqui dá FALSO (soma 105%)", "=SUM(of the shares)=100%, which here gives FALSE (it adds to 105%)", True, "Isso: fatias de um todo têm que fechar 100%. Sobraram 5%.", "Right: shares of a whole must add up to 100%. There's 5% too much."),
             op("=MÁXIMO(das fatias)<50%", "=MAX(of the shares)<50%", False, "Não é uma regra que sempre vale: uma fatia pode passar de 50%.", "It isn't a rule that always holds: a share can be over 50%."),
-            op("Nenhum: porcentagem não se testa", "None: percentages can't be checked", False, "Porcentagem de um todo é das coisas mais fáceis de testar.", "Shares of a whole are among the easiest things to check.")],
+            op("Nenhum: porcentagem não se testa, porque cada fatia é calculada à parte", "None: percentages can't be checked, because each share is worked out separately", False, "Porcentagem de um todo é das coisas mais fáceis de testar.", "Shares of a whole are among the easiest things to check.")],
             [P("Qual regra sempre vale para fatias de um todo?", "Which rule always holds for shares of a whole?"),
              P("Some: 45 + 25 + 20 + 15.", "Add: 45 + 25 + 20 + 15."),
              P("Exemplo resolvido: soma **= 100%**; aqui dá 105%, FALSO.", "Worked example: sum **= 100%**; here it's 105%, FALSE.")],
@@ -173,7 +173,7 @@ l_premissas = {
     "exercicios": [
         esc(P("O que há de errado em **=B6*60*1,08**?", "What's wrong with **=B6*60*1.08**?"), [
             op("As premissas (60 convidados e 8% de reajuste) estão escondidas dentro da fórmula", "The assumptions (60 guests and an 8% rise) are hidden inside the formula", True, "Isso: ninguém vê, ninguém confere e, quando mudam, é preciso caçar em cada fórmula.", "Right: nobody sees them, nobody checks them and, when they change, you have to hunt in every formula."),
-            op("A conta está errada", "The maths is wrong", False, "A conta até dá certo hoje; o problema é manter e auditar.", "The maths even works today; the problem is maintaining and auditing it."),
+            op("A conta está errada: a multiplicação por 1,08 deveria vir antes dos convidados", "The maths is wrong: multiplying by 1.08 should come before the number of guests", False, "A conta até dá certo hoje; o problema é manter e auditar.", "The maths even works today; the problem is maintaining and auditing it."),
             op("Falta um SE", "It's missing an IF", False, "Não há decisão aqui: o problema são os números soltos.", "There's no decision here: the problem is the loose numbers.")],
             [P("O que são 60 e 1,08?", "What are 60 and 1.08?"),
              P("E se a lista de convidados mudar?", "And if the guest list changes?"),
@@ -233,7 +233,7 @@ d_audit = {
              P("Três erros achados, sem refazer o orçamento.", "Three errors found, without redoing the budget.")),
         esc(P("Para fechar a auditoria, o que você entrega para a Tâmia?", "To close the audit, what do you hand to Tâmia?"), [
             op("Um registro: o que foi conferido, os 3 erros com célula e correção, e um teste de sanidade para o total", "A record: what was checked, the 3 errors with cell and fix, and a sanity check for the total", True, "Isso: quem vier depois sabe o que já foi visto, e o teste continua vigiando.", "Right: whoever comes next knows what's been looked at, and the check keeps watch."),
-            op("A planilha corrigida, sem comentar nada", "The fixed spreadsheet, without commenting on anything", False, "Sem registro, ninguém sabe o que mudou nem por quê, e o mesmo erro volta.", "Without a record, nobody knows what changed or why, and the same error comes back."),
+            op("A planilha corrigida, sem comentar nada: ela só quer o número certo, e falar dos erros pode deixar a equipe sem graça", "The fixed spreadsheet, without commenting: she only wants the right number, and errors embarrass the team", False, "Sem registro, ninguém sabe o que mudou nem por quê, e o mesmo erro volta.", "Without a record, nobody knows what changed or why, and the same error comes back."),
             op("Uma planilha nova do zero", "A brand-new spreadsheet from scratch", False, "Refazer tudo traz erros novos; auditar é achar e corrigir.", "Redoing everything brings new errors; auditing is finding and fixing.")],
             [P("O que a próxima pessoa precisa saber?", "What does the next person need to know?"),
              P("O que foi visto, o que mudou, o que continua vigiando.", "What was seen, what changed, what keeps watch."),

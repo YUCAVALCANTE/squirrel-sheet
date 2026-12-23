@@ -271,8 +271,8 @@
     },
     {
      "texto": {
-      "pt": "Não precisa sair",
-      "en": "It doesn't need to leave"
+      "pt": "Não precisa sair: as somas e tabelas dinâmicas reconhecem a palavra TOTAL e pulam a linha",
+      "en": "It doesn't need to leave: sums and pivot tables recognise the word TOTAL and skip that row"
      },
      "ok": false,
      "fb": {

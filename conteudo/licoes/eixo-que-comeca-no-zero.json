@@ -251,8 +251,8 @@
     },
     {
      "texto": {
-      "pt": "Não: todo eixo tem que começar no zero",
-      "en": "No: every axis has to start at zero"
+      "pt": "Não: todo eixo de número tem que começar no zero, em qualquer tipo de gráfico",
+      "en": "No: every number axis has to start at zero, whatever type of chart it is"
      },
      "ok": false,
      "fb": {

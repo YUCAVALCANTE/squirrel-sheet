@@ -485,8 +485,8 @@
     },
     "opcoes": [
      {
-      "pt": "Nada, o preço já foi copiado",
-      "en": "Nothing, the price was already copied"
+      "pt": "Nada, porque o preço já foi copiado para a venda",
+      "en": "Nothing, because the price was already copied to the sale"
      },
      {
       "pt": "O preço e a receita mudam sozinhos",
@@ -521,8 +521,8 @@
     },
     {
      "texto": {
-      "pt": "Porque PROCX não aceita texto",
-      "en": "Because XLOOKUP doesn't accept text"
+      "pt": "Porque PROCX não aceita texto com letras minúsculas, espaços ou acentos no valor procurado",
+      "en": "Because XLOOKUP doesn't accept text with lowercase letters, spaces or accents as the lookup value"
      },
      "ok": false,
      "fb": {

@@ -68,7 +68,7 @@ l_pergunta = {
                            P("Nozes: 176, quase o dobro das avelãs.", "Walnuts: 176, almost double the hazelnuts."))),
         esc(P("Quando a **pizza** é uma boa escolha?", "When is a **pie** a good choice?"), [
             op("Partes de um todo, com poucas fatias (até umas 4 ou 5)", "Parts of a whole, with few slices (up to about 4 or 5)", True, "Isso: com muitas fatias, ninguém compara ângulos parecidos.", "Right: with many slices, nobody can compare similar angles."),
-            op("Sempre que houver porcentagens", "Whenever there are percentages", False, "Porcentagens que não somam 100% (como crescimento) não são fatias.", "Percentages that don't add up to 100% (such as growth) aren't slices."),
+            op("Sempre que houver porcentagens, seja qual for o número de fatias", "Whenever there are percentages, however many slices there may be", False, "Porcentagens que não somam 100% (como crescimento) não são fatias.", "Percentages that don't add up to 100% (such as growth) aren't slices."),
             op("Para mostrar a evolução no tempo", "To show change over time", False, "Tempo pede linhas.", "Time calls for lines.")],
             [P("As fatias juntas precisam formar o quê?", "Together the slices must form what?"),
              P("Olho humano compara mal ângulos parecidos.", "The human eye compares similar angles badly."),
@@ -110,7 +110,7 @@ l_tipos = {
              P("Os pontos sobem para a direita: mais calor, mais suco.", "The points rise to the right: more heat, more juice.")),
         esc(P("Os pontos da dispersão sobem juntos. O que dá para concluir?", "The scatter points rise together. What can you conclude?"), [
             op("Que temperatura e vendas de suco andam juntas; não prova sozinho que uma causa a outra", "That temperature and juice sales move together; on its own it doesn't prove one causes the other", True, "Isso: andar junto é correlação. Aqui a causa é plausível, mas o gráfico sozinho não prova.", "Right: moving together is correlation. Here the cause is plausible, but the chart alone doesn't prove it."),
-            op("Que o calor causa as vendas, com certeza", "That heat causes the sales, for sure", False, "Pode ser, mas o gráfico mostra só que andam juntos: pode haver outra causa (férias, feira cheia).", "It may, but the chart only shows they move together: there could be another cause (holidays, a busy market)."),
+            op("Que o calor causa as vendas, com certeza: se os pontos sobem juntos, uma coisa provoca a outra", "That heat causes the sales, for sure: if the points rise together, one thing brings about the other", False, "Pode ser, mas o gráfico mostra só que andam juntos: pode haver outra causa (férias, feira cheia).", "It may, but the chart only shows they move together: there could be another cause (holidays, a busy market)."),
             op("Nada, porque não é gráfico de colunas", "Nothing, because it isn't a column chart", False, "A dispersão é exatamente o gráfico para essa pergunta.", "Scatter is exactly the chart for this question.")],
             [P("O que a dispersão mostra: causa ou relação?", "What does scatter show: cause or relationship?"),
              P("Pense em outras coisas que mudam no verão.", "Think of other things that change in summer."),
@@ -154,7 +154,7 @@ l_eixo = {
             erros=[erro(300, "Isso é o que o gráfico cortado parece dizer; os números dizem 4%.", "That's what the cut chart seems to say; the numbers say 4%."), erro(0.04, "Escreva em porcentagem: 4.", "Write it as a percentage: 4.")], unidade=P("%", "%")),
         esc(P("Num gráfico de **linhas** da temperatura da semana (entre 18 °C e 24 °C), o eixo pode começar em 15 °C?", "In a **line** chart of the week's temperature (between 18 °C and 24 °C), can the axis start at 15 °C?"), [
             op("Pode: na linha a mensagem é a variação, e os números do eixo ficam à vista", "Yes: in a line the message is the change, and the axis numbers stay visible", True, "Isso: começar em zero deixaria a linha achatada, escondendo a variação que importa.", "Right: starting at zero would flatten the line, hiding the change that matters."),
-            op("Não: todo eixo tem que começar no zero", "No: every axis has to start at zero", False, "Essa regra vale para colunas e barras, onde o comprimento é a mensagem.", "That rule is for columns and bars, where length is the message."),
+            op("Não: todo eixo de número tem que começar no zero, em qualquer tipo de gráfico", "No: every number axis has to start at zero, whatever type of chart it is", False, "Essa regra vale para colunas e barras, onde o comprimento é a mensagem.", "That rule is for columns and bars, where length is the message."),
             op("Só se tirar os números do eixo", "Only if you remove the axis numbers", False, "Pelo contrário: os números precisam aparecer para ninguém se enganar.", "On the contrary: the numbers must show so nobody is misled.")],
             [P("Qual é a mensagem de uma linha?", "What is a line's message?"),
              P("Colunas: tamanho. Linhas: …", "Columns: size. Lines: …"),
@@ -184,7 +184,7 @@ l_painel = {
         esc(P("Qual é o melhor texto alternativo para o gráfico de vendas por mês?", "Which is the best alt text for the sales-by-month chart?"), [
             op("Gráfico de linhas das vendas de janeiro a junho: de R$ 80 para R$ 151, subindo quase todo mês.", "Line chart of sales from January to June: from $80 to $151, rising almost every month.", True, "Isso: tipo, o que mostra, os números-chave e a conclusão.", "Right: type, what it shows, the key figures and the conclusion."),
             op("Gráfico", "Chart", False, "Não diz nada: quem não vê o gráfico fica sem a informação.", "It says nothing: anyone who can't see the chart gets no information."),
-            op("Imagem colorida com uma linha verde bonita", "Colourful image with a nice green line", False, "Descreve a aparência, não a informação.", "It describes the look, not the information.")],
+            op("Imagem colorida do painel, com uma linha verde bonita que sobe e desce sobre um fundo claro, feita pela Hazel", "Colourful image of the dashboard, with a nice green line going up and down on a light background, by Hazel", False, "Descreve a aparência, não a informação.", "It describes the look, not the information.")],
             [P("O que quem não vê precisa saber?", "What does someone who can't see it need to know?"),
              P("Tipo, assunto, números-chave, conclusão.", "Type, subject, key figures, conclusion."),
              P("Exemplo resolvido: o texto com **linhas, jan a jun, 80 → 151, subindo**.", "Worked example: the text with **lines, Jan to Jun, 80 → 151, rising**.")],
@@ -206,7 +206,7 @@ l_painel = {
         esc(P("Qual é o melhor **título** para o gráfico de colunas das vendas por item?", "Which is the best **title** for the sales-by-item column chart?"), [
             op("Nozes vendem quase o dobro das avelãs", "Walnuts sell almost double the hazelnuts", True, "Isso: o título já entrega a resposta, e o gráfico prova.", "Right: the title delivers the answer, and the chart proves it."),
             op("Gráfico 1", "Chart 1", False, "Não diz nada sobre o que olhar.", "It says nothing about what to look at."),
-            op("Vendas_semestre_v3_final", "Sales_halfyear_v3_final", False, "Nome de arquivo não é título.", "A file name isn't a title.")],
+            op("Vendas_por_item_semestre_v3_final_ok", "Sales_by_item_halfyear_v3_final_ok", False, "Nome de arquivo não é título.", "A file name isn't a title.")],
             [P("O título pode responder à pergunta.", "The title can answer the question."),
              P("Qual é a conclusão do gráfico?", "What is the chart's conclusion?"),
              P("Exemplo resolvido: **Nozes vendem quase o dobro das avelãs**.", "Worked example: **Walnuts sell almost double the hazelnuts**.")],

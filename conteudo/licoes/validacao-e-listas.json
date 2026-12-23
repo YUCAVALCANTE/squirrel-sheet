@@ -243,8 +243,8 @@
     },
     {
      "texto": {
-      "pt": "São corrigidas sozinhas",
-      "en": "They get fixed by themselves"
+      "pt": "São corrigidas sozinhas para o item mais parecido da lista",
+      "en": "They get fixed by themselves, to the closest item in the list"
      },
      "ok": false,
      "fb": {

@@ -265,8 +265,8 @@
     },
     {
      "texto": {
-      "pt": "Porque a coluna nova ocupa menos espaço",
-      "en": "Because the new column takes less space"
+      "pt": "Porque a coluna nova ocupa menos espaço, e a planilha abre bem mais rápido quando não há correções",
+      "en": "Because the new column takes less space, and the spreadsheet opens much faster with no corrections"
      },
      "ok": false,
      "fb": {

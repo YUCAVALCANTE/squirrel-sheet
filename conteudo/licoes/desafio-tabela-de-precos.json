@@ -151,8 +151,8 @@
     },
     {
      "texto": {
-      "pt": "Não: precisa ser $B$9",
-      "en": "No: it has to be $B$9"
+      "pt": "Não: precisa ser $B$9, senão a coluna também andaria ao copiar para baixo",
+      "en": "No: it has to be $B$9, otherwise the column would also move when copying down"
      },
      "ok": false,
      "fb": {

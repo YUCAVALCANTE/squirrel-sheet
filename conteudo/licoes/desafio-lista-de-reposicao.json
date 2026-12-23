@@ -221,8 +221,8 @@
     },
     {
      "texto": {
-      "pt": "Porque apaga as linhas que não precisam de reposição",
-      "en": "Because it deletes the rows that don't need restocking"
+      "pt": "Porque apaga da planilha as linhas que não precisam de reposição, e o arquivo fica menor",
+      "en": "Because it deletes the rows that don't need restocking from the sheet, making the file smaller"
      },
      "ok": false,
      "fb": {

@@ -203,8 +203,8 @@
     },
     {
      "texto": {
-      "pt": "Nenhum: porcentagem não se testa",
-      "en": "None: percentages can't be checked"
+      "pt": "Nenhum: porcentagem não se testa, porque cada fatia é calculada à parte",
+      "en": "None: percentages can't be checked, because each share is worked out separately"
      },
      "ok": false,
      "fb": {

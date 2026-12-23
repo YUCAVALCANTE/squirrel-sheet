@@ -291,8 +291,8 @@
     },
     {
      "texto": {
-      "pt": "Sempre que houver porcentagens",
-      "en": "Whenever there are percentages"
+      "pt": "Sempre que houver porcentagens, seja qual for o número de fatias",
+      "en": "Whenever there are percentages, however many slices there may be"
      },
      "ok": false,
      "fb": {

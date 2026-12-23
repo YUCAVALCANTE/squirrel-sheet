@@ -185,7 +185,7 @@ l_atualizar = {
     "exercicios": [
         esc(P("Você mudou um valor nos dados de origem. O que acontece com a tabela dinâmica no **Excel**?", "You changed an amount in the source data. What happens to the pivot table in **Excel**?"), [
             op("Continua com o número antigo até alguém clicar em Atualizar", "It keeps the old number until someone clicks Refresh", True, "Isso: ela lê o cache, não os dados ao vivo.", "Right: it reads the cache, not the live data."),
-            op("Muda na hora, como uma fórmula", "It changes instantly, like a formula", False, "Fórmulas sim; a tabela dinâmica do Excel não.", "Formulas do; Excel's pivot table doesn't."),
+            op("Muda na hora, como uma fórmula, porque a tabela dinâmica lê os dados", "It changes instantly, like a formula, because the pivot table reads the data", False, "Fórmulas sim; a tabela dinâmica do Excel não.", "Formulas do; Excel's pivot table doesn't."),
             op("Dá erro", "It shows an error", False, "Não dá erro: mostra o número velho sem avisar, que é pior.", "No error: it shows the old number without warning, which is worse.")],
             [P("A tabela dinâmica lê uma cópia.", "The pivot table reads a copy."),
              P("Quando a cópia é refeita?", "When is the copy redone?"),
@@ -202,7 +202,7 @@ l_atualizar = {
         esc(P("Por que transformar os dados em **Tabela** (Ctrl+T) antes de criar a tabela dinâmica?", "Why turn the data into a **Table** (Ctrl+T) before creating the pivot table?"), [
             op("Porque a Tabela cresce com as linhas novas, e a tabela dinâmica as inclui ao atualizar", "Because the Table grows with new rows, and the pivot table includes them on refresh", True, "Isso: com um intervalo fixo (A1:F11), a linha 12 ficaria de fora para sempre.", "Right: with a fixed range (A1:F11), row 12 would be left out forever."),
             op("Porque fica colorida", "Because it gets coloured", False, "A cor é o de menos.", "The colour is the least of it."),
-            op("Porque dispensa o Atualizar", "Because it removes the need to Refresh", False, "Ainda é preciso atualizar; a Tabela só garante que as linhas novas entram.", "You still need to refresh; the Table only makes sure new rows are included.")],
+            op("Porque a Tabela dispensa o Atualizar: a tabela dinâmica passa a mudar assim que você digita", "Because the Table removes the need to Refresh: the pivot table then changes as soon as you type", False, "Ainda é preciso atualizar; a Tabela só garante que as linhas novas entram.", "You still need to refresh; the Table only makes sure new rows are included.")],
             [P("O que acontece com uma linha nova abaixo de um intervalo fixo?", "What happens to a new row below a fixed range?"),
              P("A Tabela estende o próprio tamanho.", "The Table extends its own size."),
              P("Exemplo resolvido: Tabela = **fonte que cresce**; Atualizar = **cópia refeita**.", "Worked example: Table = **a source that grows**; Refresh = **copy redone**.")],
@@ -224,7 +224,7 @@ d_pivot = {
              P("Uma grade completa, com totais, montada em segundos. A Hazel leva para a reunião.", "A complete grid, with totals, built in seconds. Hazel takes it to the meeting.")),
         esc(P("Quando é melhor usar **SOMASES** do que uma tabela dinâmica?", "When is it better to use **SUMIFS** than a pivot table?"), [
             op("Quando o número precisa ficar num lugar fixo de um relatório e se atualizar sozinho, sem ninguém clicar em Atualizar", "When the figure must sit in a fixed spot in a report and update itself, with nobody clicking Refresh", True, "Isso: fórmula é viva e fica onde você põe; tabela dinâmica é ótima para explorar e mudar de pergunta rápido.", "Right: a formula is live and stays where you put it; a pivot table is great for exploring and switching questions fast."),
-            op("Nunca: tabela dinâmica é sempre melhor", "Never: a pivot table is always better", False, "Ela precisa de Atualizar e muda de forma quando os dados mudam; num relatório fixo, isso atrapalha.", "It needs Refresh and changes shape when the data changes; in a fixed report, that gets in the way."),
+            op("Nunca: tabela dinâmica é sempre melhor, porque soma mais rápido, aceita mais critérios e não precisa de nenhuma fórmula", "Never: a pivot table is always better, because it adds faster, takes more criteria and needs no formula", False, "Ela precisa de Atualizar e muda de forma quando os dados mudam; num relatório fixo, isso atrapalha.", "It needs Refresh and changes shape when the data changes; in a fixed report, that gets in the way."),
             op("Quando os dados têm mais de 100 linhas", "When the data has more than 100 rows", False, "O tamanho não decide: as duas aguentam muito mais.", "Size doesn't decide it: both handle far more.")],
             [P("Qual das duas se recalcula sozinha?", "Which of the two recalculates by itself?"),
              P("Qual muda de pergunta com dois cliques?", "Which switches question with two clicks?"),

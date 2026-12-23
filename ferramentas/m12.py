@@ -58,7 +58,7 @@ l_csv = {
     "exercicios": [
         esc(P("Um CSV dos EUA traz **1,250.00**. Lido com a localidade **Português**, o que pode acontecer?", "A US CSV contains **1,250.00**. Read with the **Portuguese** locale, what can happen?"), [
             op("Ser lido errado (a vírgula vira decimal) ou virar texto", "It's read wrong (the comma becomes the decimal) or becomes text", True, "Isso: no padrão brasileiro, vírgula é decimal e ponto é milhar, o contrário dos EUA.", "Right: in the Brazilian standard, the comma is decimal and the dot is thousands, the opposite of the US."),
-            op("Nada: número é número em qualquer país", "Nothing: a number is a number in any country", False, "O número sim; o jeito de escrever, não.", "The number is; the way it's written isn't."),
+            op("Nada: número é número em qualquer país, e a planilha entende sozinha", "Nothing: a number is a number in any country, and the sheet works it out", False, "O número sim; o jeito de escrever, não.", "The number is; the way it's written isn't."),
             op("Vira data", "It becomes a date", False, "Pode acontecer com 3.5 em alguns casos, mas aqui o problema é vírgula e ponto trocados.", "That can happen with 3.5 in some cases, but here the problem is the swapped comma and dot.")],
             [P("No Brasil, 1.250,00 é mil duzentos e cinquenta.", "In Brazil, 1.250,00 is one thousand two hundred and fifty."),
              P("E nos EUA, como se escreve?", "And in the US, how is it written?"),
@@ -258,7 +258,7 @@ d_query = {
         esc(P("Por que a linha **TOTAL** do arquivo tem que sair da consulta?", "Why must the file's **TOTAL** row leave the query?"), [
             op("Porque qualquer soma ou tabela dinâmica feita depois contaria tudo duas vezes", "Because any sum or pivot table built afterwards would count everything twice", True, "Isso: dado é uma linha por registro; total se calcula depois.", "Right: data is one row per record; totals are calculated afterwards."),
             op("Porque ocupa espaço", "Because it takes up space", False, "O problema não é espaço: é o total entrar nas contas.", "The problem isn't space: it's the total entering the maths."),
-            op("Não precisa sair", "It doesn't need to leave", False, "Com ela, a soma da Qtd daria o dobro.", "With it, the Qty sum would be double.")],
+            op("Não precisa sair: as somas e tabelas dinâmicas reconhecem a palavra TOTAL e pulam a linha", "It doesn't need to leave: sums and pivot tables recognise the word TOTAL and skip that row", False, "Com ela, a soma da Qtd daria o dobro.", "With it, the Qty sum would be double.")],
             [P("O que é a linha TOTAL: um registro ou uma conta?", "What is the TOTAL row: a record or a calculation?"),
              P("O que acontece se somar a coluna com ela dentro?", "What happens if you sum the column with it inside?"),
              P("Exemplo resolvido: ficaria **contado duas vezes**.", "Worked example: it would be **counted twice**.")],

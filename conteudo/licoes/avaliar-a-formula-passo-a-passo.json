@@ -104,8 +104,8 @@
     },
     {
      "texto": {
-      "pt": "FALSO, então não houve desconto",
-      "en": "FALSE, so there was no discount"
+      "pt": "FALSO, então o SE pulou direto para o preço cheio",
+      "en": "FALSE, so the IF jumped straight to the full price"
      },
      "ok": false,
      "fb": {
@@ -251,8 +251,8 @@
     },
     {
      "texto": {
-      "pt": "A planilha recalcula tudo e nada muda na fórmula",
-      "en": "The spreadsheet recalculates everything and nothing changes in the formula"
+      "pt": "A planilha recalcula tudo, atualiza as outras abas e nada muda na fórmula",
+      "en": "The spreadsheet recalculates everything, updates the other sheets and nothing changes in the formula"
      },
      "ok": false,
      "fb": {

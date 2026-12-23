@@ -410,8 +410,8 @@
     },
     {
      "texto": {
-      "pt": "Sempre, para a planilha ficar limpa",
-      "en": "Always, to keep the spreadsheet tidy"
+      "pt": "Sempre, para a planilha ficar limpa: quem lê o relatório não precisa saber que alguma busca não encontrou o valor",
+      "en": "Always, to keep the spreadsheet tidy: whoever reads the report doesn't need to know that a lookup found nothing"
      },
      "ok": false,
      "fb": {

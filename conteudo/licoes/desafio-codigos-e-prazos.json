@@ -130,8 +130,8 @@
     },
     {
      "texto": {
-      "pt": "HOJE() não pode entrar em conta",
-      "en": "TODAY() can't be used in maths"
+      "pt": "HOJE() não pode entrar em conta: é preciso digitar a data de hoje à mão e depois somar",
+      "en": "TODAY() can't be used in maths: you need to type today's date by hand and then add 10"
      },
      "ok": false,
      "fb": {

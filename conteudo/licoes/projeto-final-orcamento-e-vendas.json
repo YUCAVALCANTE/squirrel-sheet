@@ -592,8 +592,8 @@
     },
     {
      "texto": {
-      "pt": "Nenhuma: com testes, a planilha está perfeita",
-      "en": "None: with checks, the spreadsheet is perfect"
+      "pt": "Nenhuma: com testes de sanidade, a planilha está perfeita e continua certa em qualquer mês, mesmo que os dados mudem de formato",
+      "en": "None: with sanity checks, the spreadsheet is perfect and stays right in any month, even if the data changes format"
      },
      "ok": false,
      "fb": {

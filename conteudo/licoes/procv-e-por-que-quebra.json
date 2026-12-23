@@ -81,8 +81,8 @@
     },
     {
      "texto": {
-      "pt": "Nada: sem o último argumento a busca é exata",
-      "en": "Nothing: without the last argument the match is exact"
+      "pt": "Nada: sem o último argumento a busca já é exata, e só aparece #N/D quando o código não existe na tabela",
+      "en": "Nothing: without the last argument the match is exact, and #N/A only shows when the code isn't in the table"
      },
      "ok": false,
      "fb": {

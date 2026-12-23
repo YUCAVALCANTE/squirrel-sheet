@@ -90,8 +90,8 @@
     },
     {
      "texto": {
-      "pt": "Nada: número é número em qualquer país",
-      "en": "Nothing: a number is a number in any country"
+      "pt": "Nada: número é número em qualquer país, e a planilha entende sozinha",
+      "en": "Nothing: a number is a number in any country, and the sheet works it out"
      },
      "ok": false,
      "fb": {

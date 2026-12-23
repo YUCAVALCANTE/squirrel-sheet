@@ -274,8 +274,8 @@
     },
     {
      "texto": {
-      "pt": "Nunca: tabela dinâmica é sempre melhor",
-      "en": "Never: a pivot table is always better"
+      "pt": "Nunca: tabela dinâmica é sempre melhor, porque soma mais rápido, aceita mais critérios e não precisa de nenhuma fórmula",
+      "en": "Never: a pivot table is always better, because it adds faster, takes more criteria and needs no formula"
      },
      "ok": false,
      "fb": {

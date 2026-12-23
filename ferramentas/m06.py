@@ -57,7 +57,7 @@ l_contse = {
         esc(P("Para que serve **=CONT.SE(C2:C10;C2)>1** ao lado de cada linha?", "What is **=COUNTIF(C2:C10,C2)>1** next to each row for?"), [
             op("Marcar com VERDADEIRO os produtos que aparecem mais de uma vez", "Mark with TRUE the products that appear more than once", True, "Isso: conta quantas vezes o produto da linha aparece; mais de 1 é repetido.", "Right: it counts how many times the row's product appears; more than 1 means repeated."),
             op("Somar o valor do produto", "Add up the product's amount", False, "CONT.SE conta; para somar seria SOMASE.", "COUNTIF counts; summing would be SUMIF."),
-            op("Contar quantas vendas passam de 1 real", "Count how many sales are above 1", False, "O critério é o nome do produto em C2, não um valor.", "The criterion is the product name in C2, not an amount.")],
+            op("Contar quantas vendas da coluna C passam de 1 real de valor", "Count how many of the sales in column C are above 1 in value", False, "O critério é o nome do produto em C2, não um valor.", "The criterion is the product name in C2, not an amount.")],
             [P("O critério é a própria célula C2.", "The criterion is cell C2 itself."),
              P("CONT.SE devolve quantas vezes aparece; >1 compara.", "COUNTIF returns how many times it appears; >1 compares."),
              P("Exemplo resolvido: Nozes aparece 3 vezes → 3>1 → **VERDADEIRO**: é repetido.", "Worked example: Walnuts appears 3 times → 3>1 → **TRUE**: it's repeated.")],
@@ -135,7 +135,7 @@ l_somases = {
     "exercicios": [
         esc(P("Qual é a diferença de ordem entre SOMASE e SOMASES?", "What's the difference in order between SUMIF and SUMIFS?"), [
             op("Em SOMASES o intervalo a somar vem primeiro; em SOMASE, por último", "In SUMIFS the range to sum comes first; in SUMIF, last", True, "Isso, e é a pegadinha mais comum entre as duas.", "Right, and it's the most common trap between the two."),
-            op("Não há diferença", "There's no difference", False, "Há: em SOMASES o que somar abre a lista, porque os pares de critério podem ser muitos.", "There is: in SUMIFS what to sum opens the list, because there can be many criterion pairs."),
+            op("Não há diferença: nas duas o intervalo a somar vem logo no começo", "There's no difference: in both, the range to sum comes first", False, "Há: em SOMASES o que somar abre a lista, porque os pares de critério podem ser muitos.", "There is: in SUMIFS what to sum opens the list, because there can be many criterion pairs."),
             op("SOMASES não precisa do intervalo a somar", "SUMIFS doesn't need the range to sum", False, "Precisa, e ele é o primeiro argumento.", "It does, and it's the first argument.")],
             [P("Compare as duas fórmulas dos cartões.", "Compare the two formulas on the cards."),
              P("SOMASE termina com D2:D10; SOMASES começa com D2:D10.", "SUMIF ends with D2:D10; SUMIFS starts with D2:D10."),
@@ -232,7 +232,7 @@ d_criteria = {
              P("Troque o mês em I6 e a coluna inteira se refaz. É o tipo de resumo que antes custava uma tarde de filtros.", "Change the month in I6 and the whole column redoes itself. It's the kind of summary that used to cost an afternoon of filters.")),
         esc(P("A Tâmia somou as três categorias da coluna H e o total deu **menos** que a soma da coluna D. Qual a causa mais provável?", "Tâmia added the three categories in column H and the total came out **less** than the sum of column D. What's the most likely cause?"), [
             op("Alguma venda tem uma categoria escrita diferente (\"Semente\", \"Frutas \") e não bateu com nenhum critério", "Some sale has a category spelt differently (\"Seed\", \"Fruit \") and didn't match any criterion", True, "Isso: critério de texto precisa bater exatamente. Uma conferência simples é comparar o total do resumo com o total geral.", "Right: a text criterion must match exactly. A simple check is to compare the summary's total with the grand total."),
-            op("SOMASE arredonda os valores", "SUMIF rounds the amounts", False, "SOMASE não arredonda.", "SUMIF doesn't round."),
+            op("SOMASE arredonda os valores antes de somar, e os centavos de cada venda vão se perdendo no caminho", "SUMIF rounds the amounts before adding, and the cents of each sale get lost along the way", False, "SOMASE não arredonda.", "SUMIF doesn't round."),
             op("SOMASE só soma até 10 linhas", "SUMIF only adds up to 10 rows", False, "Não há esse limite.", "There's no such limit.")],
             [P("Se o resumo soma menos que o total, alguma linha ficou de fora.", "If the summary adds up to less than the total, some row was left out."),
              P("O que faria uma linha não bater com nenhuma categoria?", "What would make a row match no category?"),

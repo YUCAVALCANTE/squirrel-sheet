@@ -144,8 +144,8 @@
     },
     {
      "texto": {
-      "pt": "Porque o reajuste só vale para a primeira linha",
-      "en": "Because the rise only applies to the first row"
+      "pt": "Porque o reajuste só vale para a primeira linha da coluna",
+      "en": "Because the rise only applies to the first row in the column"
      },
      "ok": false,
      "fb": {

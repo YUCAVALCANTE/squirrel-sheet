@@ -120,8 +120,8 @@
     },
     {
      "texto": {
-      "pt": "Todas as linhas do P102 e do P103",
-      "en": "Every P102 and P103 row"
+      "pt": "Todas as linhas do P102 e do P103, até a primeira",
+      "en": "Every P102 and P103 row, even the first ones"
      },
      "ok": false,
      "fb": {
@@ -322,13 +322,13 @@
     },
     {
      "texto": {
-      "pt": "O cliente e o valor",
-      "en": "The customer and the amount"
+      "pt": "O cliente, o valor e o dia, que juntos bastam",
+      "en": "The customer, the amount and the day, which are enough"
      },
      "ok": false,
      "fb": {
-      "pt": "Esses dois podem coincidir em vendas diferentes.",
-      "en": "Those two can coincide in different sales."
+      "pt": "Os três podem coincidir em vendas diferentes.",
+      "en": "All three can coincide in different sales."
      }
     },
     {

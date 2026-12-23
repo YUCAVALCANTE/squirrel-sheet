@@ -347,8 +347,8 @@
     },
     {
      "texto": {
-      "pt": "A planilha fica mais lenta",
-      "en": "The spreadsheet gets slower"
+      "pt": "A planilha fica mais lenta, porque o SEERRO calcula cada fórmula duas vezes",
+      "en": "The spreadsheet gets slower, because IFERROR calculates every formula twice"
      },
      "ok": false,
      "fb": {
