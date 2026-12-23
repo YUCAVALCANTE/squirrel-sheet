@@ -6,6 +6,7 @@ name: Testes
 # no computador, no celular e numa tela de 320 px.
 on:
   push:
+    branches: [main]  # nas outras branches, os testes rodam no pull request
   pull_request:
 
 permissions:
