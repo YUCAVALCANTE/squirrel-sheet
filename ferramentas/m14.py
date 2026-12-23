@@ -88,10 +88,10 @@ l_script = {
             "descricao": P("Veja como ler um Office Script do Excel, achar o erro clássico de laço que pula a última linha e testar numa cópia antes de rodar na planilha de verdade. Aula grátis.",
                            "See how to read an Excel Office Script, find the classic loop error that skips the last row and test on a copy before running it on the real sheet. Free lesson.")},
     "cartoes": [
-        cartao(P("No Excel na web, a aba **Automatizar** grava e roda **Office Scripts** (em TypeScript). A Tâmia escreveu um script que marca \"Repor\" nos itens abaixo do mínimo. Antes de rodar na planilha de verdade, a gente **lê**.",
-                 "In Excel on the web, the **Automate** tab records and runs **Office Scripts** (in TypeScript). Tâmia wrote a script that marks \"Restock\" on items below the minimum. Before running it on the real sheet, we **read** it."), quem="hazel",
+        cartao(P("No Excel na web, no Windows e no Mac, a aba **Automatizar** grava e roda **Office Scripts** (em TypeScript). A Tâmia escreveu um script que marca \"Repor\" nos itens abaixo do mínimo. Antes de rodar na planilha de verdade, a gente **lê**. (A aba depende de uma licença do Microsoft 365 de empresa ou de escola; numa conta pessoal, ela pode não aparecer.)",
+                 "In Excel on the web, Windows and Mac, the **Automate** tab records and runs **Office Scripts** (in TypeScript). Tâmia wrote a script that marks \"Restock\" on items below the minimum. Before running it on the real sheet, we **read** it. (The tab depends on a business or education Microsoft 365 license; on a personal account, it may not appear.)"), quem="hazel",
                bancada=cod(SCRIPT, "Office Script"),
-               termo=(P("Script", "Script"), P("Um pequeno programa que automatiza passos numa planilha; no Excel, VBA (área de trabalho) ou Office Scripts (web).", "A small program that automates steps in a spreadsheet; in Excel, VBA (desktop) or Office Scripts (web)."))),
+               termo=(P("Script", "Script"), P("Um pequeno programa que automatiza passos numa planilha; no Excel, VBA (só no computador) ou Office Scripts (web, Windows e Mac).", "A small program that automates steps in a spreadsheet; in Excel, VBA (desktop only) or Office Scripts (web, Windows and Mac)."))),
         cartao(P("Revisão de script tem três perguntas: **onde começa e onde termina** (primeira e última linha entram?), **o que muda** (ele escreve por cima de quê?) e **como desfazer** (rode antes numa **cópia** do arquivo: script não tem Ctrl+Z).",
                  "Reviewing a script comes down to three questions: **where it starts and ends** (are the first and last rows included?), **what it changes** (what does it overwrite?) and **how to undo** (run it on a **copy** of the file first: scripts have no Ctrl+Z)."),
                titulo=P("Começo, fim, o que muda, como desfazer", "Start, end, what changes, how to undo")),
@@ -194,7 +194,7 @@ l_quando = {
              P("6 horas = 360 minutos; cada semana economiza 20.", "6 hours = 360 minutes; each week saves 20."),
              P("Exemplo resolvido: 360 ÷ 20 = **18** semanas.", "Worked example: 360 ÷ 20 = **18** weeks.")],
             P("Uns 4 meses. Se o relatório vai existir por anos, vale; se muda todo mês, talvez não.", "About 4 months. If the report will exist for years, it's worth it; if it changes every month, maybe not."),
-            erros=[erro(0.3, "Converta as horas em minutos antes de dividir.", "Convert the hours to minutes before dividing."), erro(3, "6 ÷ 20 × 10? Faça 360 minutos ÷ 20 minutos.", "6 ÷ 20 × 10? Do 360 minutes ÷ 20 minutes.")], unidade=P("semanas", "weeks")),
+            erros=[erro(0.3, "Converta as horas em minutos antes de dividir.", "Convert the hours to minutes before dividing."), erro(3, "Confira a conversão: 6 horas são 360 minutos. 360 ÷ 20 = 18.", "Check the conversion: 6 hours is 360 minutes. 360 ÷ 20 = 18.")], unidade=P("semanas", "weeks")),
         banc(P("Classifique cada tarefa: vale automatizar ou não vale (ainda)?", "Classify each task: worth automating or not (yet)?"),
              {"tipo": "classificar", "categorias": [{"id": "sim", "texto": P("Vale automatizar", "Worth automating")}, {"id": "nao", "texto": P("Não vale (ainda)", "Not worth it (yet)")}],
               "itens": [

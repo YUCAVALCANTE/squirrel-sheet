@@ -129,7 +129,7 @@ l_eixo = {
             "descricao": P("Aprenda a reconhecer um gráfico de colunas que exagera diferenças porque o eixo não começa no zero, e quando o gráfico de linhas pode cortar o eixo. Aula grátis de Excel.",
                            "Learn to spot a column chart that exaggerates differences because the axis doesn't start at zero, and when a line chart can cut the axis. Free Excel lesson.")},
     "cartoes": [
-        cartao(P("Olha que diferença enorme entre as lojas! A loja C vende o triplo da A!", "Look at the huge difference between the shops! Shop C sells triple what A does!"), quem="tamia",
+        cartao(P("Olha que diferença enorme entre as lojas! A loja C vende cinco vezes o que a A vende!", "Look at the huge difference between the shops! Shop C sells five times what A does!"), quem="tamia",
                bancada=gr(**TRIM, titulo=P("Vendas por loja", "Sales by shop"), inicial={"tipo": "colunas", "zero": False}, fixo=True)),
         cartao(P("Leia os números: 100, 102 e 104. A diferença é de 4%. O gráfico engana porque o eixo começa em 99: a coluna da A quase some. Na coluna, o **tamanho** é a mensagem, então o eixo precisa começar no **zero**. O Excel às vezes corta o eixo sozinho: confira em Formatar Eixo › Mínimo.",
                  "Read the numbers: 100, 102 and 104. The difference is 4%. The chart misleads because the axis starts at 99: column A almost vanishes. In a column chart, **size** is the message, so the axis must start at **zero**. Excel sometimes cuts the axis by itself: check Format Axis › Minimum."), quem="hazel",
@@ -150,8 +150,8 @@ l_eixo = {
             [P("Diferença dividida pelo valor de base.", "Difference divided by the base value."),
              P("(104 − 100) ÷ 100.", "(104 − 100) ÷ 100."),
              P("Exemplo resolvido: 4 ÷ 100 = **4%**.", "Worked example: 4 ÷ 100 = **4%**.")],
-            P("4% a mais, não o triplo. O gráfico cortado contava outra história.", "4% more, not triple. The cut chart told a different story."),
-            erros=[erro(300, "Isso é o que o gráfico cortado parece dizer; os números dizem 4%.", "That's what the cut chart seems to say; the numbers say 4%."), erro(0.04, "Escreva em porcentagem: 4.", "Write it as a percentage: 4.")], unidade=P("%", "%")),
+            P("4% a mais, bem longe de cinco vezes. O gráfico cortado contava outra história.", "4% more, a long way from five times. The cut chart told a different story."),
+            erros=[erro(400, "Isso é o que o gráfico cortado parece dizer; os números dizem 4%.", "That's what the cut chart seems to say; the numbers say 4%."), erro(0.04, "Escreva em porcentagem: 4.", "Write it as a percentage: 4.")], unidade=P("%", "%")),
         esc(P("Num gráfico de **linhas** da temperatura da semana (entre 18 °C e 24 °C), o eixo pode começar em 15 °C?", "In a **line** chart of the week's temperature (between 18 °C and 24 °C), can the axis start at 15 °C?"), [
             op("Pode: na linha a mensagem é a variação, e os números do eixo ficam à vista", "Yes: in a line the message is the change, and the axis numbers stay visible", True, "Isso: começar em zero deixaria a linha achatada, escondendo a variação que importa.", "Right: starting at zero would flatten the line, hiding the change that matters."),
             op("Não: todo eixo de número tem que começar no zero, em qualquer tipo de gráfico", "No: every number axis has to start at zero, whatever type of chart it is", False, "Essa regra vale para colunas e barras, onde o comprimento é a mensagem.", "That rule is for columns and bars, where length is the message."),

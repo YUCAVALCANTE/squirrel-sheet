@@ -42,8 +42,8 @@
      "en": "Dynamic array"
     },
     "def": {
-     "pt": "Resultado com várias células que sai de uma fórmula só e se ajusta sozinho quando os dados mudam de tamanho. No Excel 365 e no Google Planilhas.",
-     "en": "A multi-cell result from a single formula that adjusts itself when the data changes size. In Excel 365 and Google Sheets."
+     "pt": "Resultado com várias células que sai de uma fórmula só e se ajusta sozinho quando os dados mudam de tamanho. No Excel 365 a conta despeja direto; no Google Planilhas, uma conta entre intervalos pede ARRAYFORMULA em volta: =ARRAYFORMULA(B2:B6*C2:C6).",
+     "en": "A multi-cell result from a single formula that adjusts itself when the data changes size. In Excel 365 the calculation spills directly; in Google Sheets, a calculation between ranges needs ARRAYFORMULA around it: =ARRAYFORMULA(B2:B6*C2:C6)."
     }
    },
    "formula": "=B2:B6*C2:C6",

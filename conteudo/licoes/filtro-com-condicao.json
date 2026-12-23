@@ -144,8 +144,8 @@
   },
   {
    "texto": {
-    "pt": "Duas condições ao mesmo tempo: multiplique. **(C2:C9<D2:D9)*(B2:B9=G1)** vale 1 só onde as duas são verdadeiras. E se nada passar, FILTRO mostra **#CALC!**: o 3º argumento diz o que mostrar no lugar, como **\"Nada a repor\"**.",
-    "en": "Two conditions at once: multiply. **(C2:C9<D2:D9)*(B2:B9=G1)** is 1 only where both are true. And if nothing passes, FILTER shows **#CALC!**: the 3rd argument says what to show instead, such as **\"Nothing to restock\"**."
+    "pt": "Duas condições ao mesmo tempo: multiplique. **(C2:C9<D2:D9)*(B2:B9=G1)** vale 1 só onde as duas são verdadeiras. E se nada passar, FILTRO mostra **#CALC!**: o 3º argumento diz o que mostrar no lugar, como **\"Nada a repor\"**. **No Google Planilhas**, o nome é **FILTER**, e o 3º argumento é mais uma condição. Para a lista vazia, que lá dá #N/A, use SEERRO em volta: =SEERRO(FILTER(...);\"Nada a repor\").",
+    "en": "Two conditions at once: multiply. **(C2:C9<D2:D9)*(B2:B9=G1)** is 1 only where both are true. And if nothing passes, FILTER shows **#CALC!**: the 3rd argument says what to show instead, such as **\"Nothing to restock\"**. **In Google Sheets**, the 3rd argument is another condition. For an empty list, which gives #N/A there, wrap it in IFERROR: =IFERROR(FILTER(...),\"Nothing to restock\")."
    },
    "titulo": {
     "pt": "E ao mesmo tempo, e quando vem vazio",
@@ -686,7 +686,7 @@
   }
  ],
  "diario": {
-  "pt": "FILTRO(o que mostrar; condição; se vazio). Duas condições ao mesmo tempo: (cond1)*(cond2). Sem o 3º argumento, lista vazia dá #CALC!.",
-  "en": "FILTER(what to show, condition, if empty). Two conditions at once: (cond1)*(cond2). Without the 3rd argument, an empty list gives #CALC!."
+  "pt": "FILTRO(o que mostrar; condição; se vazio). Duas condições ao mesmo tempo: (cond1)*(cond2). Sem o 3º argumento, lista vazia dá #CALC!. No Google Planilhas: SEERRO(FILTER(intervalo; condição); se vazio).",
+  "en": "FILTER(what to show, condition, if empty). Two conditions at once: (cond1)*(cond2). Without the 3rd argument, an empty list gives #CALC!. In Google Sheets: IFERROR(FILTER(range, condition), if empty)."
  }
 }

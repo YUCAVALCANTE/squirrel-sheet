@@ -100,7 +100,7 @@
       <p>Quero saber quantos dias cada pedido levou para chegar. Fazer na mão, contando no calendário, é pedir para errar. A boa notícia: a planilha sabe fazer conta com datas.</p>
       <div class="grade-rol" tabindex="0" role="region" aria-label="Planilha de exemplo"><table class="grade"><thead><tr><th><span class="visualmente-oculto">Linha</span></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row">1</th><td>Pedido</td><td>Pedido em</td><td>Chegou em</td><td>Dias</td></tr><tr><th scope="row">2</th><td>ROB-42</td><td>02/03/2026</td><td>09/03/2026</td><td></td></tr><tr><th scope="row">3</th><td>CAR-7</td><td>05/03/2026</td><td>20/03/2026</td><td></td></tr><tr><th scope="row">4</th><td>PIC-130</td><td>10/03/2026</td><td>12/03/2026</td><td></td></tr><tr><th scope="row">5</th><td>ROB-58</td><td>25/03/2026</td><td>06/04/2026</td><td></td></tr></tbody></table></div>
       <h3>Uma data é um dia contado</h3>
-      <p>Por trás do formato, toda data é um <strong>número de série</strong>: quantos dias se passaram desde 31/12/1899. 02/03/2026 é 46083; 09/03/2026 é 46090. Então <strong>=C2-B2</strong> dá <strong>7</strong>: sete dias.</p>
+      <p>Por trás do formato, toda data é um <strong>número de série</strong>: um contador de dias em que 1 é 01/01/1900. Para datas de hoje, é o mesmo que contar os dias desde <strong>30/12/1899</strong>. 02/03/2026 é 46083; 09/03/2026 é 46090. Então <strong>=C2-B2</strong> dá <strong>7</strong>: sete dias.</p>
       <p class="formula"><code>=C2-B2</code></p>
       <h3>Somar, desmontar, montar</h3>
       <p>Como é número, dá para somar: <strong>=B2+30</strong> é a data 30 dias depois. E dá para desmontar: <strong>ANO(B2)</strong> dá 2026, <strong>MÊS(B2)</strong> dá 3, <strong>DIA(B2)</strong> dá 2. Para montar uma data a partir das partes: <strong>DATA(2026;3;2)</strong>.</p>
@@ -109,7 +109,7 @@
     <section aria-labelledby="t-termos">
       <h2 id="t-termos">Palavras desta aula</h2>
       <dl class="termos">
-        <div class="termo"><dt>Número de série</dt><dd><p>O número que a planilha guarda por trás de uma data: dias desde 31/12/1899. O formato só muda a aparência.</p></dd></div>
+        <div class="termo"><dt>Número de série</dt><dd><p>O número que a planilha guarda por trás de uma data: na prática, dias desde 30/12/1899. O formato só muda a aparência.</p></dd></div>
       </dl>
     </section>
 
@@ -122,7 +122,7 @@
 
     <section class="diario" aria-labelledby="t-diario">
       <h2 id="t-diario">Para levar no caderno</h2>
-      <p class="regra">Data é número de série (dias desde 31/12/1899). Data − data = dias; data + n = n dias depois. ANO, MÊS, DIA desmontam; DATA(a;m;d) monta.</p>
+      <p class="regra">Data é número de série (na prática, dias desde 30/12/1899). Data − data = dias; data + n = n dias depois. ANO, MÊS, DIA desmontam; DATA(a;m;d) monta.</p>
     </section>
 
     <section class="pratique" aria-labelledby="t-prat">
@@ -136,9 +136,9 @@
       <div>
         <p>Understand why dates are numbers in Excel, how to subtract dates to count days and use DATE, YEAR and MONTH, with free exercises in a real spreadsheet.</p>
         <p>I want to know how many days each order took to arrive. Doing it by hand, counting on the calendar, is asking for mistakes. The good news: the spreadsheet knows how to do maths with dates.</p>
-        <p>Behind the format, every date is a <strong>serial number</strong>: how many days have passed since 31/12/1899. 2 Mar 2026 is 46083; 9 Mar 2026 is 46090. So <strong>=C2-B2</strong> gives <strong>7</strong>: seven days.</p>
+        <p>Behind the format, every date is a <strong>serial number</strong>: a day counter where 1 is 1 Jan 1900. For present-day dates, it&#x27;s the same as counting the days since <strong>30 Dec 1899</strong>. 2 Mar 2026 is 46083; 9 Mar 2026 is 46090. So <strong>=C2-B2</strong> gives <strong>7</strong>: seven days.</p>
         <p>Since it&#x27;s a number, you can add to it: <strong>=B2+30</strong> is the date 30 days later. And you can take it apart: <strong>YEAR(B2)</strong> gives 2026, <strong>MONTH(B2)</strong> gives 3, <strong>DAY(B2)</strong> gives 2. To build a date from its parts: <strong>DATE(2026,3,2)</strong>.</p>
-        <p class="regra">A date is a serial number (days since 31/12/1899). Date − date = days; date + n = n days later. YEAR, MONTH, DAY take it apart; DATE(y,m,d) builds it.</p>
+        <p class="regra">A date is a serial number (in practice, days since 30 Dec 1899). Date − date = days; date + n = n days later. YEAR, MONTH, DAY take it apart; DATE(y,m,d) builds it.</p>
         <p><a href="../../?lang=en#/licao/datas-sao-numeros">Practise it in the game</a></p>
       </div>
     </details>
