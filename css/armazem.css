@@ -1,0 +1,66 @@
+/* Squirrel.sheet: o armazém da Hazel (js/jogo/armazem.js; imagens e medidas de ferramentas/armazem.py) */
+.cadeado { width: .95em; height: .95em; margin-right: .4em; vertical-align: -.1em; flex: none; }
+.aba .cadeado { margin-right: 0; }
+
+/* ---------- início ---------- */
+.armazem { --lar: max(100vw, min(1920px, 150vw)); position: relative; height: calc(var(--lar) * .25); overflow: hidden; background: #2F5D46; }
+.arm-cena { position: absolute; left: 50%; top: 0; width: var(--lar); aspect-ratio: 4; margin-left: calc(var(--lar) / -2); background: url(../img/armazem/armazem.webp) 0 0 / 100% 100%; }
+.nicho { position: absolute; left: calc((594% + var(--c) * 106%) / 19.2); top: calc((112% + var(--l) * 122%) / 4.8); width: calc(106% / 19.2); height: calc(122% / 4.8);
+  margin: 0; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 0; }
+.nicho-rot { position: absolute; left: 2px; right: 2px; bottom: 2px; height: 19px; overflow: hidden; white-space: nowrap; text-align: center; color: #FFF8E8; font: 700 12px/19px var(--texto); }
+.nicho-rot b { font: 700 11px var(--mono); color: #FFE2A8; }
+.rot-longo { font-size: 10.5px; letter-spacing: -.02em; }
+.rot-longo b { font-size: 10px; letter-spacing: -.08em; }
+/* a seleção do Excel: borda verde com a alça no canto */
+.nicho::before { content: ''; position: absolute; inset: 1px 2px 20px 4px; border: 3px solid transparent; transition: background-color .15s; }
+.nicho:hover::before { background: rgba(255, 226, 168, .2); }
+.nicho[aria-pressed="true"]::before { border-color: #62D08F; background: rgba(98, 208, 143, .16); }
+.nicho[aria-pressed="true"]::after { content: ''; position: absolute; right: -2px; bottom: 16px; width: 9px; height: 9px; background: #62D08F; border: 1.5px solid #FFFDF6; }
+.nicho:focus-visible { outline: 3px solid #FFE2A8; outline-offset: -1px; }
+.nicho-ok { position: absolute; right: 7px; top: 5px; width: 22px; height: 22px; border-radius: 50%; background: #DD9E3A; color: #1F2A24; box-shadow: 0 0 0 2px #FFFDF6, 0 2px 3px rgba(0, 0, 0, .4); font: 700 13px/22px var(--texto); text-align: center; }
+.arm-lugar { position: absolute; left: 16.9%; top: 42%; width: 12.4%; }
+.armazem + .pasta { position: relative; margin-top: -22px; }
+
+@media (min-width: 701px) and (max-width: 1080px) { .nicho-rot { font-size: 0; height: 15px; line-height: 15px; } .nicho-rot b { font-size: 10px; } .nicho::before { bottom: 15px; } .nicho[aria-pressed="true"]::after { bottom: 11px; } }
+@media (max-width: 700px) {
+  .armazem { --lar: 100vw; height: calc(var(--lar) * 1.159); background: #6B4A30; }
+  .arm-cena { aspect-ratio: 390 / 452; background-image: url(../img/armazem/armazem-cel.webp); }
+  .nicho { left: calc((34% + var(--cc) * 86%) / 3.9); top: calc((60% + var(--lc) * 88%) / 4.52); width: calc(86% / 3.9); height: calc(88% / 4.52); }
+  .nicho:nth-child(13), .nicho:nth-child(14) { height: calc(122% / 4.52); }
+  .nicho-rot { left: 7px; right: auto; top: 4px; bottom: auto; height: auto; line-height: 1.3; }
+  .nicho-rot span { display: none; }
+  .nicho-rot b { font-size: 12px; }
+  .nicho::before { inset: 1px 3px 6px 4px; }
+  .nicho[aria-pressed="true"]::after { bottom: 2px; right: -1px; }
+  .arm-lugar { left: 60.5%; top: 72%; width: 29%; }
+  .armazem + .pasta { margin-top: 0; }
+}
+
+/* ---------- lição: a prateleira do mundo ----------
+   Ocupa o que sobra da tela até 338 px; com pouco espaço ela encolhe, e a Hazel e o objeto encolhem junto (medidas em cqh).
+   --pe é a parte que fica atrás do rodapé fixo; a tábua está sempre logo acima dele. */
+.prateleira { --pe: 88px; --alto: min(214px, 100cqh - var(--pe) - 30px); position: relative; flex: 1 0 calc(var(--pe) + 150px); max-height: 338px; margin-top: auto; container-type: size; pointer-events: none;
+  background: #2B1F17 url(../img/armazem/prateleira.webp) 50% calc(100% + 80px - var(--pe)) / 1920px 338px repeat-x; }
+.prateleira::before { content: ''; position: absolute; left: 0; right: 0; top: -30px; height: 54px; background: url(../img/armazem/borda.webp) 50% 0 / 1920px 54px repeat-x; }
+.prat-objeto, .prat-hazel { position: absolute; bottom: calc(var(--pe) + 20px); }
+.prat-hazel { left: calc(50% - 210px); width: auto !important; height: var(--alto); margin-bottom: -3px; }
+.prat-objeto { left: calc(50% + 34px); width: calc(var(--alto) * .76); height: calc(var(--alto) * .76); margin-bottom: -6px; }
+.foco-palco { flex: none; padding-bottom: 3.4rem; }
+.foco-fim .prateleira { display: none; }
+@media (min-width: 901px) { .foco .fala-hazel .retrato { display: none; } }
+@media (max-width: 900px) {
+  .prateleira { --pe: 76px; --alto: min(170px, 100cqh - var(--pe) - 30px); max-height: 290px; flex-basis: calc(var(--pe) + 120px); }
+  .foco:not(.passo-cartao) .prateleira { --pe: 134px; }
+  .prat-objeto { left: calc(50% - var(--alto) * .38); }
+  .foco:not(.passo-cartao) .prat-hazel { display: none; }
+  .passo-cartao .prat-hazel { left: calc(50% - var(--alto) - 4px); }
+  .passo-cartao .prat-objeto { left: calc(50% + 14px); }
+  .passo-cartao .foco-palco .fala-hazel .retrato { display: none; }
+}
+
+/* ---------- fim da lição ---------- */
+.fim-cena { max-width: 560px; height: 236px; border-radius: 10px; background: url(../img/armazem/prateleira.webp) 50% 0 / 1510px 266px; }
+.fim-cena .hazel-vivo { position: absolute; z-index: 1; width: 170px; left: calc(50% - 176px); top: 18px; margin: 0; }
+.fim-objeto { position: absolute; width: 136px; height: 136px; left: calc(50% + 24px); top: 54px; }
+@media (max-width: 640px) { .fim-cena { height: 210px; background-size: 1340px 236px; } .fim-cena .hazel-vivo { width: 146px; left: calc(50% - 152px); top: 18px; } .fim-objeto { width: 118px; height: 118px; top: 49px; left: calc(50% + 18px); } }
+@media print { .armazem, .prateleira { display: none; } }

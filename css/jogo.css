@@ -466,9 +466,9 @@ body.em-foco #topo { display: none; }
 .cert-status .erro { color: var(--nao); } .cert-status .ok { color: var(--ok); }
 
 /* ---------- Hazel animada: respira, pisca, mexe a cauda e as orelhas; o olho segue o ponteiro (js/jogo/ui.js) ---------- */
-.hazel-vivo .corpo-hazel { transform-box: view-box; transform-origin: 120px 216px; animation: respirar 3.6s ease-in-out infinite; }
-.hazel-vivo .cabeca { transform-box: view-box; transform-origin: 120px 140px; animation: cabecear 6s ease-in-out infinite; }
-.hazel-vivo .cauda { transform-box: view-box; transform-origin: 150px 214px; animation: abanar 3.2s ease-in-out infinite; }
+.hazel-vivo .corpo-hazel { transform-box: view-box; transform-origin: 140px 236px; animation: respirar 3.6s ease-in-out infinite; }
+.hazel-vivo .cabeca { transform-box: view-box; transform-origin: 150px 118px; animation: cabecear 6s ease-in-out infinite; }
+.hazel-vivo .cauda { transform-box: view-box; transform-origin: 112px 214px; animation: abanar 3.2s ease-in-out infinite; }
 .hazel-vivo .orelha { transform-box: fill-box; transform-origin: 50% 100%; }
 .hazel-vivo .o1 { animation: orelha 7s ease-in-out infinite; } .hazel-vivo .o2 { animation: orelha 7s ease-in-out -3.5s infinite; }
 .hazel-vivo .pupilas { transition: transform .18s ease-out; }
@@ -694,7 +694,7 @@ html.alto-contraste .btn.alt, html.alto-contraste .opcao, html.alto-contraste .a
 @keyframes piscar { 50% { opacity: 0; } }
 
 /* a planilha do mundo */
-.area-folha { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 230px; background:
+.area-folha { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); background:
   linear-gradient(#EAE3D2 1px, transparent 1px) 0 0 / 100% 34px, #fff; min-height: 340px; }
 .painel-folha { padding: 0 0 1rem; min-width: 0; }
 .painel-folha.entra { animation: trocar-aba .28s ease-out both; }
@@ -733,13 +733,6 @@ html.alto-contraste .btn.alt, html.alto-contraste .opcao, html.alto-contraste .a
 .barra-dados span { position: relative; display: block; padding: .15rem .5rem; font: 700 .84rem var(--texto); color: #173B24; }
 .lin-trancada .cel-link { color: #5F665F; font-weight: 400; }
 .protegida td { color: #5F665F; }
-/* Hazel como imagem flutuante, com as alças de seleção do Excel */
-.imagem-flutuante { position: relative; align-self: start; margin: 2.4rem 1.2rem 1rem 0; border: 1px solid #217346; background: rgba(255,255,255,.6); aspect-ratio: 1; }
-.imagem-flutuante .hazel-vivo { display: block; width: 100%; height: auto; }
-.alca { position: absolute; width: 9px; height: 9px; background: #fff; border: 1px solid #217346; border-radius: 50%; }
-.alca.nw { left: -5px; top: -5px; } .alca.n { left: calc(50% - 5px); top: -5px; } .alca.ne { right: -5px; top: -5px; } .alca.e { right: -5px; top: calc(50% - 5px); }
-.alca.se { right: -5px; bottom: -5px; } .alca.s { left: calc(50% - 5px); bottom: -5px; } .alca.sw { left: -5px; bottom: -5px; } .alca.w { left: -5px; top: calc(50% - 5px); }
-
 /* abas dos mundos */
 .abas { display: flex; align-items: stretch; gap: .2rem; background: #EFEAE0; border-top: 1px solid #CFC5AE; padding: 0 .4rem; }
 .abas-rolar { flex: none; width: 32px; min-height: 40px; border: 0; background: none; color: var(--tinta-2); cursor: pointer; font-size: .8rem; border-radius: 4px; }
@@ -766,7 +759,6 @@ html.sem-movimento .painel-folha.entra, html.sem-movimento .bf-txt::after { anim
 
 @media (max-width: 900px) {
   .area-folha { grid-template-columns: minmax(0, 1fr); }
-  .imagem-flutuante { display: none; }
   .bf-hazel { display: block; flex: none; width: 46px; height: 46px; align-self: center; margin-left: .5rem; border-radius: 50%; overflow: hidden; background: #F3E9D2; box-shadow: inset 0 0 0 2px #2F5D46; }
   .bf-hazel .hazel-vivo { width: 100%; height: 100%; display: block; }
 }

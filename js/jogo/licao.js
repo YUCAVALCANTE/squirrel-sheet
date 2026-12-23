@@ -5,7 +5,8 @@
 // a pessoa prevê o resultado e diz quanta certeza tem (prever antes de ver é o que mais ensina, Hundhausen 2002).
 import { t, tx, L, getLang } from './i18n.js';
 import { traduzir } from './formulas.js';
-import { h, limpar, anunciar, rico, retrato, nomeQuem, hazelVivo, reagir } from './ui.js';
+import { h, limpar, anunciar, rico, retrato, nomeQuem, hazelVivo, reagir, posar } from './ui.js';
+import { prateleira, cenaFim } from './armazem.js';
 import { criarBancada } from './bancadas.js';
 import { som } from './audio.js';
 import * as E from './estado.js';
@@ -26,7 +27,7 @@ function exemplo(def) {
 function rostoVivo(quem) {
   if (quem !== 'hazel') return retrato(quem);
   const v = hazelVivo('no-retrato');
-  v.setAttribute('viewBox', '50 26 140 140');
+  v.setAttribute('viewBox', '102 -8 134 134');
   return h('span', { class: 'retrato retrato-vivo', 'aria-hidden': 'true' }, v);
 }
 function fala(quem, ...conteudo) {
@@ -89,7 +90,8 @@ export function abrirLicao(def, raiz, opts = {}) {
   const aux = h('div', { class: 'foco-aux' });
   const principal = h('button', { class: 'btn primario foco-btn', type: 'button' });
   const rodape = h('footer', { class: 'foco-rodape' }, h('div', { class: 'envelope foco-rodape-linha' }, retornoEl, h('div', { class: 'foco-acoes' }, aux, principal)));
-  const tela = h('div', { class: `foco ${def.tipo === 'desafio' ? 'foco-desafio' : ''}` }, topo, palco, rodape);
+  const estante = prateleira(opts.numero);
+  const tela = h('div', { class: `foco ${def.tipo === 'desafio' ? 'foco-desafio' : ''}` }, topo, palco, estante.el, rodape);
   limpar(raiz).append(tela);
   document.body.classList.add('em-foco');
 
@@ -126,6 +128,8 @@ export function abrirLicao(def, raiz, opts = {}) {
     limparRetorno(); limpar(aux);
     atualizarBarra();
     const passo = fila[pos];
+    tela.classList.toggle('passo-cartao', passo.tipo === 'cartao');
+    posar(estante.hazel, passo.tipo === 'cartao' ? (passo.k % 2 ? 'aponta' : 'noz') : passo.ex.tipo === 'bancada' ? 'prancheta' : 'pensa');
     palco.classList.remove('entra'); void palco.offsetWidth; palco.classList.add('entra');
     if (passo.tipo === 'cartao') {
       limpar(palco).append(cartaoIdeia(passo.c, def, passo.k, def.cartoes.length));
@@ -172,7 +176,7 @@ export function abrirLicao(def, raiz, opts = {}) {
     const acertou = fb => {
       if (feito) return; feito = true; btnPista.hidden = true;
       registrar(true);
-      som('ok'); reagir(document.querySelector('.foco .hazel-vivo'), 'feliz');
+      som('ok'); reagir(estante.hazel, 'feliz'); reagir(palco.querySelector('.hazel-vivo'), 'feliz'); posar(estante.hazel, 'festa');
       mostrarRetorno(true, [L('Isso!', 'That\'s it!'), L('Mandou bem!', 'Nice!'), L('Exato!', 'Exactly!')][pos % 3], fb, ex.explicacao);
       anunciar(L('Resposta certa.', 'Correct answer.'));
       botao(L('Continuar', 'Continue'), () => avancar());
@@ -223,7 +227,7 @@ export function abrirLicao(def, raiz, opts = {}) {
         botoes.forEach(b => b.setAttribute('aria-disabled', 'true'));
         mostrarRetorno(false, L('Não foi dessa vez', 'Not this time'), fb, h('p', {}, h('b', {}, L('Resposta: ', 'Answer: ')), tx(ex.opcoes[certa].texto).replace(/\*\*/g, '')), ex.explicacao);
         anunciar(L('Resposta errada. A explicação está no rodapé.', 'Wrong answer. The explanation is at the bottom.'));
-        reagir(document.querySelector('.foco .hazel-vivo'), 'erro');
+        reagir(estante.hazel, 'erro'); reagir(palco.querySelector('.hazel-vivo'), 'erro');
         repetirDepois(passo);
         botao(L('Continuar', 'Continue'), () => avancar());
         principal.focus();
@@ -247,7 +251,7 @@ export function abrirLicao(def, raiz, opts = {}) {
         if (tentativas < 2) { mostrarRetorno(false, L('Quase lá, tente de novo', 'Almost, try again'), fb, pistas.length && !nPista ? L('Se quiser, abra uma pista.', 'Open a hint if you like.') : null); inp.select(); return; }
         feito = true; inp.readOnly = true; btnPista.hidden = true;
         mostrarRetorno(false, L('Vamos ver a resposta', 'Let\'s see the answer'), fb, h('p', {}, h('b', {}, L('Resposta: ', 'Answer: ')), String(ex.valor).replace('.', L(',', '.'))), ex.explicacao);
-        reagir(document.querySelector('.foco .hazel-vivo'), 'erro');
+        reagir(estante.hazel, 'erro'); reagir(palco.querySelector('.hazel-vivo'), 'erro');
         repetirDepois(passo);
         botao(L('Continuar', 'Continue'), () => avancar());
         principal.focus();
@@ -311,9 +315,10 @@ export function abrirLicao(def, raiz, opts = {}) {
     ev('licao_fim', { licao: def.id, acertou: semErro, detalhe: `erros${erros}:pistas${pistasUsadas}` });
     const nAntes = nivelPorXP(xpAntes).nivel, nDepois = nivelPorXP(E.estado().xp).nivel;
     const novas = novasDesde(opts.C, E.estado(), antesConq);
-    const hazel = hazelVivo('fim-hazel');
+    const hazel = hazelVivo('fim-hazel', 'festa');
+    tela.classList.add('foco-fim');
     limpar(palco).append(h('section', { class: 'fim-licao' },
-      h('div', { class: 'fim-cena', 'aria-hidden': 'true' }, hazel, ...Array.from({ length: 5 }, (_, k) => h('i', { class: `folha f${k}` }))),
+      h('div', { class: 'fim-cena', 'aria-hidden': 'true' }, cenaFim(opts.numero), hazel, ...Array.from({ length: 5 }, (_, k) => h('i', { class: `folha f${k}` }))),
       h('p', { class: 'kicker' }, def.tipo === 'desafio' ? L('Desafio vencido', 'Challenge beaten') : L('Lição concluída', 'Lesson complete')),
       h('h2', { tabindex: '-1' }, tx(def.titulo)),
       h('ul', { class: 'fim-placar' },

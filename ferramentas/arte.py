@@ -1,8 +1,8 @@
-"""Arte do Squirrel.sheet em SVG, desenhada à mão em código (sem imagens externas).
+"""Arte do Squirrel.sheet em SVG, desenhada à mão em código (camadas gravadas por armazem.py).
 
 Hazel (esquilo-vermelho, dona do armazém e guia) e Tâmia (tâmia aprendiz), na paleta do jogo:
 verde-floresta #2F5D46, verde #3E7D5A, areia #F3E9D2, areia escura #E2D2AE, ruivo #C8693A e âmbar #C98B2B.
-Estética do GDD: papel quadriculado e interfaces editoriais, verde e areia.
+Estética do GDD: papel quadriculado e interfaces editoriais, verde e areia. As duas são recortes de papel (papel.py).
 Usado por gerar_pagina.py (ementa e jogo) e gerar_aulas.py.
 """
 
@@ -19,93 +19,47 @@ CREME = "#F8E7CB"
 ROSA = "#E7A08C"
 
 
-def hazel(classe="hazel", com_id=""):
-    """A esquilo inteira (viewBox 0 0 240 240), sentada, segurando uma prancheta de planilha.
-    Partes animáveis: .cauda, .corpo-hazel, .cabeca, .orelha (o1, o2), .pupilas, .palp, .braco (prancheta)."""
+def hazel(classe="hazel", com_id="", pose="noz"):
+    """A esquilo inteira (viewBox 0 0 240 240), de perfil, em papel recortado (papel.py, imagens de armazem.py).
+    As camadas são imagens prontas, então a cauda, a cabeça e os olhos se mexem sem custo. Partes: .cauda, .corpo-hazel, .cabeca, .pupilas, .palp."""
     ident = f' id="{com_id}"' if com_id else ""
+
+    def camada(nome):
+        return f'<image href="img/armazem/hazel-{nome}.webp" x="0" y="-16" width="240" height="256"/>'
     return f'''<g class="{classe}"{ident}>
-  <ellipse class="sombra-chao" cx="122" cy="226" rx="74" ry="7" fill="{TINTA}" opacity=".12"/>
-  <g class="cauda">
-    <path d="M146 216C196 220 232 182 226 128C221 82 190 46 152 52C124 57 120 92 146 100C166 106 180 120 178 142C176 168 160 186 136 194Z" fill="{RUIVO}"/>
-    <path d="M196 70C214 88 224 112 222 140C219 176 196 204 160 212C188 196 204 172 206 142C208 112 200 88 196 70Z" fill="{RUIVO_SOMBRA}" opacity=".45"/>
-    <path d="M156 62C176 58 196 72 206 94M150 80C168 76 186 88 194 106M172 120C182 138 182 160 170 178" stroke="{RUIVO_CLARO}" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75"/>
-  </g>
-  <g class="corpo-hazel">
-    <path d="M86 216C74 182 80 142 120 132C160 142 166 182 154 216Z" fill="{RUIVO}"/>
-    <ellipse cx="120" cy="184" rx="24" ry="30" fill="{CREME}"/>
-    <ellipse cx="100" cy="217" rx="16" ry="7.5" fill="{RUIVO_SOMBRA}"/><ellipse cx="141" cy="217" rx="16" ry="7.5" fill="{RUIVO_SOMBRA}"/>
-    <g class="braco">
-      <g transform="rotate(-7 120 168)">
-        <rect x="96" y="148" width="48" height="40" rx="4" fill="#FFFDF6" stroke="{VERDE_ESC}" stroke-width="2.5"/>
-        <path d="M96 161h48M96 174h48M112 148v40M128 148v40" stroke="{VERDE_CLARO}" stroke-width="1.6"/>
-        <rect x="113.5" y="162.5" width="13" height="10" fill="{VERDE}" opacity=".85"/>
-        <rect x="111" y="143" width="18" height="8" rx="2.5" fill="{VERDE_ESC}"/>
-      </g>
-      <ellipse cx="94" cy="170" rx="9" ry="11" fill="{RUIVO_SOMBRA}"/><ellipse cx="147" cy="164" rx="9" ry="11" fill="{RUIVO_SOMBRA}"/>
-    </g>
-  </g>
-  <g class="cabeca">
-    <g class="orelha o1"><path d="M84 82L88 40L114 70Z" fill="{RUIVO}"/><path d="M90 74L92 52L106 70Z" fill="{ROSA}"/><path d="M88 42L84 30M88 42L93 31" stroke="{RUIVO_SOMBRA}" stroke-width="3.5" stroke-linecap="round"/></g>
-    <g class="orelha o2"><path d="M156 82L152 40L126 70Z" fill="{RUIVO}"/><path d="M150 74L148 52L134 70Z" fill="{ROSA}"/><path d="M152 42L156 30M152 42L147 31" stroke="{RUIVO_SOMBRA}" stroke-width="3.5" stroke-linecap="round"/></g>
-    <path d="M78 104C78 76 96 60 120 60S162 76 162 104C162 128 144 142 120 142S78 128 78 104Z" fill="{RUIVO}"/>
-    <path d="M150 70C160 80 164 92 162 106C160 124 150 136 134 140C148 128 154 112 152 96C151 86 151 78 150 70Z" fill="{RUIVO_SOMBRA}" opacity=".35"/>
-    <path d="M94 72C102 66 110 63 118 63" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none" opacity=".4"/>
-    <ellipse cx="120" cy="120" rx="30" ry="20" fill="{CREME}"/>
-    <g class="olhos">
-      <ellipse cx="104" cy="100" rx="10.5" ry="11.5" fill="#fff"/><ellipse cx="136" cy="100" rx="10.5" ry="11.5" fill="#fff"/>
-      <g class="pupilas"><circle cx="105" cy="102" r="7" fill="{TINTA}"/><circle cx="137" cy="102" r="7" fill="{TINTA}"/>
-      <circle cx="107.5" cy="98.5" r="2.4" fill="#fff"/><circle cx="139.5" cy="98.5" r="2.4" fill="#fff"/></g>
-      <g class="palpebras" fill="{RUIVO}"><rect x="92" y="87" width="25" height="0" class="palp"/><rect x="124" y="87" width="25" height="0" class="palp"/></g>
-    </g>
-    <path d="M93 86Q104 81 113 87M127 87Q136 81 147 86" stroke="{RUIVO_SOMBRA}" stroke-width="3" stroke-linecap="round" fill="none"/>
-    <path d="M115 113Q120 109 125 113Q122 118 120 118Q118 118 115 113Z" fill="{TINTA}"/>
-    <path d="M120 118V123M120 123Q114 128 109 124M120 123Q126 128 131 124" stroke="{TINTA}" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-    <rect x="117" y="124" width="6" height="5" rx="1.2" fill="#fff" stroke="{TINTA}" stroke-width="1"/>
-    <ellipse cx="94" cy="118" rx="6" ry="3.6" fill="{ROSA}" opacity=".7"/><ellipse cx="146" cy="118" rx="6" ry="3.6" fill="{ROSA}" opacity=".7"/>
-    <path d="M86 118l-12-3M86 122l-12 2M154 118l12-3M154 122l12 2" stroke="{RUIVO_SOMBRA}" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+  <ellipse class="sombra-chao" cx="112" cy="236" rx="86" ry="6" fill="{TINTA}" opacity=".14"/>
+  <g class="cauda">{camada("cauda")}</g>
+  <g class="corpo-hazel">{camada(pose)}</g>
+  <g class="cabeca">{camada("cabeca")}
+    <g class="olhos"><g class="pupilas"><circle cx="179" cy="80" r="7.4" fill="{TINTA}"/><circle cx="181.8" cy="77" r="2.5" fill="#fff"/><circle cx="176.6" cy="83" r="1.2" fill="#fff" opacity=".7"/></g>
+      <g fill="#C9632F"><rect x="167" y="69" width="23" height="0" class="palp"/></g></g>
   </g>
 </g>'''
 
 
 def tamia():
-    """Tâmia aprendiz (viewBox 0 0 120 120): listras na cabeça, bochechas cheias e um lápis atrás da orelha."""
-    return f'''<g class="tamia">
-  <path d="M30 120C28 96 40 84 60 82C80 84 92 96 90 120Z" fill="#B07A48"/>
-  <ellipse cx="60" cy="106" rx="14" ry="14" fill="{CREME}"/>
-  <path d="M34 40L38 18L52 34Z" fill="#B07A48"/><path d="M38 34L40 24L48 33Z" fill="{ROSA}"/>
-  <path d="M86 40L82 18L68 34Z" fill="#B07A48"/><path d="M82 34L80 24L72 33Z" fill="{ROSA}"/>
-  <path d="M74 20L96 4" stroke="{VERDE}" stroke-width="5" stroke-linecap="round"/><path d="M96 4L99 2" stroke="#F4C77A" stroke-width="5" stroke-linecap="round"/>
-  <path d="M26 58C26 36 42 26 60 26S94 36 94 58C94 76 80 88 60 88S26 76 26 58Z" fill="#B07A48"/>
-  <path d="M60 27V48M50 29C48 38 49 46 52 52M70 29C72 38 71 46 68 52" stroke="#5A3A22" stroke-width="3.4" stroke-linecap="round" fill="none"/>
-  <path d="M30 60C32 50 40 46 46 50M90 60C88 50 80 46 74 50" stroke="{CREME}" stroke-width="5" stroke-linecap="round" fill="none"/>
-  <ellipse cx="38" cy="72" rx="11" ry="9" fill="{CREME}"/><ellipse cx="82" cy="72" rx="11" ry="9" fill="{CREME}"/>
-  <ellipse cx="49" cy="58" rx="6.5" ry="7.5" fill="#fff"/><ellipse cx="71" cy="58" rx="6.5" ry="7.5" fill="#fff"/>
-  <circle cx="50" cy="60" r="4.4" fill="{TINTA}"/><circle cx="72" cy="60" r="4.4" fill="{TINTA}"/>
-  <circle cx="51.6" cy="57.8" r="1.5" fill="#fff"/><circle cx="73.6" cy="57.8" r="1.5" fill="#fff"/>
-  <path d="M57 68Q60 66 63 68Q61.5 71 60 71Q58.5 71 57 68Z" fill="{TINTA}"/>
-  <path d="M60 71V74M60 74Q56 77 53 75M60 74Q64 77 67 75" stroke="{TINTA}" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-</g>'''
+    """Tâmia aprendiz (viewBox 0 0 120 120), de perfil, com as listras das costas."""
+    return '<image class="tamia" href="img/armazem/tamia.webp" x="0" y="0" width="120" height="120"/>'
 
 
 def simbolos():
     """Símbolos <symbol> para reutilizar com <use>: a Hazel inteira e os retratos redondos das duas."""
     return f'''<symbol id="hazel" viewBox="0 0 240 240">{hazel()}</symbol>
-    <symbol id="retrato-hazel" viewBox="0 0 120 120"><circle cx="60" cy="60" r="57" fill="{AREIA}" stroke="{VERDE_ESC}" stroke-width="2.5"/><clipPath id="corte-retrato-hazel"><circle cx="60" cy="60" r="55.5"/></clipPath><g clip-path="url(#corte-retrato-hazel)"><svg x="2" y="4" width="116" height="116" viewBox="50 26 140 140"><use href="#hazel" x="0" y="0" width="240" height="240"/></svg></g></symbol>
+    <symbol id="retrato-hazel" viewBox="0 0 120 120"><circle cx="60" cy="60" r="57" fill="{AREIA}" stroke="{VERDE_ESC}" stroke-width="2.5"/><clipPath id="corte-retrato-hazel"><circle cx="60" cy="60" r="55.5"/></clipPath><g clip-path="url(#corte-retrato-hazel)"><svg x="2" y="4" width="116" height="116" viewBox="102 -8 134 134"><use href="#hazel" x="0" y="0" width="240" height="240"/></svg></g></symbol>
     <symbol id="retrato-tamia" viewBox="0 0 120 120"><circle cx="60" cy="60" r="57" fill="#EDF3E6" stroke="{VERDE}" stroke-width="2.5"/><clipPath id="corte-retrato-tamia"><circle cx="60" cy="60" r="55.5"/></clipPath><g clip-path="url(#corte-retrato-tamia)"><svg x="6" y="10" width="108" height="108" viewBox="0 0 120 120">{tamia()}</svg></g></symbol>'''
 
 
 # Ícone do app: o rosto da Hazel sobre papel quadriculado verde, com uma célula selecionada
 ICONE = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" rx="14" fill="{VERDE_ESC}"/>
+<clipPath id="ic-corte"><rect width="64" height="64" rx="14"/></clipPath><g clip-path="url(#ic-corte)"><rect width="64" height="64" fill="{VERDE_ESC}"/>
 <path d="M0 16H64M0 32H64M0 48H64M16 0V64M32 0V64M48 0V64" stroke="{VERDE}" stroke-width="1.4"/>
-<rect x="44" y="44" width="16" height="16" fill="none" stroke="#F4C77A" stroke-width="2.4" rx="1"/>
-<path d="M17 26L19 9L29 21Z" fill="{RUIVO}"/><path d="M47 26L45 9L35 21Z" fill="{RUIVO}"/>
-<path d="M20 22L21 14L26 20Z" fill="{ROSA}"/><path d="M44 22L43 14L38 20Z" fill="{ROSA}"/>
-<path d="M14 34C14 23 22 17 32 17S50 23 50 34C50 44 42 50 32 50S14 44 14 34Z" fill="{RUIVO}"/>
-<ellipse cx="32" cy="41" rx="11" ry="7.5" fill="{CREME}"/>
-<ellipse cx="25.5" cy="32" rx="4.4" ry="4.8" fill="#fff"/><ellipse cx="38.5" cy="32" rx="4.4" ry="4.8" fill="#fff"/>
-<circle cx="26" cy="33" r="2.8" fill="{TINTA}"/><circle cx="39" cy="33" r="2.8" fill="{TINTA}"/>
-<path d="M30 38.5Q32 37 34 38.5Q33 40.5 32 40.5Q31 40.5 30 38.5Z" fill="{TINTA}"/>
+<path d="M4 66C4 50 10 42 20 41L42 50C46 56 46 62 45 66Z" fill="#C9632F" stroke="{CREME}" stroke-width="1"/><path d="M34 49C42 51 46 58 45 66H33C31 58 31 53 34 49Z" fill="{CREME}"/>
+<path d="M33 20C32 13 33 8 34 1L38 6L41 2C42 9 42 15 40 20Z" fill="#A44A20" stroke="{CREME}" stroke-width=".8"/>
+<path d="M12 39C8 27 17 17 31 17C41 17 47 24 52 29.500C55 33.500 53 37 49 38C43 42 36 47 27 47C19 47 14 45 12 39Z" fill="#C9632F" stroke="{CREME}" stroke-width="1"/>
+<path d="M31 41C37 36 45 34 51 36.500C48 41 40 46 28 46.500Z" fill="{CREME}"/>
+<path d="M18 23C14 13 17 6 21 3C27 7 29 15 27 22Z" fill="#C9632F" stroke="{CREME}" stroke-width=".9"/><path d="M21 20C19 14 20 10 22 8C25 11 26 16 25 20Z" fill="{CREME}"/>
+<circle cx="35.500" cy="29.500" r="4.600" fill="{CREME}"/><circle cx="36" cy="29.500" r="3.500" fill="{TINTA}"/><circle cx="37.200" cy="28.200" r="1.200" fill="#fff"/>
+<path d="M49.500 29.500C52.500 28.500 55 31 54 33.500C52 34.500 49.500 32.500 49.500 29.500Z" fill="{TINTA}"/></g>
 </svg>
 '''
 
