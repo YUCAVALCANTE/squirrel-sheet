@@ -69,8 +69,8 @@
   },
   {
    "texto": {
-    "pt": "Por trás do formato, toda data é um **número de série**: quantos dias se passaram desde 31/12/1899. 02/03/2026 é 46083; 09/03/2026 é 46090. Então **=C2-B2** dá **7**: sete dias.",
-    "en": "Behind the format, every date is a **serial number**: how many days have passed since 31/12/1899. 2 Mar 2026 is 46083; 9 Mar 2026 is 46090. So **=C2-B2** gives **7**: seven days."
+    "pt": "Por trás do formato, toda data é um **número de série**: um contador de dias em que 1 é 01/01/1900. Para datas de hoje, é o mesmo que contar os dias desde **30/12/1899**. 02/03/2026 é 46083; 09/03/2026 é 46090. Então **=C2-B2** dá **7**: sete dias.",
+    "en": "Behind the format, every date is a **serial number**: a day counter where 1 is 1 Jan 1900. For present-day dates, it's the same as counting the days since **30 Dec 1899**. 2 Mar 2026 is 46083; 9 Mar 2026 is 46090. So **=C2-B2** gives **7**: seven days."
    },
    "titulo": {
     "pt": "Uma data é um dia contado",
@@ -82,8 +82,8 @@
      "en": "Serial number"
     },
     "def": {
-     "pt": "O número que a planilha guarda por trás de uma data: dias desde 31/12/1899. O formato só muda a aparência.",
-     "en": "The number the spreadsheet keeps behind a date: days since 31/12/1899. The format only changes how it looks."
+     "pt": "O número que a planilha guarda por trás de uma data: na prática, dias desde 30/12/1899. O formato só muda a aparência.",
+     "en": "The number the spreadsheet keeps behind a date: in practice, days since 30 Dec 1899. The format only changes how it looks."
     }
    },
    "formula": "=C2-B2"
@@ -324,7 +324,7 @@
   }
  ],
  "diario": {
-  "pt": "Data é número de série (dias desde 31/12/1899). Data − data = dias; data + n = n dias depois. ANO, MÊS, DIA desmontam; DATA(a;m;d) monta.",
-  "en": "A date is a serial number (days since 31/12/1899). Date − date = days; date + n = n days later. YEAR, MONTH, DAY take it apart; DATE(y,m,d) builds it."
+  "pt": "Data é número de série (na prática, dias desde 30/12/1899). Data − data = dias; data + n = n dias depois. ANO, MÊS, DIA desmontam; DATA(a;m;d) monta.",
+  "en": "A date is a serial number (in practice, days since 30 Dec 1899). Date − date = days; date + n = n days later. YEAR, MONTH, DAY take it apart; DATE(y,m,d) builds it."
  }
 }

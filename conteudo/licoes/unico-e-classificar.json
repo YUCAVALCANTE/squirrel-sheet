@@ -144,8 +144,8 @@
   },
   {
    "texto": {
-    "pt": "CLASSIFICAR também ordena uma tabela inteira: **=CLASSIFICAR(A2:C9;3;-1)** ordena as linhas pela **3ª coluna** (estoque), do maior para o menor (**-1**). Com 1, seria do menor para o maior. Os dados originais não mudam de lugar.",
-    "en": "SORT also sorts a whole table: **=SORT(A2:C9,3,-1)** sorts the rows by the **3rd column** (stock), largest to smallest (**-1**). With 1, smallest to largest. The original data doesn't move."
+    "pt": "CLASSIFICAR também ordena uma tabela inteira: **=CLASSIFICAR(A2:C9;3;-1)** ordena as linhas pela **3ª coluna** (estoque), do maior para o menor (**-1**). Com 1, seria do menor para o maior. Os dados originais não mudam de lugar. **No Google Planilhas**, mesmo em português, os nomes são **SORT** e **UNIQUE**, e a ordem é VERDADEIRO (crescente) ou FALSO (decrescente): =SORT(A2:C9;3;FALSO).",
+    "en": "SORT also sorts a whole table: **=SORT(A2:C9,3,-1)** sorts the rows by the **3rd column** (stock), largest to smallest (**-1**). With 1, smallest to largest. The original data doesn't move. **In Google Sheets**, the order is TRUE (ascending) or FALSE (descending) instead of 1 or -1: =SORT(A2:C9,3,FALSE)."
    },
    "titulo": {
     "pt": "Ordenar a tabela sem bagunçar a original",
@@ -646,7 +646,7 @@
   }
  ],
  "diario": {
-  "pt": "ÚNICO(intervalo) tira repetidos; CLASSIFICAR(intervalo; coluna; 1 ou -1) ordena. Juntos: CLASSIFICAR(ÚNICO(...)). Os originais não mudam.",
-  "en": "UNIQUE(range) removes repeats; SORT(range, column, 1 or -1) sorts. Together: SORT(UNIQUE(...)). The originals don't change."
+  "pt": "ÚNICO(intervalo) tira repetidos; CLASSIFICAR(intervalo; coluna; 1 ou -1) ordena. Juntos: CLASSIFICAR(ÚNICO(...)). Os originais não mudam. No Google Planilhas: UNIQUE(intervalo) e SORT(intervalo; coluna; VERDADEIRO ou FALSO).",
+  "en": "UNIQUE(range) removes repeats; SORT(range, column, 1 or -1) sorts. Together: SORT(UNIQUE(...)). The originals don't change. In Google Sheets: SORT(range, column, TRUE or FALSE)."
  }
 }

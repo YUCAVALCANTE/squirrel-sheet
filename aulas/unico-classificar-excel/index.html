@@ -101,7 +101,7 @@
       <p><strong>=ÚNICO(B2:B9)</strong> devolve cada categoria uma vez só, na ordem em que aparecem: Sementes, Frutas, Raízes. <strong>=CLASSIFICAR(ÚNICO(B2:B9))</strong> põe em ordem alfabética. Uma função dentro da outra: primeiro tira as repetidas, depois ordena.</p>
       <p class="formula"><code>=CLASSIFICAR(ÚNICO(B2:B9))</code></p>
       <h3>Ordenar a tabela sem bagunçar a original</h3>
-      <p>CLASSIFICAR também ordena uma tabela inteira: <strong>=CLASSIFICAR(A2:C9;3;-1)</strong> ordena as linhas pela <strong>3ª coluna</strong> (estoque), do maior para o menor (<strong>-1</strong>). Com 1, seria do menor para o maior. Os dados originais não mudam de lugar.</p>
+      <p>CLASSIFICAR também ordena uma tabela inteira: <strong>=CLASSIFICAR(A2:C9;3;-1)</strong> ordena as linhas pela <strong>3ª coluna</strong> (estoque), do maior para o menor (<strong>-1</strong>). Com 1, seria do menor para o maior. Os dados originais não mudam de lugar. <strong>No Google Planilhas</strong>, mesmo em português, os nomes são <strong>SORT</strong> e <strong>UNIQUE</strong>, e a ordem é VERDADEIRO (crescente) ou FALSO (decrescente): =SORT(A2:C9;3;FALSO).</p>
     </section>
 
     <section aria-labelledby="t-termos">
@@ -120,7 +120,7 @@
 
     <section class="diario" aria-labelledby="t-diario">
       <h2 id="t-diario">Para levar no caderno</h2>
-      <p class="regra">ÚNICO(intervalo) tira repetidos; CLASSIFICAR(intervalo; coluna; 1 ou -1) ordena. Juntos: CLASSIFICAR(ÚNICO(...)). Os originais não mudam.</p>
+      <p class="regra">ÚNICO(intervalo) tira repetidos; CLASSIFICAR(intervalo; coluna; 1 ou -1) ordena. Juntos: CLASSIFICAR(ÚNICO(...)). Os originais não mudam. No Google Planilhas: UNIQUE(intervalo) e SORT(intervalo; coluna; VERDADEIRO ou FALSO).</p>
     </section>
 
     <section class="pratique" aria-labelledby="t-prat">
@@ -135,8 +135,8 @@
         <p>Learn to remove repeated values with UNIQUE and to sort with SORT, in a formula that updates itself. Free Excel lesson with exercises.</p>
         <p>I want the list of stock categories, without repeats. Tâmia copied the column and deleted the repeats by hand. When a product from a new category comes in, her list goes stale.</p>
         <p><strong>=UNIQUE(B2:B9)</strong> returns each category once, in the order they appear: Seeds, Fruit, Roots. <strong>=SORT(UNIQUE(B2:B9))</strong> puts them in alphabetical order. One function inside the other: first remove the repeats, then sort.</p>
-        <p>SORT also sorts a whole table: <strong>=SORT(A2:C9,3,-1)</strong> sorts the rows by the <strong>3rd column</strong> (stock), largest to smallest (<strong>-1</strong>). With 1, smallest to largest. The original data doesn&#x27;t move.</p>
-        <p class="regra">UNIQUE(range) removes repeats; SORT(range, column, 1 or -1) sorts. Together: SORT(UNIQUE(...)). The originals don&#x27;t change.</p>
+        <p>SORT also sorts a whole table: <strong>=SORT(A2:C9,3,-1)</strong> sorts the rows by the <strong>3rd column</strong> (stock), largest to smallest (<strong>-1</strong>). With 1, smallest to largest. The original data doesn&#x27;t move. <strong>In Google Sheets</strong>, the order is TRUE (ascending) or FALSE (descending) instead of 1 or -1: =SORT(A2:C9,3,FALSE).</p>
+        <p class="regra">UNIQUE(range) removes repeats; SORT(range, column, 1 or -1) sorts. Together: SORT(UNIQUE(...)). The originals don&#x27;t change. In Google Sheets: SORT(range, column, TRUE or FALSE).</p>
         <p><a href="../../?lang=en#/licao/unico-e-classificar">Practise it in the game</a></p>
       </div>
     </details>

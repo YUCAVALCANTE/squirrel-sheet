@@ -125,10 +125,10 @@ l_datas = {
         cartao(P("Quero saber quantos dias cada pedido levou para chegar. Fazer na mão, contando no calendário, é pedir para errar. A boa notícia: a planilha sabe fazer conta com datas.",
                  "I want to know how many days each order took to arrive. Doing it by hand, counting on the calendar, is asking for mistakes. The good news: the spreadsheet knows how to do maths with dates."), quem="hazel",
                bancada=ver(G_DATAS, 4, 5, formatos=FMT_DATAS)),
-        cartao(P("Por trás do formato, toda data é um **número de série**: quantos dias se passaram desde 31/12/1899. 02/03/2026 é 46083; 09/03/2026 é 46090. Então **=C2-B2** dá **7**: sete dias.",
-                 "Behind the format, every date is a **serial number**: how many days have passed since 31/12/1899. 2 Mar 2026 is 46083; 9 Mar 2026 is 46090. So **=C2-B2** gives **7**: seven days."),
+        cartao(P("Por trás do formato, toda data é um **número de série**: um contador de dias em que 1 é 01/01/1900. Para datas de hoje, é o mesmo que contar os dias desde **30/12/1899**. 02/03/2026 é 46083; 09/03/2026 é 46090. Então **=C2-B2** dá **7**: sete dias.",
+                 "Behind the format, every date is a **serial number**: a day counter where 1 is 1 Jan 1900. For present-day dates, it's the same as counting the days since **30 Dec 1899**. 2 Mar 2026 is 46083; 9 Mar 2026 is 46090. So **=C2-B2** gives **7**: seven days."),
                titulo=P("Uma data é um dia contado", "A date is a counted day"), formula="=C2-B2",
-               termo=(P("Número de série", "Serial number"), P("O número que a planilha guarda por trás de uma data: dias desde 31/12/1899. O formato só muda a aparência.", "The number the spreadsheet keeps behind a date: days since 31/12/1899. The format only changes how it looks."))),
+               termo=(P("Número de série", "Serial number"), P("O número que a planilha guarda por trás de uma data: na prática, dias desde 30/12/1899. O formato só muda a aparência.", "The number the spreadsheet keeps behind a date: in practice, days since 30 Dec 1899. The format only changes how it looks."))),
         cartao(P("Como é número, dá para somar: **=B2+30** é a data 30 dias depois. E dá para desmontar: **ANO(B2)** dá 2026, **MÊS(B2)** dá 3, **DIA(B2)** dá 2. Para montar uma data a partir das partes: **DATA(2026;3;2)**.",
                  "Since it's a number, you can add to it: **=B2+30** is the date 30 days later. And you can take it apart: **YEAR(B2)** gives 2026, **MONTH(B2)** gives 3, **DAY(B2)** gives 2. To build a date from its parts: **DATE(2026,3,2)**."),
                titulo=P("Somar, desmontar, montar", "Add, take apart, build")),
@@ -159,7 +159,7 @@ l_datas = {
             P("MÊS(data) devolve o número do mês, de 1 a 12.", "MONTH(date) returns the month's number, from 1 to 12."),
             erros=[erro(3, "Março acaba no dia 31: 25 + 10 passa para abril.", "March ends on the 31st: 25 + 10 rolls into April.")], formula="=MÊS(DATA(2026;3;25)+10)"),
     ],
-    "diario": P("Data é número de série (dias desde 31/12/1899). Data − data = dias; data + n = n dias depois. ANO, MÊS, DIA desmontam; DATA(a;m;d) monta.", "A date is a serial number (days since 31/12/1899). Date − date = days; date + n = n days later. YEAR, MONTH, DAY take it apart; DATE(y,m,d) builds it."),
+    "diario": P("Data é número de série (na prática, dias desde 30/12/1899). Data − data = dias; data + n = n dias depois. ANO, MÊS, DIA desmontam; DATA(a;m;d) monta.", "A date is a serial number (in practice, days since 30 Dec 1899). Date − date = days; date + n = n days later. YEAR, MONTH, DAY take it apart; DATE(y,m,d) builds it."),
 }
 
 # ---------------------------------------------------------------------------------------------------

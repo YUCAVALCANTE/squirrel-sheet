@@ -101,7 +101,7 @@
       <p><strong>FILTRO(o que mostrar; condição)</strong>. <strong>=FILTRO(A2:A9;C2:C9&lt;D2:D9)</strong> compara estoque e mínimo linha a linha e devolve só os produtos em que a comparação dá VERDADEIRO. A lista despeja e muda sozinha quando o estoque muda.</p>
       <p class="formula"><code>=FILTRO(A2:A9;C2:C9&lt;D2:D9)</code></p>
       <h3>E ao mesmo tempo, e quando vem vazio</h3>
-      <p>Duas condições ao mesmo tempo: multiplique. <strong>(C2:C9&lt;D2:D9)*(B2:B9=G1)</strong> vale 1 só onde as duas são verdadeiras. E se nada passar, FILTRO mostra <strong>#CALC!</strong>: o 3º argumento diz o que mostrar no lugar, como <strong>&quot;Nada a repor&quot;</strong>.</p>
+      <p>Duas condições ao mesmo tempo: multiplique. <strong>(C2:C9&lt;D2:D9)*(B2:B9=G1)</strong> vale 1 só onde as duas são verdadeiras. E se nada passar, FILTRO mostra <strong>#CALC!</strong>: o 3º argumento diz o que mostrar no lugar, como <strong>&quot;Nada a repor&quot;</strong>. <strong>No Google Planilhas</strong>, o nome é <strong>FILTER</strong>, e o 3º argumento é mais uma condição. Para a lista vazia, que lá dá #N/A, use SEERRO em volta: =SEERRO(FILTER(...);&quot;Nada a repor&quot;).</p>
     </section>
 
     <section aria-labelledby="t-termos">
@@ -120,7 +120,7 @@
 
     <section class="diario" aria-labelledby="t-diario">
       <h2 id="t-diario">Para levar no caderno</h2>
-      <p class="regra">FILTRO(o que mostrar; condição; se vazio). Duas condições ao mesmo tempo: (cond1)*(cond2). Sem o 3º argumento, lista vazia dá #CALC!.</p>
+      <p class="regra">FILTRO(o que mostrar; condição; se vazio). Duas condições ao mesmo tempo: (cond1)*(cond2). Sem o 3º argumento, lista vazia dá #CALC!. No Google Planilhas: SEERRO(FILTER(intervalo; condição); se vazio).</p>
     </section>
 
     <section class="pratique" aria-labelledby="t-prat">
@@ -135,8 +135,8 @@
         <p>Learn to use FILTER to list only the rows that meet a condition, combine conditions with * and handle an empty result. Free Excel lesson with exercises.</p>
         <p>Every Monday, Tâmia applies Excel&#x27;s filter by hand to see what to restock and copies the list into the order. One day she forgets and the order goes out incomplete.</p>
         <p><strong>FILTER(what to show, condition)</strong>. <strong>=FILTER(A2:A9,C2:C9&lt;D2:D9)</strong> compares stock and minimum row by row and returns only the products where the comparison is TRUE. The list spills and changes by itself when the stock changes.</p>
-        <p>Two conditions at once: multiply. <strong>(C2:C9&lt;D2:D9)*(B2:B9=G1)</strong> is 1 only where both are true. And if nothing passes, FILTER shows <strong>#CALC!</strong>: the 3rd argument says what to show instead, such as <strong>&quot;Nothing to restock&quot;</strong>.</p>
-        <p class="regra">FILTER(what to show, condition, if empty). Two conditions at once: (cond1)*(cond2). Without the 3rd argument, an empty list gives #CALC!.</p>
+        <p>Two conditions at once: multiply. <strong>(C2:C9&lt;D2:D9)*(B2:B9=G1)</strong> is 1 only where both are true. And if nothing passes, FILTER shows <strong>#CALC!</strong>: the 3rd argument says what to show instead, such as <strong>&quot;Nothing to restock&quot;</strong>. <strong>In Google Sheets</strong>, the 3rd argument is another condition. For an empty list, which gives #N/A there, wrap it in IFERROR: =IFERROR(FILTER(...),&quot;Nothing to restock&quot;).</p>
+        <p class="regra">FILTER(what to show, condition, if empty). Two conditions at once: (cond1)*(cond2). Without the 3rd argument, an empty list gives #CALC!. In Google Sheets: IFERROR(FILTER(range, condition), if empty).</p>
         <p><a href="../../?lang=en#/licao/filtro-com-condicao">Practise it in the game</a></p>
       </div>
     </details>

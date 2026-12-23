@@ -22,8 +22,8 @@
  "cartoes": [
   {
    "texto": {
-    "pt": "Olha que diferença enorme entre as lojas! A loja C vende o triplo da A!",
-    "en": "Look at the huge difference between the shops! Shop C sells triple what A does!"
+    "pt": "Olha que diferença enorme entre as lojas! A loja C vende cinco vezes o que a A vende!",
+    "en": "Look at the huge difference between the shops! Shop C sells five times what A does!"
    },
    "quem": "tamia",
    "bancada": {
@@ -193,7 +193,7 @@
    "tol": 0,
    "erros": [
     {
-     "valor": 300,
+     "valor": 400,
      "fb": {
       "pt": "Isso é o que o gráfico cortado parece dizer; os números dizem 4%.",
       "en": "That's what the cut chart seems to say; the numbers say 4%."
@@ -222,8 +222,8 @@
     }
    ],
    "explicacao": {
-    "pt": "4% a mais, não o triplo. O gráfico cortado contava outra história.",
-    "en": "4% more, not triple. The cut chart told a different story."
+    "pt": "4% a mais, bem longe de cinco vezes. O gráfico cortado contava outra história.",
+    "en": "4% more, a long way from five times. The cut chart told a different story."
    },
    "unidade": {
     "pt": "%",

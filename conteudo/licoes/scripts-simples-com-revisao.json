@@ -22,8 +22,8 @@
  "cartoes": [
   {
    "texto": {
-    "pt": "No Excel na web, a aba **Automatizar** grava e roda **Office Scripts** (em TypeScript). A Tâmia escreveu um script que marca \"Repor\" nos itens abaixo do mínimo. Antes de rodar na planilha de verdade, a gente **lê**.",
-    "en": "In Excel on the web, the **Automate** tab records and runs **Office Scripts** (in TypeScript). Tâmia wrote a script that marks \"Restock\" on items below the minimum. Before running it on the real sheet, we **read** it."
+    "pt": "No Excel na web, no Windows e no Mac, a aba **Automatizar** grava e roda **Office Scripts** (em TypeScript). A Tâmia escreveu um script que marca \"Repor\" nos itens abaixo do mínimo. Antes de rodar na planilha de verdade, a gente **lê**. (A aba depende de uma licença do Microsoft 365 de empresa ou de escola; numa conta pessoal, ela pode não aparecer.)",
+    "en": "In Excel on the web, Windows and Mac, the **Automate** tab records and runs **Office Scripts** (in TypeScript). Tâmia wrote a script that marks \"Restock\" on items below the minimum. Before running it on the real sheet, we **read** it. (The tab depends on a business or education Microsoft 365 license; on a personal account, it may not appear.)"
    },
    "quem": "hazel",
    "termo": {
@@ -32,8 +32,8 @@
      "en": "Script"
     },
     "def": {
-     "pt": "Um pequeno programa que automatiza passos numa planilha; no Excel, VBA (área de trabalho) ou Office Scripts (web).",
-     "en": "A small program that automates steps in a spreadsheet; in Excel, VBA (desktop) or Office Scripts (web)."
+     "pt": "Um pequeno programa que automatiza passos numa planilha; no Excel, VBA (só no computador) ou Office Scripts (web, Windows e Mac).",
+     "en": "A small program that automates steps in a spreadsheet; in Excel, VBA (desktop only) or Office Scripts (web, Windows and Mac)."
     }
    },
    "bancada": {

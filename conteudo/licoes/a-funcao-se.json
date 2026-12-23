@@ -172,8 +172,8 @@
     }
    ],
    "explicacao": {
-    "pt": "Eu zerei as castanhas para testar, e a planilha avisou: Repor. Agora ela pensa sozinha.",
-    "en": "I set the chestnuts to almost zero to test, and the spreadsheet warned me: Restock. Now it thinks for itself."
+    "pt": "Baixei as castanhas para 2 para testar, e a planilha avisou: Repor. Agora ela pensa sozinha.",
+    "en": "I lowered the chestnuts to 2 to test, and the spreadsheet warned me: Restock. Now it thinks for itself."
    },
    "id": "a-funcao-se.1"
   },

@@ -770,7 +770,7 @@ l_se = {
              [P("Teste: B2<C2.", "Test: B2<C2."),
               P("Se verdadeiro: \"Repor\". Se falso: \"OK\". Com aspas.", "If true: \"Restock\". If false: \"OK\". In quotes."),
               P("Exemplo resolvido: D2 = **=SE(B2<C2;\"Repor\";\"OK\")**, copiada até D6.", "Worked example: D2 = **=IF(B2<C2,\"Restock\",\"OK\")**, copied down to D6.")],
-             P("Eu zerei as castanhas para testar, e a planilha avisou: Repor. Agora ela pensa sozinha.", "I set the chestnuts to almost zero to test, and the spreadsheet warned me: Restock. Now it thinks for itself.")),
+             P("Baixei as castanhas para 2 para testar, e a planilha avisou: Repor. Agora ela pensa sozinha.", "I lowered the chestnuts to 2 to test, and the spreadsheet warned me: Restock. Now it thinks for itself.")),
         num(P("B2 tem **150**. Quanto mostra **=SE(B2>100;B2*10%;0)**?", "B2 holds **150**. What does **=IF(B2>100,B2*10%,0)** show?"), 15,
             [P("150 é maior que 100?", "Is 150 greater than 100?"),
              P("Se sim, a planilha calcula a segunda parte.", "If so, the spreadsheet works out the second part."),

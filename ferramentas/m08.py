@@ -27,7 +27,7 @@ l_varios = {
                  "**=B2:B6*C2:C6** multiplies the two columns row by row and returns **five** results. They don't fit in one cell, so they **spill** downwards: D2 gets the formula and D3 to D6 get just the values. The blue border shows how far the spill goes."),
                titulo=P("O despejo", "The spill"), formula="=B2:B6*C2:C6",
                bancada=ver({**G_TOTAIS, "D2": "=B2:B6*C2:C6"}, 4, 6, formatos={"C": "moeda", "D": "moeda"}),
-               termo=(P("Matriz dinâmica", "Dynamic array"), P("Resultado com várias células que sai de uma fórmula só e se ajusta sozinho quando os dados mudam de tamanho. No Excel 365 e no Google Planilhas.", "A multi-cell result from a single formula that adjusts itself when the data changes size. In Excel 365 and Google Sheets."))),
+               termo=(P("Matriz dinâmica", "Dynamic array"), P("Resultado com várias células que sai de uma fórmula só e se ajusta sozinho quando os dados mudam de tamanho. No Excel 365 a conta despeja direto; no Google Planilhas, uma conta entre intervalos pede ARRAYFORMULA em volta: =ARRAYFORMULA(B2:B6*C2:C6).", "A multi-cell result from a single formula that adjusts itself when the data changes size. In Excel 365 the calculation spills directly; in Google Sheets, a calculation between ranges needs ARRAYFORMULA around it: =ARRAYFORMULA(B2:B6*C2:C6)."))),
         cartao(P("Clique em D4: a barra fx mostra a fórmula em cinza, porque ela mora em D2. Para mudar, edita-se a âncora. E se alguém digitar algo em D4, o despejo não tem para onde ir e D2 mostra **#DESPEJAR!**.",
                  "Click D4: the fx bar shows the formula in grey, because it lives in D2. To change it, you edit the anchor. And if someone types something in D4, the spill has nowhere to go and D2 shows **#SPILL!**."), quem="tamia",
                titulo=P("A âncora manda", "The anchor rules")),
@@ -77,8 +77,8 @@ l_unico = {
         cartao(P("**=ÚNICO(B2:B9)** devolve cada categoria uma vez só, na ordem em que aparecem: Sementes, Frutas, Raízes. **=CLASSIFICAR(ÚNICO(B2:B9))** põe em ordem alfabética. Uma função dentro da outra: primeiro tira as repetidas, depois ordena.",
                  "**=UNIQUE(B2:B9)** returns each category once, in the order they appear: Seeds, Fruit, Roots. **=SORT(UNIQUE(B2:B9))** puts them in alphabetical order. One function inside the other: first remove the repeats, then sort."),
                titulo=P("Sem repetir, em ordem", "No repeats, in order"), formula="=CLASSIFICAR(ÚNICO(B2:B9))"),
-        cartao(P("CLASSIFICAR também ordena uma tabela inteira: **=CLASSIFICAR(A2:C9;3;-1)** ordena as linhas pela **3ª coluna** (estoque), do maior para o menor (**-1**). Com 1, seria do menor para o maior. Os dados originais não mudam de lugar.",
-                 "SORT also sorts a whole table: **=SORT(A2:C9,3,-1)** sorts the rows by the **3rd column** (stock), largest to smallest (**-1**). With 1, smallest to largest. The original data doesn't move."),
+        cartao(P("CLASSIFICAR também ordena uma tabela inteira: **=CLASSIFICAR(A2:C9;3;-1)** ordena as linhas pela **3ª coluna** (estoque), do maior para o menor (**-1**). Com 1, seria do menor para o maior. Os dados originais não mudam de lugar. **No Google Planilhas**, mesmo em português, os nomes são **SORT** e **UNIQUE**, e a ordem é VERDADEIRO (crescente) ou FALSO (decrescente): =SORT(A2:C9;3;FALSO).",
+                 "SORT also sorts a whole table: **=SORT(A2:C9,3,-1)** sorts the rows by the **3rd column** (stock), largest to smallest (**-1**). With 1, smallest to largest. The original data doesn't move. **In Google Sheets**, the order is TRUE (ascending) or FALSE (descending) instead of 1 or -1: =SORT(A2:C9,3,FALSE)."),
                titulo=P("Ordenar a tabela sem bagunçar a original", "Sorting the table without messing up the original")),
     ],
     "exercicios": [
@@ -106,7 +106,7 @@ l_unico = {
               P("Exemplo resolvido: F2 = **=CLASSIFICAR(A2:C9;3;-1)**.", "Worked example: F2 = **=SORT(A2:C9,3,-1)**.")],
              P("Maçãs e castanhas no topo, bolotas no fim. A tabela original ficou como estava.", "Apples and chestnuts at the top, acorns at the bottom. The original table stayed as it was.")),
     ],
-    "diario": P("ÚNICO(intervalo) tira repetidos; CLASSIFICAR(intervalo; coluna; 1 ou -1) ordena. Juntos: CLASSIFICAR(ÚNICO(...)). Os originais não mudam.", "UNIQUE(range) removes repeats; SORT(range, column, 1 or -1) sorts. Together: SORT(UNIQUE(...)). The originals don't change."),
+    "diario": P("ÚNICO(intervalo) tira repetidos; CLASSIFICAR(intervalo; coluna; 1 ou -1) ordena. Juntos: CLASSIFICAR(ÚNICO(...)). Os originais não mudam. No Google Planilhas: UNIQUE(intervalo) e SORT(intervalo; coluna; VERDADEIRO ou FALSO).", "UNIQUE(range) removes repeats; SORT(range, column, 1 or -1) sorts. Together: SORT(UNIQUE(...)). The originals don't change. In Google Sheets: SORT(range, column, TRUE or FALSE)."),
 }
 
 # ---------------------------------------------------------------------------------------------------
@@ -124,8 +124,8 @@ l_filtro = {
         cartao(P("**FILTRO(o que mostrar; condição)**. **=FILTRO(A2:A9;C2:C9<D2:D9)** compara estoque e mínimo linha a linha e devolve só os produtos em que a comparação dá VERDADEIRO. A lista despeja e muda sozinha quando o estoque muda.",
                  "**FILTER(what to show, condition)**. **=FILTER(A2:A9,C2:C9<D2:D9)** compares stock and minimum row by row and returns only the products where the comparison is TRUE. The list spills and changes by itself when the stock changes."),
                titulo=P("Um filtro que não esquece", "A filter that doesn't forget"), formula="=FILTRO(A2:A9;C2:C9<D2:D9)"),
-        cartao(P("Duas condições ao mesmo tempo: multiplique. **(C2:C9<D2:D9)*(B2:B9=G1)** vale 1 só onde as duas são verdadeiras. E se nada passar, FILTRO mostra **#CALC!**: o 3º argumento diz o que mostrar no lugar, como **\"Nada a repor\"**.",
-                 "Two conditions at once: multiply. **(C2:C9<D2:D9)*(B2:B9=G1)** is 1 only where both are true. And if nothing passes, FILTER shows **#CALC!**: the 3rd argument says what to show instead, such as **\"Nothing to restock\"**."),
+        cartao(P("Duas condições ao mesmo tempo: multiplique. **(C2:C9<D2:D9)*(B2:B9=G1)** vale 1 só onde as duas são verdadeiras. E se nada passar, FILTRO mostra **#CALC!**: o 3º argumento diz o que mostrar no lugar, como **\"Nada a repor\"**. **No Google Planilhas**, o nome é **FILTER**, e o 3º argumento é mais uma condição. Para a lista vazia, que lá dá #N/A, use SEERRO em volta: =SEERRO(FILTER(...);\"Nada a repor\").",
+                 "Two conditions at once: multiply. **(C2:C9<D2:D9)*(B2:B9=G1)** is 1 only where both are true. And if nothing passes, FILTER shows **#CALC!**: the 3rd argument says what to show instead, such as **\"Nothing to restock\"**. **In Google Sheets**, the 3rd argument is another condition. For an empty list, which gives #N/A there, wrap it in IFERROR: =IFERROR(FILTER(...),\"Nothing to restock\")."),
                titulo=P("E ao mesmo tempo, e quando vem vazio", "AND at once, and when it comes back empty")),
     ],
     "exercicios": [
@@ -156,7 +156,7 @@ l_filtro = {
               P("Exemplo resolvido: F2 = **=FILTRO(A2:A9;(C2:C9<D2:D9)*(B2:B9=H1))**.", "Worked example: F2 = **=FILTER(A2:A9,(C2:C9<D2:D9)*(B2:B9=H1))**.")],
              P("Nozes e bolotas. Troquei H1 para Frutas e virou Amoras: o filtro lê a célula.", "Walnuts and acorns. I changed H1 to Fruit and it became Blackberries: the filter reads the cell.")),
     ],
-    "diario": P("FILTRO(o que mostrar; condição; se vazio). Duas condições ao mesmo tempo: (cond1)*(cond2). Sem o 3º argumento, lista vazia dá #CALC!.", "FILTER(what to show, condition, if empty). Two conditions at once: (cond1)*(cond2). Without the 3rd argument, an empty list gives #CALC!."),
+    "diario": P("FILTRO(o que mostrar; condição; se vazio). Duas condições ao mesmo tempo: (cond1)*(cond2). Sem o 3º argumento, lista vazia dá #CALC!. No Google Planilhas: SEERRO(FILTER(intervalo; condição); se vazio).", "FILTER(what to show, condition, if empty). Two conditions at once: (cond1)*(cond2). Without the 3rd argument, an empty list gives #CALC!. In Google Sheets: IFERROR(FILTER(range, condition), if empty)."),
 }
 
 # ---------------------------------------------------------------------------------------------------
