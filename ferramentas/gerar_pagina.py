@@ -188,7 +188,7 @@ def pagina():
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fontes/fraunces-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/squirrel.css?v=1">
+<link rel="stylesheet" href="css/squirrel.css?v=2">
 <script type="application/ld+json">
 {json_ld()}
 </script>
@@ -237,7 +237,7 @@ def pagina():
       <figure class="heroi-arte">
         <svg class="hazel-heroi" viewBox="0 0 240 240" role="img" aria-labelledby="hazel-tit">
           <title id="hazel-tit" data-pt="Hazel, a esquilo dona do armazém, segurando uma prancheta com uma planilha" data-en="Hazel, the squirrel who runs the warehouse, holding a clipboard with a spreadsheet">Hazel, a esquilo dona do armazém, segurando uma prancheta com uma planilha</title>
-          {arte.hazel("hazel animado")}
+          {arte.hazel("hazel animado", pose="prancheta")}
         </svg>
         <div class="folhas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       </figure>
@@ -434,7 +434,8 @@ def jogo():
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fontes/fraunces-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/jogo.css?v=1">
+<link rel="stylesheet" href="css/jogo.css?v=2">
+<link rel="stylesheet" href="css/armazem.css?v=1">
 <link rel="modulepreload" href="js/jogo/app.js">
 <script type="application/ld+json">
 {json_ld()}

@@ -3,7 +3,8 @@
 // com os 14 mundos (os que ainda não chegaram aparecem travados, com as aulas previstas).
 // Telas: #/ (início e mapa), #/licao/<id>, #/revisao, #/caderno, #/colecao, #/diagnostico, #/certificado.
 import { t, tx, L, setLang, getLang } from './i18n.js';
-import { h, s, anunciar, limpar, rico, hazelVivo, reagir } from './ui.js';
+import { h, s, anunciar, limpar, rico, hazelVivo, reagir, cadeado } from './ui.js';
+import { armazem } from './armazem.js';
 import * as E from './estado.js';
 import { abrirLicao, nomeNivel } from './licao.js';
 import { nivelPorXP, calibracao } from './logica.js';
@@ -145,7 +146,7 @@ function barraFormula() {
   const vivo = h('span', { class: 'bf-txt', 'aria-hidden': 'true' });
   const leitor = h('span', { class: 'visualmente-oculto' });
   const mini = h('span', { class: 'bf-hazel', 'aria-hidden': 'true' }, hazelVivo('no-retrato'));
-  mini.firstChild.setAttribute('viewBox', '50 26 140 140');
+  mini.firstChild.setAttribute('viewBox', '102 -8 134 134');
   const bloco = h('div', { class: 'barra-formula' }, nome,
     h('span', { class: 'bf-fx', 'aria-hidden': 'true' }, 'fx'), mini,
     h('p', { class: 'bf-fala' }, h('span', { class: 'bf-quem' }, 'Hazel'), vivo, leitor));
@@ -218,7 +219,7 @@ function linhaLicao(id, n, prox, bf, endereco) {
   const lic = E.estado().licoes[id] || {};
   const desafio = def.tipo === 'desafio';
   const titulo = est === 'trancada'
-    ? h('span', { class: 'cel-trancada' }, h('span', { 'aria-hidden': 'true' }, '🔒 '), tx(def.titulo), h('span', { class: 'visualmente-oculto' }, L(' (conclua a anterior para abrir)', ' (complete the previous one to unlock)')))
+    ? h('span', { class: 'cel-trancada' }, cadeado(), tx(def.titulo), h('span', { class: 'visualmente-oculto' }, L(' (conclua a anterior para abrir)', ' (complete the previous one to unlock)')))
     : h('a', { href: `#/licao/${id}`, class: 'cel-link' }, desafio ? h('span', { class: 'tag-desafio' }, '★ ') : null, tx(def.titulo));
   const falar = () => bf.mostrar(endereco, est === 'trancada' ? L(`"${tx(def.titulo)}" abre quando você concluir a anterior.`, `"${tx(def.titulo)}" opens once you finish the previous one.`) : tx(def.diario));
   titulo.addEventListener?.('focus', falar);
@@ -264,7 +265,7 @@ function folhaProtegida(m) {
     h('thead', {}, cabecalhoColunas(1), h('tr', {}, h('td', { class: 'num-lin', 'aria-hidden': 'true' }, '1'), h('th', { scope: 'col' }, L('Aulas previstas', 'Planned lessons')))),
     h('tbody', {}, (m.aulas || []).map((a, k) => h('tr', {}, h('td', { class: 'num-lin', 'aria-hidden': 'true' }, String(k + 2)), h('td', {}, tx(a))))));
   return { corpo: h('div', { class: 'folha-mundo' },
-    h('p', { class: 'aviso-protegida' }, h('span', { 'aria-hidden': 'true' }, '🔒 '), h('b', {}, L('Planilha protegida.', 'Protected sheet.')), ' ', L('Este mundo chega aos poucos. Dá para ver o que ele vai ensinar:', 'This world arrives gradually. You can see what it will teach:')),
+    h('p', { class: 'aviso-protegida' }, cadeado(), h('b', {}, L('Planilha protegida.', 'Protected sheet.')), ' ', L('Este mundo chega aos poucos. Dá para ver o que ele vai ensinar:', 'This world arrives gradually. You can see what it will teach:')),
     h('p', { class: 'folha-abertura' }, tx(m.competencia)), tabela), contagem: 0, total: (m.aulas || []).length, soma: 0 };
 }
 
@@ -293,8 +294,8 @@ function folhaResumo(prox, irPara) {
 function telaInicio() {
   const prox = proxima();
   const bf = barraFormula();
-  const hazel = hazelVivo('hazel-folha');
-  const figura = h('div', { class: 'imagem-flutuante', 'aria-hidden': 'true' }, hazel, ...['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].map(c => h('i', { class: `alca ${c}` })));
+  const cena = armazem(C.mundos, { completa: m => m.jogavel && [...m.licoes, m.desafio].every(feita), abrir: k => { som('clique'); irPara(k + 1); painel.scrollIntoView({ behavior: document.documentElement.classList.contains('sem-movimento') ? 'auto' : 'smooth', block: 'nearest' }); } });
+  const hazel = cena.hazel;
   const painel = h('div', { class: 'painel-folha', role: 'tabpanel', id: 'painel-folha' });
   const contagemEl = h('span'), somaEl = h('span');
   const abas = [{ rot: L('Resumo', 'Summary'), resumo: true }, ...C.mundos.map(m => ({ m, rot: m.jogavel ? tx(m.titulo) : m.nome }))];
@@ -302,7 +303,7 @@ function telaInicio() {
     type: 'button', role: 'tab', id: `aba-${k}`, class: `aba ${a.m && !a.m.jogavel ? 'aba-protegida' : ''} ${a.m && a.m.jogavel && [...a.m.licoes, a.m.desafio].every(feita) ? 'aba-completa' : ''}`,
     'aria-controls': 'painel-folha', 'aria-selected': 'false', tabindex: '-1', 'data-mundo': a.m ? a.m.numero : '',
     style: a.m && a.m.jogavel ? `--cor-mundo:${a.m.cor}` : null,
-  }, a.m ? h('span', { class: 'aba-n' }, a.m.numero) : null, a.m && !a.m.jogavel ? h('span', { 'aria-hidden': 'true' }, '🔒') : null, h('span', { class: 'aba-rot', lang: a.m && !a.m.jogavel ? 'en' : null }, a.rot),
+  }, a.m ? h('span', { class: 'aba-n' }, a.m.numero) : null, a.m && !a.m.jogavel ? cadeado() : null, h('span', { class: 'aba-rot', lang: a.m && !a.m.jogavel ? 'en' : null }, a.rot),
     a.m && !a.m.jogavel ? h('span', { class: 'visualmente-oculto' }, L(', em breve', ', coming soon')) : null));
   const irPara = (k, focar = false) => {
     abaAtual = k;
@@ -321,7 +322,8 @@ function telaInicio() {
     else if (ativa) { const tr = ativa.closest('tr'); bf.mostrar(`${a.m.numero}!A${[...tr.parentNode.children].indexOf(tr) + 2}`, L(`Próxima parada: ${tx(C.licoes[tr.dataset.licao].titulo)}. ${tx(C.licoes[tr.dataset.licao].diario)}`, `Next stop: ${tx(C.licoes[tr.dataset.licao].titulo)}. ${tx(C.licoes[tr.dataset.licao].diario)}`)); reagir(hazel, 'feliz'); reagir(bf.hazel, 'feliz'); }
     else bf.mostrar(`${a.m.numero}!A1`, [...a.m.licoes, a.m.desafio].every(feita) ? L('Aba completa! Todas as lições deste mundo estão feitas.', 'Sheet complete! Every lesson in this world is done.') : tx(a.m.abertura));
     if (focar) botoes[k].focus();
-    botoes[k].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    cena.marcar(k - 1);
+    lista.scrollLeft = botoes[k].offsetLeft - lista.offsetLeft - 40;
   };
   botoes.forEach((b, k) => {
     b.addEventListener('click', () => { som('clique'); irPara(k); });
@@ -341,11 +343,12 @@ function telaInicio() {
 
   limpar(raiz).append(
     h('h1', { class: 'visualmente-oculto', tabindex: '-1' }, L('Squirrel.sheet: curso de Excel grátis', 'Squirrel.sheet: free Excel course')),
+    cena.el,
     h('section', { class: 'pasta envelope', 'aria-label': L('Pasta de trabalho do armazém', 'Storehouse workbook') },
       faixaOpcoes(prox),
       cursoCompleto(C) ? h('a', { class: 'faixa-cert', href: '#/certificado' }, L('Você concluiu todos os mundos no ar! Ver e emitir o certificado', 'You completed every live world! View and issue the certificate')) : null,
       bf,
-      h('div', { class: 'area-folha' }, painel, figura),
+      h('div', { class: 'area-folha' }, painel),
       h('div', { class: 'abas' },
         h('button', { type: 'button', class: 'abas-rolar', 'aria-label': L('Abas anteriores', 'Previous sheets'), onclick: () => rolarAbas(-1) }, '◀'),
         h('button', { type: 'button', class: 'abas-rolar', 'aria-label': L('Próximas abas', 'Next sheets'), onclick: () => rolarAbas(1) }, '▶'),
@@ -354,7 +357,6 @@ function telaInicio() {
     rodape());
   const inicial = abaAtual ?? (prox ? C.mundos.indexOf(mundoDe(prox)) + 1 : 0);
   irPara(inicial);
-  figura.addEventListener('pointerenter', () => reagir(hazel, 'feliz'));
 }
 
 const glifo = m => s('svg', { class: 'mundo-glifo', viewBox: '0 0 32 32', 'aria-hidden': 'true' }, s('use', { href: `#g${m.numero}` }));
@@ -464,7 +466,7 @@ function rota() {
     const def = C.licoes[id], m = mundoDe(id);
     const i = C.ordem.indexOf(id), prox = C.ordem[i + 1];
     document.title = `${tx(def.titulo)} · Squirrel.sheet`;
-    encerrarTela = abrirLicao(def, raiz, { C, mundo: tx(m.titulo), aoSair: () => { montarTopo(); voltar(); }, proxima: prox ? () => { montarTopo(); location.hash = `#/licao/${prox}`; } : null });
+    encerrarTela = abrirLicao(def, raiz, { C, mundo: tx(m.titulo), numero: m.numero, aoSair: () => { montarTopo(); voltar(); }, proxima: prox ? () => { montarTopo(); location.hash = `#/licao/${prox}`; } : null });
   } else if (tela === 'revisao') {
     document.title = `${L('Revisão', 'Review')} · Squirrel.sheet`;
     encerrarTela = telaRevisao(C, raiz, { aoSair: () => { montarTopo(); voltar(); } });

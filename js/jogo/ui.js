@@ -69,15 +69,24 @@ function seguirOlhar(e) {
     if (pup) pup.style.setProperty('transform', `translate(${((dx / d) * 3.2 * k).toFixed(2)}px, ${((dy / d) * 2.4 * k).toFixed(2)}px)`);
   }
 }
-export function hazelVivo(classe = '') {
+export function hazelVivo(classe = '', pose = '') {
   const tpl = document.getElementById('tpl-hazel');
   const el = tpl ? tpl.content.firstElementChild.cloneNode(true) : s('svg', { viewBox: '0 0 240 240' }, s('use', { href: '#hazel' }));
   el.setAttribute('class', `hazel-vivo ${classe}`); el.setAttribute('aria-hidden', 'true');
   el.removeAttribute('id'); el.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+  if (pose) posar(el, pose);
   VIVAS.add(el);
   if (!olharLigado) { olharLigado = true; addEventListener('pointermove', seguirOlhar, { passive: true }); }
   return el;
 }
+// Troca o que a Hazel está fazendo: noz, prancheta, aponta, pensa ou festa (só a camada do corpo muda)
+export function posar(el, pose) {
+  const img = el?.querySelector('.corpo-hazel image');
+  if (img) img.setAttribute('href', `img/armazem/hazel-${pose}.webp`);
+}
+// Cadeado desenhado (no lugar do emoji, que muda de cara em cada aparelho)
+export const cadeado = () => s('svg', { viewBox: '0 0 16 16', class: 'cadeado', 'aria-hidden': 'true' },
+  s('path', { d: 'M5 7V5a3 3 0 0 1 6 0v2', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.7 }), s('path', { d: 'M3 7h10v7.500H3z', fill: 'currentColor' }));
 // Reação momentânea da Hazel: feliz (pula), pensa (inclina a cabeça), erro (encolhe as orelhas), festa (gira a cauda)
 export function reagir(el, tipo) {
   if (!el) return;

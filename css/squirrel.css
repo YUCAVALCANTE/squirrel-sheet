@@ -93,9 +93,9 @@ h1 { display: flex; flex-direction: column; gap: 14px; color: #fff; }
 @keyframes pulso { 70% { box-shadow: 0 0 0 10px rgba(201, 139, 43, 0); } 100% { box-shadow: 0 0 0 0 rgba(201, 139, 43, 0); } }
 .heroi-arte { margin: 0; position: relative; }
 .hazel-heroi { width: min(100%, 440px); margin: 0 auto; overflow: visible; filter: drop-shadow(0 24px 26px rgba(10, 20, 14, .28)); }
-.hazel.animado .corpo-hazel { transform-box: view-box; transform-origin: 120px 216px; animation: respirar 3.6s ease-in-out infinite; }
-.hazel.animado .cabeca { transform-box: view-box; transform-origin: 120px 140px; animation: cabecear 6s ease-in-out infinite; }
-.hazel.animado .cauda { transform-box: view-box; transform-origin: 150px 214px; animation: abanar 3.2s ease-in-out infinite; }
+.hazel.animado .corpo-hazel { transform-box: view-box; transform-origin: 140px 236px; animation: respirar 3.6s ease-in-out infinite; }
+.hazel.animado .cabeca { transform-box: view-box; transform-origin: 150px 118px; animation: cabecear 6s ease-in-out infinite; }
+.hazel.animado .cauda { transform-box: view-box; transform-origin: 112px 214px; animation: abanar 3.2s ease-in-out infinite; }
 .hazel.animado .orelha { transform-box: fill-box; transform-origin: 50% 100%; animation: orelha 7s ease-in-out infinite; }
 .hazel.animado .o2 { animation-delay: -3.5s; }
 .hazel.animado .palp { transform-box: fill-box; transform-origin: center top; animation: piscar 5.5s infinite; }
