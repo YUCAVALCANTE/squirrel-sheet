@@ -192,7 +192,7 @@ def pagina(d, missoes):
 
     <section class="pratique" aria-labelledby="t-prat">
       <h2 id="t-prat">Agora, na prática</h2>
-      <p>No jogo, a mesma ideia vira prática numa planilha de verdade: você escreve a fórmula, copia para baixo, prevê o resultado antes de ver e o jogo testa a sua fórmula com outros números, com pistas em três degraus e a Hazel reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p>No jogo, a mesma ideia vira prática numa planilha de verdade: você escreve a fórmula, copia para baixo, prevê o resultado antes de ver e o jogo testa a sua fórmula com outros números, com pistas em três degraus e a Hazel reagindo a cada acerto. Grátis, sem instalar nada e com a primeira missão sem conta.</p>
       <p><a class="cta" href="{jogar}">Jogar “{e(d["titulo"]["pt"])}”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
     </section>
 
