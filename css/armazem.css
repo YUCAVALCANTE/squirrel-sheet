@@ -64,3 +64,10 @@
 .fim-objeto { position: absolute; width: 136px; height: 136px; left: calc(50% + 24px); top: 54px; }
 @media (max-width: 640px) { .fim-cena { height: 210px; background-size: 1340px 236px; } .fim-cena .hazel-vivo { width: 146px; left: calc(50% - 152px); top: 18px; } .fim-objeto { width: 118px; height: 118px; top: 49px; left: calc(50% + 18px); } }
 @media print { .armazem, .prateleira { display: none; } }
+
+/* clicar no bicho faz ele falar */
+.hazel-vivo { cursor: pointer; }
+/* a Hazel pequena anda pela estante até o nicho do mundo da vez */
+.marco-anda { position: absolute; z-index: 3; pointer-events: none; left: calc((594% + var(--c) * 106%) / 19.2); top: calc((112% + var(--l) * 122%) / 4.8); width: calc(106% / 19.2); height: calc(122% / 4.8); }
+.marco-anda .hazel-vivo { position: absolute; right: -4%; bottom: 17px; width: 50%; height: auto; }
+@media (max-width: 700px) { .marco-anda { left: calc((34% + var(--cc) * 86%) / 3.9); top: calc((60% + var(--lc) * 88%) / 4.52); width: calc(86% / 3.9); height: calc(88% / 4.52); } .marco-anda .hazel-vivo { bottom: 3px; } }
