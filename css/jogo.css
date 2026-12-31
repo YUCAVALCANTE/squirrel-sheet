@@ -910,3 +910,8 @@ html.sem-movimento .painel-folha.entra, html.sem-movimento .bf-txt::after { anim
 .gr-dados summary::before { content: '▸'; color: var(--rosa-tx); }
 .gr-dados[open] summary::before { content: '▾'; }
 .av-codigo, .cd-lista, .pl-campo { font-variant-ligatures: none; }
+
+/* ---------- o bicho dá um oi quando a pessoa fica parada (js/jogo/espera.js) ---------- */
+.oi { position: fixed; z-index: 30; padding: 4px 12px; border-radius: 14px 14px 14px 3px; font-weight: 700; font-size: 1rem; line-height: 1.3; white-space: nowrap; background: #fff; color: #1F4D3A; border: 1.5px solid currentColor; pointer-events: none; animation: oi 2.6s ease both; }
+@keyframes oi { 0% { opacity: 0; transform: translateY(8px) scale(.8); } 12%, 82% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-4px); } }
+.sem-movimento .oi { display: none; }
