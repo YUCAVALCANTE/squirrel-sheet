@@ -915,3 +915,11 @@ html.sem-movimento .painel-folha.entra, html.sem-movimento .bf-txt::after { anim
 .oi { position: fixed; z-index: 30; padding: 4px 12px; border-radius: 14px 14px 14px 3px; font-weight: 700; font-size: 1rem; line-height: 1.3; white-space: nowrap; background: #fff; color: #1F4D3A; border: 1.5px solid currentColor; pointer-events: none; animation: oi 2.6s ease both; }
 @keyframes oi { 0% { opacity: 0; transform: translateY(8px) scale(.8); } 12%, 82% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-4px); } }
 .sem-movimento .oi { display: none; }
+
+/* conquista nova: o selo cai do galho como uma noz, quica duas vezes e para; uma vez só */
+.conq-nova-item > :first-child { animation: noz-quica 0.95s ease-in-out 0.35s both; }
+.conq-nova-item:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.conq-nova-item:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes noz-quica { 0% { opacity: 0; transform: translateY(-64px) rotate(-80deg); } 30% { opacity: 1; transform: translateY(0) rotate(-20deg); } 48% { transform: translateY(-17px) rotate(0); } 66% { transform: translateY(0) rotate(7deg); } 80% { transform: translateY(-5px) rotate(3deg); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .conq-nova-item > :first-child { animation: none; } }
+.sem-movimento .conq-nova-item > :first-child { animation: none; }
