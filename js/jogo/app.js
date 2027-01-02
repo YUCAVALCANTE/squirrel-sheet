@@ -2,6 +2,7 @@
 // O endereço raiz abre o jogo: cena viva da Hazel, cartão "Começar a jornada", nível, XP e sequência, e o mapa
 // com os 14 mundos (os que ainda não chegaram aparecem travados, com as aulas previstas).
 // Telas: #/ (início e mapa), #/licao/<id>, #/revisao, #/caderno, #/colecao, #/diagnostico, #/certificado.
+import { aindaFechada } from './cuidados.js';
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, s, anunciar, limpar, rico, hazelVivo, reagir, cadeado, cliqueSeparado } from './ui.js';
 import { armazem } from './armazem.js';
@@ -470,7 +471,7 @@ function rota() {
   document.title = t('titulo');
   const voltar = () => { location.hash = '#/'; };
   if (tela === 'licao' && C.licoes[id]) {
-    if (!liberada(id)) { location.replace('#/'); return; }
+    if (!liberada(id)) { aindaFechada(); location.replace('#/'); return; }
     const def = C.licoes[id], m = mundoDe(id);
     const i = C.ordem.indexOf(id), prox = C.ordem[i + 1];
     document.title = `${tx(def.titulo)} · Squirrel.sheet`;
